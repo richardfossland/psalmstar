@@ -29,6 +29,19 @@ Opplysningene om opphav er lest i Melodiboken. Dødsår merket * er slått opp p
 
 Reserve: Alltid freidig når du går (414), tekst C. Richardt 1867, melodi C.E. Weyse 1838.
 
+## Sanger som er ferdig sjekket
+
+### Den store, hvite flokk (`songs/den-store-hvite-flokk`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | H.A. Brorson (d. 1764), Svane-Sang 1765 | Det Kgl. Biblioteks tekstportal (tekster.kb.dk) | Fri |
+| Melodi | Folketone fra Heddal, skrevet ned av L.M. Lindeman (d. 1887) i 1851 | snl.no | Fri |
+| Sats | Edvard Grieg (d. 1907), jf. «Album for Mandssang» op. 30 nr. 10, 1878 | Kreditering i Open Hymnal, verkliste på imslp.org | Fri |
+| Lyd | Laget av SalmeStar fra notene, uten samplinger | `packages/noter` | Vår egen |
+
+Vi bruker vers 1 og 2 av originalen. Bare rettskrivingen er fornyet («hvide Flok vi see» er blitt «hvite flokk vi se»), ordene er Brorsons. Derfor avviker teksten litt fra Norsk salmebok, som har «å se» og «som fra verdens store trengsel kom». Den nyere teksten og satsen til Eyvind Alnæs i Melodiboken er ikke brukt.
+
 ## Åpne noter vi har hentet
 
 Fra Open Hymnal Project, lagt i `noter/open-hymnal/`. Prosjektet følger amerikansk rett og ber brukere i andre land kontrollere selv. Derfor står opphavet her, og dødsår for alle opphavere skal bekreftes før en sang tas med. For satser der boka oppgis i stedet for en person, må vi også sjekke om noen er kreditert i boka.

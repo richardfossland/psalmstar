@@ -1,0 +1,17 @@
+{
+  "id": "den-store-hvite-flokk",
+  "category": "salme",
+  "theme": "kirkeglass",
+  "difficulty": 2,
+  "rights": {
+    "text": "H.A. Brorson (d. 1764), Svane-Sang 1765. Rettskrivingen er fornyet av SalmeStar",
+    "melody": "Folketone fra Heddal. Sats: Edvard Grieg (d. 1907)",
+    "recording": "Laget av SalmeStar fra notene, med eget syntetisk orgel",
+    "license": "free"
+  },
+  "tags": [
+    "norsk",
+    "folketone",
+    "allehelgen"
+  ]
+}

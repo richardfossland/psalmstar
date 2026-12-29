@@ -2,7 +2,7 @@
 import { Container, Graphics, Text } from "pixi.js";
 import type { LineView } from "@salmestar/protocol";
 import type { Rect } from "../game/layout";
-import { displayLine, layoutSyllables, lineText, markerPosition } from "../game/lyrics";
+import { displayLine, layoutSyllables, lineText, markerPosition, sungSyllables, type SungSyllable } from "../game/lyrics";
 import { FONT_STACK, type Palette } from "./theme";
 
 interface Syllable {
@@ -35,6 +35,7 @@ export class LyricsView {
   private accents: number[] = [];
   private shownIndex = -2;
   private syllables: Syllable[] = [];
+  private sung: SungSyllable[] = [];
   private fade = 1;
   private curSize = 40;
   private curHeight = 0;
@@ -81,8 +82,9 @@ export class LyricsView {
     if (!line) return;
     const size = this.curSize;
     const font = `800 ${size}px ${FONT_STACK}`;
+    this.sung = sungSyllables(line.notes);
     const boxes = layoutSyllables(
-      line.notes.map((n) => n.text),
+      this.sung.map((n) => n.text),
       (s) => measure(font, s),
     );
     const total = boxes.reduce((m, b) => Math.max(m, b.x + b.width), 0);
@@ -136,8 +138,7 @@ export class LyricsView {
     // «Kommende» linje er litt dempet til den starter.
     if (disp.phase === "upcoming") this.cur.alpha *= 0.8;
 
-    const line = this.lines[disp.index]!;
-    const m = markerPosition(line.notes, now);
+    const m = markerPosition(this.sung, now);
     for (let i = 0; i < this.syllables.length; i++) {
       const s = this.syllables[i]!;
       // Ferdige stavelser er helt uthevet, den som synges delvis, resten ikke.

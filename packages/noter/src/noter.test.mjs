@@ -1,0 +1,68 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { parseAbc } from "./abc.mjs";
+import { renderOrgan, toWav } from "./orgel.mjs";
+import { buildSong, syllables, toUltraStar } from "./sang.mjs";
+
+const read = (p) => readFileSync(new URL(`../../../${p}`, import.meta.url), "utf8");
+const abcOf = (music, head = "L: 1/4\nK: Eb") => parseAbc(`${head}\n[V: A] ${music}`).voices.A;
+
+describe("ABC", () => {
+  it("leser toneart, fortegn som varer takten ut, oktaver og lengder", () => {
+    expect(abcOf("E B,2 =B, B, | B, e3/2").map((n) => [n.midi, n.start, n.dur])).toEqual([
+      [63, 0, 1], [58, 1, 2], [59, 3, 1], [59, 4, 1], [58, 5, 1], [75, 6, 1.5],
+    ]);
+  });
+  it("slår sammen bundne toner, og grupperer buer og bjelker til én stavelse", () => {
+    expect(abcOf("E3- | E2").map((n) => n.dur)).toEqual([5]);
+    expect(abcOf("E/G/ F (E3/2 F/) (G A) E/ F/").map((n) => n.group).map((g, i, a) => a.indexOf(g))).toEqual([0, 0, 2, 3, 3, 5, 5, 7, 8]);
+  });
+  it("sier fra om tegn den ikke kan", () => {
+    expect(() => abcOf("E {F}")).toThrow(/Ukjent tegn/);
+  });
+  it("leser alle notene fra Open Hymnal som er i bruk, med like lange stemmer", () => {
+    const flokk = parseAbc(read("noter/open-hymnal/den-store-hvite-flokk.abc"));
+    expect(Object.keys(flokk.voices)).toHaveLength(4);
+    expect(flokk.length).toBe(144);
+    expect(flokk.introFrom).toBe(132);
+  });
+});
+
+describe("sang", () => {
+  const spec = JSON.parse(read("noter/sanger/den-store-hvite-flokk.json"));
+  const song = buildSong(parseAbc(read(`noter/${spec.noter}`)), spec);
+  it("deler teksten i stavelser", () => {
+    expect(syllables("Hvem er *de? sto-re")).toEqual([
+      { text: "Hvem", golden: false, endsWord: true }, { text: "er", golden: false, endsWord: true },
+      { text: "de?", golden: true, endsWord: true }, { text: "sto", golden: false, endsWord: false }, { text: "re", golden: false, endsWord: true },
+    ]);
+  });
+  it("legger forspillet først, og versene etter hverandre", () => {
+    expect(song.length).toBe(12 + 2 * 144);
+    expect(song.lines).toHaveLength(24);
+    expect(song.lines[0][0].start).toBe(12);
+    expect(song.lines[12][0].start).toBe(12 + 144);
+  });
+  it("stopper når teksten ikke passer til notene", () => {
+    expect(() => buildSong(parseAbc(read(`noter/${spec.noter}`)), { ...spec, vers: [["for kort"]] })).toThrow(/stavelser/);
+  });
+  it("sangfila i songs/ er laget av disse notene", () => {
+    const txt = toUltraStar(song, { tittel: spec.tittel, artist: spec.artist, lyd: "audio.mp3", tempo: spec.tempo, startMs: 1000 });
+    expect(read("songs/den-store-hvite-flokk/song.txt")).toBe(txt);
+    expect(JSON.parse(read("songs/den-store-hvite-flokk/salmestar.json"))).toEqual({ id: "den-store-hvite-flokk", ...spec.meta });
+  });
+});
+
+describe("orgel", () => {
+  it("er stille før tonen, klinger under, og klipper ikke", () => {
+    const o = renderOrgan([{ voice: "m", midi: 69, startSec: 0.2, endSec: 0.6 }], { seconds: 1, melody: "m", bass: "b" });
+    const rms = (a, b) => Math.sqrt(o.left.slice(a * o.rate, b * o.rate).reduce((s, x) => s + x * x, 0) / ((b - a) * o.rate));
+    expect(rms(0, 0.19)).toBe(0);
+    expect(rms(0.3, 0.5)).toBeGreaterThan(0.1);
+    const wav = toWav(o, 0.7);
+    let max = 0;
+    for (let i = 44; i < wav.length; i += 2) max = Math.max(max, Math.abs(wav.readInt16LE(i)));
+    expect(max).toBeGreaterThan(22900);
+    expect(max).toBeLessThan(22950);
+  });
+});

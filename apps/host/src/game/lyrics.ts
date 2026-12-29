@@ -55,12 +55,33 @@ export interface MarkerPosition {
  * og hvor langt i den vi er. Mellom to stavelser står markøren på starten av den neste.
  * Returnerer `index === notes.length` når alt er sunget.
  */
-export function markerPosition(notes: readonly NoteView[], t: number): MarkerPosition {
+export function markerPosition(notes: readonly SungSyllable[], t: number): MarkerPosition {
   for (let i = 0; i < notes.length; i++) {
     const n = notes[i]!;
     if (t < n.endMs) return { index: i, progress: syllableProgress(n, t) };
   }
   return { index: notes.length, progress: 0 };
+}
+
+/** En stavelse slik den vises. Den kan vare over flere toner. */
+export type SungSyllable = Pick<NoteView, "text" | "startMs" | "endMs">;
+
+/**
+ * Slår sammen toner som deler stavelse. UltraStar skriver `~` på tonene etter den første, så «flokk», «~ »
+ * blir én stavelse, «flokk », som varer over begge.
+ */
+export function sungSyllables(notes: readonly NoteView[]): SungSyllable[] {
+  const out: SungSyllable[] = [];
+  for (const n of notes) {
+    const prev = out.at(-1);
+    const held = n.text.trimStart().startsWith("~");
+    const text = held ? n.text.replace("~", "") : n.text;
+    if (held && prev) {
+      prev.endMs = n.endMs;
+      prev.text += text;
+    } else out.push({ text, startMs: n.startMs, endMs: n.endMs });
+  }
+  return out;
 }
 
 export interface SyllableBox {
@@ -92,7 +113,7 @@ export function layoutSyllables(texts: readonly string[], measure: (s: string) =
 
 /** Hele linjeteksten, til visning av «neste linje». */
 export const lineText = (line: LineView): string =>
-  line.notes
+  sungSyllables(line.notes)
     .map((n) => n.text)
     .join("")
     .replace(/\s+/g, " ")

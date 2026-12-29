@@ -1,0 +1,8 @@
+{
+  "name": "@salmestar/noter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lag": "node src/lag.mjs"
+  }
+}

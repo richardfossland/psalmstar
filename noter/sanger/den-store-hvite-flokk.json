@@ -1,0 +1,50 @@
+{
+  "tittel": "Den store, hvite flokk",
+  "artist": "H.A. Brorson / folketone fra Heddal",
+  "noter": "open-hymnal/den-store-hvite-flokk.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 116,
+  "vers": [
+    [
+      "Den sto-re, hvi-te flokk vi se",
+      "som tu-sen ber-ge full av sne,",
+      "med skog om-kring av pal-me-sving,",
+      "for tro-nen. Hvem er *de?",
+      "Det er en hel-te-ska-re, som",
+      "av hin den sto-re treng-sel kom,",
+      "og har seg todd i Lam-mets blod",
+      "til him-lens hel-lig-*dom.",
+      "Der hol-der de nå kir-ke-gang",
+      "med u-opp-hør-lig ju-bel-klang",
+      "i høy-e kor, hvor Gud han bor,",
+      "blant al-le eng-lers *sang."
+    ],
+    [
+      "Her gikk de un-der stor for-akt,",
+      "men se dem nå i de-res prakt:",
+      "for tro-nen står de slak-te-får",
+      "i him-lens pres-te-*drakt.",
+      "Sant er det, i så man-gen nød",
+      "titt tå-re-strøm på kin-ner flød;",
+      "men Gud har dem, straks de kom hjem,",
+      "av-tør-ket på sitt *skjød.",
+      "Nå hol-der de, og har til best,",
+      "hos ham en e-vig løv-sals fest;",
+      "og Lam-met selv, ved li-vets elv,",
+      "er bå-de vert og *gjest."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "H.A. Brorson (d. 1764), Svane-Sang 1765. Rettskrivingen er fornyet av SalmeStar",
+      "melody": "Folketone fra Heddal. Sats: Edvard Grieg (d. 1907)",
+      "recording": "Laget av SalmeStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": ["norsk", "folketone", "allehelgen"]
+  }
+}

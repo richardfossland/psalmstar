@@ -1053,3 +1053,26 @@ fn score_never_exceeds_10000_even_with_duplicated_frames() {
         assert!(max_score_event(&events) <= 10_000, "{name} allsang");
     }
 }
+
+/// Salmene i songs/ er laget av `pnpm lag:sang`. De skal leses uten advarsler og være frie.
+#[test]
+fn hymns_are_valid_and_free() {
+    let dir = songs_dev("").join("../songs");
+    let mut count = 0;
+    for entry in std::fs::read_dir(&dir).unwrap() {
+        let path = entry.unwrap().path();
+        if !path.is_dir() {
+            continue;
+        }
+        let loaded = load_song_dir(&path).unwrap();
+        let name = path.file_name().unwrap().to_string_lossy().into_owned();
+        assert_eq!(loaded.meta.id, name);
+        assert_eq!(
+            loaded.meta.rights.license,
+            salmestar_core::meta::License::Free
+        );
+        assert!(loaded.warnings.is_empty(), "{name}: {:?}", loaded.warnings);
+        count += 1;
+    }
+    assert!(count >= 1);
+}

@@ -101,6 +101,8 @@ Fasene under erstatter fase 0–6 i «Faser og milepæler». Hver fase har et kr
 
 **Status W2 (29. des.):** Rom med QR og romkode, lobby, mobilapp, klokkesynk, ny tilkobling, Wake Lock, duell for 1–4 mobiler, kirkeglass-utseende og prøvelinja er bygget. Resultatet av testene står i `docs/TEST-W2.md`. Riggtest med ekte mobiler gjenstår.
 
+**Status W3 (29. des.):** Første salme, «Den store, hvite flokk» i Griegs sats, er gått hele løypa fra noter til orgellyd og sang i spillet (`packages/noter`, `songs/`). Gjenstår: ni salmer til, piano, trommer og bass, bryter for melodistemmen, og egne sanger i nettleseren.
+
 **Klokke i W2:** Mellom mobil og vert er `PitchFrame.t` og `Pong.hostTime` vertens løpende klokke (`performance.now()`), ikke sangtid. Da holder synken fra sang til sang. Verten gjør tiden om til sangtid med `SongClock.songMsAtPerf`. Dette gjelder foran eldre tekst om klokker lenger ned.
 
 ### Beslutninger 29. des.: sangere, lyd og sanger

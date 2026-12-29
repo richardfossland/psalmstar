@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { line, note } from "./fixtures";
-import { displayLine, layoutSyllables, lineText, markerPosition, syllableProgress } from "./lyrics";
+import { displayLine, layoutSyllables, lineText, markerPosition, sungSyllables, syllableProgress } from "./lyrics";
 
 const lines = [
   line(note(1000, 1500, 60, "Hal"), note(1500, 2000, 62, "le-")),
@@ -32,6 +32,23 @@ describe("displayLine", () => {
   });
   it("tom sang gir null", () => {
     expect(displayLine([], 0)).toBeNull();
+  });
+});
+
+describe("stavelser over flere toner", () => {
+  const held = [note(0, 500, 60, "flokk"), note(500, 800, 62, "~ "), note(800, 1000, 64, "vi")];
+  it("tilde forlenger stavelsen før, og beholder mellomrommet", () => {
+    expect(sungSyllables(held)).toEqual([
+      { text: "flokk ", startMs: 0, endMs: 800 },
+      { text: "vi", startMs: 800, endMs: 1000 },
+    ]);
+    expect(lineText(line(...held))).toBe("flokk vi");
+  });
+  it("markøren går jevnt gjennom hele stavelsen", () => {
+    expect(markerPosition(sungSyllables(held), 600)).toEqual({ index: 0, progress: 0.75 });
+  });
+  it("en linje som starter med tilde viser ikke tegnet", () => {
+    expect(sungSyllables([note(0, 1, 60, "~"), note(1, 2, 60, "å")]).map((s) => s.text)).toEqual(["", "å"]);
   });
 });
 

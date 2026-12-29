@@ -1,18 +1,18 @@
-// Sangene web-versjonen kjenner i W1: testsangene i songs-dev/, pakket med i bygget av Vite.
-// I W3 kommer de frie salmene og egne sanger i nettleseren (se «Web-app først» i docs/PLAN.md).
+// Sangene i web-versjonen: de frie salmene i songs/ og testsangene i songs-dev/, pakket med i bygget av Vite.
+// Egne sanger i nettleseren kommer senere (se «Web-app først» i docs/PLAN.md).
 import type { SongSummary } from "../api";
 
-const txts = import.meta.glob<string>("../../../../songs-dev/*/song.txt", {
+const txts = import.meta.glob<string>(["../../../../songs/*/song.txt", "../../../../songs-dev/*/song.txt"], {
   query: "?raw",
   import: "default",
   eager: true,
 });
-const metas = import.meta.glob<string>("../../../../songs-dev/*/salmestar.json", {
+const metas = import.meta.glob<string>(["../../../../songs/*/salmestar.json", "../../../../songs-dev/*/salmestar.json"], {
   query: "?raw",
   import: "default",
   eager: true,
 });
-const audios = import.meta.glob<string>("../../../../songs-dev/*/*.{wav,mp3,m4a,ogg}", {
+const audios = import.meta.glob<string>(["../../../../songs/*/*.{wav,mp3,m4a,ogg}", "../../../../songs-dev/*/*.{wav,mp3,m4a,ogg}"], {
   query: "?url",
   import: "default",
   eager: true,
@@ -62,7 +62,9 @@ export function buildSongs(
       audioUrl,
     });
   }
-  return songs.sort((a, b) => a.summary.title.localeCompare(b.summary.title, "nb"));
+  // Salmene først, testsangene til slutt.
+  const isTest = (s: WebSong): number => ((JSON.parse(s.metaJson) as { category?: string }).category === "test" ? 1 : 0);
+  return songs.sort((a, b) => isTest(a) - isTest(b) || a.summary.title.localeCompare(b.summary.title, "nb"));
 }
 
 /** Prøvelinja fra lobbyen. Den er med i bygget, men ikke i sangvalget. */

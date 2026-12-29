@@ -30,6 +30,7 @@ Arbeidsstrømmer og briefer: `docs/AGENTS.md`.
 - `pnpm build:wasm` – bygg `salmestar-wasm` og `pitch-wasm` (trengs før typesjekk, test og dev av storskjermen)
 - `pnpm --filter @salmestar/host dev` – storskjermen som web-app på http://localhost:1420 (`?feed=fake` gir bare spillskjermen med falsk sanger)
 - `pnpm dev` – Tauri-vert i utviklingsmodus (parkert)
+- `pnpm lag:sang <id>` – lag lyd og sangfil av notene i `noter/` (se `packages/noter/README.md`)
 - `pnpm test:worker` – reléets tester (Cloudflare Worker)
 - `pnpm test` – alle TS-tester (Vitest)
 - `pnpm typecheck` og `pnpm build` – TS-typesjekk og bygg av begge frontendene
