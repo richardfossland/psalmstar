@@ -99,6 +99,16 @@ Fasene under erstatter fase 0–6 i «Faser og milepæler». Hver fase har et kr
 
 **Status W0 (29. des.):** Richard har prøvd testutgaven, og den virket godt. Testen på fem minutter er ikke kjørt, så kravet om at ingen faller ut, står åpent og tas i W2.
 
+### Beslutninger 29. des.: sangere, lyd og sanger
+
+Gjelder foran eldre tekst i planen.
+
+- **Sangere:** 2–4 i duell med hver sin notebane. Allsang med opptil 30 mobiler som fyller ett felles vindu. `MAX_PLAYERS_PER_ROOM` er 12 i dag og heves først når en belastningstest med 30 simulerte mobiler er bestått (forsinkelse, tap og bilder per sekund på storskjermen).
+- **Lyd lages fra noter:** Richard leverer firstemte noter (MusicXML eller MIDI) av frie salmer. Et skript i repoet lager både lydspor og UltraStar-fil fra samme kilde, så de passer sammen uten manuell timing. Stavelsene hentes fra teksten i MusicXML; MIDI uten tekst krever at teksten legges til. Instrumentlydene må ha en lisens som tillater dette i et offentlig repo (føres i THIRD_PARTY_NOTICES).
+- **Lydbilde:** hver sang kan ha flere spor fra samme noter: orgel (standard), piano, bass og trommer, og en svak melodistemme som kan slås av og på. Sporene lastes først når de velges. Bass og trommer trenger eget arrangement og kommer etter orgel og piano.
+- **Startpakke:** 10 frie, prøvesungne salmer. Forslagslista står under «Sangbibliotek og rettigheter». Tekst, melodi, oversettelse og selve noteutgaven må være fri.
+- **Rekkefølge:** én sang gjennom hele løypa først (noter → lyd → spill), før de ni andre lages.
+
 ### Veileder: slik spiller du (planlagt 29. des.)
 
 Ingen skal trenge å lese en bruksanvisning. Veilederen ligger der spørsmålet oppstår, og alt kan hoppes over. All tekst i `content/guide.nb.json`.
