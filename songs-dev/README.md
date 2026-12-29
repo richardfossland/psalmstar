@@ -5,6 +5,7 @@ Syntetiske testsanger for utvikling. Ingen ekte innspillinger eller beskyttet te
 | `skala-test` | C-durskala opp og ned, 4 linjer, 120 BPM |
 | `duett-test` | Duett med P1/P2, to stemmer som veksler og overlapper på slutten, 100 BPM |
 | `blandet-test` | Gylne, frie og rap-noter (`*`, `F`, `R`, `G`) og BPM-skifte på beat 40 (120 → 90) |
+| `prove-linje` | Prøvelinja fra lobbyen (W2): to linjer på rundt 15 sekunder, én gyllen note. Vises ikke i sangvalget |
 
 Hver mappe har `song.txt`, `audio.wav` (sinus med overtoner, rap som støy) og `salmestar.json`.
 

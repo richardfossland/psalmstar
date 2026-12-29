@@ -45,7 +45,7 @@ export class LyricsView {
   ) {
     this.next = new Text({
       text: "",
-      style: { fontFamily: FONT_STACK, fontSize: 24, fontWeight: "600", fill: palette.dim, stroke: { color: palette.bg, width: 4, join: "round" } },
+      style: { fontFamily: FONT_STACK, fontSize: 24, fontWeight: "500", fill: palette.dim, stroke: { color: palette.bg, width: 4, join: "round" } },
     });
     this.next.anchor.set(0.5, 0);
     this.root.addChild(this.dots, this.cur, this.next);
@@ -56,12 +56,13 @@ export class LyricsView {
     this.rect = rect;
     this.lines = lines;
     this.accents = accents;
-    this.curSize = Math.round(Math.max(22, Math.min(80, rect.h * (this.blocks === 2 ? 0.42 : 0.4))));
-    this.next.style.fontSize = Math.round(this.curSize * 0.58);
-    this.next.position.set(rect.x + rect.w / 2, rect.y + rect.h * 0.58);
+    this.curSize = Math.round(Math.max(22, rect.h * (this.blocks === 2 ? 0.46 : 0.5)));
+    this.next.style.fontSize = Math.round(this.curSize * (this.blocks === 2 ? 0.52 : 0.44));
+    this.next.position.set(rect.x + rect.w / 2, rect.y + rect.h * 0.62);
     this.dots.clear();
     const r = Math.max(5, rect.h * 0.06);
-    accents.forEach((c, i) => this.dots.circle(rect.x + r + i * (r * 2.6), rect.y + rect.h * 0.3, r).fill(c));
+    // Prikkene viser hvem som synger hvilken stemme. Med én stemme synger alle det samme.
+    if (this.blocks > 1) accents.forEach((c, i) => this.dots.circle(rect.x + r + i * (r * 2.6), rect.y + rect.h * 0.3, r).fill(c));
     this.shownIndex = -2;
   }
 
@@ -79,13 +80,13 @@ export class LyricsView {
     const line = this.lines[index];
     if (!line) return;
     const size = this.curSize;
-    const font = `700 ${size}px ${FONT_STACK}`;
+    const font = `800 ${size}px ${FONT_STACK}`;
     const boxes = layoutSyllables(
       line.notes.map((n) => n.text),
       (s) => measure(font, s),
     );
     const total = boxes.reduce((m, b) => Math.max(m, b.x + b.width), 0);
-    const sidePad = this.accents.length * this.rect.h * 0.16 + 24;
+    const sidePad = (this.blocks > 1 ? this.accents.length * this.rect.h * 0.16 : 0) + 24;
     const avail = this.rect.w - 2 * sidePad;
     const scale = total > avail ? avail / total : 1;
     this.cur.scale.set(scale);
@@ -94,7 +95,7 @@ export class LyricsView {
     const mk = (text: string, fill: number): Text =>
       new Text({
         text,
-        style: { fontFamily: FONT_STACK, fontSize: size, fontWeight: "700", fill, stroke: { color: this.palette.bg, width: Math.max(4, size * 0.12), join: "round" } },
+        style: { fontFamily: FONT_STACK, fontSize: size, fontWeight: "800", fill, stroke: { color: this.palette.bg, width: Math.max(4, size * 0.12), join: "round" } },
       });
     this.syllables = boxes.map((b) => {
       const base = mk(b.text, this.palette.text);

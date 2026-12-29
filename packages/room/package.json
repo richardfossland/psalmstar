@@ -1,0 +1,10 @@
+{
+  "name": "@salmestar/room",
+  "private": true,
+  "type": "module",
+  "description": "Romtilkobling som storskjermen og mobilen deler: WebSocket som kobler til igjen, og klokkesynk (W2)",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": { "typecheck": "tsc -p ." },
+  "dependencies": { "@salmestar/protocol": "workspace:*" }
+}

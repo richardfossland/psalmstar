@@ -3,4 +3,4 @@
 /**
  * Hva mobilen skal vise.
  */
-export type PhoneScreen = { "screen": "lobby" } | { "screen": "waiting", message: string, } | { "screen": "singing", song_title: string, sing_along: boolean, } | { "screen": "result", score: number, title: string, place: number | null, };
+export type PhoneScreen = { "screen": "lobby" } | { "screen": "waiting", message: string, } | { "screen": "singing", songTitle: string, singAlong: boolean, } | { "screen": "result", score: number, title: string, place: number | null, };

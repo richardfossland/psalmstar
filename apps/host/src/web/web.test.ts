@@ -2,8 +2,8 @@ import type { PitchFrame } from "@salmestar/protocol";
 import { describe, expect, it } from "vitest";
 import type { StartRequest } from "../api";
 import { startErrorText } from "./backend";
-import { buildLanes, createFramePump, micDevices, roundConfigJson } from "./roundSetup";
-import { buildSongs, parseHeader, webSongs } from "./songs";
+import { buildLanes, createFramePump, micDevices, roundConfigJson, toSongTime } from "./roundSetup";
+import { buildSongs, parseHeader, practiceSong, webSongs } from "./songs";
 
 const req: StartRequest = {
   songDir: "duett-test",
@@ -27,6 +27,10 @@ describe("web-sanger", () => {
     expect(songs.find((s) => s.summary.id === "skala-test")!.summary.parts).toEqual([""]);
   });
 
+  it("har prøvelinja i bygget, men ikke i sangvalget", () => {
+    expect(practiceSong()?.audioUrl).toMatch(/audio\.wav/);
+  });
+
   it("hopper over sanger uten lydfil eller salmestar.json", () => {
     const txt = "#TITLE:X\n#MP3:a.mp3\n: 0 1 60 la\nE";
     expect(buildSongs({ "/s/x/song.txt": txt }, {}, { "/s/x/a.mp3": "u" })).toEqual([]);
@@ -47,6 +51,13 @@ describe("web-runde", () => {
     expect(lanes.map((l) => [l.player.id, l.trackIndex])).toEqual([["a", 0], ["b", 1], ["c", 0]]);
     expect(lanes[1]!.player.source).toEqual({ kind: "host", device: "falsk-sanger", channel: 0 });
     expect(JSON.parse(roundConfigJson(req))).toMatchObject({ difficulty: "medium", mode: "duel" });
+  });
+
+  it("regner frames fra mobil om til sangtid og kaster dem fra før sangen", () => {
+    const f = (t: number): PitchFrame => ({ playerId: "b", t, midi: 60, clarity: 1, rms: 0.2 });
+    const clock = { songMsAtPerf: (p: number) => p - 1000 };
+    expect(toSongTime([f(900), f(1000), f(1500)], clock).map((x) => x.t)).toEqual([0, 500]);
+    expect(toSongTime([f(1500)], { songMsAtPerf: () => null })).toEqual([]);
   });
 
   it("åpner hver mikrofon én gang selv om flere spillere deler den", () => {

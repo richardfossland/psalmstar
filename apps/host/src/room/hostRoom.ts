@@ -1,0 +1,139 @@
+// Storskjermens rom mot reléet: lager rommet, holder forbindelsen og gir skjermene signaler å tegne av.
+import { signal } from "@preact/signals";
+import type { HostToRelay, RelayToHost, RoomCreated } from "@salmestar/protocol";
+import { LiveSocket, type SocketStatus } from "@salmestar/room";
+import { uiText } from "../uiText";
+import { Roster, type RoomPlayer } from "./roster";
+
+const STORE = "salmestar.rom";
+/** Reléets kode når en nyere fane har tatt over rommet. */
+const REPLACED = 4000;
+
+type Saved = Pick<RoomCreated, "code" | "hostToken"> & { players: string };
+
+function readSaved(): Saved | null {
+  try {
+    const s = JSON.parse(sessionStorage.getItem(STORE) ?? "null") as Partial<Saved> | null;
+    return s && s.code && s.hostToken && s.players ? (s as Saved) : null;
+  } catch {
+    return null;
+  }
+}
+
+export type RoomStatus = SocketStatus | "failed" | "replaced";
+
+export class HostRoom {
+  readonly code = signal<string | null>(null);
+  readonly status = signal<RoomStatus>("connecting");
+  readonly players = signal<readonly RoomPlayer[]>([]);
+  readonly roster: Roster;
+  private token = "";
+  private socket: LiveSocket<RelayToHost, HostToRelay> | null = null;
+  private pruner: ReturnType<typeof setInterval> | null = null;
+
+  constructor() {
+    this.roster = new Roster({
+      send: (m) => void this.socket?.send(m),
+      fallbackName: uiText.sangerNavn,
+      onChange: () => {
+        this.players.value = [...this.roster.players];
+        this.save();
+      },
+    });
+  }
+
+  /** Adressen mobilen skal til. Romkoden ligger bak #, så den ikke sendes til serveren i sidekallet. */
+  get joinUrl(): string {
+    return `${location.origin}/m/#${this.code.value ?? ""}`;
+  }
+
+  /** Tar opp igjen rommet fra før en omlasting, eller lager et nytt. */
+  async start(): Promise<void> {
+    this.pruner ??= setInterval(() => this.roster.prune(), 15_000);
+    const saved = readSaved();
+    if (saved) {
+      try {
+        this.roster.restore(saved.players);
+        this.players.value = [...this.roster.players];
+        this.connect(saved);
+        return;
+      } catch {
+        /* ødelagt lagring: lag et nytt rom */
+      }
+    }
+    await this.create();
+  }
+
+  /** Nytt rom med ny kode. Mobilene i det gamle får beskjed om at det er stengt. */
+  async create(): Promise<void> {
+    this.socket?.send({ type: "close" });
+    this.socket?.stop();
+    this.socket = null;
+    this.code.value = null;
+    this.status.value = "connecting";
+    this.roster.players = [];
+    this.players.value = [];
+    try {
+      const res = await fetch("/api/rooms", { method: "POST" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      this.connect((await res.json()) as RoomCreated);
+    } catch {
+      this.status.value = "failed";
+    }
+  }
+
+  stop(): void {
+    if (this.pruner) clearInterval(this.pruner);
+    this.pruner = null;
+    this.socket?.stop();
+    this.socket = null;
+  }
+
+  private connect({ code, hostToken }: Pick<RoomCreated, "code" | "hostToken">): void {
+    this.token = hostToken;
+    this.code.value = code;
+    this.save();
+    const proto = location.protocol === "https:" ? "wss" : "ws";
+    const socket = new LiveSocket<RelayToHost, HostToRelay>({
+      // Tokenet går som under-protokoll, aldri i adressen.
+      connect: () =>
+        new WebSocket(`${proto}://${location.host}/api/rooms/${code}/host`, ["salmestar", `token.${hostToken}`]),
+      onMessage: (m) => this.roster.handle(m),
+      onStatus: (s) => {
+        if (this.socket === socket && this.status.value !== "replaced") this.status.value = s;
+      },
+      stopOn: [REPLACED],
+      onStopped: () => {
+        this.status.value = "replaced";
+        sessionStorage.removeItem(STORE); // den andre fanen eier rommet nå
+      },
+      onRefused: (n) => {
+        if (n >= 3) void this.checkGone(socket);
+      },
+    });
+    this.socket = socket;
+    socket.start();
+  }
+
+  /** Avvist flere ganger på rad: er nettet nede, eller er rommet stengt? Bare det siste gir nytt rom. */
+  private async checkGone(socket: LiveSocket<RelayToHost, HostToRelay>): Promise<void> {
+    try {
+      // Uten WebSocket-oppgradering svarer Workeren 426 når den er oppe.
+      const res = await fetch(`/api/rooms/${this.code.value}/host`);
+      if (res.status !== 426) return;
+    } catch {
+      return; // nettet er nede, fortsett å prøve
+    }
+    if (this.socket === socket && socket.status !== "open") await this.create();
+  }
+
+  private save(): void {
+    if (!this.code.value || this.status.value === "replaced") return;
+    const s: Saved = { code: this.code.value, hostToken: this.token, players: this.roster.save() };
+    try {
+      sessionStorage.setItem(STORE, JSON.stringify(s));
+    } catch {
+      /* uten lagring virker rommet, men ikke omlasting */
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# Test av W2 – mobil som mikrofon
+
+## Automatisk test 29. des. (lokalt, hodeløs Chrome mot `wrangler dev`)
+
+| Test | Resultat |
+| --- | --- |
+| Fire simulerte mobiler, sang på 5 min 9 s | Ingen brudd. 14 601 målinger per mobil. Riktig sang ga 9 324–9 350 poeng, så klokkesynken holder |
+| Fire ekte mobilsider med falsk mikrofon, samme sang samtidig i et annet rom | Ingen brudd. Alle fikk resultat |
+| Bilder på storskjermen | 60 per sekund, lengste stopp 17 ms |
+| Brudd på 1,5–2 s midt i sangen | Mobilen kommer tilbake av seg selv. Den med 1,5 s brudd mistet ikke poeng |
+| Storskjermen lastet på nytt åtte ganger | Samme romkode, og alle tilbake på under ett sekund hver gang |
+| «Syng igjen», avbryt, fjern spiller, duett, prøvelinja | Virker |
+
+Dette er ikke testet: ekte iPhone og Android, ekte stemmer, ekte Wi-Fi, Safari på storskjermen, og ekko fra høyttalerne.
+
+## Riggtest med ekte mobiler
+
+Trengs: PC med storskjerm og høyttaler, fire mobiler (minst én iPhone og én Android), Chrome på PC-en.
+
+1. Åpne siden på PC-en. Alle skanner QR-koden, skriver navn, velger vindu og slår på mikrofonen.
+2. Lydprøven: vinduet skal lyse når du synger. Noter mobiler som ikke reagerer.
+3. Trykk «Prøv en linje». Stemmer den hvite streken med det du synger?
+4. Syng «Duetten» eller «Skalaen» med alle fire, og bruk «Syng igjen» til det har gått fem minutter. Ingen skal falle ut, og ingen skjerm skal slukke.
+5. Lås en mobil i ti sekunder midt i en sang. Den skal komme tilbake.
+6. Slå av Wi-Fi på en mobil i noen sekunder. Den skal komme tilbake.
+7. Last storskjermen på nytt i lobbyen. Alle skal bli værende i rommet.
+
+Skriv ned: mobiltype, om noen falt ut, og om streken henger etter sangen.
+
+## Lokalt på utviklermaskinen
+
+`pnpm build`, så `pnpm --filter @salmestar/worker build` og `pnpm --filter @salmestar/worker dev`, og åpne http://localhost:8787. Ikke kjør `pnpm test:worker` samtidig: den bygger sidene på nytt og starter serveren om.

@@ -1,9 +1,9 @@
 // Kontrakten for utskiftbare temaer. Scenen (GameScene) kjenner bare disse grensesnittene;
-// bølge 2 (H) lager flere temaer ved å implementere `SceneTheme`.
+// W5 lager flere temaer ved å implementere `SceneTheme`.
 import type { Container, Graphics } from "pixi.js";
 import type { NoteKind } from "@salmestar/protocol";
 
-/** Farger som tall (0xRRGGBB). Leses fra CSS-variablene i style.css. */
+/** Farger som tall (0xRRGGBB). Leses fra CSS-variablene i @salmestar/glass. */
 export interface Palette {
   blue: number;
   ruby: number;
@@ -36,6 +36,8 @@ export interface NoteStyle {
   drawNote(d: NoteDraw): void;
   /** Tegner den lyse, truffede delen. `x` og `w` er bare den truffede delen av noten. */
   drawHit(d: NoteDraw): void;
+  /** Tegnes oppå hele noten, etter de truffede delene (blylinjer, ramme). */
+  drawOver?(d: NoteDraw): void;
 }
 
 /** Animert bakgrunn. Eies av scenen, som kaller `resize` og `update`. */
@@ -53,17 +55,17 @@ export interface SceneTheme {
 }
 
 const FALLBACK: Record<string, string> = {
-  "--glass-blue": "#1e3a8a",
-  "--glass-ruby": "#9f1239",
-  "--glass-emerald": "#047857",
-  "--glass-gold": "#d4a017",
-  "--bg": "#0b0f1e",
-  "--text": "#f5f1e6",
-  "--text-dim": "#a9a79c",
-  "--panel": "#111733",
+  "--glass-blue": "#2f6fe0",
+  "--glass-ruby": "#d42a48",
+  "--glass-emerald": "#1ea36b",
+  "--glass-gold": "#f2b632",
+  "--bg": "#0f0d18",
+  "--text": "#f7f1e3",
+  "--text-dim": "#b9b2c6",
+  "--panel": "#191628",
 };
 
-/** Henter paletten fra CSS (style.css), med reserveverdier når vi kjører uten DOM. */
+/** Henter paletten fra CSS, med reserveverdier når vi kjører uten DOM. */
 export function readPalette(el: Element | null = typeof document === "undefined" ? null : document.documentElement): Palette {
   const css = el && typeof getComputedStyle !== "undefined" ? getComputedStyle(el) : null;
   const v = (name: string): number => parseColor(css?.getPropertyValue(name).trim() ?? "") ?? parseColor(FALLBACK[name]!)!;
@@ -102,4 +104,4 @@ export function mix(a: number, b: number, t: number): number {
   return (r << 16) | (g << 8) | bl;
 }
 
-export const FONT_STACK = 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif';
+export const FONT_STACK = '"Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif';

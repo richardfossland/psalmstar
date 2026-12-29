@@ -65,8 +65,11 @@ export function buildSongs(
   return songs.sort((a, b) => a.summary.title.localeCompare(b.summary.title, "nb"));
 }
 
+/** Prøvelinja fra lobbyen. Den er med i bygget, men ikke i sangvalget. */
+export const PRACTICE_ID = "prove-linje";
+
 let cached: WebSong[] | null = null;
-export function webSongs(): WebSong[] {
-  cached ??= buildSongs(txts, metas, audios);
-  return cached;
-}
+const allSongs = (): WebSong[] => (cached ??= buildSongs(txts, metas, audios));
+
+export const webSongs = (): WebSong[] => allSongs().filter((s) => s.summary.id !== PRACTICE_ID);
+export const practiceSong = (): WebSong | undefined => allSongs().find((s) => s.summary.id === PRACTICE_ID);

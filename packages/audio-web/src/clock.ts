@@ -175,6 +175,15 @@ export class SongClock {
     return this.lastMs;
   }
 
+  /**
+   * Sangposisjon (ms) som ble hørt ved `performance.now()`-tiden `perfMs`, uten å flytte klokka.
+   * Brukes på frames fra mobiler, som er stemplet med vertens løpende klokke. `null` når sangen ikke går.
+   */
+  songMsAtPerf(perfMs: number): number | null {
+    if (!this.running || !this.mapper.ready) return null;
+    return this.songMsAtHeard(this.mapper.audioAt(perfMs));
+  }
+
   /** Sangposisjon (ms) for en heard-tid. */
   songMsAtHeard(heardSec: number): number {
     return this.anchorSongMs + (heardSec - this.anchorHeard) * 1000;

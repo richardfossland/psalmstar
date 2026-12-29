@@ -99,6 +99,10 @@ Fasene under erstatter fase 0–6 i «Faser og milepæler». Hver fase har et kr
 
 **Status W0 (29. des.):** Richard har prøvd testutgaven, og den virket godt. Testen på fem minutter er ikke kjørt, så kravet om at ingen faller ut, står åpent og tas i W2.
 
+**Status W2 (29. des.):** Rom med QR og romkode, lobby, mobilapp, klokkesynk, ny tilkobling, Wake Lock, duell for 1–4 mobiler, kirkeglass-utseende og prøvelinja er bygget. Resultatet av testene står i `docs/TEST-W2.md`. Riggtest med ekte mobiler gjenstår.
+
+**Klokke i W2:** Mellom mobil og vert er `PitchFrame.t` og `Pong.hostTime` vertens løpende klokke (`performance.now()`), ikke sangtid. Da holder synken fra sang til sang. Verten gjør tiden om til sangtid med `SongClock.songMsAtPerf`. Dette gjelder foran eldre tekst om klokker lenger ned.
+
 ### Beslutninger 29. des.: sangere, lyd og sanger
 
 Gjelder foran eldre tekst i planen.
@@ -125,7 +129,7 @@ Ingen skal trenge å lese en bruksanvisning. Veilederen ligger der spørsmålet 
 
 ### Kostnad og drift
 
-- Durable Objects og WebSocket-meldinger er billige ved denne bruken: fire mobiler i to timer er noen titalls tusen meldinger. Det skal sjekkes mot Cloudflare-kontoens plan før W2. Chase kjører allerede Durable Objects på samme konto.
+- Durable Objects og WebSocket-meldinger er billige ved denne bruken: fire mobiler i to timer er noen titalls tusen meldinger. Gratisplanen holder (se `worker/README.md`). Chase kjører allerede Durable Objects på samme konto.
 - Deploy følger suitens regler for trygg deploy, men uten tjenestenøkkel, fordi SalmeStar ikke har noen database.
 
 ---

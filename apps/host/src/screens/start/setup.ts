@@ -1,11 +1,8 @@
 import type { Difficulty, GameMode } from "@salmestar/protocol";
+import { WINDOWS } from "@salmestar/glass";
 import type { InputChoice, PlayerSetup, SongSummary, StartRequest } from "../../api";
 
 export const MAX_PLAYERS = 4;
-
-/** Kirkeglassfarger og avatarer spillerne får etter tur. */
-const COLORS = ["#d4a017", "#2563eb", "#be123c", "#059669"];
-const AVATARS = ["orgel", "due", "kirkeklokke", "lysestake"];
 
 export interface PlayerDraft {
   id: string;
@@ -20,8 +17,8 @@ export function defaultPlayer(index: number): PlayerDraft {
   return {
     id: `p${index + 1}-${Date.now().toString(36)}`,
     name: `Spiller ${index + 1}`,
-    color: COLORS[index % COLORS.length]!,
-    avatar: AVATARS[index % AVATARS.length]!,
+    color: WINDOWS[index % WINDOWS.length]!.color,
+    avatar: WINDOWS[index % WINDOWS.length]!.id,
     trackIndex: index % 2,
     input: { kind: "fake", accuracy: 1, octaveShift: 0 },
   };

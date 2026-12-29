@@ -10,6 +10,10 @@
 //!   forsinkelsen lyd-API-et selv melder (cpal), men FØR spillerens kalibrerte
 //!   `Player.latency_ms` er trukket fra. Den trekkes fra nøyaktig én gang, i
 //!   `ScoringSession` i `salmestar-core`. Ikke trekk den fra noe annet sted.
+//! - **Unntak på nettet:** mellom mobil og vert (`Frames`, `Pong.host_time`) brukes vertens
+//!   løpende klokke (`performance.now()` på storskjermen), ikke sangklokka. Den går jevnt også
+//!   mellom sanger, så synken holder. Verten regner `t` om til sangtid når pakken kommer fram,
+//!   og resten av koden ser bare sangtid.
 //! - Ingen lyd går over nettet, bare [`PitchFrame`].
 
 use serde::{Deserialize, Serialize};
@@ -91,7 +95,7 @@ pub enum Difficulty {
 
 /// Hva mobilen skal vise.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
-#[serde(tag = "screen", rename_all = "camelCase")]
+#[serde(tag = "screen", rename_all = "camelCase", rename_all_fields = "camelCase")]
 #[ts(export, export_to = "packages/protocol/src/generated/")]
 pub enum PhoneScreen {
     Lobby,
@@ -132,7 +136,7 @@ pub enum ClientMessage {
     },
     /// Klokkesynk: mobilens egen tid når pingen ble sendt.
     Ping { id: u32, client_sent: f64 },
-    /// Ca. 5 frames per pakke, ca. 10 pakker i sekundet.
+    /// Ca. 5 frames per pakke, ca. 10 pakker i sekundet. `t` er vertens løpende klokke, som i `Pong`.
     Frames { frames: Vec<PitchFrame> },
 }
 
@@ -144,10 +148,11 @@ pub enum ServerMessage {
     /// `rejoin_key` er hemmelig for denne mobilen. Den lagres lokalt og sendes i
     /// `Join.rejoin` ved ny tilkobling, så ingen andre kan ta over plassen.
     Welcome { protocol_version: u32, player: Player, rejoin_key: String },
-    /// Svar på [`ClientMessage::Ping`]. `host_time` er vertens sangklokke da pingen kom fram.
+    /// Svar på [`ClientMessage::Ping`]. `host_time` er vertens løpende klokke (ms) da pingen kom
+    /// fram: `performance.now()` på storskjermen, ikke sangtid.
     Pong { id: u32, client_sent: f64, host_time: f64 },
     State { screen: PhoneScreen },
-    /// Start om `starts_in_ms`; mål støygulv de første `noise_calibration_ms`.
+    /// Sangtid 0 høres om `starts_in_ms`; mål støygulv de første `noise_calibration_ms`.
     Arm { starts_in_ms: f64, noise_calibration_ms: f64 },
     /// Avvist av verten eller reléet. Mobilen slår opp norsk tekst for `code` i `content/`.
     Rejected { code: RejectCode },
@@ -274,6 +279,12 @@ mod tests {
         assert_eq!(serde_json::to_string(&m).unwrap(), r#"{"type":"ping","id":3,"clientSent":10.0}"#);
         let back: ClientMessage = serde_json::from_str(r#"{"type":"ping","id":3,"clientSent":10.0}"#).unwrap();
         assert_eq!(back, m);
+    }
+
+    #[test]
+    fn phone_screen_fields_are_camel_case() {
+        let s = PhoneScreen::Singing { song_title: "X".into(), sing_along: false };
+        assert_eq!(serde_json::to_string(&s).unwrap(), r#"{"screen":"singing","songTitle":"X","singAlong":false}"#);
     }
 
     #[test]

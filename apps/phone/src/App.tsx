@@ -1,9 +1,303 @@
-// Plassholder fra bølge 0. Bli med-, venter-, synger- og resultatskjerm kommer i bølge 2.
-export function App() {
+import { useSignalEffect } from "@preact/signals";
+import { iconSvg, lancetSvg, paneSvg, WINDOWS, windowOf, type GlassWindow, type SymbolId } from "@salmestar/glass";
+import type { PhoneScreen } from "@salmestar/protocol";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import type { PhoneSession } from "./session";
+import { fill, platform, text, windowName } from "./text";
+
+const Svg = ({ html, class: c }: { html: string; class?: string }) => (
+  <div class={c} dangerouslySetInnerHTML={{ __html: html }} />
+);
+
+export function App({ s }: { s: PhoneSession }) {
+  if (s.rejected.value) return <Rejected s={s} />;
+  switch (s.step.value) {
+    case "code":
+      return <CodeEntry s={s} />;
+    case "join":
+    case "starting":
+      return <Join s={s} />;
+    case "soundcheck":
+      return <SoundCheck s={s} />;
+    case "in":
+      return <InRoom s={s} />;
+  }
+}
+
+function CodeEntry({ s }: { s: PhoneSession }) {
+  const [value, setValue] = useState("");
   return (
-    <main class="join">
-      <h1>SalmeStar</h1>
-      <p>Bli med og syng!</p>
+    <form
+      class="page"
+      onSubmit={(e) => {
+        e.preventDefault();
+        s.setCode(value);
+      }}
+    >
+      <h1 class="logo">SalmeStar</h1>
+      <label class="gap" for="kode">
+        {text.kode.sporsmal}
+      </label>
+      <input
+        id="kode"
+        class="code"
+        value={value}
+        maxLength={4}
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck={false}
+        onInput={(e) => setValue(e.currentTarget.value.toUpperCase())}
+      />
+      <p class="dim">{text.kode.hjelp}</p>
+      <div class="bottom">
+        <button class="primary" disabled={value.trim().length !== 4}>
+          {text.kode.videre}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function Join({ s }: { s: PhoneSession }) {
+  const [name, setName] = useState(s.saved.name);
+  const [avatar, setAvatar] = useState<SymbolId>(s.saved.avatar);
+  const busy = s.step.value === "starting";
+  const windows = useMemo(
+    () => WINDOWS.map((w) => ({ w, on: lancetSvg(62, 118, w, { lit: true, cell: 15 }), off: lancetSvg(62, 118, w, { lit: false, cell: 15 }) })),
+    [],
+  );
+  if (s.micError.value) return <MicHelp s={s} retry={() => void s.join(name, avatar)} />;
+  return (
+    <form
+      class="page"
+      onSubmit={(e) => {
+        e.preventDefault();
+        void s.join(name, avatar); // rett fra trykket: Safari krever det for lyd
+      }}
+    >
+      <h1 class="logo">SalmeStar</h1>
+      <p class="dim room">
+        {text.bliMed.rom} <strong>{s.code}</strong>
+      </p>
+      <label class="gap" for="navn">
+        {text.bliMed.navn}
+      </label>
+      <input
+        id="navn"
+        value={name}
+        maxLength={14}
+        required
+        autocomplete="given-name"
+        enterkeyhint="done"
+        onInput={(e) => setName(e.currentTarget.value)}
+      />
+      <fieldset>
+        <legend>{text.bliMed.vindu}</legend>
+        <div class="windows">
+          {windows.map(({ w, on, off }) => (
+            <label key={w.id} class={w.id === avatar ? "window on" : "window"}>
+              <input type="radio" name="vindu" checked={w.id === avatar} aria-label={windowName[w.id]} onChange={() => setAvatar(w.id)} />
+              <Svg html={w.id === avatar ? on : off} />
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="bottom">
+        <p class="dim">{text.bliMed.personvern}</p>
+        <button class="primary" disabled={busy || !name.trim()}>
+          {busy ? text.bliMed.starter : text.bliMed.knapp}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function MicHelp({ s, retry }: { s: PhoneSession; retry: () => void }) {
+  const h = text.mikrofonhjelp;
+  const err = s.micError.value!;
+  return (
+    <main class="page">
+      <h1 class="heading">{h.tittel}</h1>
+      {err === "nektet" ? (
+        <ol class="steps">
+          {h[platform()].map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ol>
+      ) : (
+        <p>{h[err]}</p>
+      )}
+      <div class="bottom">
+        <button class="primary" onClick={retry}>
+          {text.provIgjen}
+        </button>
+      </div>
+    </main>
+  );
+}
+
+/** Et kirkevindu som lyser nedenfra etter hvor kraftig det synges. */
+function LiveWindow({ s, w }: { s: PhoneSession; w: GlassWindow }) {
+  const lit = useRef<HTMLDivElement>(null);
+  const [off, on] = useMemo(
+    () => [lancetSvg(250, 450, w, { lit: false, seed: 3 }), lancetSvg(250, 450, w, { lit: true, seed: 3 })],
+    [w],
+  );
+  useSignalEffect(() => {
+    const v = s.level.value;
+    if (lit.current) lit.current.style.clipPath = `inset(${(1 - v) * 100}% 0 0 0)`;
+  });
+  return (
+    <div class="live-window">
+      <Svg html={off} />
+      <div ref={lit} class="lit" style={{ clipPath: "inset(100% 0 0 0)" }} dangerouslySetInnerHTML={{ __html: on }} />
+    </div>
+  );
+}
+
+const myWindow = (s: PhoneSession): GlassWindow => windowOf(s.player.value ?? s.saved);
+
+function SoundCheck({ s }: { s: PhoneSession }) {
+  const heard = s.heard.value;
+  useEffect(() => {
+    if (!heard) return;
+    const t = setTimeout(() => s.soundcheckDone(), 1600);
+    return () => clearTimeout(t);
+  }, [heard]);
+  return (
+    <main class="page center">
+      <LiveWindow s={s} w={myWindow(s)} />
+      <h1 class="heading" aria-live="polite">
+        {heard ? text.lydprove.horer : text.lydprove.tittel}
+      </h1>
+      <p class="dim">{text.lydprove.tekst}</p>
+      <StatusBar s={s} />
+      <div class="bottom">
+        <button class="secondary" onClick={() => s.soundcheckDone()}>
+          {text.lydprove.hoppOver}
+        </button>
+      </div>
+    </main>
+  );
+}
+
+function InRoom({ s }: { s: PhoneSession }) {
+  const screen = s.screen.value;
+  switch (screen.screen) {
+    case "singing":
+      return <Singing s={s} />;
+    case "result":
+      return <Result s={s} r={screen} />;
+    default:
+      return <Waiting s={s} message={screen.screen === "waiting" ? screen.message : null} />;
+  }
+}
+
+function Waiting({ s, message }: { s: PhoneSession; message: string | null }) {
+  const p = s.player.value;
+  return (
+    <main class="page center">
+      <LiveWindow s={s} w={myWindow(s)} />
+      <h1 class="heading">{p ? fill(text.vent.tittel, { navn: p.name }) : text.status.kobler}</h1>
+      {s.swapped.value && <p>{text.vent.byttet}</p>}
+      <p class="dim">{message || text.vent.tekst}</p>
+      <StatusBar s={s} />
+    </main>
+  );
+}
+
+function Singing({ s }: { s: PhoneSession }) {
+  const w = myWindow(s);
+  const dark = useRef<HTMLDivElement>(null);
+  const pane = useMemo(() => paneSvg(390, 844, w), [w]);
+  const icon = useMemo(() => iconSvg(w, 110, "#ffd873"), [w]);
+  useSignalEffect(() => {
+    const v = s.level.value;
+    if (dark.current) dark.current.style.transform = `scaleY(${1 - v})`;
+  });
+  return (
+    <main class="singing">
+      <Svg class="pane" html={pane} />
+      <div class="dark" ref={dark} />
+      <div class="medal" style={{ borderColor: "#07060c" }}>
+        <Svg html={icon} />
+        <h1>{s.player.value?.name}</h1>
+      </div>
+      <div class="foot">
+        {!s.micLost.value && s.link.value === "open" && s.hostHere.value ? <p>{text.syng.tekst}</p> : <StatusBar s={s} />}
+      </div>
+    </main>
+  );
+}
+
+const spaced = (n: number): string => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+
+function Result({ s, r }: { s: PhoneSession; r: Extract<PhoneScreen, { screen: "result" }> }) {
+  const w = myWindow(s);
+  const [off, on] = useMemo(
+    () => [lancetSvg(172, 300, w, { lit: false, seed: 3 }), lancetSvg(172, 300, w, { lit: true, seed: 3 })],
+    [w],
+  );
+  return (
+    <main class="page center">
+      <div class="live-window small">
+        <Svg html={off} />
+        <div class="lit" style={{ clipPath: `inset(${100 - r.score / 100}% 0 0 0)` }} dangerouslySetInnerHTML={{ __html: on }} />
+      </div>
+      <h1 class="title">{r.title}</h1>
+      <div class="score">{spaced(r.score)}</div>
+      {r.place !== null && <p class="dim">{fill(text.resultat.plass, { n: r.place })}</p>}
+      <StatusBar s={s} />
+      <div class="bottom">
+        <p class="quote">
+          {text.resultat.sitat}
+          <span>{text.resultat.sted}</span>
+        </p>
+        <p class="dim">{text.resultat.vent}</p>
+      </div>
+    </main>
+  );
+}
+
+/** Det som er galt akkurat nå, eller ingenting. */
+function StatusBar({ s }: { s: PhoneSession }) {
+  const st = text.status;
+  if (s.micLost.value)
+    return (
+      <div class="status" role="alert">
+        {st.mikrofonStoppet}{" "}
+        <button class="link" onClick={() => void s.startMic()}>
+          {st.mikrofonPaa}
+        </button>
+      </div>
+    );
+  const msg =
+    s.link.value === "connecting" ? st.kobler : s.link.value === "lost" ? st.brutt : !s.hostHere.value ? st.storskjermBorte : null;
+  return msg ? (
+    <div class="status" role="status">
+      {msg}
+    </div>
+  ) : null;
+}
+
+function Rejected({ s }: { s: PhoneSession }) {
+  const code = s.rejected.value!;
+  const again = code === "tooMuchTraffic" || code === "roomFull";
+  return (
+    <main class="page center">
+      <h1 class="logo gap">SalmeStar</h1>
+      <p class="big">{text.avvist[code]}</p>
+      <div class="bottom">
+        {code === "wrongVersion" ? (
+          <button class="primary" onClick={() => location.reload()}>
+            {text.lastPaaNytt}
+          </button>
+        ) : (
+          <button class="primary" onClick={() => s.retry(!again)}>
+            {again ? text.provIgjen : text.nyKode}
+          </button>
+        )}
+      </div>
     </main>
   );
 }

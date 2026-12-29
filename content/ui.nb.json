@@ -40,5 +40,36 @@
     "mikrofonOpptatt": "Mikrofonen er i bruk av et annet program.",
     "ukjentSang": "Fant ikke sangen. Last siden på nytt.",
     "startFeilet": "Runden kunne ikke starte: {feil}"
+  },
+  "lobby": {
+    "skann": "Skann koden, eller gå til",
+    "venterPaaRom": "Lager rom …",
+    "tennerFelt": "Hver som blir med, tenner et felt.",
+    "velgSang": "Velg sang",
+    "prove": "Prøv en linje",
+    "utenMobil": "Syng uten mobil",
+    "romkode": "Romkode {kode}",
+    "borte": "borte",
+    "fjern": "Ta bort {navn}",
+    "sangerNavn": "Sanger {n}",
+    "brutt": "Mistet forbindelsen. Prøver igjen …",
+    "feilet": "Fikk ikke laget et rom. Sjekk nettet på denne maskinen.",
+    "provIgjen": "Prøv igjen",
+    "overtatt": "Rommet er åpent i en annen fane.",
+    "nyttRom": "Lag nytt rom"
+  },
+  "sangvalg": {
+    "tittel": "Velg sang",
+    "hvemSynger": "Hvem synger?",
+    "duett": "duett",
+    "hoyst": "Høyst {n} om gangen. De andre lytter til neste sang.",
+    "ingen": "Ingen er med ennå. Skann koden i lobbyen.",
+    "tilbake": "Til lobbyen",
+    "syng": "Syng!",
+    "starter": "Starter …"
+  },
+  "resultatknapper": {
+    "nySang": "Velg ny sang",
+    "igjen": "Syng igjen"
   }
 }

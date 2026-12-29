@@ -1,4 +1,5 @@
 // Ren logikk: hvor ting står på skjermen for 1–4 spillere og 1–2 tekstblokker.
+// Målene er fra designet (1280 × 720) og skaleres med skjermen.
 
 export interface Rect {
   x: number;
@@ -8,16 +9,17 @@ export interface Rect {
 }
 
 export interface LaneLayout {
-  /** Spillerfeltet til venstre (navn, avatar, poeng, combo). */
-  card: Rect;
-  /** Notebanen til høyre. */
+  /** Kirkevinduet til spilleren. Navn og poeng står rett under. */
+  window: Rect;
+  /** Notebanen i midten. */
   highway: Rect;
 }
 
 export interface ScreenLayout {
   width: number;
   height: number;
-  margin: number;
+  /** Skala mot designet på 1280 × 720. */
+  scale: number;
   header: Rect;
   lanes: LaneLayout[];
   /** Én tekstblokk per stemme som er i bruk (1 eller 2). */
@@ -26,38 +28,64 @@ export interface ScreenLayout {
 
 const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
 
+/** Hvilken side vinduet til spiller `i` står på: to spillere hver sin side, fire to på hver. */
+function sideOf(i: number, n: number): "left" | "right" {
+  if (n <= 2) return i === 0 ? "left" : "right";
+  return i < 2 ? "left" : "right";
+}
+
+/** Høyden navnet og poengene trenger under vinduet (designmål). */
+const CAPTION = 92;
+
 export function computeLayout(width: number, height: number, laneCount: number, lyricBlocks: number): ScreenLayout {
-  const lanesN = clamp(Math.round(laneCount), 1, 4);
+  const n = clamp(Math.round(laneCount), 1, 4);
   const blocks = clamp(Math.round(lyricBlocks), 1, 2);
-  const margin = Math.round(Math.min(width, height) * 0.025);
+  const s = Math.min(width / 1280, height / 720);
+  const header: Rect = { x: 32 * s, y: 18 * s, w: width - 64 * s, h: 48 * s };
 
-  const header: Rect = { x: margin, y: margin, w: width - 2 * margin, h: Math.round(height * 0.07) };
+  // Vinduene langs sidene.
+  const winW = (n <= 2 ? 150 : 96) * s;
+  const gap = 10 * s;
+  const edge = 28 * s;
+  const count = { left: 0, right: 0 };
+  for (let i = 0; i < n; i++) count[sideOf(i, n)]++;
+  const sideW = (c: number): number => (c === 0 ? edge : edge + c * winW + (c - 1) * gap + 24 * s);
+  const left = sideW(count.left);
+  const right = sideW(count.right);
 
-  const lyricsH = Math.round(height * (blocks === 2 ? 0.3 : 0.2));
-  const lyricsTop = height - margin - lyricsH;
-  const lyrics: Rect[] = [];
-  for (let i = 0; i < blocks; i++) {
-    const bh = lyricsH / blocks;
-    lyrics.push({ x: margin, y: Math.round(lyricsTop + i * bh), w: width - 2 * margin, h: Math.round(bh) });
-  }
+  const lyricsH = (blocks === 2 ? 232 : 184) * s;
+  const lyricsTop = height - 16 * s - lyricsH;
+  // Med to tekstblokker når teksten opp mellom vinduene, ellers står den under dem.
+  const lx = blocks === 2 ? left : 32 * s;
+  const lw = blocks === 2 ? width - left - right : width - 64 * s;
+  const lyrics = Array.from({ length: blocks }, (_, i): Rect => ({
+    x: lx,
+    y: lyricsTop + (i * lyricsH) / blocks,
+    w: lw,
+    h: lyricsH / blocks,
+  }));
 
-  const areaTop = header.y + header.h + Math.round(margin * 0.5);
-  const areaBottom = lyricsTop - margin;
-  const area = Math.max(0, areaBottom - areaTop);
-  const gap = Math.round(margin * 0.6);
-  const laneH = Math.min(Math.floor((area - gap * (lanesN - 1)) / lanesN), Math.round(height * 0.4));
-  const used = laneH * lanesN + gap * (lanesN - 1);
-  const top0 = areaTop + Math.round((area - used) / 2);
+  const top = 84 * s;
+  const winH = Math.min((n <= 2 ? 330 : 300) * s, height - 184 * s - 16 * s - top - CAPTION * s);
 
-  const cardW = Math.round(clamp(width * 0.2, 200, 400));
-  const hwX = margin + cardW + Math.round(margin * 0.4);
-  const lanes: LaneLayout[] = [];
-  for (let i = 0; i < lanesN; i++) {
-    const y = top0 + i * (laneH + gap);
-    lanes.push({
-      card: { x: margin, y, w: cardW, h: laneH },
-      highway: { x: hwX, y, w: width - margin - hwX, h: laneH },
-    });
-  }
-  return { width, height, margin, header, lanes, lyrics };
+  const area = lyricsTop - 20 * s - top;
+  const laneGap = (n > 2 ? 8 : 16) * s;
+  const laneH = Math.min((area - laneGap * (n - 1)) / n, (n === 1 ? 260 : 200) * s);
+  const used = laneH * n + laneGap * (n - 1);
+  const top0 = top + (area - used) / 2;
+
+  const placed = { left: 0, right: 0 };
+  const lanes = Array.from({ length: n }, (_, i): LaneLayout => {
+    const side = sideOf(i, n);
+    const k = placed[side]++;
+    const x =
+      side === "left"
+        ? edge + k * (winW + gap)
+        : width - edge - (count.right - k) * winW - (count.right - k - 1) * gap;
+    return {
+      window: { x, y: top, w: winW, h: winH },
+      highway: { x: left, y: top0 + i * (laneH + laneGap), w: width - left - right, h: laneH },
+    };
+  });
+  return { width, height, scale: s, header, lanes, lyrics };
 }

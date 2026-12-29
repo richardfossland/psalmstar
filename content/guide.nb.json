@@ -1,0 +1,108 @@
+{
+  "_kommentar": "Mobilen og veilederen (W2). Tonen skal være varm og enkel. {navn}, {kode} og {antall} byttes ut.",
+  "lobbySteg": [
+    "Skann koden og velg et vindu.",
+    "Hold mobilen som en mikrofon.",
+    "Syng når streken treffer glasset."
+  ],
+  "prove": {
+    "tittel": "Prøvelinja",
+    "undertittel": "Uten poeng",
+    "tips": [
+      {
+        "fraMs": 0,
+        "tekst": "Syng når streken treffer glasset."
+      },
+      {
+        "fraMs": 5200,
+        "tekst": "Treffer du, lyser glasset. Bommer du, viser den hvite streken hvor stemmen din er."
+      },
+      {
+        "fraMs": 9400,
+        "tekst": "Gylne noter gir mer. Du trenger ikke synge i samme oktav."
+      }
+    ]
+  },
+  "vinduer": {
+    "stjerne": "Blå stjerne",
+    "fisk": "Rød fisk",
+    "klover": "Grønt firkløver",
+    "flamme": "Fiolett flamme"
+  },
+  "mobil": {
+    "kode": {
+      "sporsmal": "Hva er romkoden?",
+      "hjelp": "De fire bokstavene står på storskjermen.",
+      "videre": "Videre"
+    },
+    "bliMed": {
+      "rom": "Du er i rom",
+      "navn": "Hva heter du?",
+      "vindu": "Velg vinduet ditt",
+      "personvern": "Mobilen blir mikrofon. Lyden forlater den aldri, bare tonehøyden sendes.",
+      "knapp": "Slå på mikrofonen",
+      "starter": "Slår på mikrofonen …"
+    },
+    "lydprove": {
+      "tittel": "Syng en tone, så tennes vinduet",
+      "tekst": "Hold mobilen som en mikrofon, en håndsbredd fra munnen.",
+      "horer": "Vi hører deg!",
+      "hoppOver": "Hopp over"
+    },
+    "vent": {
+      "tittel": "Du er med, {navn}",
+      "tekst": "Et kirkevindu lyser ikke av seg selv. Syng, så slipper du lyset inn. Følg med på storskjermen.",
+      "byttet": "Noen andre valgte det samme vinduet, så du fikk dette.",
+      "andre": "Andre synger nå. Følg med på storskjermen."
+    },
+    "syng": {
+      "tekst": "Se på storskjermen og syng!",
+      "proveTekst": "Prøvelinja: se på storskjermen og syng!"
+    },
+    "resultat": {
+      "plass": "{n}. plass",
+      "sitat": "«Jeg vil lovsynge Herren så lenge jeg lever.»",
+      "sted": "Salme 104,33",
+      "vent": "Neste sang velges på storskjermen."
+    },
+    "status": {
+      "kobler": "Kobler til …",
+      "brutt": "Mistet forbindelsen. Prøver igjen …",
+      "storskjermBorte": "Storskjermen er borte et øyeblikk. Bli på siden.",
+      "mikrofonStoppet": "Mikrofonen stoppet.",
+      "mikrofonPaa": "Slå på igjen"
+    },
+    "avvist": {
+      "roomNotFound": "Fant ikke rommet. Sjekk koden på storskjermen.",
+      "roomFull": "Rommet er fullt.",
+      "roomClosed": "Rommet er stengt. Skann den nye koden på storskjermen.",
+      "wrongVersion": "Siden er gammel. Last den på nytt.",
+      "kicked": "Du er tatt ut av rommet.",
+      "tooMuchTraffic": "For mye trafikk på en gang. Vent litt og prøv igjen."
+    },
+    "nyKode": "Skriv ny kode",
+    "lastPaaNytt": "Last siden på nytt",
+    "provIgjen": "Prøv igjen",
+    "mikrofonhjelp": {
+      "tittel": "Vi får ikke bruke mikrofonen",
+      "iphone": [
+        "Trykk på ikonet til venstre i adressefeltet i Safari.",
+        "Velg innstillinger for nettstedet, og sett Mikrofon til Tillat.",
+        "Kom tilbake hit og trykk «Prøv igjen»."
+      ],
+      "android": [
+        "Trykk på ikonet til venstre i adressefeltet i Chrome.",
+        "Velg Tillatelser og slå på Mikrofon.",
+        "Kom tilbake hit og trykk «Prøv igjen»."
+      ],
+      "annet": [
+        "Gi siden lov til å bruke mikrofonen i nettleserens innstillinger.",
+        "Trykk «Prøv igjen»."
+      ],
+      "opptatt": "Mikrofonen er i bruk av en annen app. Lukk den og prøv igjen.",
+      "mangler": "Fant ingen mikrofon på denne enheten.",
+      "ustottet": "Denne nettleseren kan ikke bruke mikrofonen her. Åpne siden i Safari (iPhone) eller Chrome (Android).",
+      "feil": "Mikrofonen startet ikke. Last siden på nytt og prøv igjen."
+    }
+  }
+}

@@ -125,7 +125,8 @@ pub fn list_songs(roots: &[PathBuf]) -> Vec<SongSummary> {
         let Ok(entries) = std::fs::read_dir(root) else { continue };
         let mut dirs: Vec<PathBuf> = entries
             .filter_map(|e| e.ok().map(|e| e.path()))
-            .filter(|p| p.join("song.txt").is_file())
+            // Prøvelinja hører til lobbyen i web-appen, ikke sangvalget.
+            .filter(|p| p.join("song.txt").is_file() && !p.ends_with("prove-linje"))
             .collect();
         dirs.sort();
         for dir in dirs {

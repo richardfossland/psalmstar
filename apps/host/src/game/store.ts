@@ -14,6 +14,12 @@ export class GameStore {
     applyEvent(this.state, event, this.clock.now(wallMs));
   }
 
+  /** Mobilen til en spiller falt ut eller kom tilbake. Banen og vinduet dempes mens den er borte. */
+  setConnected(playerId: string, connected: boolean): void {
+    const p = this.state.byId.get(playerId);
+    if (p && p.player.connected !== connected) p.player = { ...p.player, connected };
+  }
+
   /** Sangtid å tegne for nå. */
   now(wallMs: number): number {
     return this.state.phase === "idle" ? 0 : this.clock.now(wallMs);

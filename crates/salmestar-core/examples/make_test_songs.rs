@@ -1,4 +1,4 @@
-//! Lager de tre syntetiske testsangene i `songs-dev/` (song.txt, audio.wav, salmestar.json).
+//! Lager de tre syntetiske testsangene og prøvelinja i `songs-dev/` (song.txt, audio.wav, salmestar.json).
 //! Ingen ekte salmer eller opptak: melodiene er skalaer og enkle motiver, lyden er sinus + overtoner.
 //!
 //! Kjør fra rotmappa: `cargo run -p salmestar-core --example make_test_songs`
@@ -106,6 +106,28 @@ F 48 8 0 Aaah
 E
 ";
 
+// Prøvelinja (W2): rundt 15 sekunder uten poeng, med én gyllen note. Lang inngang, så tipsene rekkes.
+const PROVE: &str = "\
+#BPM:120
+#GAP:4000
+: 0 6 0 Nå
+: 8 4 2 prø-
+: 12 4 4 ver
+: 16 6 4 vi
+: 24 4 2 en
+: 28 4 0 lin-
+: 32 8 2 je
+- 42
+: 44 4 4 og
+: 48 4 5 tref-
+: 52 4 7 fer
+* 56 10 7 glas-
+: 66 4 5 set
+: 72 4 4 sam-
+: 76 12 0 men
+E
+";
+
 fn specs() -> Vec<SongSpec> {
     vec![
         SongSpec {
@@ -129,7 +151,33 @@ fn specs() -> Vec<SongSpec> {
             difficulty: 3,
             tags: &["test", "gylden", "rap", "bpm-skifte"],
         },
+        SongSpec {
+            id: "prove-linje",
+            title: "Prøvelinja",
+            body: PROVE,
+            difficulty: 1,
+            tags: &["prove"],
+        },
     ]
+}
+
+/// UltraStar har mellomrommet i stavelsen, og ingen bindestrek når ordet fortsetter.
+/// Over skrives det med bindestrek fordi mellomrom på slutten av linjer er lett å miste.
+fn with_spaces(body: &str) -> String {
+    let mut out = String::new();
+    for line in body.lines() {
+        let is_note = line.starts_with([':', '*', 'F', 'R', 'G']);
+        match line.strip_suffix('-') {
+            Some(start) if is_note => out.push_str(start),
+            _ if is_note => {
+                out.push_str(line);
+                out.push(' ');
+            }
+            _ => out.push_str(line),
+        }
+        out.push('\n');
+    }
+    out
 }
 
 fn main() {
@@ -139,7 +187,7 @@ fn main() {
         fs::create_dir_all(&dir).expect("kunne ikke lage mappe");
         let txt = format!(
             "#VERSION:1.0.0\n#TITLE:{}\n#ARTIST:SalmeStar testsang\n#MP3:audio.wav\n{}",
-            spec.title, spec.body
+            spec.title, with_spaces(spec.body)
         );
         // Lyden lages fra den innleste sangen, så tiden alltid stemmer med parseren (også ved BPM-skifte).
         let song = parse_ultrastar_txt(&txt).expect("testsangen må kunne leses");

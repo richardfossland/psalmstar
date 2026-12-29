@@ -29,9 +29,15 @@ importers:
       '@salmestar/audio-web':
         specifier: workspace:*
         version: link:../../packages/audio-web
+      '@salmestar/glass':
+        specifier: workspace:*
+        version: link:../../packages/glass
       '@salmestar/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
+      '@salmestar/room':
+        specifier: workspace:*
+        version: link:../../packages/room
       '@tauri-apps/api':
         specifier: ^2.13.0
         version: 2.13.0
@@ -41,6 +47,9 @@ importers:
       preact:
         specifier: ^10.27.0
         version: 10.29.8
+      qrcode-generator:
+        specifier: ^2.0.4
+        version: 2.0.4
     devDependencies:
       '@preact/preset-vite':
         specifier: ^2.10.0
@@ -54,9 +63,18 @@ importers:
       '@preact/signals':
         specifier: ^2.0.0
         version: 2.12.0(preact@10.29.8)
+      '@salmestar/audio-web':
+        specifier: workspace:*
+        version: link:../../packages/audio-web
+      '@salmestar/glass':
+        specifier: workspace:*
+        version: link:../../packages/glass
       '@salmestar/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
+      '@salmestar/room':
+        specifier: workspace:*
+        version: link:../../packages/room
       preact:
         specifier: ^10.27.0
         version: 10.29.8
@@ -78,7 +96,22 @@ importers:
         specifier: ^8.0.0
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)
 
+  packages/glass:
+    dependencies:
+      '@fontsource/alegreya-sans':
+        specifier: ^5.0.0
+        version: 5.3.1
+      '@fontsource/grenze-gotisch':
+        specifier: ^5.0.0
+        version: 5.3.1
+
   packages/protocol: {}
+
+  packages/room:
+    dependencies:
+      '@salmestar/protocol':
+        specifier: workspace:*
+        version: link:../protocol
 
   worker:
     dependencies:
@@ -428,6 +461,12 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource/alegreya-sans@5.3.1':
+    resolution: {integrity: sha512-EH/iPckWBdlqaMAmm3nnr8JSa/7uFQ+3SzEpSM9ATPz7tHI06Ik4NPkYS/U3c7SpS3GAU3LBR6i4qADLPnChKg==}
+
+  '@fontsource/grenze-gotisch@5.3.1':
+    resolution: {integrity: sha512-Safdi6uymCVD1GUrPfFAnIh92+m71gqu+Et5GjlVqlTKL41E93b5/p3/UDAsY4zuzU+Ts2o+8vO7uHcNk1T+Pg==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1881,6 +1920,10 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@fontsource/alegreya-sans@5.3.1': {}
+
+  '@fontsource/grenze-gotisch@5.3.1': {}
 
   '@img/colour@1.1.0': {}
 

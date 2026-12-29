@@ -1,0 +1,251 @@
+// Mobilen i rommet: tilkobling, plass, klokkesynk, mikrofon og hva skjermen skal vise.
+import { signal } from "@preact/signals";
+import { windowOf, type SymbolId } from "@salmestar/glass";
+import {
+  PROTOCOL_VERSION,
+  ROOM_CODE_ALPHABET,
+  ROOM_CODE_LEN,
+  type ClientMessage,
+  type PhoneScreen,
+  type Player,
+  type RejectCode,
+  type ServerMessage,
+} from "@salmestar/protocol";
+import { ClockSync, LiveSocket, type SocketStatus } from "@salmestar/room";
+import { FrameBuffer, levelOf, VoiceCheck } from "./frames";
+import { micErrorOf, PhoneMic, type MicError } from "./mic";
+
+const STORE = "salmestar.mobil";
+
+interface Saved {
+  name: string;
+  avatar: SymbolId;
+  /** Plassen i det siste rommet. */
+  code?: string;
+  playerId?: string;
+  key?: string;
+}
+
+function readSaved(): Saved {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE) ?? "{}") as Partial<Saved>;
+    return { ...s, name: typeof s.name === "string" ? s.name : "", avatar: windowOf({ avatar: String(s.avatar) }).id };
+  } catch {
+    return { name: "", avatar: "stjerne" };
+  }
+}
+
+/** Romkoden fra adressen (`/m/#KXBR`) eller tastaturet. `null` når den ikke er gyldig. */
+export function parseCode(raw: string): string | null {
+  const c = raw.replace(/^#/, "").trim().toUpperCase();
+  return c.length === ROOM_CODE_LEN && [...c].every((x) => ROOM_CODE_ALPHABET.includes(x)) ? c : null;
+}
+
+export type Step = "code" | "join" | "starting" | "soundcheck" | "in";
+
+export class PhoneSession {
+  readonly code = signal<string | null>(parseCode(location.hash));
+  readonly step = signal<Step>(this.code.value ? "join" : "code");
+  readonly player = signal<Player | null>(null);
+  readonly screen = signal<PhoneScreen>({ screen: "lobby" });
+  readonly link = signal<SocketStatus>("stopped");
+  readonly hostHere = signal(true);
+  readonly rejected = signal<RejectCode | null>(null);
+  readonly micError = signal<MicError | null>(null);
+  readonly micLost = signal(false);
+  /** Lyden nå (0–1), til lyset i glasset. */
+  readonly level = signal(0);
+  readonly heard = signal(false);
+  /** Vi ønsket et vindu som var tatt, og fikk et annet. */
+  readonly swapped = signal(false);
+
+  readonly saved = readSaved();
+  private socket: LiveSocket<ServerMessage, ClientMessage> | null = null;
+  private readonly sync = new ClockSync((m) => this.socket?.send(m) ?? false);
+  private readonly frames = new FrameBuffer();
+  private voice = new VoiceCheck();
+  /** Verten har gitt oss plassen på denne tilkoblingen. */
+  private joined = false;
+  private wakeLock: WakeLockSentinel | null = null;
+  private readonly mic = new PhoneMic(
+    (f, synced) => {
+      const l = levelOf(f.rms);
+      this.level.value = Math.max(l, this.level.value * 0.9); // myk nedtoning
+      if (!this.heard.value && this.step.value === "soundcheck" && this.voice.push(f.midi !== null)) this.heard.value = true;
+      if (synced && this.screen.value.screen === "singing") this.frames.push(f);
+    },
+    () => {
+      this.level.value = 0;
+      this.micLost.value = true;
+    },
+  );
+
+  constructor() {
+    window.addEventListener("hashchange", () => location.reload()); // ny QR-kode i samme fane
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState !== "visible") return;
+      this.mic.wake();
+      this.socket?.nudge();
+      void this.keepAwake();
+    });
+    window.addEventListener("online", () => this.socket?.nudge());
+    setInterval(() => this.flush(), 100);
+    setInterval(() => this.joined && this.sync.ping(), 5000);
+  }
+
+  setCode(raw: string): boolean {
+    const c = parseCode(raw);
+    if (!c) return false;
+    history.replaceState(null, "", `#${c}`);
+    this.code.value = c;
+    this.rejected.value = null;
+    this.step.value = "join";
+    return true;
+  }
+
+  /** Trykket på «Slå på mikrofonen». Vi blir med i rommet først når mikrofonen virker. */
+  async join(name: string, avatar: SymbolId): Promise<void> {
+    this.saved.name = name.trim();
+    this.saved.avatar = avatar;
+    this.save();
+    if (!(await this.startMic())) return;
+    this.voice = new VoiceCheck();
+    this.heard.value = false;
+    this.step.value = "soundcheck";
+    this.connect();
+    void this.keepAwake();
+  }
+
+  soundcheckDone(): void {
+    if (this.step.value === "soundcheck") this.step.value = "in";
+  }
+
+  /** Slår på mikrofonen igjen etter at den stoppet. Må kalles fra et trykk. */
+  async startMic(): Promise<boolean> {
+    if (!PhoneMic.supported) {
+      this.micError.value = "ustottet";
+      return false;
+    }
+    const before = this.step.value;
+    if (before === "join") this.step.value = "starting";
+    this.micError.value = null;
+    try {
+      await this.mic.start();
+      this.micLost.value = false;
+      return true;
+    } catch (e) {
+      console.error(e);
+      this.micError.value = micErrorOf(e);
+      if (before === "join") this.step.value = "join";
+      return false;
+    }
+  }
+
+  /** Etter en avvisning: prøv samme rom igjen, eller gå til kodefeltet. */
+  retry(newCode: boolean): void {
+    this.rejected.value = null;
+    if (newCode) {
+      this.mic.stop();
+      this.level.value = 0;
+      history.replaceState(null, "", location.pathname);
+      this.code.value = null;
+      this.step.value = "code";
+    } else this.connect();
+  }
+
+  // ---------- Tilkobling ----------
+
+  private connect(): void {
+    this.socket?.stop();
+    this.joined = false;
+    const proto = location.protocol === "https:" ? "wss" : "ws";
+    const code = this.code.value!;
+    this.socket = new LiveSocket<ServerMessage, ClientMessage>({
+      connect: () => new WebSocket(`${proto}://${location.host}/api/rooms/${code}/play`),
+      onMessage: (m) => this.handle(m),
+      onStatus: (s) => {
+        if (s !== "open") this.joined = false;
+        this.link.value = s;
+      },
+    });
+    this.socket.start();
+  }
+
+  private handle(m: ServerMessage): void {
+    switch (m.type) {
+      case "hostStatus":
+        this.hostHere.value = m.connected;
+        this.joined = false;
+        if (m.connected) this.sendJoin();
+        return;
+      case "welcome": {
+        this.joined = true;
+        this.swapped.value = m.player.avatar !== this.saved.avatar;
+        this.player.value = m.player;
+        Object.assign(this.saved, { code: this.code.value, playerId: m.player.id, key: m.rejoinKey });
+        this.save();
+        return;
+      }
+      case "pong": {
+        const offset = this.sync.pong(m.id, m.hostTime);
+        if (offset !== null) this.mic.setOffset(offset);
+        return;
+      }
+      case "state": {
+        const was = this.screen.value.screen;
+        if (was === "singing" && m.screen.screen !== "singing") this.flush();
+        if (was !== "singing") this.frames.clear();
+        this.screen.value = m.screen;
+        // Runden venter ikke på lydprøven.
+        if (m.screen.screen === "singing") this.soundcheckDone();
+        return;
+      }
+      case "arm":
+        return;
+      case "rejected":
+        this.socket?.stop();
+        this.rejected.value = m.code;
+        if (m.code === "kicked" || m.code === "roomNotFound" || m.code === "roomClosed") {
+          delete this.saved.key;
+          this.save();
+        }
+    }
+  }
+
+  private sendJoin(): void {
+    const s = this.saved;
+    this.socket?.send({
+      type: "join",
+      protocolVersion: PROTOCOL_VERSION,
+      name: s.name,
+      color: windowOf(s).color,
+      avatar: s.avatar,
+      rejoin: s.key && s.playerId && s.code === this.code.value ? { playerId: s.playerId, key: s.key } : null,
+    });
+    // Verten kan være lastet på nytt, og da er klokka dens en annen.
+    this.sync.reset();
+    for (let i = 0; i < 10; i++) setTimeout(() => this.sync.ping(), i * 100);
+  }
+
+  private flush(): void {
+    if (!this.joined) return;
+    for (const frames of this.frames.take()) this.socket?.send({ type: "frames", frames });
+  }
+
+  private async keepAwake(): Promise<void> {
+    if (this.step.value === "code" || this.step.value === "join") return;
+    try {
+      if (!this.wakeLock || this.wakeLock.released) this.wakeLock = await navigator.wakeLock.request("screen");
+    } catch {
+      /* ikke støttet eller avslått (strømsparing): spillet virker uten */
+    }
+  }
+
+  private save(): void {
+    try {
+      localStorage.setItem(STORE, JSON.stringify(this.saved));
+    } catch {
+      /* privat fane: plassen huskes bare til siden lukkes */
+    }
+  }
+}

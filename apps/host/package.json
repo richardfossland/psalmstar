@@ -10,10 +10,13 @@
   "dependencies": {
     "@preact/signals": "^2.0.0",
     "@salmestar/audio-web": "workspace:*",
+    "@salmestar/glass": "workspace:*",
     "@salmestar/protocol": "workspace:*",
+    "@salmestar/room": "workspace:*",
     "@tauri-apps/api": "^2.13.0",
     "pixi.js": "^8.24.0",
-    "preact": "^10.27.0"
+    "preact": "^10.27.0",
+    "qrcode-generator": "^2.0.4"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.0",

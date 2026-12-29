@@ -1,0 +1,22 @@
+#VERSION:1.0.0
+#TITLE:Prøvelinja
+#ARTIST:SalmeStar testsang
+#MP3:audio.wav
+#BPM:120
+#GAP:4000
+: 0 6 0 Nå 
+: 8 4 2 prø
+: 12 4 4 ver 
+: 16 6 4 vi 
+: 24 4 2 en 
+: 28 4 0 lin
+: 32 8 2 je 
+- 42
+: 44 4 4 og 
+: 48 4 5 tref
+: 52 4 7 fer 
+* 56 10 7 glas
+: 66 4 5 set 
+: 72 4 4 sam
+: 76 12 0 men 
+E

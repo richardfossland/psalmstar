@@ -14,7 +14,7 @@ describe("tema", () => {
   });
   it("readPalette har reserveverdier uten DOM", () => {
     const p = readPalette(null);
-    expect(p.gold).toBe(0xd4a017);
-    expect(p.bg).toBe(0x0b0f1e);
+    expect(p.gold).toBe(0xf2b632);
+    expect(p.bg).toBe(0x0f0d18);
   });
 });

@@ -1,0 +1,19 @@
+/* Kirkeglass-paletten, felles for storskjermen og mobilen. Samme verdier som tokens.ts. */
+:root {
+  --bg: #0f0d18;
+  --panel: #191628;
+  --line: #2c2742;
+  --edge: #6b6285;
+  --text: #f7f1e3;
+  --text-dim: #b9b2c6;
+  --lead: #07060c;
+  --on-gold: #1c1406;
+  --glass-gold: #f2b632;
+  --glass-blue: #2f6fe0;
+  --glass-ruby: #d42a48;
+  --glass-emerald: #1ea36b;
+  --glass-violet: #8d55d6;
+  --font-heading: "Grenze Gotisch", "Old English Text MT", serif;
+  --font-text: "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+  color-scheme: dark;
+}

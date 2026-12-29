@@ -1,17 +1,23 @@
 // Rene hjelpere for web-runden (testbare uten nettleser og WASM).
 import type { Lane, PitchFrame } from "@salmestar/protocol";
-import type { PlayerSetup, StartRequest } from "../api";
+import type { InputChoice, PlayerSetup, StartRequest } from "../api";
+
+/** Som `StartRequest` fra Tauri, men en spiller kan også synge i en mobil (over reléet). */
+export type WebPlayer = Omit<PlayerSetup, "input"> & { input: InputChoice | { kind: "phone" } };
+export type WebRequest = Omit<StartRequest, "players"> & { players: WebPlayer[] };
 
 /** Samme oppsett som `game.rs` lager i Tauri: én bane per spiller. */
-export function buildLanes(req: StartRequest): Lane[] {
-  return req.players.map((p: PlayerSetup) => ({
+export function buildLanes(req: WebRequest): Lane[] {
+  return req.players.map((p) => ({
     player: {
       id: p.id,
       name: p.name,
       color: p.color,
       avatar: p.avatar,
       source:
-        p.input.kind === "host"
+        p.input.kind === "phone"
+          ? { kind: "phone" }
+          : p.input.kind === "host"
           ? { kind: "host", device: p.input.deviceId, channel: p.input.channel }
           : { kind: "host", device: "falsk-sanger", channel: 0 },
       latencyMs: p.latencyMs,
@@ -22,7 +28,7 @@ export function buildLanes(req: StartRequest): Lane[] {
 }
 
 /** JSON til `WasmSession` (`RoundConfig` i `crates/salmestar-wasm`). */
-export function roundConfigJson(req: StartRequest): string {
+export function roundConfigJson(req: WebRequest): string {
   return JSON.stringify({ lanes: buildLanes(req), difficulty: req.difficulty, mode: req.mode });
 }
 
@@ -42,8 +48,22 @@ export function createFramePump(frames: readonly PitchFrame[]): { due(songMs: nu
   };
 }
 
+/**
+ * Frames fra mobiler er stemplet med vertens løpende klokke. Her blir de til sangtid. Frames fra før
+ * sangen startet, og frames mens klokka står, tas bort.
+ */
+export function toSongTime(
+  frames: readonly PitchFrame[],
+  clock: { songMsAtPerf(perfMs: number): number | null },
+): PitchFrame[] {
+  return frames.flatMap((f) => {
+    const t = clock.songMsAtPerf(f.t);
+    return t === null || t < 0 ? [] : [{ ...f, t }];
+  });
+}
+
 /** Enhetene som skal åpnes: én mikrofon per enhets-id, uansett hvor mange spillere som deler den. */
-export function micDevices(req: StartRequest): string[] {
+export function micDevices(req: WebRequest): string[] {
   const ids = req.players.flatMap((p) => (p.input.kind === "host" ? [p.input.deviceId] : []));
   return [...new Set(ids)];
 }

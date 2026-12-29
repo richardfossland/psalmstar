@@ -1,12 +1,17 @@
 import { Application } from "pixi.js";
-import { useEffect, useRef } from "preact/hooks";
+import { roseSvg } from "@salmestar/glass";
+import { useEffect, useMemo, useRef } from "preact/hooks";
 import type { GameFeed } from "../../feed";
 import { GameStore } from "../../game/store";
 import { GameScene } from "../../scene/GameScene";
 import { kirkeglassTheme } from "../../scene/themes/kirkeglass";
-import { readPalette, type SceneTheme } from "../../scene/theme";
+import { FONT_STACK, readPalette, type SceneTheme } from "../../scene/theme";
+import { Svg } from "../../ui";
+import { Hud, type HudProps } from "./Hud";
 
-interface Props {
+const ROSE = roseSvg(900, { petals: Array(12).fill(null), inner: 0.36, dim: 0.88 });
+
+interface Props extends Omit<HudProps, "store"> {
   feed: GameFeed;
   /** Bytt tema her når flere finnes (bølge 2). */
   theme?: SceneTheme;
@@ -15,7 +20,8 @@ interface Props {
 }
 
 /** Storskjermens spillskjerm: PixiJS-lerret som tegner `HostEvent`-er fra feeden. */
-export function GameScreen({ feed, theme = kirkeglassTheme, onStore }: Props) {
+export function GameScreen({ feed, theme = kirkeglassTheme, onStore, ...hud }: Props) {
+  const store = useMemo(() => new GameStore(), [feed]);
   const host = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -27,9 +33,11 @@ export function GameScreen({ feed, theme = kirkeglassTheme, onStore }: Props) {
     (async () => {
       const palette = readPalette();
       const app = new Application();
+      // Pixi måler teksten én gang, så fontene må være lastet først.
+      await Promise.allSettled([500, 800].map((w) => document.fonts.load(`${w} 40px ${FONT_STACK}`, "æøå")));
       await app.init({
         resizeTo: el,
-        background: palette.bg,
+        backgroundAlpha: 0, // rosevinduet ligger bak
         antialias: true,
         autoDensity: true,
         resolution: Math.min(window.devicePixelRatio || 1, 2),
@@ -40,7 +48,6 @@ export function GameScreen({ feed, theme = kirkeglassTheme, onStore }: Props) {
       }
       el.appendChild(app.canvas);
 
-      const store = new GameStore();
       onStore?.(store);
       const scene = new GameScene(app, store, theme, palette);
       const unsubscribe = feed.subscribe((e) => store.dispatch(e, performance.now()));
@@ -62,7 +69,13 @@ export function GameScreen({ feed, theme = kirkeglassTheme, onStore }: Props) {
       cancelled = true;
       teardown?.();
     };
-  }, [feed, theme]);
+  }, [feed, theme, store]);
 
-  return <div ref={host} class="game-host" />;
+  return (
+    <div class="game">
+      <Svg class="rose-bg" html={ROSE} />
+      <div ref={host} class="game-host" />
+      <Hud store={store} {...hud} />
+    </div>
+  );
 }

@@ -1,0 +1,152 @@
+import type { ClientMessage, HostToRelay, ServerMessage } from "@salmestar/protocol";
+import { PROTOCOL_VERSION } from "@salmestar/protocol";
+import { beforeEach, describe, expect, it } from "vitest";
+import { cleanFrames, cleanName, FORGET_MS, Roster } from "./roster";
+
+let sent: HostToRelay[];
+let t: number;
+let r: Roster;
+let n = 0;
+
+const join = (conn: string, name: string, avatar = "stjerne", rejoin: { playerId: string; key: string } | null = null) =>
+  r.handle({
+    type: "fromPlayer",
+    conn,
+    msg: { type: "join", protocolVersion: PROTOCOL_VERSION, name, color: "", avatar, rejoin },
+  });
+const to = (conn: string): ServerMessage[] =>
+  sent.flatMap((m) => (m.type === "toPlayer" && m.conn === conn ? [m.msg] : []));
+const welcome = (conn: string) => {
+  const w = to(conn).filter((m) => m.type === "welcome").at(-1);
+  if (w?.type !== "welcome") throw new Error("ingen welcome");
+  return w;
+};
+
+beforeEach(() => {
+  sent = [];
+  t = 1000;
+  n = 0;
+  r = new Roster({ send: (m) => sent.push(m), now: () => t, randomId: () => `id${++n}`, fallbackName: (i) => `Sanger ${i}` });
+});
+
+describe("bli med", () => {
+  it("gir plass, vindu, nøkkel og skjerm", () => {
+    join("c1", "Ingrid", "fisk");
+    expect(welcome("c1").player).toMatchObject({ name: "Ingrid", avatar: "fisk", source: { kind: "phone" }, connected: true });
+    expect(to("c1").at(-1)).toEqual({ type: "state", screen: { screen: "lobby" } });
+  });
+  it("gir et ledig vindu når ønsket er tatt, og reservenavn når navnet er tomt", () => {
+    join("c1", "A");
+    join("c2", "  ");
+    expect(welcome("c2").player).toMatchObject({ avatar: "fisk", name: "Sanger 2" });
+  });
+  it("samme mobil som sender Join to ganger, får én plass", () => {
+    join("c1", "A");
+    join("c1", "A");
+    expect(r.players).toHaveLength(1);
+  });
+});
+
+describe("ny tilkobling", () => {
+  it("gir plassen og skjermen tilbake med riktig nøkkel", () => {
+    join("c1", "Ingrid");
+    const { player, rejoinKey } = welcome("c1");
+    r.setScreen(player.id, { screen: "singing", songTitle: "X", singAlong: false });
+    r.handle({ type: "playerDisconnected", conn: "c1" });
+    expect(r.players[0]!.player.connected).toBe(false);
+    join("c9", "Ingrid", "stjerne", { playerId: player.id, key: rejoinKey });
+    expect(r.players).toHaveLength(1);
+    expect(r.players[0]!.player).toMatchObject({ id: player.id, connected: true });
+    expect(to("c9").at(-1)).toMatchObject({ type: "state", screen: { screen: "singing" } });
+  });
+  it("feil nøkkel gir en ny plass, ikke den gamle", () => {
+    join("c1", "Ingrid");
+    const id = welcome("c1").player.id;
+    join("c2", "Tyv", "stjerne", { playerId: id, key: "gjett" });
+    expect(r.players).toHaveLength(2);
+    expect(welcome("c2").player.id).not.toBe(id);
+  });
+  it("overtar en gammel tilkobling som ikke er meldt borte, og ser bort fra den etterpå", () => {
+    join("c1", "Ingrid");
+    const { player, rejoinKey } = welcome("c1");
+    join("c2", "Ingrid", "stjerne", { playerId: player.id, key: rejoinKey });
+    r.handle({ type: "playerDisconnected", conn: "c1" }); // den døde meldes borte sent
+    expect(r.players[0]!.player.connected).toBe(true);
+  });
+  it("tåler at storskjermen lastes på nytt", () => {
+    join("c1", "Ingrid");
+    const { player, rejoinKey } = welcome("c1");
+    const json = r.save();
+    r = new Roster({ send: (m) => sent.push(m), now: () => t });
+    r.restore(json);
+    expect(r.players[0]!.player.connected).toBe(false);
+    r.handle({ type: "ready", code: "ABCD", conns: ["c1"] });
+    join("c1", "Ingrid", "stjerne", { playerId: player.id, key: rejoinKey });
+    expect(r.players).toHaveLength(1);
+    expect(r.players[0]!.player).toMatchObject({ id: player.id, connected: true });
+  });
+  it("glemmer den som har vært borte lenge, men ikke midt i en runde", () => {
+    join("c1", "A");
+    join("c2", "B");
+    r.prepareSingers([r.players[0]!.player.id]);
+    r.handle({ type: "ready", code: "ABCD", conns: [] });
+    t += FORGET_MS + 1;
+    r.prune();
+    expect(r.players.map((p) => p.player.name)).toEqual(["A"]);
+    r.allToLobby();
+    r.prune();
+    expect(r.players).toEqual([]);
+  });
+});
+
+describe("sangere og frames", () => {
+  it("gir hver sanger sitt eget vindu, og sier fra til den som må bytte", () => {
+    for (let i = 0; i < 6; i++) join(`c${i}`, `N${i}`, "stjerne");
+    sent = [];
+    const ids = r.players.map((p) => p.player.id);
+    const s = r.prepareSingers([ids[0]!, ids[4]!, ids[5]!]);
+    expect(new Set(s.map((p) => p.avatar)).size).toBe(3);
+    expect(s[0]!.avatar).toBe("stjerne");
+    expect(to("c0")).toEqual([]);
+    expect(to("c4")[0]).toMatchObject({ type: "welcome", player: { avatar: s[1]!.avatar } });
+  });
+  it("setter playerId selv og kaster frames uten plass", () => {
+    const got: unknown[] = [];
+    r.onFrames((f) => got.push(...f));
+    const frames = [{ playerId: "noen andre", t: 5, midi: 60, clarity: 0.9, rms: 0.1 }];
+    r.handle({ type: "fromPlayer", conn: "x", msg: { type: "frames", frames } });
+    expect(got).toEqual([]);
+    join("c1", "A");
+    r.handle({ type: "fromPlayer", conn: "c1", msg: { type: "frames", frames } });
+    expect(got).toEqual([{ ...frames[0], playerId: r.players[0]!.player.id }]);
+  });
+  it("svarer på klokkesynk også før Join", () => {
+    r.handle({ type: "fromPlayer", conn: "x", msg: { type: "ping", id: 7, clientSent: 3 } satisfies ClientMessage });
+    expect(to("x")).toEqual([{ type: "pong", id: 7, clientSent: 3, hostTime: 1000 }]);
+  });
+  it("fjerner en mobil for godt", () => {
+    join("c1", "A");
+    const { player, rejoinKey } = welcome("c1");
+    r.kick(player.id);
+    expect(sent.at(-1)).toEqual({ type: "kick", conn: "c1" });
+    join("c2", "A", "stjerne", { playerId: player.id, key: rejoinKey });
+    expect(r.players[0]!.player.id).not.toBe(player.id);
+  });
+});
+
+describe("data fra nettet", () => {
+  it("vasker navn", () => {
+    expect(cleanName("  Per\u0000\n  Olav \u202e ")).toBe("Per Olav");
+    expect(cleanName("x".repeat(50))).toHaveLength(14);
+    expect(cleanName(5)).toBe("");
+  });
+  it("kaster ugyldige frames og klemmer verdier", () => {
+    const ok = { playerId: "", t: 1, midi: 60, clarity: 2, rms: -1 };
+    expect(cleanFrames([null, {}, { ...ok, t: "1" }, { ...ok, t: Infinity }, { ...ok, rms: NaN }], "p")).toEqual([]);
+    expect(cleanFrames([ok, { ...ok, midi: "a" }], "p")).toEqual([
+      { playerId: "p", t: 1, midi: 60, clarity: 1, rms: 0 },
+      { playerId: "p", t: 1, midi: null, clarity: 1, rms: 0 },
+    ]);
+    expect(cleanFrames("nei", "p")).toEqual([]);
+  });
+});

@@ -11,15 +11,22 @@ import {
   openMic,
   type Mic,
 } from "@salmestar/audio-web";
-import type { PitchFrame } from "@salmestar/protocol";
+import type { HostEvent, PitchFrame } from "@salmestar/protocol";
 import init, { WasmSession, fakeFramesJson } from "../../../../crates/salmestar-wasm/pkg/salmestar_wasm.js";
 import scoringWasmUrl from "../../../../crates/salmestar-wasm/pkg/salmestar_wasm_bg.wasm?url";
 import pitchWasmUrl from "../../../../crates/pitch-wasm/pkg/pitch_wasm_bg.wasm?url";
 import workletUrl from "../../../../crates/pitch-wasm/pkg/pitch-worklet.js?url";
-import type { StartRequest } from "../api";
 import { createWebFeed, type GameFeed } from "../feed";
-import { createFramePump, DEFAULT_MIC, micDevices, roundConfigJson } from "./roundSetup";
+import { createFramePump, DEFAULT_MIC, micDevices, roundConfigJson, toSongTime, type WebRequest } from "./roundSetup";
 import type { WebSong } from "./songs";
+
+export interface RoundOptions {
+  /** Frames fra mobilene, stemplet med vertens løpende klokke. */
+  phoneFrames?: (cb: (frames: readonly PitchFrame[]) => void) => () => void;
+  /** Lyden er planlagt. Sangtid 0 høres om `startsInMs`. */
+  onStarted?: (startsInMs: number) => void;
+  onFinished?: (e: Extract<HostEvent, { type: "finished" }>) => void;
+}
 
 export interface WebRound {
   feed: GameFeed;
@@ -34,7 +41,12 @@ const loadScoring = () => (wasmReady ??= init({ module_or_path: scoringWasmUrl }
  * Gjør alt klart til en runde. `ctx` må være laget i en brukerhandling (klikket på «Syng!»),
  * ellers lar ikke Safari den spille. Lyden starter først når skjermen begynner å lytte på feeden.
  */
-export async function startWebRound(ctx: AudioContext, req: StartRequest, song: WebSong): Promise<WebRound> {
+export async function startWebRound(
+  ctx: AudioContext,
+  req: WebRequest,
+  song: WebSong,
+  opts: RoundOptions = {},
+): Promise<WebRound> {
   const cleanups: (() => void)[] = [];
   const stopAll = () => {
     while (cleanups.length) {
@@ -81,6 +93,8 @@ export async function startWebRound(ctx: AudioContext, req: StartRequest, song: 
       node.attach(p.id, clock, (f) => emit([f]));
     }
 
+    if (opts.phoneFrames) cleanups.push(opts.phoneFrames((frames) => emit(toSongTime(frames, clock))));
+
     // Falske sangere: frames regnes ut på forhånd og slippes i takt med klokka.
     const pumps = req.players.flatMap((p, i) =>
       p.input.kind === "fake"
@@ -112,11 +126,13 @@ export async function startWebRound(ctx: AudioContext, req: StartRequest, song: 
     const feed: GameFeed = {
       kind: "web",
       subscribe(handler) {
-        const off = inner.subscribe(handler);
-        if (!started) {
-          started = true;
-          void player.play();
-        }
+        const first = !started;
+        started = true;
+        const off = inner.subscribe((e) => {
+          handler(e);
+          if (first && e.type === "finished") opts.onFinished?.(e);
+        });
+        if (first) void player.play().then(() => opts.onStarted?.(-clock.songMs()));
         return off;
       },
     };

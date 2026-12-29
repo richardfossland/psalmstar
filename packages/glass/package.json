@@ -1,0 +1,13 @@
+{
+  "name": "@salmestar/glass",
+  "private": true,
+  "type": "module",
+  "description": "Kirkeglass: farger, vinduer (SVG) og fonter som storskjermen og mobilen deler",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": { "typecheck": "tsc -p ." },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^5.0.0",
+    "@fontsource/grenze-gotisch": "^5.0.0"
+  }
+}

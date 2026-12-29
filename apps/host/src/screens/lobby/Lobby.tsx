@@ -1,0 +1,132 @@
+import { roseSvg, windowOf } from "@salmestar/glass";
+import qrcode from "qrcode-generator";
+import { useMemo } from "preact/hooks";
+import guide from "../../../../../content/guide.nb.json";
+import type { HostRoom } from "../../room/hostRoom";
+import { Icon, Svg } from "../../ui";
+import { uiText } from "../../uiText";
+
+const t = uiText.lobby;
+
+/** QR-koden som SVG, med den hvite kanten på fire ruter som kameraene trenger. */
+export function qrSvg(data: string): string {
+  const qr = qrcode(0, "M");
+  qr.addData(data);
+  qr.make();
+  const n = qr.getModuleCount();
+  let d = "";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) d += `M${c + 4} ${r + 4}h1v1h-1z`;
+  return `<svg viewBox="0 0 ${n + 8} ${n + 8}" shape-rendering="crispEdges" style="display:block;width:100%;height:100%"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+
+interface Props {
+  room: HostRoom;
+  onSongs: () => void;
+  onPractice: () => void;
+  onLocal: () => void;
+  busy: boolean;
+  error: string | null;
+}
+
+/** Rosevinduet med QR-koden i midten. Hver som blir med, tenner et felt. */
+export function Lobby({ room, onSongs, onPractice, onLocal, busy, error }: Props) {
+  const code = room.code.value;
+  const players = room.players.value;
+  const status = room.status.value;
+  const here = players.some((p) => p.player.connected);
+
+  const petalKey = players.map((p) => `${p.petal}${p.player.avatar}${+p.player.connected}`).join();
+  const rose = useMemo(() => {
+    const petals = Array.from({ length: 12 }, (_, i) => {
+      const p = players.find((q) => q.petal === i && q.player.connected);
+      return p ? windowOf(p.player) : null;
+    });
+    return roseSvg(656, { petals });
+  }, [petalKey]);
+  const qr = useMemo(() => (code ? qrSvg(room.joinUrl) : null), [code]);
+
+  return (
+    <div class="screen">
+      <div class="stage lobby">
+        <div class="rose">
+          <Svg html={rose} />
+          {qr && status !== "replaced" && <Svg class="qr" html={qr} />}
+        </div>
+        <main>
+          <h1 class="logo">SalmeStar</h1>
+          {status === "replaced" || status === "failed" ? (
+            <div class="notice" role="alert">
+              <p>{status === "replaced" ? t.overtatt : t.feilet}</p>
+              <button class="primary" onClick={() => void room.create()}>
+                {status === "replaced" ? t.nyttRom : t.provIgjen}
+              </button>
+            </div>
+          ) : (
+            <>
+              <p class="lead">
+                {t.skann}
+                <br />
+                <strong>{location.host}/m</strong>
+              </p>
+              {code ? (
+                <div class="code" role="img" aria-label={t.romkode.replace("{kode}", [...code].join(" "))}>
+                  {[...code].map((c, i) => (
+                    <span key={i}>{c}</span>
+                  ))}
+                </div>
+              ) : (
+                <p class="dim">{t.venterPaaRom}</p>
+              )}
+              <ol class="how">
+                {guide.lobbySteg.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ol>
+              {players.length === 0 ? (
+                <p class="dim">{t.tennerFelt}</p>
+              ) : (
+                <ul class={players.length > 6 ? "who many" : "who"}>
+                  {players.map(({ player: p }) => (
+                    <li key={p.id} class={p.connected ? "" : "gone"} style={{ color: windowOf(p).text }}>
+                      <Icon w={windowOf(p)} />
+                      <span>{p.name}</span>
+                      <button
+                        class="remove"
+                        aria-label={t.fjern.replace("{navn}", p.name)}
+                        title={t.fjern.replace("{navn}", p.name)}
+                        onClick={() => room.roster.kick(p.id)}
+                      >
+                        ×
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {status === "lost" && (
+                <p class="warn" role="status">
+                  {t.brutt}
+                </p>
+              )}
+              {error && (
+                <p class="warn" role="alert">
+                  {error}
+                </p>
+              )}
+              <div class="actions">
+                <button class="primary" disabled={!here} onClick={onSongs}>
+                  {t.velgSang}
+                </button>
+                <button class="secondary" disabled={!here || busy} onClick={onPractice}>
+                  {t.prove}
+                </button>
+                <button class="link" onClick={onLocal}>
+                  {t.utenMobil}
+                </button>
+              </div>
+            </>
+          )}
+        </main>
+      </div>
+    </div>
+  );
+}

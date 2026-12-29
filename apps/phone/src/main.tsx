@@ -1,5 +1,8 @@
+import "@salmestar/glass/src/fonts.css";
+import "@salmestar/glass/src/tokens.css";
+import "./style.css";
 import { render } from "preact";
 import { App } from "./App";
-import "./style.css";
+import { PhoneSession } from "./session";
 
-render(<App />, document.getElementById("app")!);
+render(<App s={new PhoneSession()} />, document.getElementById("app")!);

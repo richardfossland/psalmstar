@@ -127,6 +127,19 @@ describe("SongClock", () => {
   });
 });
 
+describe("songMsAtPerf (frames fra mobil)", () => {
+  it("regner vertens klokke om til sangtid uten å flytte klokka", () => {
+    const src = new FakeSource();
+    const clock = new SongClock(src);
+    clock.poll();
+    expect(clock.songMsAtPerf(src.perfMs)).toBeNull(); // sangen går ikke
+    clock.start(src.sample().heardSec, 0);
+    const now = clock.songMs();
+    expect(clock.songMsAtPerf(src.perfMs - 200)!).toBeCloseTo(clock.songMsAtPerf(src.perfMs)! - 200, 6);
+    expect(clock.songMs()).toBe(now);
+  });
+});
+
 describe("OffsetClock (mobil)", () => {
   it("regner sangtid fra render-tid og klokkeavvik", () => {
     const src = new FakeSource(0, 128 / 48000);
