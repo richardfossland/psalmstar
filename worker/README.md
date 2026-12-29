@@ -42,6 +42,18 @@ pnpm --filter @salmestar/worker dev         # wrangler dev på http://localhost:
 
 W0-test: åpne `http://localhost:8787/spike/host.html`, trykk «Lag rom», skann QR-koden (eller åpne lenken i en annen fane). På telefon kreves HTTPS for mikrofon (deploy til `*.workers.dev`), men «syntetisk tone» virker uten. `?auto` på vertssiden lager rom ved lasting; `?room=KODE&synth&auto` på mobilsiden starter uten klikk.
 
-## Deploy (ikke gjort)
+## Deploy
 
-Se rapporten fra strøm G. Kort: Workers Free holder (Durable Objects med SQLite er med i gratisplanen), `wrangler login`, `pnpm build` i roten, så `pnpm --filter @salmestar/worker exec wrangler deploy`. Domenet `salmestar.sundaysuite.app` legges til som custom domain/route i `wrangler.jsonc` av koordinatoren.
+**W0-test (ute siden 29. des. 2026):** https://salmestar-w0.richard-fossland.workers.dev, med testsidene. Egen Worker, `salmestar-w0`, så den ikke tar navnet til den ekte appen.
+
+Deploy fra en egen, ren worktree på `origin/main`, ikke fra hovedmappa:
+
+```bash
+pnpm install --frozen-lockfile && pnpm build                                        # i roten
+pnpm --filter @salmestar/worker build:spike                                         # tar med /spike/
+pnpm --filter @salmestar/worker exec wrangler deploy --name salmestar-w0
+```
+
+Slett testen når W0 er ferdig: `wrangler delete --name salmestar-w0`.
+
+**Produksjon (W6, ikke gjort):** `pnpm build` uten testsidene, `wrangler deploy` (navnet `salmestar`), og `salmestar.sundaysuite.app` som custom domain i `wrangler.jsonc`. Workers Free holder (Durable Objects med SQLite er med).

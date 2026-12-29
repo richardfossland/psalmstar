@@ -1,6 +1,6 @@
 {
   // SalmeStar: statiske filer (storskjerm på /, mobil på /m/) og relé (én Durable Object per rom).
-  // Ikke deployet ennå. Se worker/README.md for oppsett og kommandoer.
+  // Bare testutgaven `salmestar-w0` er deployet. Se worker/README.md for oppsett og kommandoer.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "salmestar",
   "main": "src/index.ts",
