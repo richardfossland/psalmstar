@@ -29,6 +29,34 @@ Opplysningene om opphav er lest i Melodiboken. Dødsår merket * er slått opp p
 
 Reserve: Alltid freidig når du går (414), tekst C. Richardt 1867, melodi C.E. Weyse 1838.
 
+## Åpne noter vi har hentet
+
+Fra Open Hymnal Project, lagt i `noter/open-hymnal/`. Prosjektet følger amerikansk rett og ber brukere i andre land kontrollere selv. Derfor står opphavet her, og dødsår for alle opphavere skal bekreftes før en sang tas med. For satser der boka oppgis i stedet for en person, må vi også sjekke om noen er kreditert i boka.
+
+| Fil | Norsk sang | Engelsk tekst | Melodi | Sats |
+| --- | --- | --- | --- | --- |
+| den-store-hvite-flokk | Den store, hvite flokk | Sammensatt oversettelse, ukjent | Norsk folketone | Edvard Grieg |
+| kirken-den-er-et-gammelt-hus | Kirken den er et gammelt hus | Overs. Carl Døving 1909 | L.M. Lindeman 1840 | The Lutheran Hymnary 1913 |
+| beautiful-savior | Samme melodi som Deilig er jorden | Overs. J.A. Seiss 1873 | Schlesisk folketone 1842 | R.S. Willis 1850 |
+| silent-night | Glade jul | Overs. J.F. Young 1863, vers 2 og 4 ukjent | F. Gruber 1818 | Concordia Kinderchöre 1908 |
+| nearer-my-god-to-thee | Nærmere deg, min Gud | S.F. Adams 1841, H.D. Ganse, E.H. Bickersteth | L. Mason 1856 | L. Mason 1859 |
+| o-come-all-ye-faithful | Å, kom, alle kristne | F. Oakeley 1841, W.T. Brooke | J.F. Wade 1743 | A Hymnal 1916 |
+| amazing-grace | – | J. Newton 1779, siste vers ukjent | New Britain 1831 | E.O. Excell 1900 |
+| holy-holy-holy | – | R. Heber 1826 | J.B. Dykes 1861 | Hymns Ancient and Modern 1869 |
+| abide-with-me | O bli hos meg | H.F. Lyte 1847 | W.H. Monk 1861 | W.H. Monk 1861 |
+| joy-to-the-world | – | I. Watts 1719 | Etter G.F. Händel | L. Mason 1836 |
+| what-a-friend | – | J.M. Scriven 1855 | C.C. Converse 1868 | Book of Hymns and Tunes 1874 |
+| joyful-joyful | – | H.J. van Dyke 1907 | L. van Beethoven, tilrettelagt E. Hodges 1824 | The Methodist Hymnal 1905 |
+
+Filene har engelsk tekst. Norsk tekst må legges inn fra en fri utgave og passes til melodien.
+
+## Andre kilder
+
+- **IMSLP: L.M. Lindemans «Melodier til Landstads Salmebog»** (trykt 1873 og 1875, merket Public Domain). Skannede noter til norske salmer. God kilde for melodiform og sats, men må skrives av for hånd.
+- **Hymnary.org, «Jeg er så glad hver julekveld»:** melodien er merket som fri, og siden tilbyr MusicXML og MIDI. Vilkårene for selve filene er ikke oppgitt, så de er ikke hentet.
+- **IMSLP, «Paaske-Sang» av Lindeman:** filene har lisensen CC BY-NC-SA 3.0 (ikke-kommersiell, del på like vilkår). Brukes ikke.
+- **Christian Classics Ethereal Hymnary (ccel.org):** sidene lot seg ikke lese, så vilkårene er ukjente. Brukes ikke.
+
 ## Det som må sjekkes før en sang tas med
 
 - **Tekstformen.** Salmetekster er språklig bearbeidet flere ganger, og boka oppgir ikke alltid hvem som gjorde det. Teksten skal sammenlignes med en trykt utgave som er gammel nok til å være fri.

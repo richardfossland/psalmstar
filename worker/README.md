@@ -54,6 +54,8 @@ pnpm --filter @salmestar/worker build:spike                                     
 pnpm --filter @salmestar/worker exec wrangler deploy --name salmestar-w0
 ```
 
+Bruk ikke felles `CARGO_TARGET_DIR` med hovedmappa: da feiler WASM-bygget. Sjekk at `worker/public/index.html` og `worker/public/m/index.html` finnes før `wrangler deploy`, ellers legges en tom side ut. W2 ble lagt ut her 29. des.
+
 Slett testen når W0 er ferdig: `wrangler delete --name salmestar-w0`.
 
 **Produksjon (W6, ikke gjort):** `pnpm build` uten testsidene, `wrangler deploy` (navnet `salmestar`), og `salmestar.sundaysuite.app` som custom domain i `wrangler.jsonc`. Workers Free holder (Durable Objects med SQLite er med).
