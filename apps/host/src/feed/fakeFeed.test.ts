@@ -65,7 +65,7 @@ describe("FakeSession", () => {
     expect(ratingFor(1)).toBe("perfect");
     expect(ratingFor(0)).toBe("poor");
     expect(titleFor(0)).toBe("Kirkerotte");
-    expect(titleFor(9700)).toBe("Erkeengel");
+    expect(titleFor(9700)).toBe("Domkantor");
   });
   for (const id of SCENARIO_IDS) {
     it(`${id}: hendelsene er gyldige og gir riktig sluttilstand`, () => {

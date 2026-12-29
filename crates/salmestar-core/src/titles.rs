@@ -77,10 +77,10 @@ mod tests {
         assert_eq!(t.title_for(5499), "Klokker");
         assert_eq!(t.title_for(5500), "Korist");
         assert_eq!(t.title_for(8999), "Kantor");
-        assert_eq!(t.title_for(9000), "Hillsong-legende");
-        assert_eq!(t.title_for(9599), "Hillsong-legende");
-        assert_eq!(t.title_for(9600), "Erkeengel");
-        assert_eq!(t.title_for(10_000), "Erkeengel");
+        assert_eq!(t.title_for(9000), "Kordirigent");
+        assert_eq!(t.title_for(9599), "Kordirigent");
+        assert_eq!(t.title_for(9600), "Domkantor");
+        assert_eq!(t.title_for(10_000), "Domkantor");
     }
 
     #[test]

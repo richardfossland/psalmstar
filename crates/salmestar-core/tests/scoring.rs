@@ -496,7 +496,7 @@ fn finished_gives_titles_from_the_content_file() {
     let Some(HostEvent::Finished { results }) = events.last() else {
         panic!()
     };
-    assert_eq!(results[0].title, "Erkeengel");
+    assert_eq!(results[0].title, "Domkantor");
 
     let mut s = session(&song, &[lane("p1", 0)], Difficulty::Medium, GameMode::Duel);
     let events = run(&mut s, Vec::new());

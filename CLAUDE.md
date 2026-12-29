@@ -14,7 +14,7 @@ Arbeidsstrømmer og briefer: `docs/AGENTS.md`.
 - Tauri-delen: axum mot mobil, cpal + symphonia for lyd (parkert). pnpm-workspace + Cargo-workspace.
 
 ## Regler
-- All brukertekst på norsk bokmål. Humortekst ligger i `content/*.json`, aldri hardkodet.
+- All brukertekst på norsk bokmål. Humortekst ligger i `content/*.json`, aldri hardkodet. Vi ler av oss selv og kirkekaffen, aldri av bønn, lovprisning eller tro, og ingen opphøyes. Bibelsitater gjengis ordrett med henvisning (se `docs/PLAN.md`).
 - Poeng regnes i Rust (WASM i nettleseren). Storskjermen tegner bare `HostEvent`-er, og regner ingenting selv.
 - Ingen lydstrøm over nettverket, bare `PitchFrame`-pakker.
 - Ingen innlogging. Ingen kall til andre enn vår egen Worker. Ingen analyse, sporing, CDN-fonter eller tredjepartsskript. Fonter og lyd ligger i bygget.

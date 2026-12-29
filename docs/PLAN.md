@@ -97,6 +97,22 @@ Fasene under erstatter fase 0–6 i «Faser og milepæler». Hver fase har et kr
 
 **Senere (lokal app, ikke planlagt nå):** samme web-bygg pakkes i Tauri, med en LAN-transport bak det samme grensesnittet, uten internett. Lydkort med flere kanaler, kalibrering og pakking for macOS og Windows kommer da tilbake. Rust-lyden og `game.rs` vi allerede har, er utgangspunktet.
 
+**Status W0 (29. des.):** Richard har prøvd testutgaven, og den virket godt. Testen på fem minutter er ikke kjørt, så kravet om at ingen faller ut, står åpent og tas i W2.
+
+### Veileder: slik spiller du (planlagt 29. des.)
+
+Ingen skal trenge å lese en bruksanvisning. Veilederen ligger der spørsmålet oppstår, og alt kan hoppes over. All tekst i `content/guide.nb.json`.
+
+1. **Lobbyen på storskjermen (W2):** tre korte steg ved siden av QR-koden, synlig mens folk blir med.
+   - «Skann koden og velg et vindu.»
+   - «Hold mobilen som en mikrofon.»
+   - «Syng når streken treffer glasset.»
+2. **Mobilen (W2):** ett kort før mikrofonen slås på, og en lydprøve etterpå: «Syng en tone, så tennes vinduet.» Slik vet alle at mikrofonen virker før sangen starter. Avslått mikrofon gir hjelp for iPhone eller Android.
+3. **Prøvelinja (W2, valgfri):** én kort linje på rundt 15 sekunder uten poeng. Den viser tre ting: treff lyser, bom viser hvor stemmen ligger, og gylne noter gir mer. «Du trenger ikke synge i samme oktav.»
+4. **For den som arrangerer (W5):** en side bak «Slik spiller dere» i lobbyen, med utstyr og romoppsett (PC, storskjerm, høyttaler, avstand mellom sangerne), spillmodusene i én setning hver, og hjelp når noe ikke virker.
+
+**Krav:** en gruppe som aldri har sett spillet, kommer i gang med første sang på under to minutter uten hjelp.
+
 ### Kostnad og drift
 
 - Durable Objects og WebSocket-meldinger er billige ved denne bruken: fire mobiler i to timer er noen titalls tusen meldinger. Det skal sjekkes mot Cloudflare-kontoens plan før W2. Chase kjører allerede Durable Objects på samme konto.
@@ -322,6 +338,8 @@ Fem moduser deler samme sangmotor og poengberegning. Forskjellen er hvem som syn
 
 Humoren er selvironi om kirkekultur, ikke om troen: orgel, kirkekaffe, overhead-lysark, lovsangsklisjeer og menighetsliv. All tekst ligger i JSON-filer, så Richard kan skrive og bytte replikker uten å røre koden.
 
+**Regel for tekst (29. des.):** Vi ler av oss selv og kirkekaffen, aldri av bønn, lovprisning eller tro. Ingen opphøyes: ingen er engel, legende eller «slår» noen. Bibelsitater gjengis ordrett med henvisning, og spøken står utenfor sitattegnene. Foreløpig brukes 1930-oversettelsen; nyere oversettelser krever avklaring med Bibelselskapet.
+
 **Kommentator (tekst og lydeffekter):**
 
 - Hendelser som trigger replikker: sangstart, combo 5/10/20, tre bom på rad, gylden note truffet, perfekt linje, stillhet over 4 sekunder, ledelsesskifte i duell og sangslutt.
@@ -331,11 +349,11 @@ Humoren er selvironi om kirkekultur, ikke om troen: orgel, kirkekaffe, overhead-
 
 Eksempler på replikker:
 
-- Combo 10: «Selv kirkeklokkene ringer for deg nå.»
+- Combo 10: «Nå hørte de deg helt ned på kirkekaffen.»
 - Tre bom: «Organisten har lagt seg ned på gulvet.»
-- Stillhet: «Dette er ikke stille bønn. Syng!»
-- Gylden note: «HALLELUJA! Noen hentet ut glorien.»
-- Ledelsesskifte: «Fra kirkekaffe-kaos til forsangerplass på én linje.»
+- Stillhet: ««Å tie har sin tid.» Men ikke akkurat nå! (Forkynneren 3,7)»
+- Gylden note: «Der satt den! Organisten smiler i speilet.»
+- Ledelsesskifte: «Nå bytter dere plass på benken.»
 
 **Lydeffekter (egne opptak eller CC0):**
 
@@ -356,15 +374,15 @@ Eksempler på replikker:
 | 5 500–6 999 | Korist |
 | 7 000–7 999 | Forsanger |
 | 8 000–8 999 | Kantor |
-| 9 000–9 599 | Hillsong-legende |
-| 9 600–10 000 | Erkeengel |
+| 9 000–9 599 | Kordirigent |
+| 9 600–10 000 | Domkantor |
 
 **Utfordringskort (`content/challenges.nb.json`), eksempler fra startpakken:**
 
-- Syng som en biskop: dyp, langsom og høytidelig.
+- Syng som om kirka har ti sekunders etterklang: langsomt og høytidelig.
 - Operavibrato på hver eneste tone.
 - Hviskerunde: lavt volum, poeng teller likevel.
-- Syng med hånden høyt i lufta hele sangen.
+- Stå på ett bein hele sangen.
 - Lovsangsleder-modus: si «kom igjen, alle sammen!» mellom versene.
 - Dirigentrunde: dirigér de andre mens du synger.
 - Dobbel poeng på refrenget (eneste kort som endrer poeng).

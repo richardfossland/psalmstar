@@ -7,7 +7,7 @@
     { "min": 5500, "title": "Korist" },
     { "min": 7000, "title": "Forsanger" },
     { "min": 8000, "title": "Kantor" },
-    { "min": 9000, "title": "Hillsong-legende" },
-    { "min": 9600, "title": "Erkeengel" }
+    { "min": 9000, "title": "Kordirigent" },
+    { "min": 9600, "title": "Domkantor" }
   ]
 }

@@ -2,12 +2,12 @@
   "_kommentar": "Replikker per hendelse. Én velges tilfeldig, uten gjentakelse i samme sang.",
   "songStart": [],
   "combo5": [],
-  "combo10": ["Selv kirkeklokkene ringer for deg nå."],
+  "combo10": ["Nå hørte de deg helt ned på kirkekaffen.", "«Rop med fryd for Herren, all jorden!» Salme 100,1"],
   "combo20": [],
   "threeMisses": ["Organisten har lagt seg ned på gulvet."],
-  "goldenHit": ["HALLELUJA! Noen hentet ut glorien."],
+  "goldenHit": ["Der satt den! Organisten smiler i speilet."],
   "perfectLine": [],
-  "silence": ["Dette er ikke stille bønn. Syng!"],
-  "leadChange": ["Fra kirkekaffe-kaos til forsangerplass på én linje."],
+  "silence": ["«Å tie har sin tid.» Men ikke akkurat nå! Forkynneren 3,7", "Syng ut! Salmenes bok er helt enig."],
+  "leadChange": ["Nå bytter dere plass på benken."],
   "songEnd": []
 }
