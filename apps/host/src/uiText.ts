@@ -15,6 +15,7 @@ export const uiText = {
   falskSanger: (prosent: number): string => ui.start.falskSanger.replace("{n}", String(prosent)),
   lobby: ui.lobby,
   sangvalg: ui.sangvalg,
+  fullskjerm: ui.fullskjerm,
   lydsjekk: ui.lydsjekk,
   bildet: ui.bildet,
   resultatknapper: ui.resultatknapper,

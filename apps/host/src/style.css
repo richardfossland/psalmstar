@@ -192,3 +192,11 @@ button:disabled { cursor: default; }
 .timing button { font: inherit; padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid #ffffff44; background: #0f0d18cc; color: var(--text); cursor: pointer; }
 .timing output { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; }
 .game:has(.hud.done) ~ .timing { display: none; }
+
+/* Fullskjerm: ligger i margen nede til venstre. Navnet vises bare i lobbyen, der det er plass. */
+.fullscreen { position: fixed; left: calc(4 * var(--u)); bottom: calc(4 * var(--u)); z-index: 10; display: flex; align-items: center; gap: calc(6 * var(--u)); padding: calc(4 * var(--u)); border: 0; border-radius: 6px; background: none; color: var(--text-dim); font-size: calc(18 * var(--u)); cursor: pointer; }
+.fullscreen:hover, .fullscreen:focus-visible { color: var(--text); }
+.fullscreen svg { width: calc(24 * var(--u)); height: calc(24 * var(--u)); fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.fullscreen span { display: none; }
+.screen:has(.lobby) ~ .fullscreen { left: calc(12 * var(--u)); bottom: calc(10 * var(--u)); }
+.screen:has(.lobby) ~ .fullscreen span { display: inline; }

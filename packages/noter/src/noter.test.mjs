@@ -1,8 +1,6 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseAbc } from "./abc.mjs";
-import { bassPart, drumPart, intensity, pianoPart } from "./arrangement.mjs";
-import { renderBand } from "./band.mjs";
 import { renderOrgan, toWav } from "./orgel.mjs";
 import { buildSong, syllables, toUltraStar } from "./sang.mjs";
 
@@ -77,51 +75,6 @@ describe("sang", () => {
     const txt = toUltraStar(built, { tittel: sp.tittel, artist: sp.artist, lyd: "audio.mp3", tempo: sp.tempo, startMs: 1000 });
     expect(read(`songs/${id}/song.txt`)).toBe(txt);
     expect(JSON.parse(read(`songs/${id}/psalmstar.json`))).toEqual({ id, ...sp.meta });
-  });
-});
-
-describe("arrangement", () => {
-  const ids = readdirSync(new URL("../../../noter/sanger", import.meta.url)).map((f) => f.replace(".json", ""));
-  it.each(ids)("%s: piano og bass spiller bare toner som er i satsen, og hele melodien", (id) => {
-    const sp = JSON.parse(read(`noter/sanger/${id}.json`));
-    const song = buildSong(parseAbc(read(`noter/${sp.noter}`)), sp);
-    const sounds = (n) => song.notes.some((m) => (m.midi - n.midi) % 12 === 0 && m.start <= n.start + 1e-6 && m.start + m.dur > n.start + 1e-6);
-    const piano = pianoPart(song, sp, { withBass: true });
-    const bass = bassPart(song, sp);
-    expect([...piano, ...bass].filter((n) => !sounds(n))).toEqual([]);
-    expect([...piano, ...bass].every((n) => n.dur > 0)).toBe(true);
-    for (const n of song.lines.flat()) expect(piano.some((p) => p.midi === n.midi && Math.abs(p.start - n.start) < 1e-6 && p.vel > 0.9)).toBe(true);
-    // Bassen spiller én tone om gangen.
-    expect(bass.slice(1).every((n, i) => bass[i].start + bass[i].dur <= n.start + 1e-6)).toBe(true);
-  });
-  it.each(ids)("%s: trommene venter til verset, treffer eneren og stopper før siste akkord", (id) => {
-    const sp = JSON.parse(read(`noter/sanger/${id}.json`));
-    const song = buildSong(parseAbc(read(`noter/${sp.noter}`)), sp);
-    const drums = drumPart(song);
-    const last = song.downbeats.at(-1);
-    expect(drums.every((h) => intensity(song, h.start) > 0 && h.start <= last)).toBe(true);
-    const kicks = new Set(drums.filter((h) => h.kind === "kick").map((h) => h.start));
-    expect(song.downbeats.filter((d) => intensity(song, d) > 0 && !kicks.has(d))).toEqual([]);
-    expect(song.downbeats.slice(1).every((d, i) => Math.abs(d - song.downbeats[i] - song.measure) < 1e-6)).toBe(true);
-  });
-  it("sier fra om taktstrekene ikke går opp", () => {
-    expect(parseAbc("M: 3/4\nL: 1/4\nK: C\n[V: A] C | D E || F | G3").downbeats).toEqual([1, 4]);
-    expect(() => parseAbc("M: 3/4\nL: 1/4\nK: C\n[V: A] C D E F | G3")).toThrow(/taktstrek/);
-  });
-  it.each(ids)("songs/%s har alle tre lydbildene", (id) => {
-    for (const f of ["audio", "piano", "band"]) expect(existsSync(new URL(`../../../songs/${id}/${f}.mp3`, import.meta.url))).toBe(true);
-  });
-});
-
-describe("band", () => {
-  it("er stille før første tone, klinger etterpå, og holder seg under full styrke", () => {
-    const { left, rate } = renderBand(
-      { piano: [{ midi: 60, vel: 1, startSec: 0.2, endSec: 0.8 }], bass: [{ midi: 36, vel: 1, startSec: 0.2, endSec: 0.8 }], drums: [{ kind: "kick", vel: 1, startSec: 0.2 }] },
-      { seconds: 1 },
-    );
-    expect(left.slice(0, 0.19 * rate).every((x) => x === 0)).toBe(true);
-    expect(left.slice(0.25 * rate, 0.6 * rate).some((x) => Math.abs(x) > 0.1)).toBe(true);
-    expect(left.every((x) => Math.abs(x) <= 1)).toBe(true);
   });
 });
 

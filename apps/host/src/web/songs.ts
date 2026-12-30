@@ -18,22 +18,13 @@ const audios = import.meta.glob<string>(["../../../../songs/*/*.{wav,mp3,m4a,ogg
   eager: true,
 });
 
-/** Lydbildene en sang kan ha. Orgelet er sangens egen lyd (`#MP3`), de andre ligger som `<navn>.mp3` ved siden av. */
-export const SOUNDS = ["orgel", "piano", "band"] as const;
-export type Sound = (typeof SOUNDS)[number];
-
 /** En sang med alt runden trenger. */
 export interface WebSong {
   summary: SongSummary;
   txt: string;
   metaJson: string;
   audioUrl: string;
-  /** Lydbildene som finnes. Bare orgelet når sangen har én lyd. */
-  sounds: Partial<Record<Sound, string>>;
 }
-
-/** Sangen med valgt lydbilde, eller med sin egen lyd når den mangler det. */
-export const withSound = (song: WebSong, sound: Sound): WebSong => ({ ...song, audioUrl: song.sounds[sound] ?? song.audioUrl });
 
 /** Leser UltraStar-hodet (`#NØKKEL:verdi`) uten å parse notene. Parseren i Rust gjør resten. */
 export function parseHeader(txt: string): Map<string, string> {
@@ -69,10 +60,6 @@ export function buildSongs(
       txt,
       metaJson,
       audioUrl,
-      sounds: {
-        orgel: audioUrl,
-        ...Object.fromEntries(SOUNDS.flatMap((s) => (audioFiles[`${dir}/${s}.mp3`] ? [[s, audioFiles[`${dir}/${s}.mp3`]]] : []))),
-      },
     });
   }
   // Norske salmer først, så engelske, og testsangene til slutt.

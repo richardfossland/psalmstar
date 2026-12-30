@@ -5,7 +5,7 @@ Lager en ferdig sang av noter og tekst. Samme noter gir både lyden og sangfila,
     pnpm lag:sang den-store-hvite-flokk
 
 - Inn: `noter/sanger/<id>.json` (tekst, tempo, rettigheter) og ABC-fila den peker på.
-- Ut: `songs/<id>/` med `song.txt`, `audio.mp3` (orgel), `piano.mp3`, `band.mp3` og `psalmstar.json`. Rediger ikke disse for hånd.
+- Ut: `songs/<id>/` med `song.txt`, `audio.mp3` og `psalmstar.json`. Rediger ikke disse for hånd.
 
 Trenger `ffmpeg`. Sangen kommer med i spillet av seg selv ved neste bygg.
 
@@ -20,8 +20,6 @@ Slutter satsen med et merket forspill (`!sintro!` i ABC-fila), brukes det som fo
 - `abc.mjs` leser notene. Tegn den ikke kjenner, gir feil.
 - `sang.mjs` legger teksten på melodien og skriver UltraStar-fila.
 - `orgel.mjs` er orgelet: sinuskurver, ingen samplinger. Melodien får en ekstra stemme så den er lett å følge.
-- `arrangement.mjs` lager piano-, bass- og trommestemmer av satsen. Piano og bass bruker bare toner som står i notene, så harmonien er komponistens. Bandet starter etter forspillet, er rolig i første vers og fullt i siste. Nye taktarter må få et komp i `groove`.
-- `band.mjs` er pianoet, bassgitaren og trommene: sinuskurver og sus, ingen samplinger.
 
 ## Fanfaren til lydsjekken
 

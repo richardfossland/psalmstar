@@ -59,6 +59,11 @@
     "overtatt": "Rommet er åpent i en annen fane.",
     "nyttRom": "Lag nytt rom"
   },
+  "fullskjerm": {
+    "paa": "Fullskjerm",
+    "av": "Avslutt fullskjerm",
+    "tast": "(tast F)"
+  },
   "lydsjekk": {
     "tittel": "Lydsjekk",
     "tekst": "Høyttaleren spiller en kort fanfare, og mobilene lytter. Da kommer sangen din på rett sted, også med Bluetooth og TV.",
@@ -91,13 +96,7 @@
     "ingen": "Ingen er med ennå. Skann koden i lobbyen.",
     "tilbake": "Til lobbyen",
     "syng": "Syng!",
-    "starter": "Starter …",
-    "lyd": {
-      "overskrift": "Lyd",
-      "orgel": "Orgel",
-      "piano": "Piano",
-      "band": "Band"
-    }
+    "starter": "Starter …"
   },
   "resultatknapper": {
     "nySang": "Velg ny sang",

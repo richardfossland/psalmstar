@@ -4,7 +4,7 @@ import { useEffect, useRef } from "preact/hooks";
 import type { HostRoom } from "../../room/hostRoom";
 import { Icon, Lancet } from "../../ui";
 import { uiText } from "../../uiText";
-import { SOUNDS, type Sound, webSongs, withSound } from "../../web/songs";
+import { webSongs } from "../../web/songs";
 import { MAX_PLAYERS } from "../start/setup";
 
 const t = uiText.sangvalg;
@@ -26,8 +26,6 @@ interface Props {
   onSong: (id: string) => void;
   difficulty: Difficulty;
   onDifficulty: (d: Difficulty) => void;
-  sound: Sound;
-  onSound: (s: Sound) => void;
   /** `null` = de fire første. */
   chosen: readonly string[] | null;
   onChosen: (ids: string[]) => void;
@@ -41,8 +39,6 @@ export function SongSelect(p: Props) {
   const players = p.room.players.value.filter((q) => q.player.connected).map((q) => q.player);
   const singers = pickSingers(players.map((q) => q.id), p.chosen);
   const toggle = (id: string) => p.onChosen(singers.includes(id) ? singers.filter((x) => x !== id) : [...singers, id]);
-  const song = webSongs().find((s) => s.summary.id === p.songId);
-  const sounds = SOUNDS.filter((s) => song?.sounds[s]);
   // Den valgte sangen skal alltid være synlig, også når raden er lengre enn skjermen.
   const row = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -50,28 +46,19 @@ export function SongSelect(p: Props) {
   }, [p.songId]);
   // Hent lyden mens de velger, så sangen starter med en gang også på tregt nett.
   useEffect(() => {
-    if (!song) return;
-    const url = withSound(song, p.sound).audioUrl;
+    const url = webSongs().find((s) => s.summary.id === p.songId)?.audioUrl;
+    if (!url) return;
     const stop = new AbortController();
     fetch(url, { signal: stop.signal })
       .then((r) => r.arrayBuffer())
       .catch(() => {}); // runden henter selv, og sier fra om det ikke går
     return () => stop.abort();
-  }, [song, p.sound]);
+  }, [p.songId]);
   return (
     <div class="screen">
       <div class="stage songs-stage">
         <header>
           <h1>{t.tittel}</h1>
-          {sounds.length > 1 && (
-            <div class="chips" role="group" aria-label={t.lyd.overskrift}>
-              {sounds.map((s) => (
-                <button key={s} class={s === p.sound ? "chip on" : "chip"} aria-pressed={s === p.sound} onClick={() => p.onSound(s)}>
-                  {t.lyd[s]}
-                </button>
-              ))}
-            </div>
-          )}
           <div class="chips" role="group" aria-label={uiText.start.vanskelighet}>
             {LEVELS.map(([d, name]) => (
               <button key={d} class={d === p.difficulty ? "chip on" : "chip"} aria-pressed={d === p.difficulty} onClick={() => p.onDifficulty(d)}>

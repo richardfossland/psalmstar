@@ -24,23 +24,8 @@ function parseLength(s) {
 }
 
 /**
- * Første slag i hver hele takt. Salmebøker setter også taktstrek midt i en takt, der en linje slutter, så
- * vi teller hele takter fra opptakten og krever at det står en strek på hver av dem.
- */
-function downbeatsOf(lines, measure, length) {
-  if (measure === null) return [];
-  const first = lines[1] !== undefined && lines[1] < measure - 1e-6 ? lines[1] : 0;
-  const out = [];
-  for (let t = first; t < length - 1e-6; t += measure) {
-    if (!lines.some((x) => Math.abs(x - t) < 1e-6)) throw new Error(`Ingen taktstrek ved ${t}`);
-    out.push(t);
-  }
-  return out;
-}
-
-/**
  * @returns {{ voices: Record<string, {start:number,dur:number,midi:number,group:number}[]>, length: number,
- *   introFrom: number|null, measure: number|null, downbeats: number[] }} `group` er felles for toner som deler stavelse (bue eller bjelke).
+ *   introFrom: number|null }} `group` er felles for toner som deler stavelse (bue eller bjelke).
  *   Bundne toner er slått sammen til én, og `written` er antallet i notene.
  */
 export function parseAbc(abc) {
@@ -53,9 +38,6 @@ export function parseAbc(abc) {
     const m = /^\[V:\s*(\S+?)\]\s*(.*)$/.exec(line);
     if (m) music[m[1]] = `${music[m[1]] ?? ""} ${m[2].replace(/%.*$/, "")}`;
   }
-  const [beats, beatUnit] = (field("M") ?? "").split("/").map(Number);
-  const measure = beatUnit ? (4 * beats) / beatUnit : null; // uten taktart er satsen fri, og har ingen enere
-  const barLines = new Set([0]);
   const voices = {};
   let length = 0;
   let introFrom = null;
@@ -100,10 +82,7 @@ export function parseAbc(abc) {
       else if (tok === "-") tie = true;
       else if (tok === "(") slur = ++group; // eget nummer, så to buer på rad ikke smelter sammen
       else if (tok === ")") slur = 0;
-      else if (tok[0] === "|") {
-        acc = {};
-        barLines.add(t);
-      }
+      else if (tok[0] === "|") acc = {};
       else if (m[1] === "sintro") introFrom = t;
       else if (/^\s+$/.test(tok)) beam = false;
       else if (m[1] === undefined && tok[0] !== "[") throw new Error(`Ukjent tegn «${tok}» i ${name} ved ${t}`);
@@ -113,5 +92,5 @@ export function parseAbc(abc) {
     if (length && Math.abs(length - t) > 1e-6) throw new Error(`Stemmene er ulikt lange: ${name} er ${t}, ventet ${length}`);
     length = t;
   }
-  return { voices, length, introFrom, measure, downbeats: downbeatsOf([...barLines].sort((a, b) => a - b), measure, length) };
+  return { voices, length, introFrom };
 }

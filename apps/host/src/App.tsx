@@ -4,6 +4,7 @@ import { api } from "./api";
 import { createTauriFeed, isTauri, selectFeed, type GameFeed } from "./feed";
 import { HostRoom } from "./room/hostRoom";
 import { DevBar } from "./screens/game/DevBar";
+import { FullscreenButton } from "./screens/FullscreenButton";
 import { GameScreen } from "./screens/game/GameScreen";
 import { Lobby } from "./screens/lobby/Lobby";
 import { pickSingers, SongSelect } from "./screens/songs/SongSelect";
@@ -17,7 +18,7 @@ import { startRoomRound } from "./web/roomRound";
 import type { WebRound } from "./web/round";
 import { applySync, MAX_ADJUST_MS, readSetup, runSyncCheck, saveSetup, type SoundSetup } from "./web/syncCheck";
 import { PHONE_LATENCY_MS } from "./room/roster";
-import { practiceSong, webSongs, type WebSong, withSound, type Sound } from "./web/songs";
+import { practiceSong, webSongs, type WebSong } from "./web/songs";
 
 // Tre måter å kjøre storskjermen på:
 // - Tauri-appen (parkert): sangvalg → HostEvent-er fra Rust.
@@ -27,7 +28,14 @@ import { practiceSong, webSongs, type WebSong, withSound, type Sound } from "./w
 export function App() {
   const q = new URLSearchParams(location.search);
   if (q.get("feed") === "fake") return <DemoApp />;
-  return isTauri() ? <LiveApp /> : <WebApp />;
+  return isTauri() ? (
+    <LiveApp />
+  ) : (
+    <>
+      <WebApp />
+      <FullscreenButton />
+    </>
+  );
 }
 
 function DemoApp() {
@@ -74,7 +82,6 @@ function WebApp() {
   const [view, setView] = useState<View>({ v: "lobby" });
   const [songId, setSongId] = useState(() => webSongs()[0]?.summary.id ?? "");
   const [difficulty, setDifficulty] = useState<Difficulty>("medium");
-  const [sound, setSound] = useState<Sound>("orgel");
   const [chosen, setChosen] = useState<readonly string[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -178,10 +185,7 @@ function WebApp() {
     setError(null);
     setView({ v: to });
   };
-  const songOf = (id: string) => {
-    const song = webSongs().find((s) => s.summary.id === id);
-    return song && withSound(song, sound);
-  };
+  const songOf = (id: string) => webSongs().find((s) => s.summary.id === id);
   const isConnected = useCallback(
     (id: string) => room.roster.players.find((p) => p.player.id === id)?.player.connected ?? true,
     [room],
@@ -226,8 +230,6 @@ function WebApp() {
           onSong={setSongId}
           difficulty={difficulty}
           onDifficulty={setDifficulty}
-          sound={sound}
-          onSound={setSound}
           chosen={chosen}
           onChosen={setChosen}
           busy={busy}
