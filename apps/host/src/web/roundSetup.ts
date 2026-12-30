@@ -29,7 +29,7 @@ export function buildLanes(req: WebRequest): Lane[] {
 
 /** JSON til `WasmSession` (`RoundConfig` i `crates/psalmstar-wasm`). */
 export function roundConfigJson(req: WebRequest): string {
-  return JSON.stringify({ lanes: buildLanes(req), difficulty: req.difficulty, mode: req.mode });
+  return JSON.stringify({ lanes: buildLanes(req), difficulty: req.difficulty, mode: req.mode, followLatency: true });
 }
 
 /**

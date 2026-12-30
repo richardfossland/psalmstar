@@ -1,7 +1,7 @@
 import type { ClientMessage, HostToRelay, ServerMessage } from "@psalmstar/protocol";
 import { PROTOCOL_VERSION } from "@psalmstar/protocol";
 import { beforeEach, describe, expect, it } from "vitest";
-import { cleanFrames, cleanName, FORGET_MS, Roster } from "./roster";
+import { cleanFrames, cleanName, FORGET_MS, PHONE_LATENCY_MS, Roster } from "./roster";
 
 let sent: HostToRelay[];
 let t: number;
@@ -44,6 +44,17 @@ describe("bli med", () => {
     join("c1", "A");
     join("c1", "A");
     expect(r.players).toHaveLength(1);
+  });
+});
+
+describe("forsinkelse", () => {
+  it("starter med standardverdien, og husker det som ble målt også etter ny tilkobling", () => {
+    join("c1", "A");
+    const w = welcome("c1");
+    expect(w.player.latencyMs).toBe(PHONE_LATENCY_MS);
+    r.setLatency(w.player.id, 170);
+    join("c2", "A", "stjerne", { playerId: w.player.id, key: w.rejoinKey });
+    expect(welcome("c2").player.latencyMs).toBe(170);
   });
 });
 

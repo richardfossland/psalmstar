@@ -23,6 +23,9 @@ pub struct RoundConfig {
     pub lanes: Vec<Lane>,
     pub difficulty: Difficulty,
     pub mode: GameMode,
+    /// Mål forsinkelsen til hver sanger underveis (se `psalmstar_core::latency`).
+    #[serde(default)]
+    pub follow_latency: bool,
 }
 
 /// Ren kjerne: sang + `ScoringSession` + kø med frames som venter på sangklokka.
@@ -51,7 +54,7 @@ impl Engine {
         let config: RoundConfig =
             serde_json::from_str(config_json).map_err(|e| format!("rundeoppsett: {e}"))?;
         let view = song_view(&song, &meta.id, &meta.theme);
-        let session = ScoringSession::new(
+        let mut session = ScoringSession::new(
             song,
             &config.lanes,
             config.difficulty,
@@ -59,6 +62,9 @@ impl Engine {
             Titles::builtin(),
         )
         .map_err(|e| e.to_string())?;
+        if config.follow_latency {
+            session.follow_latency();
+        }
         Ok(Self {
             session,
             song_loaded: HostEvent::SongLoaded {
@@ -96,6 +102,11 @@ impl Engine {
 
     pub fn set_latency(&mut self, player_id: &str, latency_ms: f64) {
         self.session.set_latency(player_id, latency_ms);
+    }
+
+    /// Forsinkelsen som trekkes fra nå (ms). `None` for ukjent spiller.
+    pub fn latency_of(&self, player_id: &str) -> Option<f64> {
+        self.session.latency_of(player_id)
     }
 
     /// Behandler alle køede frames med `t <= song_ms`, i tidsrekkefølge (stabilt per spiller),
@@ -225,6 +236,12 @@ impl WasmSession {
     #[wasm_bindgen(js_name = setLatency)]
     pub fn set_latency(&mut self, player_id: &str, latency_ms: f64) {
         self.engine.set_latency(player_id, latency_ms);
+    }
+
+    /// Forsinkelsen som trekkes fra nå (ms), eller `undefined` for ukjent spiller.
+    #[wasm_bindgen(js_name = latencyOf)]
+    pub fn latency_of(&self, player_id: &str) -> Option<f64> {
+        self.engine.latency_of(player_id)
     }
 
     /// Tabell av `HostEvent` som JSON for alle frames med `t <= song_ms`.

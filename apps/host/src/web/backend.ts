@@ -40,7 +40,7 @@ export function startErrorText(e: unknown): string {
 }
 
 export function createWebBackend(onRound: (round: WebRound) => void): StartBackend {
-  return {
+  const backend: StartBackend = {
     listSongs: async () => webSongs().map((s) => s.summary),
     listInputs: listWebInputs,
     async start(request) {
@@ -53,7 +53,12 @@ export function createWebBackend(onRound: (round: WebRound) => void): StartBacke
       }
       try {
         const { startWebRound } = await import("./round");
-        onRound(await startWebRound(ctx, request, song));
+        onRound(await startWebRound(ctx, request, song, {
+          // Den falske sangeren har ingen mikrofon å måle.
+          onLatency: (id, ms) => {
+            if (request.players.find((p) => p.id === id)?.input.kind === "host") backend.hostLatencyMs = ms;
+          },
+        }));
       } catch (e) {
         throw new Error(startErrorText(e));
       }
@@ -61,4 +66,5 @@ export function createWebBackend(onRound: (round: WebRound) => void): StartBacke
     channels: false,
     hostLatencyMs: 0,
   };
+  return backend;
 }

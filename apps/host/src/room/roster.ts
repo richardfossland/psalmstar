@@ -14,6 +14,8 @@ import {
 import { MAX_PLAYERS } from "../screens/start/setup";
 
 export const MAX_NAME = 14;
+/** Forsinkelsen en mobil starter med, til den er målt i første sang (se `latency.rs`). */
+export const PHONE_LATENCY_MS = 80;
 /** En mobil som har vært borte så lenge, mister plassen (unntatt midt i en runde). */
 export const FORGET_MS = 3 * 60 * 1000;
 /** Flere frames enn dette i én pakke tas ikke imot (mobilen sender maks 50). */
@@ -158,7 +160,7 @@ export class Roster {
           color: win.color,
           avatar: win.id,
           source: { kind: "phone" },
-          latencyMs: 0,
+          latencyMs: PHONE_LATENCY_MS,
           connected: true,
         },
         key: this.randomId(),
@@ -171,6 +173,12 @@ export class Roster {
     }
     this.welcome(p);
     this.changed();
+  }
+
+  /** Målt mens spilleren sang. Neste sang starter med den. */
+  setLatency(id: string, latencyMs: number): void {
+    const p = this.byId(id);
+    if (p) p.player = { ...p.player, latencyMs };
   }
 
   // ---------- Til mobilene ----------

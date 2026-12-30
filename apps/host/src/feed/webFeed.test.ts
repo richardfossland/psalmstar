@@ -56,6 +56,25 @@ function setup(graceMs = 0) {
 }
 
 describe("webFeed", () => {
+  it("melder målt forsinkelse når runden avbrytes, før motoren frigjøres", () => {
+    const { engine, calls } = fakeEngine();
+    const lanes = [{ player: { id: "p1" }, trackIndex: 0 }];
+    const got: [string, number][] = [];
+    const feed = createWebFeed({
+      createEngine: () => ({
+        ...engine,
+        songLoadedJson: () => JSON.stringify({ ...SONG_LOADED, lanes }),
+        latencyOf: () => (calls.includes("free") ? undefined : 145),
+      }),
+      frames: { subscribe: () => () => {} },
+      clock: { songMs: () => 0 },
+      setInterval: () => () => {},
+      onLatency: (id, ms) => got.push([id, ms]),
+    });
+    feed.subscribe(() => {})();
+    expect(got).toEqual([["p1", 145]]);
+  });
+
   it("sender songLoaded først, så tick og hendelser fra motoren", () => {
     const s = setup();
     s.feed.subscribe((ev) => s.got.push(ev));

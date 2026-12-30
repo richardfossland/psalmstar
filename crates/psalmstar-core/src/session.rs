@@ -18,6 +18,7 @@ use psalmstar_protocol::{
 };
 
 use crate::difficulty::{octave_free_distance, tolerance_semitones};
+use crate::latency::LatencyTracker;
 use crate::song_view::ULTRASTAR_TO_MIDI;
 use crate::titles::Titles;
 
@@ -66,6 +67,8 @@ struct Mic {
     track: usize,
     /// Plassen i `Track::mic_last` (allsang).
     pos: usize,
+    /// Måler forsinkelsen underveis når `follow_latency` er slått på.
+    tracker: Option<LatencyTracker>,
 }
 
 /// Ett poengregnskap: én per spiller i konkurranse, ett felles i allsang.
@@ -385,6 +388,7 @@ impl ScoringSession {
                 pipeline: PitchPipeline::new(config),
                 track: if sing_along { 0 } else { tracks.len() - 1 },
                 pos,
+                tracker: None,
             });
         }
         Ok(Self {
@@ -403,6 +407,20 @@ impl ScoringSession {
         if let Some(m) = self.mics.iter_mut().find(|m| m.player_id == player_id) {
             m.pipeline.config.mic_latency_ms = latency_ms;
         }
+    }
+
+    /// Slår på måling av forsinkelsen underveis (se [`crate::latency`]). Verdiene spillerne starter
+    /// med, gjelder til det er sunget nok.
+    pub fn follow_latency(&mut self) {
+        for m in &mut self.mics {
+            m.tracker = Some(LatencyTracker::new(&self.song, m.pipeline.config.part_index));
+        }
+    }
+
+    /// Forsinkelsen som trekkes fra nå (ms).
+    pub fn latency_of(&self, player_id: &str) -> Option<f64> {
+        let mic = self.mics.iter().find(|m| m.player_id == player_id)?;
+        Some(mic.pipeline.config.mic_latency_ms)
     }
 
     pub fn is_finished(&self) -> bool {
@@ -443,6 +461,7 @@ impl ScoringSession {
             .midi
             .filter(|m| m.is_finite())
             .map(|m| pitch_result(frame, m));
+        let before = mic.pipeline.config.mic_latency_ms;
         let mut processed = mic.pipeline.process_frame_with_level(
             pitch.as_ref(),
             Some(frame.rms),
@@ -450,6 +469,12 @@ impl ScoringSession {
             Some(&self.song),
         );
         processed.is_hit = is_hit(&processed, self.tolerance);
+        if let (Some(tracker), Some(p), true) = (&mut mic.tracker, &pitch, processed.is_voicing) {
+            // Gjelder fra neste ramme. Encore gir ikke poeng for sangtid som alt er regnet.
+            if let Some(ms) = tracker.push(frame.t, p.midi_note, before) {
+                mic.pipeline.config.mic_latency_ms = ms;
+            }
+        }
 
         events.push(HostEvent::Pitch {
             player_id: mic.player_id.clone(),

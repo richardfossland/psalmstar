@@ -25,6 +25,8 @@ export interface RoundOptions {
   phoneFrames?: (cb: (frames: readonly PitchFrame[]) => void) => () => void;
   /** Lyden er planlagt. Sangtid 0 høres om `startsInMs`. */
   onStarted?: (startsInMs: number) => void;
+  /** Målt forsinkelse for en spiller, når runden slutter eller avbrytes. */
+  onLatency?: (playerId: string, latencyMs: number) => void;
   onFinished?: (e: Extract<HostEvent, { type: "finished" }>) => void;
 }
 
@@ -105,6 +107,7 @@ export async function startWebRound(
     const config = roundConfigJson(req);
     const inner = createWebFeed({
       createEngine: () => new WasmSession(song.txt, song.metaJson, config),
+      onLatency: opts.onLatency,
       frames: {
         subscribe(cb) {
           listeners.add(cb);

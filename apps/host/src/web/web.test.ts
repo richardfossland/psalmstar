@@ -64,7 +64,7 @@ describe("web-runde", () => {
     const lanes = buildLanes(req);
     expect(lanes.map((l) => [l.player.id, l.trackIndex])).toEqual([["a", 0], ["b", 1], ["c", 0]]);
     expect(lanes[1]!.player.source).toEqual({ kind: "host", device: "falsk-sanger", channel: 0 });
-    expect(JSON.parse(roundConfigJson(req))).toMatchObject({ difficulty: "medium", mode: "duel" });
+    expect(JSON.parse(roundConfigJson(req))).toMatchObject({ difficulty: "medium", mode: "duel", followLatency: true });
   });
 
   it("regner frames fra mobil om til sangtid og kaster dem fra før sangen", () => {

@@ -16,6 +16,8 @@ export interface ScoringEngine {
   /** `HostEvent[]` som JSON, avsluttet med `Finished`. */
   finish(): string;
   setLatency(playerId: string, latencyMs: number): void;
+  /** Forsinkelsen motoren har målt for spilleren (ms). */
+  latencyOf?(playerId: string): number | undefined;
   /** Frigjør WASM-minnet. */
   free?(): void;
 }
@@ -46,6 +48,8 @@ export interface WebFeedOptions {
    * fra mobiler med nettforsinkelse rekker fram og teller på siste note.
    */
   graceMs?: number;
+  /** Målt forsinkelse per spiller når runden slutter eller avbrytes, så neste sang kan starte med den. */
+  onLatency?: (playerId: string, latencyMs: number) => void;
   /** Byttbar i tester. */
   setInterval?: (fn: () => void, ms: number) => () => void;
 }
@@ -87,13 +91,23 @@ export function createWebFeed(opts: WebFeedOptions): WebFeed {
     for (const e of events) for (const h of handlers) h(e);
   };
 
+  const reportLatency = () => {
+    if (songLoaded?.type !== "songLoaded") return;
+    for (const { player } of songLoaded.lanes) {
+      const ms = engine?.latencyOf?.(player.id);
+      if (ms !== undefined) opts.onLatency?.(player.id, ms);
+    }
+  };
+
   const finish = () => {
     if (!engine || finished) return;
     finished = true;
     stopTimer?.();
     stopFrames?.();
     stopTimer = stopFrames = null;
-    emit(JSON.parse(engine.finish()) as HostEvent[]);
+    const last = JSON.parse(engine.finish()) as HostEvent[];
+    reportLatency();
+    emit(last);
   };
 
   const step = () => {
@@ -125,6 +139,7 @@ export function createWebFeed(opts: WebFeedOptions): WebFeed {
     stopTimer?.();
     stopFrames?.();
     stopTimer = stopFrames = null;
+    reportLatency();
     engine?.free?.();
     engine = null;
     songLoaded = null;

@@ -13,6 +13,7 @@
 
 pub mod difficulty;
 pub mod fake_singer;
+pub mod latency;
 pub mod meta;
 pub mod modes;
 pub mod session;
