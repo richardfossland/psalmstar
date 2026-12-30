@@ -1,0 +1,29 @@
+X: 1
+T: Her kommer dine arme små
+% Skrevet av for hånd av PsalmStar etter Evangeliske toner, The Methodist Book Concern, New York 1922, nr. 67 (archive.org: evangelisketoner00meth).
+C: Tekst: H.A. Brorson (d. 1764), 1732
+C: Melodi: J.A.P. Schulz (d. 1800), 1786
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/4
+%%staves (S1V1 S1V2) | (S2V1 S2V2)
+V: S1V1 clef=treble
+V: S1V2
+V: S2V1 clef=bass
+V: S2V2
+K: F
+% 1
+[V: S1V1] (F/G/) | A A B B | A3/2 G/ F F | c c d d |
+[V: S1V2] F | F2 F G | F E F F | F F F G |
+[V: S2V1] A,/B,/ | C F/E/ D _D | C3/2 B,/ A, A, | A, A, B, B, |
+[V: S2V2] F, | F,2 F,2 | F, C, F, F, | F, A, B, E, |
+% 5
+[V: S1V1] c3/2 B/ A (A/G/) | F F B B | G G !sintro!c A | B G A F |
+[V: S1V2] A E F E | D2 D G/F/ | E E F ^F | G E F C |
+[V: S2V1] A, C C ^C | A, A,/=C/ B, D | C C C D | D C C F, |
+[V: S2V2] F, C, F, A,, | D, D, G, G, | C, C/B,/ A, D, | G,, C, F,, A,, |
+% 9
+[V: S1V1] D2 E2 | F3 !eintro! |]
+[V: S1V2] B,2 C B, | A,3 |]
+[V: S2V1] F, G,/A,/ G,2 | F,3 |]
+[V: S2V2] B,,2 C,2 | F,,3 |]

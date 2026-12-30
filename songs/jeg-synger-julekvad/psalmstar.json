@@ -1,0 +1,16 @@
+{
+  "id": "jeg-synger-julekvad",
+  "category": "salme",
+  "theme": "kirkeglass",
+  "difficulty": 2,
+  "rights": {
+    "text": "In dulci jubilo, 1300-tallet, ved M.B. Landstad (d. 1880), bearbeidet av Gustav Jensen (d. 1922), etter Evangeliske toner 1922. Rettskrivingen er fornyet av PsalmStar",
+    "melody": "Tysk melodi fra 1300-tallet. Sats: Evangeliske toner 1922, uten navngitt arrangør",
+    "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+    "license": "free"
+  },
+  "tags": [
+    "norsk",
+    "jul"
+  ]
+}

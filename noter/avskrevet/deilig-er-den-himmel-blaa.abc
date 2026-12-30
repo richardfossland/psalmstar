@@ -1,0 +1,34 @@
+X: 1
+T: Deilig er den himmel blå
+% Skrevet av for hånd av PsalmStar etter Evangeliske toner, The Methodist Book Concern, New York 1922, nr. 52 (archive.org: evangelisketoner00meth).
+C: Tekst: N.F.S. Grundtvig (d. 1872), 1810 og 1853
+C: Melodi: J.G. Meidell (d. 1857), 1853. Boka sier bare «dansk tone»
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/4
+%%staves (S1V1 S1V2) | (S2V1 S2V2)
+V: S1V1 clef=treble
+V: S1V2
+V: S2V1 clef=bass
+V: S2V2
+K: Eb
+% 1
+[V: S1V1] E F G A | B e B2 | c3/2 B/ A G | B B F2 |
+[V: S1V2] E D E E | E G E2 | E3/2 E/ D E | D E D2 |
+[V: S2V1] G, B, B, B, | B, B, B,2 | A,3/2 B,/ B, B, | B, B, B,2 |
+[V: S2V2] E, B,, E, F, | G, E, G,2 | A,3/2 G,/ F, E, | F, G,/A,/ B,2 |
+% 5
+[V: S1V1] F3/2 G/ A F | G3/2 A/ B G | F3/2 G/ A F | G3/2 A/ B G |
+[V: S1V2] D3/2 D/ F D | E3/2 E/ E E | E3/2 E/ E D | E3/2 E/ E E |
+[V: S2V1] B,3/2 B,/ B, B, | B,3/2 B,/ B, B, | C3/2 C/ C B, | B,3/2 B,/ B, B, |
+[V: S2V2] B,,3/2 B,,/ B,, B,, | E,3/2 F,/ G, E, | A,3/2 G,/ F, B, | E,3/2 F,/ G, E, |
+% 9
+[V: S1V1] B3/2 e/ B G | A F G2 | !sintro!B3/2 e/ B G | A2 F2 |
+[V: S1V2] E3/2 G/ E E | E D E2 | E3/2 G/ E E | E2 D2 |
+[V: S2V1] B,3/2 B,/ B, C | C B, B,2 | B,3/2 B,/ B, C | C2 A,2 |
+[V: S2V2] G,3/2 E,/ G, C, | F, B,, E,2 | G,3/2 E,/ G, C, | F,2 B,,2 |
+% 13
+[V: S1V1] E3 z !eintro! |]
+[V: S1V2] E3 z |]
+[V: S2V1] G,3 z |]
+[V: S2V2] E,3 z |]

@@ -1,0 +1,57 @@
+{
+  "tittel": "Deilig er den himmel blå",
+  "artist": "N.F.S. Grundtvig / J.G. Meidell",
+  "noter": "avskrevet/deilig-er-den-himmel-blaa.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 112,
+  "vers": [
+    [
+      "Dei-lig er den him-mel blå,",
+      "lyst det er å se der-på,",
+      "hvor de gyl-ne stjer-ner blin-ker,",
+      "hvor de smi-ler, hvor de vin-ker",
+      "oss fra jor-den *opp til seg,",
+      "oss fra jor-den opp til *seg."
+    ],
+    [
+      "Det var midt i ju-le-natt,",
+      "hver en stjer-ne glim-tet matt;",
+      "men med ett der ble å sku-e",
+      "en så klar på him-lens bu-e",
+      "som en li-ten *stjer-ne-sol,",
+      "som en li-ten stjer-ne-*sol."
+    ],
+    [
+      "Stjer-nen led-et vi-se menn",
+      "til vår Her-re Kris-tus hen.",
+      "Vi har òg en le-de-stjer-ne,",
+      "og når vi den føl-ger gjer-ne,",
+      "kom-mer vi til *Je-sus Krist,",
+      "kom-mer vi til Je-sus *Krist."
+    ],
+    [
+      "Den-ne stjer-ne lys og mild,",
+      "som kan al-dri le-de vill,",
+      "er hans gud-doms ord det kla-re",
+      "som han lot oss å-pen-ba-re",
+      "til å ly-se *for vår fot,",
+      "til å ly-se for vår *fot."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "N.F.S. Grundtvig (d. 1872), 1810 og 1853, etter Evangeliske toner 1922. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "J.G. Meidell (d. 1857), 1853. Sats: Evangeliske toner 1922, uten navngitt arrangør",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "jul"
+    ]
+  }
+}

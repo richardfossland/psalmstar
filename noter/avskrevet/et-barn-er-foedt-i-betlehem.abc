@@ -1,0 +1,29 @@
+X: 1
+T: Et barn er født i Betlehem
+% Skrevet av for hånd av PsalmStar etter Evangeliske toner, The Methodist Book Concern, New York 1922, nr. 59 (archive.org: evangelisketoner00meth).
+C: Tekst: Latinsk, 1300-tallet. Ved N.F.S. Grundtvig (d. 1872)
+C: Melodi: L.M. Lindeman (d. 1887)
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/4
+%%staves (S1V1 S1V2) | (S2V1 S2V2)
+V: S1V1 clef=treble
+V: S1V2
+V: S2V1 clef=bass
+V: S2V2
+K: C
+% 1
+[V: S1V1] G | c G A G | G3/2 F/ E/ z/ E | G3/2 F/ E/ z/ e |
+[V: S1V2] E | G E F C | E3/2 D/ C/ z/ C | E3/2 D/ C/ z/ G |
+[V: S2V1] C | C C C G, | G,3/2 G,/ G,/ z/ A, | B,3/2 B,/ G,/ z/ C |
+[V: S2V2] C, | E, C, F, E, | B,,3/2 B,,/ C,/ z/ A,, | G,,3/2 G,,/ C,/ z/ C, |
+% 5
+[V: S1V1] d B G c | A3/2 B/ G/ z/ !sintro!G | d3/2 c/ B c | e2 d2 |
+[V: S1V2] G ^F G A | ^F3/2 F/ G/ z/ G | G3/2 G/ G G | G2 F2 |
+[V: S2V1] D D B, E | C3/2 D/ B,/ z/ B, | B,3/2 C/ F E | C2 B,2 |
+[V: S2V2] B,, D, E, C, | D,3/2 D,/ G,,/ z/ G, | F,3/2 E,/ D, C, | G,2 G,2 |
+% 9
+[V: S1V1] c2 z !eintro! |]
+[V: S1V2] E2 z |]
+[V: S2V1] G,2 z |]
+[V: S2V2] C,2 z |]

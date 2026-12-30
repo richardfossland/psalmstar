@@ -220,6 +220,133 @@ Vers 1–3, hele salmen.
 
 Begge versene i boka.
 
+### Tolv av de mest kjente norske salmene
+
+Hovedkilden er «Evangeliske toner. Salmer og sange», The Methodist Book Concern, New York 1922 (archive.org: `evangelisketoner00meth`), lest på de skannede sidene. Den er utgitt av Den Norske-Danske Aarskonferanse, uten navngitt arrangør av satsene, og er over 100 år gammel. Mange av tekstene der følger Gustav Jensens forslag til revidert salmebok (Jensen d. 1922). Ordene er bokas, og bare rettskrivingen er fornyet. De kan derfor avvike fra Norsk salmebok, som ikke er brukt.
+
+Notene er skrevet av for hånd og ligger i `noter/avskrevet/`. Kilden står øverst i hver fil.
+
+### Påskemorgen slukker sorgen (`songs/paaskemorgen-slukker-sorgen`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | N.F.S. Grundtvig (d. 1872), 1843 | «Evangeliske toner», New York 1922, nr. 109 (archive.org) | Fri |
+| Melodi | L.M. Lindeman (d. 1887), 1864 | «Evangeliske toner», New York 1922, nr. 109 (archive.org) | Fri |
+| Sats | Ikke navngitt arrangør, trykt 1922 | «Evangeliske toner», New York 1922, nr. 109 (archive.org) | Fri: over 70 år siden utgivelsen |
+
+Vers 1, 2, 3 og 5 i boka.
+
+### Jeg er så glad hver julekveld (`songs/jeg-er-saa-glad-hver-julekveld`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Marie Wexelsen (d. 1911), 1859 | «Evangeliske toner», New York 1922, nr. 55 (archive.org) | Fri |
+| Melodi | Peder Knudsen (d. 1863), 1859 | «Evangeliske toner», New York 1922, nr. 55 (archive.org) | Fri |
+| Sats | Ikke navngitt arrangør, trykt 1922 | «Evangeliske toner», New York 1922, nr. 55 (archive.org) | Fri: over 70 år siden utgivelsen |
+
+Alle sju vers. «Ti» er blitt «for» i vers 1. Én samklang i bassen er rettet, fordi boka ser ut til å ha trykkfeil der. Melodien er som i boka.
+
+### Deilig er den himmel blå (`songs/deilig-er-den-himmel-blaa`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | N.F.S. Grundtvig (d. 1872), 1810 og 1853 | «Evangeliske toner», New York 1922, nr. 52 (archive.org) | Fri |
+| Melodi | J.G. Meidell (d. 1857), 1853. Boka sier bare «dansk tone» | «Evangeliske toner», New York 1922, nr. 52 (archive.org) | Fri |
+| Sats | Ikke navngitt arrangør, trykt 1922 | «Evangeliske toner», New York 1922, nr. 52 (archive.org) | Fri: over 70 år siden utgivelsen |
+
+Vers 1, 2, 5 og 6 i boka.
+
+### Det kimer nå til julefest (`songs/det-kimer-naa-til-julefest`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | N.F.S. Grundtvig (d. 1872), 1817 | «Evangeliske toner», New York 1922, nr. 51 (archive.org) | Fri |
+| Melodi | C.C.N. Balle (d. 1855), 1850 | «Evangeliske toner», New York 1922, nr. 51 (archive.org) | Fri |
+| Sats | Ikke navngitt arrangør, trykt 1922 | «Evangeliske toner», New York 1922, nr. 51 (archive.org) | Fri: over 70 år siden utgivelsen |
+
+Vers 1, 2, 3 og 6 i boka.
+
+### Jeg synger julekvad (`songs/jeg-synger-julekvad`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | «In dulci jubilo», 1300-tallet, ved M.B. Landstad (d. 1880) og Gustav Jensen (d. 1922) | «Evangeliske toner», New York 1922, nr. 50 (archive.org) | Fri |
+| Melodi | Tysk melodi, 1300-tallet | «Evangeliske toner», New York 1922, nr. 50 (archive.org) | Fri |
+| Sats | Ikke navngitt arrangør, trykt 1922 | «Evangeliske toner», New York 1922, nr. 50 (archive.org) | Fri: over 70 år siden utgivelsen |
+
+Vers 1, 2 og 4 i boka.
+
+### Her kommer dine arme små (`songs/her-kommer-dine-arme-smaa`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | H.A. Brorson (d. 1764), 1732 | «Evangeliske toner», New York 1922, nr. 67 (archive.org) | Fri |
+| Melodi | J.A.P. Schulz (d. 1800), 1786 | «Evangeliske toner», New York 1922, nr. 67 (archive.org) | Fri |
+| Sats | Ikke navngitt arrangør, trykt 1922 | «Evangeliske toner», New York 1922, nr. 67 (archive.org) | Fri: over 70 år siden utgivelsen |
+
+Vers 1, 2, 3, 5 og 7 i boka.
+
+### Et barn er født i Betlehem (`songs/et-barn-er-foedt-i-betlehem`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Latinsk, 1300-tallet, ved N.F.S. Grundtvig (d. 1872) og Gustav Jensen (d. 1922) | «Evangeliske toner», New York 1922, nr. 59 (archive.org) | Fri |
+| Melodi | L.M. Lindeman (d. 1887) | «Evangeliske toner», New York 1922, nr. 59 (archive.org) | Fri |
+| Sats | Ikke navngitt arrangør, trykt 1922 | «Evangeliske toner», New York 1922, nr. 59 (archive.org) | Fri: over 70 år siden utgivelsen |
+
+Alle seks vers i boka.
+
+### Ingen er så trygg i fare (`songs/ingen-er-saa-trygg-i-fare`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Lina Sandell (d. 1903), 1855 | Wikikilden (no.wikisource.org) | Fri |
+| Oversettelse | Ukjent, 1883 | Wikikilden (no.wikisource.org) | Fri: ukjent opphav og over 70 år gammel |
+| Melodi | Ukjent, etter «Evangeliska sånger» | «Evangeliske toner», New York 1922, nr. 450 (archive.org) | Fri: ukjent opphav og over 70 år gammel |
+| Sats | Ikke navngitt arrangør, trykt 1922 | «Evangeliske toner», New York 1922, nr. 450 (archive.org) | Fri: over 70 år siden utgivelsen |
+
+Seks vers. Boka gjentar den siste delen, men her synges den én gang.
+
+### Hvilken venn vi har i Jesus (`songs/hvilken-venn-vi-har-i-jesus`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Joseph Scriven (d. 1886), 1855 | «Evangeliske toner», New York 1922, nr. 213 (archive.org) | Fri |
+| Oversettelse | Elevine Heede (d. 1883) | «Evangeliske toner», New York 1922, nr. 213 (archive.org) | Fri |
+| Melodi og sats | Som for «What a Friend We Have in Jesus» | Open Hymnal | Fri |
+
+Alle tre vers i boka. Notefila er den samme som for den engelske salmen.
+
+### O bli hos meg (`songs/o-bli-hos-meg`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Henry F. Lyte (d. 1847), 1847 | Norsk Wikipedia, «O bli hos meg» | Fri |
+| Oversettelse | Gustav Jensen (d. 1922), 1915 | Norsk Wikipedia, «O bli hos meg» | Fri |
+| Melodi og sats | William H. Monk (d. 1889), 1861 | Open Hymnal | Fri |
+
+Vers 1, 2, 3 og 5. Notefila er den samme som for «Abide with Me». Teksten er hentet fra Wikipedia og er ikke sammenlignet med en trykt utgave fra 1915.
+
+### Alltid freidig når du går (`songs/alltid-freidig-naar-du-gaar`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Christian Richardt (d. 1892), 1867, i norsk språkform | Wikikilden, sammenlignet med «De unges sangbog» 1894, nr. 183 (Nasjonalbiblioteket) | Fri |
+| Melodi | C.E.F. Weyse (d. 1842), 1838 | «De unges sangbog» 1894, nr. 183 (Nasjonalbiblioteket) | Fri |
+| Sats | PsalmStar | Laget av oss | Egen |
+
+Alle tre vers. Satsen i boka er merket «arr. af B.», og vi vet ikke hvem det er. Derfor er bare melodien brukt.
+
+### Gud signe vårt dyre fedreland (`songs/gud-signe-vaart-dyre-fedreland`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Elias Blix (d. 1902), 1891 | «Nokre Salmar» i «M.B. Landstads Kirkesalmebog» 1893, nr. 136 i tillegget (archive.org) | Fri |
+| Melodi | C.E.F. Weyse (d. 1842), 1826 | «The Lutheran Hymnary», Minneapolis 1913, nr. 379 (archive.org) | Fri |
+| Sats | Ikke navngitt arrangør, trykt 1913 | «The Lutheran Hymnary», Minneapolis 1913, nr. 379 (archive.org) | Fri: over 70 år siden utgivelsen |
+
+Vers 1, 2, 6 og 7. Nynorsken er Blix sin, med fornyet rettskriving («Norig» er blitt «Noreg»).
+
 ### Engelske salmer
 
 Tekst og noter er hentet fra Open Hymnal, og krediteringene er derfra. Alle navngitte opphavere døde i 1933 eller før, så vernetiden på 70 år er ute. Satser fra salmebøker uten navngitt arrangør er over 70 år gamle.
@@ -278,6 +405,7 @@ Filene har engelsk tekst. Norsk tekst må legges inn fra en fri utgave og passes
 
 ## Brukes ikke
 
+- «Mitt hjerte alltid vanker»: teksten av Brorson er fri, men vi har ikke funnet melodien folk kjenner i en gammel nok bok. Landstads kirkesalmebog 1893 viser til en annen melodi.
 - «For All the Saints» og «All Creatures of Our God and King»: Ralph Vaughan Williams døde i 1958, så musikken er vernet ut året 2028. «The Old Rugged Cross» (George Bennard, d. 1958) er i samme stilling.
 - «Klippe, du som brast for meg» og «Så ta da mine hender»: vi har ikke fått bekreftet hvem som oversatte. «Rock of Ages» er med på engelsk.
 - «Å, kom, alle kristne» (650): oversettelsen er fra 1952 (I. Welle), og dødsåret er ikke bekreftet. Den engelske originalteksten er et alternativ.

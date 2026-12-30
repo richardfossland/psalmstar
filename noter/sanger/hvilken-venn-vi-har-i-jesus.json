@@ -1,0 +1,54 @@
+{
+  "tittel": "Hvilken venn vi har i Jesus",
+  "artist": "Joseph Scriven, ved Elevine Heede / C.C. Converse",
+  "noter": "open-hymnal/what-a-friend.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 92,
+  "vers": [
+    [
+      "Hvil-ken venn +vi har +i Je-sus,",
+      "alt han vet +og alt +for-mår!",
+      "Tyngst-e byr-+de han +oss let-ter",
+      "når til ham +i bønn +vi går.",
+      "Akk, men titt +vår fred +for-styr-res,",
+      "sorg og møy-+e blir +vår lønn,",
+      "just for-di +vi ik-+ke brin-ger",
+      "al-le *ting +til Gud +i bønn."
+    ],
+    [
+      "Har du fris-+tel-ser +og prø-ver?",
+      "Sy-nes li-+vets kamp +deg hård?",
+      "Al-dri skal +ditt mot +for-sa-ge",
+      "når i bønn +til Gud +du går!",
+      "Selv når kjær-+est venn +deg svik-ter,",
+      "vær tål-mo-+dig, sukk +i lønn;",
+      "Je-sus e-+ne deg +kan trøs-te,",
+      "tal til *ham +om alt +i bønn!"
+    ],
+    [
+      "Er ditt hjer-+te fullt +av u-ro?",
+      "Tror du treng-+sler fo-+re-står?",
+      "Je-sus er +den bes-+te til-flukt",
+      "når til ham +i bønn +du går.",
+      "Kan en så-+dan venn +du fin-ne",
+      "som Guds e-+gen kjæ-+re Sønn,",
+      "han som er +din frel-+ser ble-ven?",
+      "O, bring *alt +til ham +i bønn!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Joseph Scriven (d. 1886), 1855, ved Elevine Heede (d. 1883), etter Evangeliske toner 1922. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "Charles C. Converse (d. 1918), 1868. Sats: Book of Hymns and Tunes 1874",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk"
+    ]
+  }
+}

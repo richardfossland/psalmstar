@@ -1,0 +1,61 @@
+{
+  "tittel": "Ingen er så trygg i fare",
+  "artist": "Lina Sandell / ukjent",
+  "noter": "avskrevet/ingen-er-saa-trygg-i-fare.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 80,
+  "vers": [
+    [
+      "Ing-en er så trygg i fa-re",
+      "som Guds lil-le bar-ne-ska-re,",
+      "fug-len ei i skjul bak lø-vet,",
+      "stjer-nen ei høyt *o-ver stø-vet."
+    ],
+    [
+      "Her-ren selv vil si-ne ber-ge.",
+      "Han er de-res skjold og ver-ge.",
+      "O-ver dem han seg for-bar-mer,",
+      "bæ-rer dem på *fa-der-ar-mer."
+    ],
+    [
+      "Ing-en nød og ing-en lyk-ke",
+      "skal av Her-rens hånd dem ryk-ke.",
+      "Han, den bes-te venn blant ven-ner,",
+      "si-ne barns be-*kym-ring kjen-ner."
+    ],
+    [
+      "Vå-re ho-de-hår han tel-ler,",
+      "hver en tå-re som vi fel-ler.",
+      "Han oss fø-der og oss kle-der,",
+      "midt i sor-gen *han oss gle-der."
+    ],
+    [
+      "Gled deg da, du lil-le ska-re!",
+      "Ja-kobs Gud skal deg be-va-re.",
+      "For hans all-makts ord må al-le",
+      "fi-en-der til *jor-den fal-le."
+    ],
+    [
+      "Hva han tar, og hva han gi-ver,",
+      "sam-me Fa-der han for-bli-ver,",
+      "og hans mål er det-te e-ne:",
+      "Bar-nets san-ne *vel a-le-ne."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Lina Sandell (d. 1903), 1855. Norsk oversettelse uten navn, 1883, etter Wikikilden",
+      "melody": "Ukjent, i boka etter Evangeliska sånger. Sats: Evangeliske toner 1922, uten navngitt arrangør",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn"
+    ]
+  }
+}

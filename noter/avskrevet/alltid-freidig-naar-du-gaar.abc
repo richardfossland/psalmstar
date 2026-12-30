@@ -1,0 +1,25 @@
+X: 1
+T: Alltid freidig når du går
+% Skrevet av for hånd av PsalmStar etter De unges sangbog, 1894, nr. 183 (Nasjonalbiblioteket: digibok_2006121300001).
+% Bare melodien er hentet fra boka. De tre andre stemmene er laget av PsalmStar.
+C: Tekst: Christian Richardt (d. 1892), 1867
+C: Melodi: C.E.F. Weyse (d. 1842), 1838
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/4
+%%staves (S1V1 S1V2) | (S2V1 S2V2)
+V: S1V1 clef=treble
+V: S1V2
+V: S2V1 clef=bass
+V: S2V2
+K: D
+% 1
+[V: S1V1] A3/2 A/ G F | E3/2 G/ F2 | A3/2 (B/4c/4) d c | B2 A z |
+[V: S1V2] F3/2 F/ E D | C3/2 E/ D2 | F3/2 G/ F E | (E D) C z |
+[V: S2V1] A,3/2 A,/ A, A, | A,3/2 A,/ A,2 | D3/2 D/ A, A, | ^G,2 A, z |
+[V: S2V2] D,3/2 D,/ C, D, | A,,3/2 C,/ D,2 | D,3/2 G,/ D, A,, | E,2 A,, z |
+% 5
+[V: S1V1] E3/2 F/ G F | B A d2 | !sintro!(d/c/) (B/A/) A3/2 G/ | (F3/2 E/) D2 !eintro! |]
+[V: S1V2] C3/2 D/ E D | G F F2 | G E F3/2 E/ | (D3/2 C/) D2 |]
+[V: S2V1] A,3/2 A,/ A, A, | D D B,2 | B, B, A,3/2 A,/ | (A,3/2 G,/) F,2 |]
+[V: S2V2] A,,3/2 D,/ C, D, | G, F, B,,2 | G, E, D,3/2 C,/ | A,,2 D,2 |]

@@ -1,0 +1,55 @@
+{
+  "tittel": "Jeg synger julekvad",
+  "artist": "Fra 1300-tallet, ved M.B. Landstad",
+  "noter": "avskrevet/jeg-synger-julekvad.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 168,
+  "vers": [
+    [
+      "Jeg syn-ger ju-le-kvad,",
+      "jeg er så glad, så glad!",
+      "Min hjer-tens Je-sus hvi-ler",
+      "i stall og kryb-be trang,",
+      "som sol den kla-re smi-ler",
+      "han på sin mo-ders fang.",
+      "Han er frel-ser *min!",
+      "Han er frel-ser *min!"
+    ],
+    [
+      "O Je-sus, du barn-lill,",
+      "deg len-ges jeg så til!",
+      "Kom, trøst meg al-le sin-ne,",
+      "tred inn, om her er smått,",
+      "la meg deg se og fin-ne,",
+      "o, da har jeg det godt.",
+      "Dra meg et-ter *deg!",
+      "Dra meg et-ter *deg!"
+    ],
+    [
+      "Hvor er vel gle-de slik",
+      "som opp i him-me-rik,",
+      "hvor al-le eng-ler kve-der",
+      "en ny og lif-lig sang",
+      "og frem for tro-nen tre-der",
+      "til Guds ba-su-ners klang!",
+      "Ei-a, var vi *der!",
+      "Ei-a, var vi *der!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "In dulci jubilo, 1300-tallet, ved M.B. Landstad (d. 1880), bearbeidet av Gustav Jensen (d. 1922), etter Evangeliske toner 1922. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "Tysk melodi fra 1300-tallet. Sats: Evangeliske toner 1922, uten navngitt arrangør",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "jul"
+    ]
+  }
+}

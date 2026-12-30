@@ -1,0 +1,30 @@
+X: 1
+T: Ingen er så trygg i fare
+% Skrevet av for hånd av PsalmStar etter Evangeliske toner, The Methodist Book Concern, New York 1922, nr. 450 (archive.org: evangelisketoner00meth).
+% Boka gjentar den siste delen. Her synges den én gang.
+C: Tekst: Lina Sandell (d. 1903), 1855. Ukjent norsk oversetter, 1883
+C: Melodi: Ukjent, i boka etter Evangeliska sånger
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 3/4
+L: 1/4
+%%staves (S1V1 S1V2) | (S2V1 S2V2)
+V: S1V1 clef=treble
+V: S1V2
+V: S2V1 clef=bass
+V: S2V2
+K: Eb
+% 1
+[V: S1V1] E/ F/ | G G B/ G/ | G F F/ G/ | A c B/ A/ |
+[V: S1V2] E/ E/ | E E E/ E/ | E D D/ E/ | D D D/ D/ |
+[V: S2V1] G,/ A,/ | B, B, G,/ B,/ | B, B, B,/ B,/ | B, B, B,/ B,/ |
+[V: S2V2] E,/ E,/ | E, E, E,/ E,/ | B,, B,, A,/ G,/ | F, F, B,,/ B,,/ |
+% 5
+[V: S1V1] A G E/ E/ | c c e/ c/ | c B !sintro!G/ B/ | B A D/ F/ |
+[V: S1V2] F E E/ E/ | E E E/ E/ | E E E/ _D/ | C C B,/ B,/ |
+[V: S2V1] B, B, B,/ B,/ | A, A, C/ A,/ | A, G, B,/ G,/ | A, A, A,/ A,/ |
+[V: S2V2] E, E, G,/ G,/ | A, A, A,/ A,/ | E, E, E,/ =E,/ | F, F, B,,/ B,,/ |
+% 9
+[V: S1V1] F E !eintro! |]
+[V: S1V2] B, B, |]
+[V: S2V1] A, G, |]
+[V: S2V2] E, E, |]

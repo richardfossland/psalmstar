@@ -1,0 +1,56 @@
+{
+  "tittel": "Her kommer dine arme små",
+  "artist": "H.A. Brorson / J.A.P. Schulz",
+  "noter": "avskrevet/her-kommer-dine-arme-smaa.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 96,
+  "vers": [
+    [
+      "Her kom-mer di-ne ar-me små,",
+      "o Je-sus, i din stall å gå;",
+      "opp-lys en-hver i sjel og sinn",
+      "å fin-ne vei-en *til deg inn!"
+    ],
+    [
+      "Vi lø-per deg med sang i-mot",
+      "og kys-ser stø-vet for din fot;",
+      "o sa-lig stund, o sø-te natt",
+      "da du ble født, vår *sje-le-skatt!"
+    ],
+    [
+      "Vel-kom-men fra din him-mel-sal",
+      "til den-ne ver-dens tå-re-dal,",
+      "hvor man deg in-tet an-net bød",
+      "enn stall og kryb-be, *kors og død!"
+    ],
+    [
+      "O, dra oss gan-ske til deg hen,",
+      "du sto-re, mil-de sje-le-venn,",
+      "så vi i tro-en fav-ner deg",
+      "og føl-ger deg på *him-mel-vei!"
+    ],
+    [
+      "Her står vi nå i flokk og rad",
+      "om deg, vårt skjøn-ne hjer-te-blad;",
+      "akk hjelp at vi og al-le må",
+      "i him-len for din *tro-ne stå!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "H.A. Brorson (d. 1764), 1732, etter Evangeliske toner 1922. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "J.A.P. Schulz (d. 1800), 1786. Sats: Evangeliske toner 1922, uten navngitt arrangør",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "jul",
+      "barn"
+    ]
+  }
+}

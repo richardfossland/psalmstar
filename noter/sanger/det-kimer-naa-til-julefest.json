@@ -1,0 +1,49 @@
+{
+  "tittel": "Det kimer nå til julefest",
+  "artist": "N.F.S. Grundtvig / C.C.N. Balle",
+  "noter": "avskrevet/det-kimer-naa-til-julefest.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 112,
+  "vers": [
+    [
+      "Det ki-mer nå til ju-le-fest,",
+      "det ki-mer for den høy-e gjest",
+      "som steg til la-ve hyt-ter ned",
+      "med ny-*års-ga-ver, fryd og fred."
+    ],
+    [
+      "O, kom-mer med til Da-vids by",
+      "hvor eng-ler syn-ger un-der sky;",
+      "o, føl-ger med på mar-ken ut",
+      "hvor hyr-*der hø-rer nytt fra Gud!"
+    ],
+    [
+      "Og la oss gå med stil-le sinn",
+      "som hyr-der-ne til bar-net inn,",
+      "med gle-des tå-rer tak-ke Gud",
+      "for mis-*kunn-het og nå-de-bud."
+    ],
+    [
+      "Kom, Je-sus, vær vår hyt-te-gjest,",
+      "hold selv i oss din ju-le-fest!",
+      "Da skal med da-vids-har-pens klang",
+      "deg tak-*ke høyt vår ju-bel-sang."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "N.F.S. Grundtvig (d. 1872), 1817, etter Evangeliske toner 1922. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "C.C.N. Balle (d. 1855), 1850. Sats: Evangeliske toner 1922, uten navngitt arrangør",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "jul"
+    ]
+  }
+}

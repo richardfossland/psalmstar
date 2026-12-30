@@ -1,0 +1,31 @@
+X: 1
+T: Jeg er så glad hver julekveld
+% Skrevet av for hånd av PsalmStar etter Evangeliske toner, The Methodist Book Concern, New York 1922, nr. 55 (archive.org: evangelisketoner00meth).
+% Endret: den første samklangen på «som» i nest siste linje er E-dur. Boka har A og D i underkanten der,
+% som ikke passer med melodien og ser ut til å være trykkfeil.
+C: Tekst: Marie Wexelsen (d. 1911), 1859
+C: Melodi: Peder Knudsen (d. 1863), 1859
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 6/8
+L: 1/8
+%%staves (S1V1 S1V2) | (S2V1 S2V2)
+V: S1V1 clef=treble
+V: S1V2
+V: S2V1 clef=bass
+V: S2V2
+K: A
+% 1
+[V: S1V1] E | A2 A (c3/2B/) A | G2 A B2 E | B2 c (d3/2c/) B |
+[V: S1V2] E | C2 C E2 E | E2 C B,2 E | E2 A F2 G |
+[V: S2V1] E, | E,2 E, A,2 A, | B,2 A, G,2 G, | G,2 A, B,2 B, |
+[V: S2V2] E, | A,,2 A,, A,,2 C, | E,2 E, E,2 E, | D,2 C, B,,2 E, |
+% 5
+[V: S1V1] c3-c2 E | A2 A (c3/2B/) A | !sintro!G2 F d2 B | A2 A (G3/2F/) G |
+[V: S1V2] E3-E2 E | C2 C E2 E | E2 D F2 F | E2 E D2 D |
+[V: S2V1] A,3-A,2 E, | E,2 E, A,2 A, | B,2 A, B,2 B, | C2 C B,2 B, |
+[V: S2V2] A,3-A,2 E, | A,,2 A,, A,,2 C, | E,2 D, B,,2 D, | E,2 E, E,2 E, |
+% 9
+[V: S1V1] A3-A2 !eintro! |]
+[V: S1V2] C3-C2 |]
+[V: S2V1] A,3-A,2 |]
+[V: S2V2] A,,3-A,,2 |]

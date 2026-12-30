@@ -1,0 +1,57 @@
+{
+  "tittel": "Påskemorgen slukker sorgen",
+  "artist": "N.F.S. Grundtvig / L.M. Lindeman",
+  "noter": "avskrevet/paaskemorgen-slukker-sorgen.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 100,
+  "vers": [
+    [
+      "Pås-ke-mor-gen sluk-ker sor-gen,",
+      "sluk-ker sor-gen til *e-vig tid;",
+      "den har oss gi-vet ly-set og li-vet,",
+      "ly-set og li-vet i dag-ning blid.",
+      "Pås-ke-mor-gen sluk-ker sor-gen,",
+      "sluk-ker sor-gen til *e-vig tid."
+    ],
+    [
+      "Red-nings-man-nen er opp-stan-den,",
+      "er opp-stan-den i *mor-gen-gry!",
+      "Hel-ve-te suk-ker, fritt seg opp-luk-ker,",
+      "fritt seg opp-luk-ker Guds-sta-den ny.",
+      "Red-nings-man-nen er opp-stan-den,",
+      "er opp-stan-den i *mor-gen-gry!"
+    ],
+    [
+      "San-gen to-ner vår for-so-ner,",
+      "vår for-so-ner til *e-vig pris;",
+      "han vil-le blø-de oss å gjen-fø-de,",
+      "oss å gjen-fø-de for pa-ra-dis.",
+      "San-gen to-ner vår for-so-ner,",
+      "vår for-so-ner til *e-vig pris."
+    ],
+    [
+      "Fag-re ska-rer opp-ad fa-rer,",
+      "opp-ad fa-rer fra *grav i sky.",
+      "Tun-ge-ne lu-er, Her-ren vi sku-er,",
+      "Her-ren vi sku-er med lov-sang ny.",
+      "Fag-re ska-rer opp-ad fa-rer,",
+      "opp-ad fa-rer fra *grav i sky!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "N.F.S. Grundtvig (d. 1872), 1843, etter Evangeliske toner 1922. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "L.M. Lindeman (d. 1887), 1864. Sats: Evangeliske toner 1922, uten navngitt arrangør",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "påske"
+    ]
+  }
+}

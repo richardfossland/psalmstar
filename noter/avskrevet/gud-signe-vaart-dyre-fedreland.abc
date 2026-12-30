@@ -1,0 +1,34 @@
+X: 1
+T: Gud signe vårt dyre fedreland
+% Skrevet av for hånd av PsalmStar etter The Lutheran Hymnary, Augsburg, Minneapolis 1913, nr. 379 (archive.org: lutheranhymnary00amergoog).
+C: Tekst: Elias Blix (d. 1902), 1891
+C: Melodi: C.E.F. Weyse (d. 1842), 1826
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/4
+%%staves (S1V1 S1V2) | (S2V1 S2V2)
+V: S1V1 clef=treble
+V: S1V2
+V: S2V1 clef=bass
+V: S2V2
+K: C
+% 1
+[V: S1V1] C | E E/ E/ G G | c A G E | A G/ G/ F D |
+[V: S1V2] G, | C B,/ C/ C B, | C C C C | C C/ C/ C D |
+[V: S2V1] E, | G, G,/ C,/ D,/E,/ F, | G, F, E, G, | F, F,/ E,/ C, G, |
+[V: S2V2] C, | C, G,,/ A,,/ G,, D, | E, F, C, C, | F,, G,,/ G,,/ A,, B,, |
+% 5
+[V: S1V1] E2 D G | G G/ G/ A A | B c d d | G G/ G/ B c |
+[V: S1V2] C2 B, D | E E/ D/ C C | B, G G ^F | G G/ E/ G G |
+[V: S2V1] G,2 G, B, | B, C/ G,/ G, ^F, | G, G, B, A, | D B,/ C/ D C |
+[V: S2V2] C,2 G,, G, | E, C,/ B,,/ A,, A,, | G,, E, D, C, | B,, E,/ C,/ B,, A,, |
+% 9
+[V: S1V1] A2 G G | E E/ E/ F G | A A G !sintro!G | c c/ c/ B c |
+[V: S1V2] (G ^F) G D | D C/ C/ C E | F/E/ D E G | G F/ E/ D G |
+[V: S2V1] C2 B, G, | G, G,/ G,/ A, _B, | C3/2 B,/ C D | C C/ C/ G, G, |
+[V: S2V2] D,2 G,, B,, | C, C,/ _B,,/ A,, G,, | F,, F, C, B,, | A,, A,/ G,/ F, E, |
+% 13
+[V: S1V1] d2 c !eintro! |]
+[V: S1V2] F2 E |]
+[V: S2V1] (A, B,) C |]
+[V: S2V2] (F, G,) C, |]

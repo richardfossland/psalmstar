@@ -1,0 +1,42 @@
+{
+  "tittel": "Alltid freidig når du går",
+  "artist": "Christian Richardt / C.E.F. Weyse",
+  "noter": "avskrevet/alltid-freidig-naar-du-gaar.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 92,
+  "vers": [
+    [
+      "All-tid frei-dig når du går",
+      "vei-er Gud tør kjen-ne,",
+      "selv om du til må-let når",
+      "først ved *ver-dens en-de!"
+    ],
+    [
+      "Al-dri redd for mør-kets makt!",
+      "Stjer-ne-ne vil ly-se;",
+      "med et Fa-der-vår i pakt",
+      "skal du *al-dri gy-se."
+    ],
+    [
+      "Kjemp for alt hva du har kjært,",
+      "dø om så det gjel-der!",
+      "Da er li-vet ei så svært,",
+      "dø-den *ik-ke hel-ler."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Christian Richardt (d. 1892), 1867, i alminnelig norsk språkform etter Wikikilden",
+      "melody": "C.E.F. Weyse (d. 1842), 1838, etter De unges sangbog 1894. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk"
+    ]
+  }
+}

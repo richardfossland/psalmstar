@@ -1,0 +1,48 @@
+{
+  "tittel": "O bli hos meg",
+  "artist": "Henry F. Lyte, ved Gustav Jensen / William H. Monk",
+  "noter": "open-hymnal/abide-with-me.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 84,
+  "vers": [
+    [
+      "O bli hos meg! Nå er det af-ten-tid,",
+      "og mør-ket sti-ger, dvel, o Her-re blid!",
+      "Når an-nen hjelp blir støv og du-ger ei,",
+      "du, hjel-pe-lø-ses hjel-per, *bli hos meg!"
+    ],
+    [
+      "Snart svin-ner li-vets dag, det kvel-der fort,",
+      "og jor-dens lys alt mørk-ner og går bort,",
+      "for-and-rings skyg-ge føl-ger tro min vei,",
+      "o du som ei for-and-res, *bli hos meg!"
+    ],
+    [
+      "Hver ti-me tren-ger jeg din ster-ke vakt,",
+      "kun for din nå-de vi-ker mør-kets makt;",
+      "hvor skal jeg vand-re trygt for-u-ten deg?",
+      "I mulm og sol-skinn, Her-re, *bli hos meg!"
+    ],
+    [
+      "O la meg se ditt kors i dø-dens gys,",
+      "driv mør-ket bort og vær meg li-vets lys!",
+      "Da skin-ner mor-gen-rø-den på min vei.",
+      "I liv og død, o Her-re, *bli hos meg!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Henry F. Lyte (d. 1847), ved Gustav Jensen (d. 1922), 1915",
+      "melody": "William H. Monk (d. 1889), 1861",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "tittel": "Et barn er født i Betlehem",
+  "artist": "N.F.S. Grundtvig / L.M. Lindeman",
+  "noter": "avskrevet/et-barn-er-foedt-i-betlehem.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 100,
+  "vers": [
+    [
+      "Et barn er født i Bet-le-hem, i Bet-le-hem,",
+      "ti gle-der seg Je-ru-sa-lem.",
+      "Hal-le-lu-ja, hal-*le-lu-ja!"
+    ],
+    [
+      "En fat-tig jom-fru satt i lønn, hun satt i lønn,",
+      "og fød-te him-lens kon-ge-sønn.",
+      "Hal-le-lu-ja, hal-*le-lu-ja!"
+    ],
+    [
+      "Han lag-des i et kryb-be-rom, et kryb-be-rom,",
+      "Guds eng-ler sang med fryd der-om.",
+      "Hal-le-lu-ja, hal-*le-lu-ja!"
+    ],
+    [
+      "Og Øst-ens vi-se of-ret der, de of-ret der,",
+      "gull, rø-kel-se og myr-ra skjær.",
+      "Hal-le-lu-ja, hal-*le-lu-ja!"
+    ],
+    [
+      "Nå all vår nød og sorg er endt, vår sorg er endt,",
+      "oss er i dag en frel-ser sendt.",
+      "Hal-le-lu-ja, hal-*le-lu-ja!"
+    ],
+    [
+      "Ham væ-re pris til e-vig tid, til e-vig tid,",
+      "vår frel-ser bold og bro-der blid!",
+      "Hal-le-lu-ja, hal-*le-lu-ja!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Latinsk julesang fra 1300-tallet, ved N.F.S. Grundtvig (d. 1872), bearbeidet av Gustav Jensen (d. 1922), etter Evangeliske toner 1922. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "L.M. Lindeman (d. 1887). Sats: Evangeliske toner 1922, uten navngitt arrangør",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "jul"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "tittel": "Gud signe vårt dyre fedreland",
+  "artist": "Elias Blix / C.E.F. Weyse",
+  "noter": "avskrevet/gud-signe-vaart-dyre-fedreland.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 84,
+  "vers": [
+    [
+      "Gud sig-ne vårt dy-re fed-re-land",
+      "og lat det som ha-gen blø-ma!",
+      "Lat ly-sa din fred frå fjell til strand",
+      "og vet-ter for vår-sol rø-ma!",
+      "Lat fol-ket som brø-der sa-man bu,",
+      "som krist-ne det kan seg *sø-ma!"
+    ],
+    [
+      "Vårt heim-land i myr-ker len-ge låg,",
+      "og van-kun-na ljo-set gøym-de.",
+      "Men Gud, du i nå-de til oss såg,",
+      "din kjær-leik oss ik-kje gløym-de:",
+      "Du sen-de ditt ord til Nor-egs fjell,",
+      "og ljos o-ver lan-det *strøym-de."
+    ],
+    [
+      "Vil Gud ik-kje ve-ra byg-nings-mann,",
+      "me få-fengt på hu-set byg-gja.",
+      "Vil Gud ik-kje ver-ja by og land,",
+      "kan vakt-mann oss ik-kje tryg-gja.",
+      "Så vak-ta oss, Gud, så me kan bu",
+      "i hei-men med fred og *hyg-gja!"
+    ],
+    [
+      "No er det i Nor-eg at-ter dag",
+      "med vår-sol og song i sko-gen.",
+      "Om sæ-det enn gror på y-mist lag,",
+      "det bryd-der då et-ter plo-gen.",
+      "Så sig-ne då Gud det go-de såd,",
+      "til gro-ren ein gong er *mo-gen!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Elias Blix (d. 1902), 1891, etter Nokre Salmar i Landstads kirkesalmebog 1893. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "C.E.F. Weyse (d. 1842), 1826. Sats: The Lutheran Hymnary 1913, uten navngitt arrangør",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk"
+    ]
+  }
+}

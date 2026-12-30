@@ -1,0 +1,68 @@
+{
+  "tittel": "Jeg er så glad hver julekveld",
+  "artist": "Marie Wexelsen / Peder Knudsen",
+  "noter": "avskrevet/jeg-er-saa-glad.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 88,
+  "vers": [
+    [
+      "Jeg er så glad hver ju-le-kveld,",
+      "for da ble Je-sus *født;",
+      "da lys-te stjer-nen som en sol,",
+      "og eng-ler sang så *søtt."
+    ],
+    [
+      "Det lil-le barn i Bet-le-hem,",
+      "han var en kon-ge *stor",
+      "som kom fra him-lens høy-e slott",
+      "ned til vår ar-me *jord."
+    ],
+    [
+      "Nå bor han vel i him-me-rik,",
+      "han er Guds e-gen *Sønn,",
+      "men hus-ker all-tid på de små",
+      "og hø-rer de-res *bønn."
+    ],
+    [
+      "Jeg er så glad hver ju-le-kveld,",
+      "da syn-ger vi hans *pris;",
+      "da åp-ner han for al-le små",
+      "sitt sø-te pa-ra-*dis."
+    ],
+    [
+      "Da ten-ner mo-der al-le lys",
+      "så ing-en krok er *mørk.",
+      "Hun si-er stjer-nen lys-te så",
+      "i he-le ver-dens *ørk."
+    ],
+    [
+      "Hun si-er at den ly-ser enn",
+      "og sluk-kes al-dri *ut,",
+      "og hvis den skin-ner på min vei,",
+      "da kom-mer jeg til *Gud."
+    ],
+    [
+      "Jeg hol-der av hver ju-le-kveld",
+      "og av den Her-re *Krist,",
+      "og at han el-sker meg i-gjen,",
+      "det vet jeg gan-ske *visst."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Marie Wexelsen (d. 1911), 1859, etter Evangeliske toner 1922. Rettskrivingen er fornyet av PsalmStar, og «ti» er blitt «for»",
+      "melody": "Peder Knudsen (d. 1863), 1859. Sats: Evangeliske toner 1922, uten navngitt arrangør",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "jul",
+      "barn"
+    ]
+  }
+}
