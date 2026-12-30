@@ -1,4 +1,5 @@
 // Et utdrag av sangen i sangvalget, så man kan høre den før man synger.
+import { loadAudio } from "@psalmstar/audio-web";
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 import { parseHeader, type WebSong } from "./songs";
 
@@ -70,8 +71,7 @@ export function usePreview(): Preview {
     current.current = end;
     setId(song.summary.id);
     const run = async () => {
-      const bytes = await (await fetch(song.audioUrl, { signal: abort.signal })).arrayBuffer();
-      const audio = await ctx.decodeAudioData(bytes);
+      const audio = await loadAudio(ctx, song.audioUrl, abort.signal);
       if (abort.signal.aborted) return;
       const { fromSec, toSec } = excerpt(song.txt);
       const source = new AudioBufferSourceNode(ctx, { buffer: audio });

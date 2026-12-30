@@ -29,6 +29,9 @@ export interface RoomRoundOptions {
   practice?: boolean;
   displayDelayMs?: () => number;
   onFinished?: (e: Extract<HostEvent, { type: "finished" }>, players: readonly Player[]) => void;
+  onStalled?: (stalled: boolean) => void;
+  /** Runden er forlatt. Da er det andre som styrer mobilene. */
+  signal?: AbortSignal;
 }
 
 /** `ctx` må være laget i klikket som startet runden (Safari krever det for lyd). */
@@ -62,6 +65,8 @@ export async function startRoomRound(ctx: AudioContext, roster: Roster, o: RoomR
     return await startWebRound(ctx, req, song, {
       phoneFrames: (cb) => roster.onFrames(cb),
       displayDelayMs: o.displayDelayMs,
+      onStalled: o.onStalled,
+      signal: o.signal,
       onLatency: (id, ms) => roster.setLatency(id, ms),
       onStarted: (startsInMs) => {
         for (const { player } of roster.players) {
@@ -99,7 +104,7 @@ export async function startRoomRound(ctx: AudioContext, roster: Roster, o: RoomR
       },
     });
   } catch (e) {
-    roster.allToLobby();
+    if (!o.signal?.aborted) roster.allToLobby();
     throw e;
   }
 }

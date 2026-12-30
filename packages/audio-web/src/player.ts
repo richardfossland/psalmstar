@@ -6,10 +6,53 @@ export async function decodeAudio(ctx: BaseAudioContext, data: ArrayBuffer): Pro
   return await ctx.decodeAudioData(data);
 }
 
-export async function loadAudio(ctx: BaseAudioContext, url: string): Promise<AudioBuffer> {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Kunne ikke laste ${url}: ${res.status}`);
-  return decodeAudio(ctx, await res.arrayBuffer());
+/** Lyden kunne ikke hentes. */
+export class AudioLoadError extends Error {
+  override name = "AudioLoadError";
+}
+
+/** Så lenge kan nettet stå helt stille før vi gir opp. Et tregt nett som fortsatt leverer, får holde på. */
+export const STALL_MS = 15_000;
+
+async function fetchBytes(url: string, outer: AbortSignal | undefined, stallMs: number): Promise<ArrayBuffer> {
+  const stop = new AbortController();
+  const abort = () => stop.abort();
+  outer?.addEventListener("abort", abort);
+  if (outer?.aborted) abort();
+  let timer = setTimeout(abort, stallMs);
+  try {
+    const res = await fetch(url, { signal: stop.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.body) return await res.arrayBuffer();
+    const parts: BlobPart[] = [];
+    const reader = res.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) return await new Blob(parts).arrayBuffer();
+      parts.push(value);
+      clearTimeout(timer);
+      timer = setTimeout(abort, stallMs);
+    }
+  } finally {
+    clearTimeout(timer);
+    outer?.removeEventListener("abort", abort);
+  }
+}
+
+/** Henter en lydfil, med ett nytt forsøk. */
+export async function fetchAudio(url: string, signal?: AbortSignal, stallMs = STALL_MS): Promise<ArrayBuffer> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fetchBytes(url, signal, stallMs);
+    } catch (e) {
+      if (signal?.aborted) throw e;
+      if (attempt) throw new AudioLoadError(`${url}: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+}
+
+export async function loadAudio(ctx: BaseAudioContext, url: string, signal?: AbortSignal): Promise<AudioBuffer> {
+  return decodeAudio(ctx, await fetchAudio(url, signal));
 }
 
 /** Spiller en sang og holder `SongClock` i takt med lydutgangen. */

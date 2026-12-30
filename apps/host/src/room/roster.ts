@@ -17,8 +17,10 @@ import { MAX_PLAYERS } from "../screens/start/setup";
 export const MAX_NAME = 14;
 /** Forsinkelsen en mobil starter med, til den er målt i første sang (se `latency.rs`). */
 export const PHONE_LATENCY_MS = 80;
-/** En mobil som har vært borte så lenge, mister plassen (unntatt midt i en runde). */
+/** En mobil som har vært borte så lenge, vises ikke lenger. Plassen er der fortsatt når den kommer tilbake. */
 export const FORGET_MS = 3 * 60 * 1000;
+/** Så mange plasser huskes, med dem som er gått. Poengene følger plassen. */
+const MAX_REMEMBERED = 100;
 /** Flere frames enn dette i én pakke tas ikke imot (mobilen sender maks 50). */
 const MAX_FRAMES = 100;
 
@@ -88,6 +90,11 @@ export class Roster {
     this.randomId = opts.randomId ?? (() => crypto.randomUUID());
   }
 
+  /** De som er her, og de som nettopp ble borte. */
+  get visible(): RoomPlayer[] {
+    return this.players.filter((p) => p.goneAt === null || this.locked.has(p.player.id) || this.now() - p.goneAt < FORGET_MS);
+  }
+
   // ---------- Fra reléet ----------
 
   handle(msg: RelayToHost): void {
@@ -150,28 +157,29 @@ export class Roster {
       if (p) p.conn = conn;
     }
     const name = cleanName(msg.name);
+    const others = this.players.filter((q) => q !== p && q.conn !== null);
+    const used = new Set(others.map((q) => q.petal));
+    const freePetal = () => PETAL_ORDER.find((i) => !used.has(i)) ?? 0;
     if (p) {
       p.goneAt = null;
+      if (used.has(p.petal)) p.petal = freePetal(); // noen tok feltet imens
       p.player = { ...p.player, connected: true, name: name || p.player.name };
     } else {
-      this.prune();
-      if (this.players.length >= MAX_PLAYERS_PER_ROOM) {
-        // Reléet slipper ikke inn flere enn dette, så en av plassene står tom.
+      if (others.length >= MAX_PLAYERS_PER_ROOM) {
+        this.opts.send({ type: "kick", conn }); // reléet slipper egentlig ikke inn flere enn dette
+        return;
+      }
+      if (this.players.length >= MAX_REMEMBERED) {
         const oldest = this.players
           .filter((q) => q.conn === null && !this.locked.has(q.player.id))
           .sort((a, b) => (a.goneAt ?? 0) - (b.goneAt ?? 0))[0];
-        if (!oldest) {
-          this.opts.send({ type: "kick", conn });
-          return;
-        }
         this.players = this.players.filter((q) => q !== oldest);
       }
-      const win = this.freeWindow(windowOf({ avatar: String(msg.avatar), color: String(msg.color) }), this.players);
-      const used = new Set(this.players.map((q) => q.petal));
+      const win = this.freeWindow(windowOf({ avatar: String(msg.avatar), color: String(msg.color) }), others);
       p = {
         player: {
           id: this.randomId(),
-          name: name || (this.opts.fallbackName?.(this.players.length + 1) ?? "?"),
+          name: name || (this.opts.fallbackName?.(others.length + 1) ?? "?"),
           color: win.color,
           avatar: win.id,
           source: { kind: "phone" },
@@ -182,7 +190,7 @@ export class Roster {
         conn,
         screen: { screen: "lobby" },
         goneAt: null,
-        petal: PETAL_ORDER.find((i) => !used.has(i)) ?? 0,
+        petal: freePetal(),
         wish: null,
       };
       this.players = [...this.players, p];
@@ -274,13 +282,16 @@ export class Roster {
     this.changed();
   }
 
-  /** Glemmer mobiler som har vært borte lenge. */
-  prune(): void {
-    const before = this.players.length;
-    this.players = this.players.filter(
-      (p) => p.goneAt === null || this.locked.has(p.player.id) || this.now() - p.goneAt < FORGET_MS,
-    );
-    if (this.players.length !== before) this.changed();
+  /** Alle er borte til de melder seg igjen (nytt rom). Nøkkelen på mobilen gjelder fortsatt. */
+  disconnectAll(): void {
+    for (const p of this.players) if (p.conn !== null) this.markGone(p);
+    this.changed();
+  }
+
+  /** Ny kveld: glemmer dem som er gått. */
+  forgetGone(): void {
+    this.players = this.players.filter((p) => p.conn !== null);
+    this.changed();
   }
 
   /** Frames fra alle spillere. `t` er vertens løpende klokke (se protokollen). */

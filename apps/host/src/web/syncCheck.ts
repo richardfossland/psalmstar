@@ -10,6 +10,8 @@ import { toSongTime } from "./roundSetup";
 
 /** Stillhet først, så trådløse høyttalere rekker å våkne. */
 const LEAD_SEC = 1.2;
+/** Kommer ikke fanfaren i mål innen dette, har lyden stoppet. */
+const SPARE_MS = 6000;
 /** Så lenge etter siste tone venter vi: største forsinkelse (1 s) og litt til nettet. */
 const WAIT_MS = 1500;
 
@@ -32,7 +34,7 @@ export async function runSyncCheck(ctx: AudioContext, roster: Roster, signal: Ab
   let player: SongPlayer | null = null;
   try {
     const { loadScoring, syncDelayMs } = await import("./round");
-    const [buffer] = await Promise.all([loadAudio(ctx, fanfareUrl), loadScoring()]);
+    const [buffer] = await Promise.all([loadAudio(ctx, fanfareUrl, signal), loadScoring()]);
     if (signal.aborted) return null;
     const clock = new SongClock(new AudioContextSource(ctx));
     player = new SongPlayer(ctx, clock, buffer);
@@ -48,9 +50,16 @@ export async function runSyncCheck(ctx: AudioContext, roster: Roster, signal: Ab
       const mine = frames[0] && heard.get(frames[0].playerId);
       if (mine) mine.push(...toSongTime(frames, clock));
     });
-    await player.play(0, LEAD_SEC);
     const until = fanfare.at(-1)!.endMs + WAIT_MS;
-    while (!signal.aborted && !ended && clock.songMs() < until) {
+    const deadline = performance.now() + LEAD_SEC * 1000 + until + SPARE_MS;
+    let failed: unknown = null;
+    let playing = false;
+    player.play(0, LEAD_SEC).then(
+      () => (playing = true),
+      (e) => (failed = e),
+    );
+    while (!signal.aborted && !ended && !(playing && clock.songMs() >= until)) {
+      if (failed || performance.now() > deadline) throw new DOMException("Lyden startet ikke", "AudioStalledError");
       clock.poll();
       await new Promise((r) => setTimeout(r, 30));
     }
@@ -61,7 +70,7 @@ export async function runSyncCheck(ctx: AudioContext, roster: Roster, signal: Ab
     off();
     player?.stop();
     void ctx.close();
-    roster.allToLobby();
+    if (!signal.aborted) roster.allToLobby();
   }
 }
 

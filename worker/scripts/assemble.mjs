@@ -59,6 +59,11 @@ writeFileSync(
     "  X-Content-Type-Options: nosniff",
     "  Referrer-Policy: no-referrer",
     "  Permissions-Policy: microphone=(self), camera=(), geolocation=()",
+    // Filnavnene her har innholdskode, så de kan ligge i nettleseren for godt.
+    "/assets/*",
+    "  Cache-Control: public, max-age=31536000, immutable",
+    "/m/assets/*",
+    "  Cache-Control: public, max-age=31536000, immutable",
     "",
   ].join("\n"),
 );

@@ -6,6 +6,6 @@ export { openMic, micConstraints } from "./mic";
 export type { Mic } from "./mic";
 export { PitchNode, compilePitchWasm, fetchPitchWasm } from "./pitch-node";
 export type { PitchNodeUrls } from "./pitch-node";
-export { SongPlayer, decodeAudio, loadAudio } from "./player";
+export { AudioLoadError, SongPlayer, decodeAudio, fetchAudio, loadAudio } from "./player";
 export { stampFrame } from "./stamp";
 export type { RawPitch, RenderToSong } from "./stamp";

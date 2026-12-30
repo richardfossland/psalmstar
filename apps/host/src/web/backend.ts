@@ -4,7 +4,7 @@ import type { StartBackend } from "../screens/start/backend";
 import { uiText } from "../uiText";
 import { DEFAULT_MIC } from "./roundSetup";
 import { webSongs } from "./songs";
-import type { WebRound } from "./round";
+import type { RoundOptions, WebRound } from "./round";
 
 /** Mikrofonene nettleseren viser. Navnene er tomme til brukeren har gitt tillatelse én gang. */
 export async function listWebInputs(): Promise<InputDeviceInfo[]> {
@@ -36,10 +36,26 @@ export function startErrorText(e: unknown): string {
   if (name === "NotAllowedError" || name === "SecurityError") return uiText.start.mikrofonNektet;
   if (name === "NotFoundError" || name === "OverconstrainedError") return uiText.start.ingenMikrofon;
   if (name === "NotReadableError") return uiText.start.mikrofonOpptatt;
+  if (name === "AudioLoadError") return uiText.start.lydFeilet;
+  if (name === "AudioStalledError") return uiText.start.lydStopper;
   return uiText.start.startFeilet.replace("{feil}", e instanceof Error ? e.message : String(e));
 }
 
-export function createWebBackend(onRound: (round: WebRound) => void, displayDelayMs?: () => number): StartBackend {
+/** Filene en åpen side trenger, er borte når en ny versjon er lagt ut. */
+export async function isOutdated(e: unknown): Promise<boolean> {
+  if (e instanceof Error && /dynamically imported module|importing a module script/i.test(e.message)) return true;
+  const entry = document.querySelector<HTMLScriptElement>('script[type="module"][src]')?.getAttribute("src");
+  if (!entry) return false;
+  try {
+    const res = await fetch("/", { cache: "no-store" });
+    return res.ok && !(await res.text()).includes(entry);
+  } catch {
+    return false; // nettet er nede
+  }
+}
+
+/** `begin` gir valgene for en ny runde. `onRound` svarer om runden fortsatt er ønsket. */
+export function createWebBackend(begin: () => RoundOptions, onRound: (round: WebRound) => boolean): StartBackend {
   const backend: StartBackend = {
     listSongs: async () => webSongs().map((s) => s.summary),
     listInputs: listWebInputs,
@@ -53,14 +69,17 @@ export function createWebBackend(onRound: (round: WebRound) => void, displayDela
       }
       try {
         const { startWebRound } = await import("./round");
-        onRound(await startWebRound(ctx, request, song, {
-          displayDelayMs,
+        const round = await startWebRound(ctx, request, song, {
+          ...begin(),
           // Den falske sangeren har ingen mikrofon å måle.
           onLatency: (id, ms) => {
             if (request.players.find((p) => p.id === id)?.input.kind === "host") backend.hostLatencyMs = ms;
           },
-        }));
+        });
+        if (onRound(round)) return;
+        round.stop();
       } catch (e) {
+        if (ctx.state !== "closed") void ctx.close();
         throw new Error(startErrorText(e));
       }
     },

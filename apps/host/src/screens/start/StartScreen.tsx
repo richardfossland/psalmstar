@@ -1,5 +1,5 @@
 import type { Difficulty, GameMode } from "@psalmstar/protocol";
-import { useEffect, useState } from "preact/hooks";
+import { useEffect, useRef, useState } from "preact/hooks";
 import type { InputChoice, InputDeviceInfo, SongSummary } from "../../api";
 import { uiText } from "../../uiText";
 import type { StartBackend } from "./backend";
@@ -38,6 +38,9 @@ export function StartScreen({ backend, onStarted, preview }: Props) {
   const update = (i: number, patch: Partial<PlayerDraft>) =>
     setPlayers((ps) => ps.map((p, j) => (j === i ? { ...p, ...patch } : p)));
 
+  const gone = useRef(false);
+  useEffect(() => () => void (gone.current = true), []);
+
   const start = async () => {
     if (!song) return;
     setBusy(true);
@@ -46,7 +49,7 @@ export function StartScreen({ backend, onStarted, preview }: Props) {
     try {
       // Kalles direkte fra klikket: nettleseren lager lydkonteksten før første await.
       await backend.start(buildRequest(song, players, difficulty, mode, backend.hostLatencyMs));
-      onStarted();
+      if (!gone.current) onStarted();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
       setBusy(false);

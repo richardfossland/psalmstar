@@ -145,16 +145,35 @@ describe("ny tilkobling", () => {
     expect(r.players).toHaveLength(1);
     expect(r.players[0]!.player).toMatchObject({ id: player.id, connected: true });
   });
-  it("glemmer den som har vært borte lenge, men ikke midt i en runde", () => {
+  it("skjuler den som har vært borte lenge, men ikke midt i en runde", () => {
     join("c1", "A");
     join("c2", "B");
     r.prepareSingers([r.players[0]!.player.id]);
     r.handle({ type: "ready", code: "ABCD", conns: [] });
     t += FORGET_MS + 1;
-    r.prune();
-    expect(r.players.map((p) => p.player.name)).toEqual(["A"]);
+    expect(r.visible.map((p) => p.player.name)).toEqual(["A"]);
     r.allToLobby();
-    r.prune();
+    expect(r.visible).toEqual([]);
+  });
+  it("en mobil som har ligget låst i lomma lenge, får tilbake plassen sin", () => {
+    join("c1", "A");
+    const { player, rejoinKey } = welcome("c1");
+    r.handle({ type: "playerDisconnected", conn: "c1" });
+    t += 20 * FORGET_MS;
+    join("c2", "B"); // tar det ledige feltet i rosevinduet
+    join("c3", "A", "stjerne", { playerId: player.id, key: rejoinKey });
+    expect(welcome("c3").player.id).toBe(player.id);
+    expect(new Set(r.visible.map((p) => p.petal)).size).toBe(2);
+  });
+  it("nytt rom: nøkkelen gjelder fortsatt, til kvelden er slutt", () => {
+    join("c1", "A");
+    const { player, rejoinKey } = welcome("c1");
+    r.disconnectAll();
+    expect(r.visible[0]!.player.connected).toBe(false);
+    join("c2", "A", "stjerne", { playerId: player.id, key: rejoinKey });
+    expect(r.players.map((p) => p.player.id)).toEqual([player.id]);
+    r.disconnectAll();
+    r.forgetGone();
     expect(r.players).toEqual([]);
   });
 });

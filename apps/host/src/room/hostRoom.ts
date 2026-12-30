@@ -38,7 +38,7 @@ export class HostRoom {
       fallbackName: uiText.sangerNavn,
       songs: wishSongs(),
       onChange: () => {
-        this.players.value = [...this.roster.players];
+        this.players.value = this.roster.visible;
         this.save();
       },
     });
@@ -51,12 +51,16 @@ export class HostRoom {
 
   /** Tar opp igjen rommet fra før en omlasting, eller lager et nytt. */
   async start(): Promise<void> {
-    this.pruner ??= setInterval(() => this.roster.prune(), 15_000);
+    // De som har vært borte lenge, forsvinner fra skjermen.
+    this.pruner ??= setInterval(() => {
+      const now = this.roster.visible;
+      if (now.length !== this.players.value.length) this.players.value = now;
+    }, 15_000);
     const saved = readSaved();
     if (saved) {
       try {
         this.roster.restore(saved.players);
-        this.players.value = [...this.roster.players];
+        this.players.value = this.roster.visible;
         this.connect(saved);
         return;
       } catch {
@@ -66,15 +70,15 @@ export class HostRoom {
     await this.create();
   }
 
-  /** Nytt rom med ny kode. Mobilene i det gamle får beskjed om at det er stengt. */
+  /** Nytt rom med ny kode. Mobilene i det gamle får beskjed om at det er stengt, og får
+   *  plassen og poengene tilbake når de skanner den nye. */
   async create(): Promise<void> {
     this.socket?.send({ type: "close" });
     this.socket?.stop();
     this.socket = null;
     this.code.value = null;
     this.status.value = "connecting";
-    this.roster.players = [];
-    this.players.value = [];
+    this.roster.disconnectAll();
     try {
       const res = await fetch("/api/rooms", { method: "POST" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);

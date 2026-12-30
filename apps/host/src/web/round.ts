@@ -32,12 +32,18 @@ export interface RoundOptions {
   /** Alt skjermen får, i samme rekkefølge. */
   onEvent?: (e: HostEvent) => void;
   onFinished?: (e: Extract<HostEvent, { type: "finished" }>) => void;
+  /** Lyden har stoppet av seg selv (`true`), eller er i gang igjen (`false`). */
+  onStalled?: (stalled: boolean) => void;
+  /** Avbryter hentingen av lyden. */
+  signal?: AbortSignal;
 }
 
 export interface WebRound {
   feed: GameFeed;
   /** Stopper lyd, mikrofoner og motor. Trygg å kalle flere ganger. */
   stop(): void;
+  /** Prøver å få i gang lyden igjen. Kalles rett fra et trykk. */
+  resume(): void;
 }
 
 let wasmReady: Promise<unknown> | null = null;
@@ -67,7 +73,7 @@ export async function startWebRound(
 
   cleanups.push(() => void ctx.close());
   try {
-    const [buffer] = await Promise.all([loadAudio(ctx, song.audioUrl), loadScoring()]);
+    const [buffer] = await Promise.all([loadAudio(ctx, song.audioUrl, opts.signal), loadScoring()]);
 
     // Mikrofoner først: klokka trenger inngangsforsinkelsen de oppgir.
     const mics = new Map<string, Mic>();
@@ -131,6 +137,23 @@ export async function startWebRound(
       },
     });
 
+    /** Følger med på at lyden faktisk går. Høyttaleren kan falle ut uten at nettleseren sier fra. */
+    const watchAudio = () => {
+      let at = ctx.currentTime;
+      let still = 0;
+      let stalled = false;
+      const id = setInterval(() => {
+        const moved = ctx.currentTime !== at;
+        at = ctx.currentTime;
+        still = moved || ended ? 0 : still + 1;
+        if (still === 1 && ctx.state !== "running") void ctx.resume().catch(() => {});
+        if (stalled === still >= 3) return;
+        stalled = still >= 3;
+        opts.onStalled?.(stalled);
+      }, 500);
+      cleanups.push(() => clearInterval(id));
+    };
+
     let started = false;
     const feed: GameFeed = {
       kind: "web",
@@ -142,11 +165,20 @@ export async function startWebRound(
           if (first) opts.onEvent?.(e);
           if (first && e.type === "finished") opts.onFinished?.(e);
         });
-        if (first) void player.play().then(() => opts.onStarted?.(-clock.songMs()));
+        if (first) {
+          watchAudio();
+          player.play().then(
+            () => opts.onStarted?.(-clock.songMs()),
+            (e) => {
+              console.error(e);
+              opts.onStalled?.(true);
+            },
+          );
+        }
         return off;
       },
     };
-    return { feed, stop: stopAll };
+    return { feed, stop: stopAll, resume: () => void ctx.resume().catch(() => {}) };
   } catch (e) {
     stopAll();
     throw e;

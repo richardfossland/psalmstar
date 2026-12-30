@@ -62,7 +62,6 @@
     },
     "syng": {
       "tekst": "Se på storskjermen og syng!",
-      "proveTekst": "Prøvelinja: se på storskjermen og syng!",
       "sammen": "Dere fyller samme vindu. Syng med!",
       "rest": "Andre synger. Følg med, turen din kommer.",
       "ready": "Snart din tur!",
@@ -124,6 +123,10 @@
       "onsket": "Ønsket",
       "ingen": "Fant ingen salme med «{sok}».",
       "tilbake": "Tilbake"
+    },
+    "feil": {
+      "tittel": "Her gikk noe galt",
+      "tekst": "Last siden på nytt, så får du plassen din tilbake."
     }
   }
 }

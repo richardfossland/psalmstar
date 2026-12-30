@@ -1,6 +1,7 @@
 import { useSignalEffect } from "@preact/signals";
 import { iconSvg, lancetSvg, paneSvg, WINDOWS, windowOf, type GlassWindow, type SymbolId } from "@psalmstar/glass";
 import type { PhoneScreen, WishSong } from "@psalmstar/protocol";
+import { Component, type ComponentChildren } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { PhoneSession } from "./session";
 import { fill, platform, text, windowName } from "./text";
@@ -8,6 +9,29 @@ import { fill, platform, text, windowName } from "./text";
 const Svg = ({ html, class: c }: { html: string; class?: string }) => (
   <div class={c} dangerouslySetInnerHTML={{ __html: html }} />
 );
+
+/** Feiler siden, er plassen fortsatt vår etter en omlasting. */
+export class Crashed extends Component<{ children: ComponentChildren }, { failed: boolean }> {
+  override state = { failed: false };
+  override componentDidCatch(e: unknown): void {
+    console.error(e);
+    this.setState({ failed: true });
+  }
+  override render({ children }: { children: ComponentChildren }) {
+    if (!this.state.failed) return children;
+    return (
+      <main class="page center" role="alert">
+        <h1 class="heading gap">{text.feil.tittel}</h1>
+        <p>{text.feil.tekst}</p>
+        <div class="bottom">
+          <button class="primary" onClick={() => location.reload()}>
+            {text.lastPaaNytt}
+          </button>
+        </div>
+      </main>
+    );
+  }
+}
 
 export function App({ s }: { s: PhoneSession }) {
   if (s.rejected.value) return <Rejected s={s} />;

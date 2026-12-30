@@ -23,8 +23,7 @@ const SENDS: ReadonlySet<PhoneScreen["screen"]> = new Set(["singing", "listening
 interface Saved {
   name: string;
   avatar: SymbolId;
-  /** Plassen i det siste rommet. */
-  code?: string;
+  /** Plassen på den siste storskjermen. Den kjenner igjen nøkkelen også i et nytt rom. */
   playerId?: string;
   key?: string;
 }
@@ -195,7 +194,7 @@ export class PhoneSession {
         this.joined = true;
         this.swapped.value = m.player.avatar !== this.saved.avatar;
         this.player.value = m.player;
-        Object.assign(this.saved, { code: this.code.value, playerId: m.player.id, key: m.rejoinKey });
+        Object.assign(this.saved, { playerId: m.player.id, key: m.rejoinKey });
         this.save();
         return;
       }
@@ -229,7 +228,8 @@ export class PhoneSession {
       case "rejected":
         this.socket?.stop();
         this.rejected.value = m.code;
-        if (m.code === "kicked" || m.code === "roomNotFound" || m.code === "roomClosed") {
+        // Er rommet stengt, kan storskjermen ha laget et nytt der plassen vår fortsatt gjelder.
+        if (m.code === "kicked") {
           delete this.saved.key;
           this.save();
         }
@@ -244,7 +244,7 @@ export class PhoneSession {
       name: s.name,
       color: windowOf(s).color,
       avatar: s.avatar,
-      rejoin: s.key && s.playerId && s.code === this.code.value ? { playerId: s.playerId, key: s.key } : null,
+      rejoin: s.key && s.playerId ? { playerId: s.playerId, key: s.key } : null,
     });
     // Verten kan være lastet på nytt, og da er klokka dens en annen.
     this.sync.reset();

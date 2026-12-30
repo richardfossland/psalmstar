@@ -39,7 +39,9 @@
     "ingenMikrofon": "Fant ingen mikrofon på denne maskinen.",
     "mikrofonOpptatt": "Mikrofonen er i bruk av et annet program.",
     "ukjentSang": "Fant ikke sangen. Last siden på nytt.",
-    "startFeilet": "Runden kunne ikke starte: {feil}"
+    "startFeilet": "Runden kunne ikke starte: {feil}",
+    "lydFeilet": "Fikk ikke hentet lyden. Sjekk nettet på denne maskinen og prøv igjen.",
+    "lydStopper": "Det kommer ingen lyd fra maskinen. Sjekk høyttaleren og prøv igjen."
   },
   "lobby": {
     "skann": "Skann koden, eller gå til",
@@ -162,8 +164,7 @@
     "Kirkeklokkene"
   ],
   "stafett": {
-    "neste": "Neste",
-    "gjorKlar": "Gjør deg klar"
+    "neste": "Neste"
   },
   "rosevindu": {
     "ruter": "{n} av {av} ruter lyser",
@@ -189,5 +190,17 @@
     "ny": "Start en ny kveld",
     "mobil": "Kvelden samlet",
     "alleLikt": "Dette sang dere sammen"
+  },
+  "avbrutt": {
+    "tittel": "Lyden stoppet",
+    "tekst": "Sjekk at høyttaleren er på og koblet til.",
+    "fortsett": "Fortsett"
+  },
+  "feil": {
+    "tittel": "Her gikk noe galt",
+    "tekst": "Rommet og poengene er tatt vare på.",
+    "tilbake": "Tilbake",
+    "lastPaaNytt": "Last siden på nytt",
+    "utdatert": "Det har kommet en ny versjon av siden. Rommet og poengene blir med videre."
   }
 }

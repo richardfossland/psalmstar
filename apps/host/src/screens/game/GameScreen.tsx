@@ -1,6 +1,6 @@
 import { Application } from "pixi.js";
 import { roseSvg } from "@psalmstar/glass";
-import { useEffect, useMemo, useRef } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { GameFeed } from "../../feed";
 import { GameStore } from "../../game/store";
 import { GameScene } from "../../scene/GameScene";
@@ -23,6 +23,9 @@ interface Props extends Omit<HudProps, "store"> {
 export function GameScreen({ feed, theme = kirkeglassTheme, onStore, ...hud }: Props) {
   const store = useMemo(() => new GameStore(), [feed]);
   const host = useRef<HTMLDivElement>(null);
+  // Feil i tegningen sendes videre til feilgrensen rundt skjermen.
+  const [broken, setBroken] = useState<unknown>(null);
+  if (broken) throw broken;
 
   useEffect(() => {
     const el = host.current;
@@ -55,7 +58,14 @@ export function GameScreen({ feed, theme = kirkeglassTheme, onStore, ...hud }: P
       if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__psalmstar = { app, scene, store };
       const onResize = () => scene.resize(app.screen.width, app.screen.height);
       app.renderer.on("resize", onResize);
-      app.ticker.add((t) => scene.update(performance.now(), t.deltaMS));
+      app.ticker.add((t) => {
+        try {
+          scene.update(performance.now(), t.deltaMS);
+        } catch (e) {
+          app.ticker.stop();
+          setBroken(e);
+        }
+      });
 
       teardown = () => {
         unsubscribe();
@@ -63,7 +73,7 @@ export function GameScreen({ feed, theme = kirkeglassTheme, onStore, ...hud }: P
         scene.destroy();
         app.destroy(true, { children: true });
       };
-    })();
+    })().catch((e) => !cancelled && setBroken(e ?? new Error("ukjent feil")));
 
     return () => {
       cancelled = true;

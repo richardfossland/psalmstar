@@ -49,8 +49,17 @@ export class PhoneMic {
     void ctx.resume();
     try {
       const mic = await openMic(ctx);
+      // Ble vi stoppet eller startet på nytt imens, må denne mikrofonen slås av igjen.
+      if (this.ctx !== ctx) {
+        mic.stop();
+        throw new DOMException("avbrutt", "AbortError");
+      }
       this.mic = mic;
       const node = await PitchNode.create(ctx, { workletUrl, wasmUrl: pitchWasmUrl });
+      if (this.ctx !== ctx) {
+        node.close();
+        throw new DOMException("avbrutt", "AbortError");
+      }
       this.node = node;
       const clock = new OffsetClock(new AudioContextSource(ctx), mic.inputLatencySec);
       this.clock = clock;
@@ -68,7 +77,7 @@ export class PhoneMic {
       this.lastFrame = performance.now();
       this.watch = setInterval(() => this.check(), 1000);
     } catch (e) {
-      this.stop();
+      if (this.ctx === ctx) this.stop();
       throw e;
     }
   }

@@ -80,7 +80,8 @@ export class AudioContextSource implements ClockSource {
     const ts = typeof this.ctx.getOutputTimestamp === "function" ? this.ctx.getOutputTimestamp() : null;
     if (ts && ts.contextTime !== undefined && ts.performanceTime !== undefined && ts.performanceTime > 0) {
       // contextTime hører til performanceTime; regn frem til «nå».
-      const heardSec = ts.contextTime + (perfMs - ts.performanceTime) / 1000;
+      // Aldri lenger enn det som er spilt: står lyden, skal sangklokka stå også.
+      const heardSec = Math.min(renderSec, ts.contextTime + (perfMs - ts.performanceTime) / 1000);
       this.fallback = false;
       return { perfMs, heardSec, renderSec };
     }
