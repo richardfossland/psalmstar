@@ -29,6 +29,9 @@ interface Props {
   /** `null` = de fire første. */
   chosen: readonly string[] | null;
   onChosen: (ids: string[]) => void;
+  /** Utdraget av den valgte sangen spilles. */
+  previewing: boolean;
+  onPreview: () => void;
   onBack: () => void;
   onStart: (singers: string[]) => void;
   busy: boolean;
@@ -101,6 +104,9 @@ export function SongSelect(p: Props) {
               </p>
             )}
           </div>
+          <button class="secondary" disabled={p.busy} onClick={p.onPreview}>
+            {p.previewing ? t.stopp : t.utdrag}
+          </button>
           <button class="secondary" onClick={p.onBack}>
             {t.tilbake}
           </button>

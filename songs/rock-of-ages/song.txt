@@ -1,0 +1,150 @@
+#VERSION:1.0.0
+#TITLE:Rock of Ages
+#ARTIST:Augustus M. Toplady / Thomas Hastings
+#MP3:audio.mp3
+#BPM:152
+#GAP:1000
+: 48 6 5 Rock 
+: 54 2 7 of 
+: 56 8 5 A
+: 64 8 2 ges, 
+: 72 6 10 cleft 
+: 78 2 7 for 
+* 80 15 5 me, 
+- 96
+: 96 6 10 Let 
+: 102 2 12 me 
+: 104 12 14 hide 
+: 116 4 12 my
+: 120 4 10 self 
+: 124 4 9 in 
+* 128 15 10 Thee; 
+- 144
+: 144 6 9 Let 
+: 150 2 10 the 
+: 152 12 12 wa
+: 164 4 12 ter 
+: 168 4 9 and 
+: 172 4 5 the 
+* 176 15 10 blood, 
+- 192
+: 192 6 9 From 
+: 198 2 10 Thy 
+: 200 12 12 wound
+: 212 4 12 ed 
+: 216 4 9 side 
+: 220 4 5 which 
+* 224 15 10 flowed, 
+- 240
+: 240 6 5 Be 
+: 246 2 7 of 
+: 248 8 5 sin 
+: 256 8 2 the 
+: 264 6 10 dou
+: 270 2 7 ble 
+* 272 15 5 cure; 
+- 288
+: 288 6 10 Save 
+: 294 2 12 from 
+: 296 12 14 wrath 
+: 308 4 12 and 
+: 312 4 10 make 
+: 316 4 9 me 
+* 320 15 10 pure. 
+- 336
+: 336 6 5 No
+: 342 2 7 thing 
+: 344 8 5 in 
+: 352 8 2 my 
+: 360 6 10 hand 
+: 366 2 7 I 
+* 368 15 5 bring, 
+- 384
+: 384 6 10 Simp
+: 390 2 12 ly 
+: 392 12 14 to 
+: 404 4 12 the 
+: 408 4 10 cross 
+: 412 4 9 I 
+* 416 15 10 cling; 
+- 432
+: 432 6 9 Na
+: 438 2 10 ked, 
+: 440 12 12 come 
+: 452 4 12 to 
+: 456 4 9 Thee 
+: 460 4 5 for 
+* 464 15 10 dress; 
+- 480
+: 480 6 9 Help
+: 486 2 10 less 
+: 488 12 12 look 
+: 500 4 12 to 
+: 504 4 9 Thee 
+: 508 4 5 for 
+* 512 15 10 grace; 
+- 528
+: 528 6 5 Foul, 
+: 534 2 7 I 
+: 536 8 5 to 
+: 544 8 2 the 
+: 552 6 10 foun
+: 558 2 7 tain 
+* 560 15 5 fly; 
+- 576
+: 576 6 10 Wash 
+: 582 2 12 me, 
+: 584 12 14 Sav
+: 596 4 12 ior, 
+: 600 4 10 or 
+: 604 4 9 I 
+* 608 15 10 die. 
+- 624
+: 624 6 5 While 
+: 630 2 7 I 
+: 632 8 5 draw 
+: 640 8 2 this 
+: 648 6 10 fleet
+: 654 2 7 ing 
+* 656 15 5 breath, 
+- 672
+: 672 6 10 When 
+: 678 2 12 mine 
+: 680 12 14 eyes 
+: 692 4 12 shall 
+: 696 4 10 close 
+: 700 4 9 in 
+* 704 15 10 death, 
+- 720
+: 720 6 9 When 
+: 726 2 10 I 
+: 728 12 12 soar 
+: 740 4 12 to 
+: 744 4 9 worlds 
+: 748 4 5 un
+* 752 15 10 known, 
+- 768
+: 768 6 9 See 
+: 774 2 10 Thee 
+: 776 12 12 on 
+: 788 4 12 Thy 
+: 792 4 9 judg
+: 796 4 5 ment 
+* 800 15 10 throne, 
+- 816
+: 816 6 5 Rock 
+: 822 2 7 of 
+: 824 8 5 A
+: 832 8 2 ges, 
+: 840 6 10 cleft 
+: 846 2 7 for 
+* 848 15 5 me, 
+- 864
+: 864 6 10 Let 
+: 870 2 12 me 
+: 872 12 14 hide 
+: 884 4 12 my
+: 888 4 10 self 
+: 892 4 9 in 
+* 896 15 10 Thee. 
+E

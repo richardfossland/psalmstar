@@ -1,0 +1,52 @@
+{
+  "tittel": "Det hev ei rosa sprunge",
+  "artist": "Peter Hognestad / Michael Praetorius",
+  "noter": "open-hymnal/lo-how-a-rose.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 104,
+  "vers": [
+    [
+      "Det hev ei ro-sa sprun-ge",
+      "ut av ei rot så *grann.",
+      "Som fed-ra-ne hev sun-ge:",
+      "Av Jes-se rot ho *rann,",
+      "og var ein blo-me blid",
+      "midt i den kal-de vin-ter",
+      "ved myr-ke mid-natts-*tid."
+    ],
+    [
+      "Om den-ne ro-sa ei-ne",
+      "er sagt Je-sa-jas *ord.",
+      "Ma-ri-a møy, den rei-ne,",
+      "bar ro-sa til vår *jord.",
+      "Og Her-rens mis-kunns-makt",
+      "det sto-re un-der gjor-de",
+      "som var i spå-dom *sagt."
+    ],
+    [
+      "Guds ro-sa ljuv-leg an-gar",
+      "og skin i jord-livs *natt.",
+      "Når hen-nar ljos oss fan-gar,",
+      "ho vert vår bes-te *skatt.",
+      "Me syng i eng-le-lag:",
+      "No er det fødd ein Frel-sar,",
+      "og nat-ti vart til *dag."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Tysk, 1500-tallet, vers 3 av Friedrich Layriz (d. 1859). Norsk ved Peter Hognestad (d. 1931), 1919 og 1921",
+      "melody": "Tysk melodi, trykt i Köln 1599. Sats: Michael Praetorius (d. 1621), 1609",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "jul"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "tittel": "Hark! The Herald Angels Sing",
+  "artist": "Charles Wesley / Felix Mendelssohn",
+  "noter": "open-hymnal/hark-the-herald.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 108,
+  "vers": [
+    [
+      "Hark! The her-ald an-gels sing,",
+      "\"Glo-ry to the new-born *King;",
+      "Peace on earth, and mer-cy mild,",
+      "God and sin-ners re-con-*ciled!\"",
+      "Joy-ful, all ye na-tions rise,",
+      "Join the tri-umph of the skies;",
+      "With th'an-gel-ic host pro-claim,",
+      "\"Christ is born in Beth-le-*hem!\"",
+      "Hark! the her-ald an-gels sing,",
+      "\"Glo-ry to the new-born *King!\""
+    ],
+    [
+      "Christ, by high-est Heav'n a-dored;",
+      "Christ the ev-er-last-ing *Lord;",
+      "Late in time, be-hold Him come,",
+      "Off-spring of a vir-gin's *womb.",
+      "Veiled in flesh the God-head see;",
+      "Hail th'in-car-nate De-i-ty,",
+      "Pleased with us in flesh to dwell,",
+      "Je-sus our Em-man-u-*el.",
+      "Hark! the her-ald an-gels sing,",
+      "\"Glo-ry to the new-born *King!\""
+    ],
+    [
+      "Hail the heav'n-ly Prince of Peace!",
+      "Hail the Sun of Right-eous-*ness!",
+      "Light and life to all He brings,",
+      "Ris'n with heal-ing in His *wings.",
+      "Mild He lays His glo-ry by,",
+      "Born that man no more may die,",
+      "Born to raise the sons of earth,",
+      "Born to give them se-cond *birth.",
+      "Hark! the her-ald an-gels sing,",
+      "\"Glo-ry to the new-born *King!\""
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 3,
+    "rights": {
+      "text": "Charles Wesley (d. 1788), 1739",
+      "melody": "Felix Mendelssohn (d. 1847), 1840. Sats: William H. Cummings (d. 1915), 1857",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "jul"
+    ]
+  }
+}

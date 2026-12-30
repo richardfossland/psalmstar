@@ -11,10 +11,12 @@ const FAKE_LEVELS = [100, 70, 30];
 interface Props {
   backend: StartBackend;
   onStarted: () => void;
+  /** Utdrag av sangene. Finnes bare i nettleseren. */
+  preview?: { id: string | null; toggle: (id: string) => void };
 }
 
 /** Velg sang, spillere og mikrofon, og start runden. Erstattes av lobby og sangvalg senere. */
-export function StartScreen({ backend, onStarted }: Props) {
+export function StartScreen({ backend, onStarted, preview }: Props) {
   const [songs, setSongs] = useState<SongSummary[] | null>(null);
   const [inputs, setInputs] = useState<InputDeviceInfo[]>([]);
   const [songDir, setSongDir] = useState<string>("");
@@ -67,6 +69,11 @@ export function StartScreen({ backend, onStarted }: Props) {
             </li>
           ))}
         </ul>
+        {song && preview && (
+          <button class="link" onClick={() => preview.toggle(song.id)}>
+            {preview.id === song.id ? uiText.sangvalg.stopp : uiText.sangvalg.utdrag}
+          </button>
+        )}
       </section>
 
       <section class="row">

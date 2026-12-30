@@ -43,6 +43,7 @@ export function parseAbc(abc) {
   let introFrom = null;
   for (const [name, src] of Object.entries(music)) {
     const notes = [];
+    const under = []; // tonene under den øverste i akkorder: [EG]
     let t = 0;
     let acc = {}; // fortegn som varer takten ut, per tone og oktav
     let group = 0;
@@ -50,17 +51,33 @@ export function parseAbc(abc) {
     let beam = false; // forrige tegn var en kort tone uten mellomrom etter
     let tie = false;
     let soft = false; // stiplet bindebue: to toner som kan synges som én eller to stavelser
-    const re = /\[[A-Z]:[^\]]*\]|!([^!]*)!|\.-|([_=^]*)([A-Ga-gxz])([,']*)(\d*\/*\d*)|\|\]|\|\||\||\(|\)|-|\s+|./g;
+    const pitch = (marks, step, octaves) => {
+      const letter = step.toUpperCase();
+      const oct = (step === letter ? 0 : 1) + [...octaves].reduce((o, c) => o + (c === "'" ? 1 : -1), 0);
+      const id = `${letter}${oct}`;
+      if (marks) acc[id] = [...marks].reduce((a, c) => a + (c === "^" ? 1 : c === "_" ? -1 : 0), 0);
+      return 60 + oct * 12 + STEP[letter] + (acc[id] ?? key[letter] ?? 0);
+    };
+    const re = /\[[A-Z]:[^\]]*\]|"[^"]*"|\[([^\]]+)\]|!([^!]*)!|\.-|([_=^]*)([A-Ga-gxz])([,']*)(\d*\/*\d*)|\|\]|\|\||\||\(|\)|-|\s+|./g;
     for (const m of src.matchAll(re)) {
       const tok = m[0];
-      if (m[3]) {
-        const dur = parseLength(m[5]) * unit;
-        if (m[3] !== "z" && m[3] !== "x") {
-          const letter = m[3].toUpperCase();
-          const oct = (m[3] === letter ? 0 : 1) + [...m[4]].reduce((o, c) => o + (c === "'" ? 1 : -1), 0);
-          const id = `${letter}${oct}`;
-          if (m[2]) acc[id] = [...m[2]].reduce((a, c) => a + (c === "^" ? 1 : c === "_" ? -1 : 0), 0);
-          const midi = 60 + oct * 12 + STEP[letter] + (acc[id] ?? key[letter] ?? 0);
+      if (m[1]) {
+        const chord = [...m[1].matchAll(/([_=^]*)([A-Ga-g])([,']*)(\d*\/*\d*)/g)];
+        if (chord.map((c) => c[0]).join("") !== m[1] || tie || soft || slur) throw new Error(`Kan ikke lese akkorden ${tok} i ${name} ved ${t}`);
+        const dur = parseLength(chord[0][4]) * unit;
+        if (chord.some((c) => parseLength(c[4]) * unit !== dur)) throw new Error(`Ulike lengder i akkorden ${tok} i ${name} ved ${t}`);
+        const midis = chord.map((c) => pitch(c[1], c[2], c[3])).sort((a, b) => a - b);
+        const note = { start: t, dur, group: ++group, slur: 0, written: 1 };
+        notes.push({ ...note, midi: midis.pop() });
+        under.push(...midis.map((midi) => ({ ...note, midi })));
+        beam = false;
+        t += dur;
+        continue;
+      }
+      if (m[4]) {
+        const dur = parseLength(m[6]) * unit;
+        if (m[4] !== "z" && m[4] !== "x") {
+          const midi = pitch(m[3], m[4], m[5]);
           const prev = notes.at(-1);
           if (tie) {
             if (prev?.midi !== midi) throw new Error(`Bindebue til en annen tone i ${name} ved ${t}`);
@@ -83,12 +100,18 @@ export function parseAbc(abc) {
       else if (tok === "(") slur = ++group; // eget nummer, så to buer på rad ikke smelter sammen
       else if (tok === ")") slur = 0;
       else if (tok[0] === "|") acc = {};
-      else if (m[1] === "sintro") introFrom = t;
+      else if (m[2] === "sintro") introFrom = t;
       else if (/^\s+$/.test(tok)) beam = false;
-      else if (m[1] === undefined && tok[0] !== "[") throw new Error(`Ukjent tegn «${tok}» i ${name} ved ${t}`);
+      else if (m[2] === undefined && tok[0] !== "[" && tok[0] !== '"') throw new Error(`Ukjent tegn «${tok}» i ${name} ved ${t}`);
       if (tok !== "-" && !/^\s+$/.test(tok)) beam = false;
     }
-    voices[name] = notes.map(({ start, dur, midi, group: g, written }) => ({ start, dur, midi, group: g, written }));
+    const plain = ({ start, dur, midi, group: g, written }) => ({ start, dur, midi, group: g, written });
+    voices[name] = notes.map(plain);
+    // «S2» er to stemmer på én linje: `S2` er den øverste og `S2b` den nederste. Der de møtes, synger begge.
+    if (under.length > 0) {
+      const alone = /V\d$/.test(name) ? [] : notes.filter((n) => !under.some((u) => u.start === n.start));
+      voices[`${name}b`] = [...under, ...alone].sort((a, b) => a.start - b.start).map(plain);
+    }
     if (length && Math.abs(length - t) > 1e-6) throw new Error(`Stemmene er ulikt lange: ${name} er ${t}, ventet ${length}`);
     length = t;
   }

@@ -1,0 +1,55 @@
+{
+  "tittel": "Jesus Loves Me",
+  "artist": "Anna B. Warner / William B. Bradbury",
+  "noter": "open-hymnal/jesus-loves-me.abc",
+  "melodi": "S1",
+  "bass": "S2b",
+  "tempo": 112,
+  "vers": [
+    [
+      "Je-sus loves me! This I know,",
+      "For the Bi-ble tells me so.",
+      "Lit-tle ones to Him be-long;",
+      "They are weak, but He is strong.",
+      "Yes, Je-sus loves *me!",
+      "Yes, Je-sus loves *me!",
+      "Yes, Je-sus loves *me!",
+      "The Bi-ble tells me *so."
+    ],
+    [
+      "Je-sus loves me! He who died",
+      "Hea-ven's gate to o-pen wide;",
+      "He will wash a-way my sin,",
+      "Let His lit-tle child come in.",
+      "Yes, Je-sus loves *me!",
+      "Yes, Je-sus loves *me!",
+      "Yes, Je-sus loves *me!",
+      "The Bi-ble tells me *so."
+    ],
+    [
+      "Je-sus loves me! He will stay",
+      "Close be-side me all the way;",
+      "Thou hast bled and died for me,",
+      "I will hence-forth live for Thee.",
+      "Yes, Je-sus loves *me!",
+      "Yes, Je-sus loves *me!",
+      "Yes, Je-sus loves *me!",
+      "The Bi-ble tells me *so."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Anna B. Warner (d. 1915), 1860",
+      "melody": "William B. Bradbury (d. 1868), 1862",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "barn"
+    ]
+  }
+}

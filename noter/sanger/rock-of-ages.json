@@ -1,0 +1,49 @@
+{
+  "tittel": "Rock of Ages",
+  "artist": "Augustus M. Toplady / Thomas Hastings",
+  "noter": "open-hymnal/rock-of-ages.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 152,
+  "vers": [
+    [
+      "Rock of A-ges, cleft for *me,",
+      "Let me hide my-self in *Thee;",
+      "Let the wa-ter and the *blood,",
+      "From Thy wound-ed side which *flowed,",
+      "Be of sin the dou-ble *cure;",
+      "Save from wrath and make me *pure."
+    ],
+    [
+      "No-thing in my hand I *bring,",
+      "Simp-ly to the cross I *cling;",
+      "Na-ked, come to Thee for *dress;",
+      "Help-less look to Thee for *grace;",
+      "Foul, I to the foun-tain *fly;",
+      "Wash me, Sav-ior, or I *die."
+    ],
+    [
+      "While I draw this fleet-ing *breath,",
+      "When mine eyes shall close in *death,",
+      "When I soar to worlds un-*known,",
+      "See Thee on Thy judg-ment *throne,",
+      "Rock of A-ges, cleft for *me,",
+      "Let me hide my-self in *Thee."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Augustus M. Toplady (d. 1778), 1776",
+      "melody": "Thomas Hastings (d. 1872), 1830",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "nåde"
+    ]
+  }
+}

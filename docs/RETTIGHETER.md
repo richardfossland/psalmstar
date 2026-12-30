@@ -82,6 +82,34 @@ Vers 1–4. Rettskrivingen er den vanlige i dag.
 
 Vers 1–3 i vanlig norsk form. Satsen er tilpasset norsk rytme av oss (`noter/tilpasset/`): frasen «går vi til paradis med sang» er en takt kortere enn i den amerikanske utgaven. P. Steenbergs sats i Melodiboken er ikke brukt.
 
+### Vår Gud han er så fast en borg (`songs/vaar-gud-han-er-saa-fast-en-borg`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Martin Luther (d. 1546), norsk ved M.B. Landstad (d. 1880) | «M.B. Landstads Kirkesalmebog» 1893, nr. 266 (archive.org), kreditert «Luther. Landstad.» | Fri |
+| Melodi | Martin Luther (d. 1546), 1529 | Kreditering i Open Hymnal | Fri |
+| Sats | Common Service Book 1917, uten navngitt arrangør | Kreditering i Open Hymnal | Fri: over 70 år siden utgivelsen |
+
+Vers 2–4 er lest i 1893-boka. Vers 1 står der under notene og er bare delvis lesbart, så ordlyden er sammenholdt med Wikikilden. Rettskrivingen er fornyet. Teksten avviker litt fra Norsk salmebok 1985, som ikke er brukt.
+
+### Som den gyldne sol frembryter (`songs/som-den-gyldne-sol-frembryter`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Thomas Kingo (d. 1703), 1689 | Landstads kirkesalmebog 1893 (archive.org) og Det Kgl. Biblioteks tekstportal | Fri |
+| Melodi | Johann Schop (d. 1667), 1642 | Kreditering i Open Hymnal | Fri |
+| Sats | Hymnal for Church and Home 1927, uten navngitt arrangør | Kreditering i Open Hymnal | Fri: over 70 år siden utgivelsen |
+
+Vers 1–3 av ni. Bare rettskrivingen er fornyet.
+
+### Det hev ei rosa sprunge (`songs/det-hev-ei-rosa-sprunge`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Tysk, 1500-tallet, vers 3 av Friedrich Layriz (d. 1859) | Ivar Grimstads sangtekster (dimu.org), jf. nn.wikipedia.org | Fri |
+| Oversettelse | Peter Hognestad (d. 1931), 1919 og 1921 | Samme sted | Fri |
+| Melodi og sats | Tysk melodi 1599, sats av Michael Praetorius (d. 1621) | Kreditering i Open Hymnal | Fri |
+
 ### Engelske salmer
 
 Tekst og noter er hentet fra Open Hymnal, og krediteringene er derfra. Alle navngitte opphavere døde i 1933 eller før, så vernetiden på 70 år er ute. Satser fra salmebøker uten navngitt arrangør er over 70 år gamle.
@@ -89,6 +117,13 @@ Tekst og noter er hentet fra Open Hymnal, og krediteringene er derfra. Alle navn
 | Sang | Tekst | Melodi | Sats |
 | --- | --- | --- | --- |
 | Abide with Me (`songs/abide-with-me`) | Henry F. Lyte (d. 1847), vers 1, 2 og 8 | William H. Monk (d. 1889) | William H. Monk |
+| Blessed Assurance (`songs/blessed-assurance`) | Fanny Crosby (d. 1915), vers 1–3 | Phoebe P. Knapp (d. 1908) | Phoebe P. Knapp |
+| Hark! The Herald Angels Sing (`songs/hark-the-herald`) | Charles Wesley (d. 1788), vers 1–3 | Felix Mendelssohn (d. 1847) | William H. Cummings (d. 1915) |
+| It Is Well With My Soul (`songs/it-is-well`) | Horatio G. Spafford (d. 1888), vers 1, 3 og 6 | Philip P. Bliss (d. 1876) | Philip P. Bliss |
+| Jesus Loves Me (`songs/jesus-loves-me`) | Anna B. Warner (d. 1915), vers 1–3 | William B. Bradbury (d. 1868) | William B. Bradbury |
+| O Little Town of Bethlehem (`songs/o-little-town`) | Phillips Brooks (d. 1893), vers 1, 3 og 5 | Lewis H. Redner (d. 1908) | The Chapel Hymnal 1898 |
+| Rock of Ages (`songs/rock-of-ages`) | Augustus M. Toplady (d. 1778), vers 1, 3 og 4 | Thomas Hastings (d. 1872) | Congregational Church Music 1854 |
+| What Child Is This? (`songs/what-child-is-this`) | William C. Dix (d. 1898), vers 1–3 | Engelsk folketone | The Sunday School Hymnal and Service Book 1871 |
 | Amazing Grace (`songs/amazing-grace`) | John Newton (d. 1807), vers 1–4 | New Britain 1831 | Edwin O. Excell (d. 1921) |
 | Holy, Holy, Holy (`songs/holy-holy-holy`) | Reginald Heber (d. 1826), vers 1–4 | John B. Dykes (d. 1876) | Hymns Ancient and Modern 1869 |
 | Joy to the World (`songs/joy-to-the-world`) | Isaac Watts (d. 1748), vers 1–4 | Etter G.F. Händel (d. 1759) | Lowell Mason (d. 1872) |
@@ -133,6 +168,8 @@ Filene har engelsk tekst. Norsk tekst må legges inn fra en fri utgave og passes
 
 ## Brukes ikke
 
+- «For All the Saints» og «All Creatures of Our God and King»: Ralph Vaughan Williams døde i 1958, så musikken er vernet ut året 2028. «The Old Rugged Cross» (George Bennard, d. 1958) er i samme stilling.
+- «Klippe, du som brast for meg» og «Så ta da mine hender»: vi har ikke fått bekreftet hvem som oversatte. «Rock of Ages» er med på engelsk.
 - «Å, kom, alle kristne» (650): oversettelsen er fra 1952 (I. Welle), og dødsåret er ikke bekreftet. Den engelske originalteksten er et alternativ.
 - «Måne og sol» (107): tekst og melodi er fra 1970-tallet.
 - «Navnet Jesus blekner aldri» (108): teksten er fra 1923 (D. Welander), og dødsåret er ikke bekreftet.

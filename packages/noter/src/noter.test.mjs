@@ -17,6 +17,14 @@ describe("ABC", () => {
     expect(abcOf("E3- | E2").map((n) => n.dur)).toEqual([5]);
     expect(abcOf("E/G/ F (E3/2 F/) (G A) E/ F/").map((n) => n.group).map((g, i, a) => a.indexOf(g))).toEqual([0, 0, 2, 3, 3, 5, 5, 7, 8]);
   });
+  it("deler akkorder i øverste og nederste stemme, der begge synger når de møtes", () => {
+    const { voices } = parseAbc('L: 1/4\nK: Eb\n[V: S1] "^Refr." [EG] [G2B2] E/ F/ | [E=A]');
+    expect(voices.S1.map((n) => [n.midi, n.start, n.dur])).toEqual([[67, 0, 1], [70, 1, 2], [63, 3, 0.5], [65, 3.5, 0.5], [69, 4, 1]]);
+    expect(voices.S1b.map((n) => n.midi)).toEqual([63, 67, 63, 65, 63]);
+    const one = parseAbc("L: 1/4\nK: C\n[V: S2V1] C [CE]").voices;
+    expect(one.S2V1b.map((n) => n.start)).toEqual([1]);
+    expect(() => abcOf("[C2E]")).toThrow(/Ulike lengder/);
+  });
   it("sier fra om tegn den ikke kan", () => {
     expect(() => abcOf("E {F}")).toThrow(/Ukjent tegn/);
   });

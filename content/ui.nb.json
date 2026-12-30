@@ -96,7 +96,9 @@
     "ingen": "Ingen er med ennå. Skann koden i lobbyen.",
     "tilbake": "Til lobbyen",
     "syng": "Syng!",
-    "starter": "Starter …"
+    "starter": "Starter …",
+    "utdrag": "Hør utdrag",
+    "stopp": "Stopp"
   },
   "resultatknapper": {
     "nySang": "Velg ny sang",

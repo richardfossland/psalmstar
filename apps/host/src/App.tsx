@@ -18,6 +18,7 @@ import { startRoomRound } from "./web/roomRound";
 import type { WebRound } from "./web/round";
 import { applySync, MAX_ADJUST_MS, readSetup, runSyncCheck, saveSetup, type SoundSetup } from "./web/syncCheck";
 import { PHONE_LATENCY_MS } from "./room/roster";
+import { usePreview } from "./web/preview";
 import { practiceSong, webSongs, type WebSong } from "./web/songs";
 
 // Tre måter å kjøre storskjermen på:
@@ -102,6 +103,14 @@ function WebApp() {
   const displayDelayMs = useCallback(() => setupNow.current.speakerMs + setupNow.current.adjustMs, []);
   const syncAbort = useRef<AbortController | null>(null);
 
+  const preview = usePreview();
+  useEffect(() => preview.stop, [view.v]);
+  const togglePreview = (id: string) => {
+    const song = songOf(id);
+    if (preview.id === id || !song) preview.stop();
+    else preview.play(song);
+  };
+
   useWakeLock();
   useEffect(() => {
     room.roster.startLatencyMs = PHONE_LATENCY_MS + setupNow.current.speakerMs;
@@ -130,6 +139,7 @@ function WebApp() {
   /** Kalles rett fra klikket: lydkonteksten må lages før første `await` (Safari). */
   const startRoom = async (song: WebSong | undefined, singers: string[], practice: boolean) => {
     if (!song || busy) return;
+    preview.stop();
     const ctx = new AudioContext({ latencyHint: "interactive" });
     setBusy(true);
     setError(null);
@@ -227,7 +237,13 @@ function WebApp() {
         <SongSelect
           room={room}
           songId={songId}
-          onSong={setSongId}
+          onSong={(id) => {
+            setSongId(id);
+            // Den som hører på et utdrag og velger en ny sang, vil høre den nye.
+            if (preview.id && preview.id !== id) togglePreview(id);
+          }}
+          previewing={preview.id === songId}
+          onPreview={() => togglePreview(songId)}
           difficulty={difficulty}
           onDifficulty={setDifficulty}
           chosen={chosen}
@@ -246,6 +262,7 @@ function WebApp() {
         <>
           <StartScreen
             backend={localBackend}
+            preview={{ id: preview.id, toggle: togglePreview }}
             onStarted={() => {
               lastLocal.current = true;
               showRound(false);

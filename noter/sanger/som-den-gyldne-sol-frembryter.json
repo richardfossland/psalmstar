@@ -1,0 +1,55 @@
+{
+  "tittel": "Som den gyldne sol frembryter",
+  "artist": "Thomas Kingo / Johann Schop",
+  "noter": "open-hymnal/like-the-golden-sun.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 96,
+  "vers": [
+    [
+      "Som den gyld-ne sol frem-bry-ter",
+      "gjen-nom den kul-sor-te *sky,",
+      "og sin strå-le-glans ut-sky-ter,",
+      "så at mørk og mulm må *fly,",
+      "så min Je-sus av sin grav",
+      "og det dy-pe død-sens hav",
+      "opp-stod æ-re-full av dø-de",
+      "i-mot på-ske-mor-gen-*rø-de."
+    ],
+    [
+      "Takk, o sto-re sei-er-her-re,",
+      "takk, o liv-sens him-mel-*helt,",
+      "som ei dø-den kun-ne sper-re",
+      "i det hel-ved-mør-ke *telt!",
+      "Takk, for-di at du opp-stod,",
+      "og fikk dø-den un-der fot!",
+      "In-gen tun-ge kan den gle-de",
+      "med til-bør-lig lov ut-*kve-de."
+    ],
+    [
+      "Jeg kan fin-ne i mitt hjer-te",
+      "at min sjel har trøst der-*av,",
+      "som kan lind-re all min smer-te,",
+      "når jeg min-nes kun din *grav,",
+      "og be-ten-ker hvor du lå",
+      "u-ti død-sens mør-ke vrå,",
+      "og stod opp med kraft og æ-re.",
+      "Hva kan stør-re gle-de *væ-re?"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Thomas Kingo (d. 1703), 1689. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "Johann Schop (d. 1667), 1642. Sats: Hymnal for Church and Home 1927",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "påske"
+    ]
+  }
+}

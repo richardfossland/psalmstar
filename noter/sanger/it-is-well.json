@@ -1,0 +1,52 @@
+{
+  "tittel": "It Is Well With My Soul",
+  "artist": "Horatio G. Spafford / Philip P. Bliss",
+  "noter": "open-hymnal/it-is-well.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 96,
+  "vers": [
+    [
+      "When peace, like a ri-ver, at-ten-deth my way,",
+      "When sor-rows like sea bil-lows *roll;",
+      "What-ev-er my lot, Thou hast taught me to say,",
+      "It is well, it is well with my *soul.",
+      "It is well",
+      "with my soul,",
+      "It is well, it is well with my *soul."
+    ],
+    [
+      "My sin, oh, the bliss of this glo-ri-ous thought!",
+      "My sin, not in part but the *whole,",
+      "Is nailed to the cross, and I bear it no more,",
+      "Praise the Lord, praise the Lord, O my *soul!",
+      "It is well",
+      "with my soul,",
+      "It is well, it is well with my *soul."
+    ],
+    [
+      "And Lord, haste the day when my faith shall be sight,",
+      "The clouds be rolled back as a *scroll;",
+      "The trump shall re-sound, and the Lord shall de-scend,",
+      "E-ven so, it is well with my *soul.",
+      "It is well",
+      "with my soul,",
+      "It is well, it is well with my *soul."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Horatio G. Spafford (d. 1888), 1873",
+      "melody": "Philip P. Bliss (d. 1876), 1876",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "trøst"
+    ]
+  }
+}

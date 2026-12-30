@@ -1,0 +1,55 @@
+{
+  "tittel": "Blessed Assurance",
+  "artist": "Fanny Crosby / Phoebe P. Knapp",
+  "noter": "open-hymnal/blessed-assurance.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 96,
+  "vers": [
+    [
+      "Bless-ed as-sur-ance, Je-sus is mine!",
+      "O what a fore-taste of glo-ry di-vine!",
+      "Heir of sal-va-tion, pur-chase of God,",
+      "Born of His Spi-rit, washed in His blood.",
+      "This is my sto-ry, this is my *song,",
+      "Prais-ing my Sav-ior all the day *long;",
+      "This is my sto-ry, this is my *song,",
+      "Prais-ing my Sav-ior all the day *long."
+    ],
+    [
+      "Per-fect sub-mis-sion, per-fect de-light,",
+      "Vi-sions of rap-ture now burst on my sight;",
+      "An-gels de-scend-ing bring from a-bove",
+      "E-choes of mer-cy, whis-pers of love.",
+      "This is my sto-ry, this is my *song,",
+      "Prais-ing my Sav-ior all the day *long;",
+      "This is my sto-ry, this is my *song,",
+      "Prais-ing my Sav-ior all the day *long."
+    ],
+    [
+      "Per-fect sub-mis-sion, all is at rest,",
+      "I in my Sav-ior am hap-py and blest,",
+      "Watch-ing and wait-ing, look-ing a-bove,",
+      "Filled with His good-ness, lost in His love.",
+      "This is my sto-ry, this is my *song,",
+      "Prais-ing my Sav-ior all the day *long;",
+      "This is my sto-ry, this is my *song,",
+      "Prais-ing my Sav-ior all the day *long."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Fanny Crosby (d. 1915), 1873",
+      "melody": "Phoebe P. Knapp (d. 1908), 1873",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "lovsang"
+    ]
+  }
+}

@@ -18,6 +18,7 @@ Slutter satsen med et merket forspill (`!sintro!` i ABC-fila), brukes det som fo
 ## Filene
 
 - `abc.mjs` leser notene. Tegn den ikke kjenner, gir feil.
+- Står to stemmer på én linje (`[EG]`), heter den øverste som linja (`S1`) og den nederste `S1b`.
 - `sang.mjs` legger teksten på melodien og skriver UltraStar-fila.
 - `orgel.mjs` er orgelet: sinuskurver, ingen samplinger. Melodien får en ekstra stemme så den er lett å følge.
 

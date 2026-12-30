@@ -1,0 +1,69 @@
+{
+  "tittel": "Vår Gud han er så fast en borg",
+  "artist": "Martin Luther / M.B. Landstad",
+  "noter": "open-hymnal/a-mighty-fortress.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 96,
+  "vers": [
+    [
+      "Vår Gud han er så fast en borg,",
+      "han er vårt skjold og *ver-ge.",
+      "Han hjel-per oss av nød og sorg",
+      "og vet oss vel å *ber-ge.",
+      "Vår gam-le fien-de hård",
+      "til strid i-mot oss står.",
+      "Stor makt og ar-ge list",
+      "han bru-ker mot oss visst.",
+      "På jord er ei hans *li-ke."
+    ],
+    [
+      "Vår e-gen makt er in-tet verd,",
+      "vi va-re snart ned-*hug-ne,",
+      "men én går frem i den-ne ferd,",
+      "for ham må all-ting *bug-ne.",
+      "Vil du hans navn få visst?",
+      "Han he-ter Je-sus Krist,",
+      "den høv-ding for Guds hær,",
+      "i ham kun frel-se er.",
+      "Han mar-ken skal be-*hol-de!"
+    ],
+    [
+      "Om ver-den full av djev-ler var",
+      "som vil-le oss opp-*slu-ke,",
+      "vi fryk-ter ei, vi med oss har",
+      "den mann som dem kan *tru-e.",
+      "Er ver-dens fyrs-te vred",
+      "og vil oss stø-te ned,",
+      "han in-gen-ting for-mår,",
+      "for-di alt dømt han går.",
+      "Et Guds ord kan ham *bin-de."
+    ],
+    [
+      "Det ord de skal vel la-de stå,",
+      "og u-takk der-til *ha-ve.",
+      "Ti Gud han vil selv med oss gå",
+      "alt med sin Ånd og *ga-ve.",
+      "Og ta-ge de vårt liv,",
+      "gods, æ-re, barn og viv,",
+      "la fa-re hen, la gå!",
+      "De kan ei me-re få.",
+      "Guds ri-ke vi be-*hol-der."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 3,
+    "rights": {
+      "text": "Martin Luther (d. 1546), 1529. Norsk ved M.B. Landstad (d. 1880), etter Landstads kirkesalmebog. Rettskrivingen er fornyet",
+      "melody": "Martin Luther (d. 1546), 1529. Sats: Common Service Book 1917",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "reformasjon"
+    ]
+  }
+}
