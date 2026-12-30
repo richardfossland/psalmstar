@@ -186,6 +186,8 @@ function InRoom({ s }: { s: PhoneSession }) {
   switch (screen.screen) {
     case "singing":
       return <Singing s={s} />;
+    case "listening":
+      return <Listening s={s} />;
     case "result":
       return <Result s={s} r={screen} />;
     default:
@@ -201,6 +203,17 @@ function Waiting({ s, message }: { s: PhoneSession; message: string | null }) {
       <h1 class="heading">{p ? fill(text.vent.tittel, { navn: p.name }) : text.status.kobler}</h1>
       {s.swapped.value && <p>{text.vent.byttet}</p>}
       <p class="dim">{message || text.vent.tekst}</p>
+      <StatusBar s={s} />
+    </main>
+  );
+}
+
+function Listening({ s }: { s: PhoneSession }) {
+  return (
+    <main class="page center">
+      <LiveWindow s={s} w={myWindow(s)} />
+      <h1 class="heading">{text.lytt.tittel}</h1>
+      <p class="dim">{text.lytt.tekst}</p>
       <StatusBar s={s} />
     </main>
   );

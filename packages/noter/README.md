@@ -22,3 +22,7 @@ Slutter satsen med et merket forspill (`!sintro!` i ABC-fila), brukes det som fo
 - `orgel.mjs` er orgelet: sinuskurver, ingen samplinger. Melodien får en ekstra stemme så den er lett å følge.
 - `arrangement.mjs` lager piano-, bass- og trommestemmer av satsen. Piano og bass bruker bare toner som står i notene, så harmonien er komponistens. Bandet starter etter forspillet, er rolig i første vers og fullt i siste. Nye taktarter må få et komp i `groove`.
 - `band.mjs` er pianoet, bassgitaren og trommene: sinuskurver og sus, ingen samplinger.
+
+## Fanfaren til lydsjekken
+
+`node packages/noter/src/lydsjekk.mjs` lager `apps/host/src/web/lydsjekk/fanfare.mp3` og `fanfare.json` (tonene som skal kjennes igjen). Egen melodi og egen lyd. Kjør testene etterpå: `lydsjekk.test.ts` prøver den med støy, ekko og forsinkelse.

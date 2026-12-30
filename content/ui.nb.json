@@ -47,6 +47,7 @@
     "tennerFelt": "Hver som blir med, tenner et felt.",
     "velgSang": "Velg sang",
     "prove": "Prøv en linje",
+    "lydsjekk": "Lydsjekk",
     "utenMobil": "Syng uten mobil",
     "romkode": "Romkode {kode}",
     "borte": "borte",
@@ -57,6 +58,30 @@
     "provIgjen": "Prøv igjen",
     "overtatt": "Rommet er åpent i en annen fane.",
     "nyttRom": "Lag nytt rom"
+  },
+  "lydsjekk": {
+    "tittel": "Lydsjekk",
+    "tekst": "Høyttaleren spiller en kort fanfare, og mobilene lytter. Da kommer sangen din på rett sted, også med Bluetooth og TV.",
+    "start": "Spill fanfaren",
+    "hoppOver": "Hopp over",
+    "lytter": "Hysj, mobilene lytter",
+    "lytterTekst": "Vær stille, og hold mobilen slik du skal holde den når du synger.",
+    "spiller": "Spiller …",
+    "klar": "Alle er i takt",
+    "klarTekst": "Ta lydsjekken på nytt hvis dere bytter høyttaler.",
+    "ikkeAlle": "Ikke alle hørte fanfaren",
+    "ikkeAlleTekst": "Skru opp lyden, eller hold mobilen nærmere høyttaleren. Dere kan også synge som dere er, så justerer spillet seg underveis.",
+    "hort": "Klar",
+    "hortIkke": "Hørte ikke",
+    "igjen": "Spill på nytt",
+    "videre": "Gå videre"
+  },
+  "bildet": {
+    "navn": "Teksten",
+    "tidligere": "Tidligere",
+    "senere": "Senere",
+    "tidligereHjelp": "Teksten kommer for sent. Vis den tidligere.",
+    "senereHjelp": "Teksten kommer for tidlig. Vis den senere."
   },
   "sangvalg": {
     "tittel": "Velg sang",

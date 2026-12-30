@@ -23,7 +23,7 @@ pub mod room;
 pub use room::RejectCode;
 
 /// Protokollversjon. Økes ved brytende endringer; mobilen viser «oppdater siden» ved avvik.
-pub const PROTOCOL_VERSION: u32 = 3;
+pub const PROTOCOL_VERSION: u32 = 4;
 
 /// Én tonehøydemåling fra én mikrofon, ca. hvert 20. ms.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -101,6 +101,8 @@ pub enum PhoneScreen {
     Lobby,
     /// «Gjør deg klar, du synger snart».
     Waiting { message: String },
+    /// Lydsjekk: mobilen skal sende frames mens storskjermen spiller en fanfare. Alle er stille.
+    Listening,
     /// Mobilen skal sende frames. `sing_along` = alle synger sammen.
     Singing { song_title: String, sing_along: bool },
     Result { score: u32, title: String, place: Option<u32> },

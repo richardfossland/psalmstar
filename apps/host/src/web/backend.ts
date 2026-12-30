@@ -39,7 +39,7 @@ export function startErrorText(e: unknown): string {
   return uiText.start.startFeilet.replace("{feil}", e instanceof Error ? e.message : String(e));
 }
 
-export function createWebBackend(onRound: (round: WebRound) => void): StartBackend {
+export function createWebBackend(onRound: (round: WebRound) => void, displayDelayMs?: () => number): StartBackend {
   const backend: StartBackend = {
     listSongs: async () => webSongs().map((s) => s.summary),
     listInputs: listWebInputs,
@@ -54,6 +54,7 @@ export function createWebBackend(onRound: (round: WebRound) => void): StartBacke
       try {
         const { startWebRound } = await import("./round");
         onRound(await startWebRound(ctx, request, song, {
+          displayDelayMs,
           // Den falske sangeren har ingen mikrofon å måle.
           onLatency: (id, ms) => {
             if (request.players.find((p) => p.id === id)?.input.kind === "host") backend.hostLatencyMs = ms;

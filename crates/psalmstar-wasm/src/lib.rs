@@ -13,8 +13,20 @@
 use psalmstar_core::encore_core::parse_ultrastar_txt;
 use psalmstar_core::fake_singer::FakeSinger;
 use psalmstar_core::protocol::{Difficulty, GameMode, HostEvent, Lane, PitchFrame};
+use psalmstar_core::sync_check::{find_delay, SyncNote};
 use psalmstar_core::{song_view, PsalmStarMeta, ScoringSession, Titles};
 use wasm_bindgen::prelude::*;
+
+/// Lydsjekken: forsinkelsen (ms) for én mobil, eller `undefined` når fanfaren ikke ble funnet.
+/// `notes_json`: [`SyncNote`]-tabell. `frames_json`: `PitchFrame`-tabell med tid i fanfaren.
+#[wasm_bindgen(js_name = syncDelayMs)]
+pub fn sync_delay_ms(notes_json: &str, frames_json: &str) -> Result<Option<f64>, JsError> {
+    let notes: Vec<SyncNote> =
+        serde_json::from_str(notes_json).map_err(|e| JsError::new(&format!("notes: {e}")))?;
+    let frames: Vec<PitchFrame> =
+        serde_json::from_str(frames_json).map_err(|e| JsError::new(&format!("frames: {e}")))?;
+    Ok(find_delay(&notes, &frames))
+}
 
 /// Oppsettet for en runde. JSON fra verten (`camelCase`).
 #[derive(Debug, serde::Deserialize)]

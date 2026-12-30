@@ -51,7 +51,7 @@ uavhengig av hverandre.
 ## Forsinkelse
 
 Lyden bruker tid fra høyttaler til øre, og fra stemme gjennom mikrofon og nettleser. Nettleseren oppgir bare litt av dette.
-`LatencyTracker` (`latency.rs`) sammenligner derfor tonene som synges med notene, og finner forskyvningen (0–350 ms) der flest
+`LatencyTracker` (`latency.rs`) sammenligner derfor tonene som synges med notene, og finner forskyvningen (0–350 ms, eller rundt startverdien når lydsjekken har funnet en stor) der flest
 stemmer. Første svar kommer etter rundt tre sekunder med stemme, og det justeres videre gjennom sangen. Er svaret usikkert (mye
 bom, eller én tone hele veien), beholdes verdien. Web-runden slår dette på med `followLatency`, og neste sang starter med det som
 ble målt. Mobiler starter på 80 ms (`PHONE_LATENCY_MS`).

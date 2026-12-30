@@ -25,7 +25,7 @@ export type { RejectCode } from "./generated/RejectCode";
 export const HOST_EVENT = "psalmstar://host";
 
 /** Må være lik PROTOCOL_VERSION i crates/psalmstar-protocol/src/lib.rs. */
-export const PROTOCOL_VERSION = 3;
+export const PROTOCOL_VERSION = 4;
 
 // Rom og relé. Må være lik konstantene i crates/psalmstar-protocol/src/room.rs.
 export const ROOM_CODE_LEN = 4;

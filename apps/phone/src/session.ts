@@ -16,6 +16,8 @@ import { FrameBuffer, levelOf, VoiceCheck } from "./frames";
 import { micErrorOf, PhoneMic, type MicError } from "./mic";
 
 const STORE = "psalmstar.mobil";
+/** Skjermene der storskjermen trenger tonehøydene våre. */
+const SENDS: ReadonlySet<PhoneScreen["screen"]> = new Set(["singing", "listening"]);
 
 interface Saved {
   name: string;
@@ -72,7 +74,7 @@ export class PhoneSession {
       const l = levelOf(f.rms);
       this.level.value = Math.max(l, this.level.value * 0.9); // myk nedtoning
       if (!this.heard.value && this.step.value === "soundcheck" && this.voice.push(f.midi !== null)) this.heard.value = true;
-      if (synced && this.screen.value.screen === "singing") this.frames.push(f);
+      if (synced && SENDS.has(this.screen.value.screen)) this.frames.push(f);
     },
     () => {
       this.level.value = 0;
@@ -193,11 +195,11 @@ export class PhoneSession {
       }
       case "state": {
         const was = this.screen.value.screen;
-        if (was === "singing" && m.screen.screen !== "singing") this.flush();
-        if (was !== "singing") this.frames.clear();
+        if (SENDS.has(was) && !SENDS.has(m.screen.screen)) this.flush();
+        if (!SENDS.has(was)) this.frames.clear();
         this.screen.value = m.screen;
-        // Runden venter ikke på lydprøven.
-        if (m.screen.screen === "singing") this.soundcheckDone();
+        // Runden og lydsjekken venter ikke på lydprøven.
+        if (SENDS.has(m.screen.screen)) this.soundcheckDone();
         return;
       }
       case "arm":

@@ -25,6 +25,11 @@ Trengs: PC med storskjerm og høyttaler, fire mobiler (minst én iPhone og én A
 6. Slå av Wi-Fi på en mobil i noen sekunder. Den skal komme tilbake.
 7. Last storskjermen på nytt i lobbyen. Alle skal bli værende i rommet.
 
+## Lydsjekken med ekte utstyr
+
+Ta lydsjekken og syng én salme med hvert oppsett: PC-høyttaler, TV eller projektor, Bluetooth og bil (ikke under kjøring for føreren).
+Noter om alle vinduene ble tent, om teksten følger musikken, og hvor mye du måtte justere med «Tidligere» og «Senere».
+
 Skriv ned: mobiltype, om noen falt ut, og om streken henger etter sangen.
 
 ## Lokalt på utviklermaskinen

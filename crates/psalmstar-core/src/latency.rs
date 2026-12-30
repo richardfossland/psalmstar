@@ -9,10 +9,13 @@ use encore_core::{NoteType, Song};
 use crate::difficulty::octave_free_distance;
 use crate::song_view::ULTRASTAR_TO_MIDI;
 
-/// Største forsinkelse vi retter for. Mer enn dette er heller en sanger som ligger etter.
+/// Største forsinkelse vi retter for når vi ikke vet noe fra før. Mer enn dette er heller en sanger
+/// som ligger etter. Har lydsjekken funnet en større, leter vi rundt den.
 pub const MAX_LATENCY_MS: f64 = 350.0;
+/// Hvor langt fra startverdien vi leter når den er stor.
+const AROUND_MS: f64 = 150.0;
 /// Vi leter litt lenger enn grensa, så et svar på kanten kan avvises som usikkert.
-const SEARCH_MS: f64 = 420.0;
+const EDGE_MS: f64 = 70.0;
 const STEP_MS: f64 = 10.0;
 /// Så mye sang trengs før første svar, og mellom hvert nytt.
 const MIN_VOICED: usize = 150;
@@ -33,13 +36,16 @@ struct Target {
 
 pub struct LatencyTracker {
     notes: Vec<Target>,
+    /// Minste og største svar.
+    range: (f64, f64),
     /// (rå sangtid, tone) for rammer med stemme.
     sung: VecDeque<(f64, f32)>,
     since: usize,
 }
 
 impl LatencyTracker {
-    pub fn new(song: &Song, part_index: usize) -> Self {
+    /// `start_ms`: forsinkelsen spilleren starter med.
+    pub fn new(song: &Song, part_index: usize, start_ms: f64) -> Self {
         let notes = song.parts[part_index]
             .lines
             .iter()
@@ -53,6 +59,11 @@ impl LatencyTracker {
             .collect();
         Self {
             notes,
+            range: if start_ms + AROUND_MS > MAX_LATENCY_MS {
+                ((start_ms - 2.0 * AROUND_MS).max(0.0), start_ms + AROUND_MS)
+            } else {
+                (0.0, MAX_LATENCY_MS)
+            },
             sung: VecDeque::new(),
             since: 0,
         }
@@ -99,18 +110,22 @@ impl LatencyTracker {
     }
 
     fn estimate(&self) -> Option<f64> {
-        let steps = (SEARCH_MS / STEP_MS) as usize;
-        let fits: Vec<f64> = (0..=steps).map(|i| self.fit(i as f64 * STEP_MS)).collect();
+        let (min, max) = self.range;
+        let low = (min - EDGE_MS).max(0.0);
+        let steps = ((max + EDGE_MS - low) / STEP_MS) as usize;
+        let fits: Vec<f64> = (0..=steps)
+            .map(|i| self.fit(low + i as f64 * STEP_MS))
+            .collect();
         let (best, &top) = fits.iter().enumerate().max_by(|a, b| a.1.total_cmp(b.1))?;
         // Toppen er ofte flat. Midten av den er det beste svaret.
         let near = |i: &usize| fits[*i] >= top - 0.01;
         let from = (0..=best).rev().take_while(near).last()?;
         let to = (best..=steps).take_while(near).last()?;
-        let ms = (from + to) as f64 / 2.0 * STEP_MS;
+        let ms = low + (from + to) as f64 / 2.0 * STEP_MS;
         let contrast = [ms - 150.0, ms + 150.0]
             .into_iter()
             .map(|lag| top - self.fit(lag))
             .fold(f64::MAX, f64::min);
-        (top >= MIN_MATCH && contrast >= MIN_CONTRAST && ms <= MAX_LATENCY_MS).then_some(ms)
+        (top >= MIN_MATCH && contrast >= MIN_CONTRAST && (min..=max).contains(&ms)).then_some(ms)
     }
 }

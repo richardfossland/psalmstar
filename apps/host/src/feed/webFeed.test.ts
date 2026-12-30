@@ -56,6 +56,22 @@ function setup(graceMs = 0) {
 }
 
 describe("webFeed", () => {
+  it("tegner senere når lyden er sen, men poengmotoren får lydklokka", () => {
+    const { engine, calls } = fakeEngine();
+    const got: HostEvent[] = [];
+    const feed = createWebFeed({
+      createEngine: () => engine,
+      frames: { subscribe: () => () => {} },
+      clock: { songMs: () => 500 },
+      setInterval: () => () => {},
+      displayDelayMs: () => 200,
+    });
+    feed.subscribe((e) => got.push(e));
+    feed.step();
+    expect(got).toContainEqual({ type: "tick", songMs: 300 });
+    expect(calls).toEqual(["tick 500"]);
+  });
+
   it("melder målt forsinkelse når runden avbrytes, før motoren frigjøres", () => {
     const { engine, calls } = fakeEngine();
     const lanes = [{ player: { id: "p1" }, trackIndex: 0 }];

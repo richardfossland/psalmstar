@@ -15,6 +15,8 @@ export const uiText = {
   falskSanger: (prosent: number): string => ui.start.falskSanger.replace("{n}", String(prosent)),
   lobby: ui.lobby,
   sangvalg: ui.sangvalg,
+  lydsjekk: ui.lydsjekk,
+  bildet: ui.bildet,
   resultatknapper: ui.resultatknapper,
   sangerNavn: (n: number): string => ui.lobby.sangerNavn.replace("{n}", String(n)),
   mikrofonNavn: (n: number): string => ui.start.mikrofonNavn.replace("{n}", String(n)),

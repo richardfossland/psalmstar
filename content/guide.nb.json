@@ -55,6 +55,11 @@
       "byttet": "Noen andre valgte det samme vinduet, så du fikk dette.",
       "andre": "Andre synger nå. Følg med på storskjermen."
     },
+    "lytt": {
+      "tittel": "Hysj, mobilen lytter",
+      "tekst": "Vær stille, og hold mobilen slik du skal holde den når du synger.",
+      "hortIkke": "Mobilen hørte ikke fanfaren. Gå nærmere høyttaleren, og sjekk at ingenting dekker mikrofonen."
+    },
     "syng": {
       "tekst": "Se på storskjermen og syng!",
       "proveTekst": "Prøvelinja: se på storskjermen og syng!"

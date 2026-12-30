@@ -61,7 +61,10 @@ Det som står seg: storskjermen (Preact og PixiJS), `encore-core`, `psalmstar-co
 
 - Mobilen synkroniserer klokka med verten via ping/pong gjennom reléet. Hver frame stemples med **sangtiden da lyden ble fanget**.
 - Nettforsinkelsen påvirker derfor ikke poengene, bare hvor fort tonekurven dukker opp på skjermen. Verten venter en kort frist (ca. 300 ms, justerbar) før en note gjøres opp.
-- Forsinkelsen fra høyttaler til mikrofon måles i kalibreringen, som før. Den trekkes fra én gang, i `ScoringSession`.
+- Forsinkelsen fra høyttaler til mikrofon trekkes fra én gang, i `ScoringSession`. Den måles på to måter:
+  - **Lydsjekken** (foreslås før første sang, kan hoppes over og tas på nytt fra lobbyen): storskjermen spiller en fanfare, mobilene sender tonehøydene de hører, og `sync_check.rs` finner avviket (0–1000 ms). Lyden forlater aldri mobilen.
+  - **Under sang** (`latency.rs`): finjusterer hele tiden, og er reserven når lydsjekken er hoppet over.
+- Er høyttaleren treg (Bluetooth, TV), tegnes tekst og noter like mye senere (`displayDelayMs`), så de følger lyden i rommet. Høyttalerens del er den raskeste mobilens forsinkelse minus 80 ms for en vanlig mikrofon. Resten rettes med «Tidligere» og «Senere» under sangen.
 - Storskjermfanen må være synlig. Nettlesere struper skjulte faner, akkurat som WKWebView gjorde. Avspilling og poeng går videre, men tegningen stopper.
 
 ### Sanger og rettigheter

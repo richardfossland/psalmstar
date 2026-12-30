@@ -50,6 +50,8 @@ export interface WebFeedOptions {
   graceMs?: number;
   /** Målt forsinkelse per spiller når runden slutter eller avbrytes, så neste sang kan starte med den. */
   onLatency?: (playerId: string, latencyMs: number) => void;
+  /** Hvor mye senere enn lydklokka skjermen skal tegne (ms), så bildet følger lyden i rommet. Poengene er upåvirket. */
+  displayDelayMs?: () => number;
   /** Byttbar i tester. */
   setInterval?: (fn: () => void, ms: number) => () => void;
 }
@@ -113,12 +115,13 @@ export function createWebFeed(opts: WebFeedOptions): WebFeed {
   const step = () => {
     if (!engine || finished) return;
     const t = opts.clock.songMs();
-    emit([{ type: "tick", songMs: t }]);
+    const delay = opts.displayDelayMs?.() ?? 0;
+    emit([{ type: "tick", songMs: t - delay }]);
     emit(JSON.parse(engine.tick(t)) as HostEvent[]);
     const ended = t >= durationMs || (opts.clock.hasEnded?.() ?? false);
     if (!ended) return;
     sinceEndMs = sinceEndMs === null ? 0 : sinceEndMs + tickMs;
-    if (sinceEndMs >= graceMs) finish();
+    if (sinceEndMs >= graceMs + Math.max(0, delay)) finish();
   };
 
   const begin = () => {

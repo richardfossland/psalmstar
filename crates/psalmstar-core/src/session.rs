@@ -413,7 +413,11 @@ impl ScoringSession {
     /// med, gjelder til det er sunget nok.
     pub fn follow_latency(&mut self) {
         for m in &mut self.mics {
-            m.tracker = Some(LatencyTracker::new(&self.song, m.pipeline.config.part_index));
+            m.tracker = Some(LatencyTracker::new(
+                &self.song,
+                m.pipeline.config.part_index,
+                m.pipeline.config.mic_latency_ms,
+            ));
         }
     }
 

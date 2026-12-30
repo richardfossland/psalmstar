@@ -41,7 +41,7 @@ export function random(seed) {
  * @param notes `{ voice, midi, startSec, endSec }`
  * @returns {{ left: Float32Array, right: Float32Array, rate: number }}
  */
-export function renderOrgan(notes, { seconds, melody, bass }) {
+export function renderOrgan(notes, { seconds, melody, bass, wet }) {
   const n = Math.ceil(seconds * RATE);
   const dry = [new Float32Array(n), new Float32Array(n)];
   const noise = random(7);
@@ -79,7 +79,7 @@ export function renderOrgan(notes, { seconds, melody, bass }) {
       dry[1][i] += v * pan;
     }
   }
-  return { left: room(dry[0], dry[1], 0), right: room(dry[1], dry[0], 23), rate: RATE };
+  return { left: room(dry[0], dry[1], 0, { wet }), right: room(dry[1], dry[0], 23, { wet }), rate: RATE };
 }
 
 /** Kirkerommet: åtte ekkolinjer som mates inn i hverandre (FDN), med demping av de lyse tonene. */

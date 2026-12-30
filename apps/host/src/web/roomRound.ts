@@ -18,6 +18,7 @@ export interface RoomRoundOptions {
   singers: readonly string[];
   difficulty: Difficulty;
   practice?: boolean;
+  displayDelayMs?: () => number;
   onFinished?: () => void;
 }
 
@@ -44,6 +45,7 @@ export async function startRoomRound(ctx: AudioContext, roster: Roster, o: RoomR
     const { startWebRound } = await import("./round");
     return await startWebRound(ctx, req, song, {
       phoneFrames: (cb) => roster.onFrames(cb),
+      displayDelayMs: o.displayDelayMs,
       onLatency: (id, ms) => roster.setLatency(id, ms),
       onStarted: (startsInMs) => {
         for (const { player } of roster.players) {

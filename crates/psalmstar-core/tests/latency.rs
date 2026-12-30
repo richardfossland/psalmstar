@@ -16,6 +16,10 @@ fn song(dir: &str) -> Song {
 
 /// Synger sangen med gitt forsinkelse. Gir målt forsinkelse og poeng.
 fn sing(song: &Song, singer: FakeSinger, delay_ms: f64, follow: bool) -> (f64, u32) {
+    sing_from(song, singer, START_MS, delay_ms, follow)
+}
+
+fn sing_from(song: &Song, singer: FakeSinger, start_ms: f64, delay_ms: f64, follow: bool) -> (f64, u32) {
     let lane = Lane {
         player: Player {
             id: "a".into(),
@@ -23,7 +27,7 @@ fn sing(song: &Song, singer: FakeSinger, delay_ms: f64, follow: bool) -> (f64, u
             color: "#1d4ed8".into(),
             avatar: "orgel".into(),
             source: MicSource::Phone,
-            latency_ms: START_MS,
+            latency_ms: start_ms,
             connected: true,
         },
         track_index: 0,
@@ -87,6 +91,16 @@ fn a_monotone_voice_keeps_the_start_value() {
     for f in &mut frames {
         f.midi = f.midi.map(|_| 61.0);
     }
-    let mut t = psalmstar_core::latency::LatencyTracker::new(&song, 0);
+    let mut t = psalmstar_core::latency::LatencyTracker::new(&song, 0, START_MS);
     assert!(frames.iter().filter_map(|f| f.midi.map(|m| (f.t, m))).all(|(at, m)| t.push(at, m, START_MS).is_none()));
+}
+
+#[test]
+fn fine_tunes_around_a_large_delay_from_the_sound_check() {
+    let song = song("songs/deilig-er-jorden");
+    let singer = FakeSinger { accuracy: 0.75, late_ms: 0.0, ..Default::default() };
+    for (start, delay) in [(800.0, 760.0), (300.0, 340.0), (300.0, 90.0)] {
+        let ms = sing_from(&song, singer, start, delay, true).0;
+        assert!((ms - delay).abs() <= 30.0, "fra {start}, ventet {delay}: målte {ms}");
+    }
 }

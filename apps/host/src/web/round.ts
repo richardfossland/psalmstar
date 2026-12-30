@@ -12,7 +12,7 @@ import {
   type Mic,
 } from "@psalmstar/audio-web";
 import type { HostEvent, PitchFrame } from "@psalmstar/protocol";
-import init, { WasmSession, fakeFramesJson } from "../../../../crates/psalmstar-wasm/pkg/psalmstar_wasm.js";
+import init, { WasmSession, fakeFramesJson, syncDelayMs } from "../../../../crates/psalmstar-wasm/pkg/psalmstar_wasm.js";
 import scoringWasmUrl from "../../../../crates/psalmstar-wasm/pkg/psalmstar_wasm_bg.wasm?url";
 import pitchWasmUrl from "../../../../crates/pitch-wasm/pkg/pitch_wasm_bg.wasm?url";
 import workletUrl from "../../../../crates/pitch-wasm/pkg/pitch-worklet.js?url";
@@ -27,6 +27,8 @@ export interface RoundOptions {
   onStarted?: (startsInMs: number) => void;
   /** Målt forsinkelse for en spiller, når runden slutter eller avbrytes. */
   onLatency?: (playerId: string, latencyMs: number) => void;
+  /** Se `WebFeedOptions.displayDelayMs`. */
+  displayDelayMs?: () => number;
   onFinished?: (e: Extract<HostEvent, { type: "finished" }>) => void;
 }
 
@@ -37,7 +39,8 @@ export interface WebRound {
 }
 
 let wasmReady: Promise<unknown> | null = null;
-const loadScoring = () => (wasmReady ??= init({ module_or_path: scoringWasmUrl }));
+export { syncDelayMs };
+export const loadScoring = () => (wasmReady ??= init({ module_or_path: scoringWasmUrl }));
 
 /**
  * Gjør alt klart til en runde. `ctx` må være laget i en brukerhandling (klikket på «Syng!»),
@@ -108,6 +111,7 @@ export async function startWebRound(
     const inner = createWebFeed({
       createEngine: () => new WasmSession(song.txt, song.metaJson, config),
       onLatency: opts.onLatency,
+      displayDelayMs: opts.displayDelayMs,
       frames: {
         subscribe(cb) {
           listeners.add(cb);

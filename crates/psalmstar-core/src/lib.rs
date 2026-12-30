@@ -19,6 +19,7 @@ pub mod modes;
 pub mod session;
 pub mod song_dir;
 pub mod song_view;
+pub mod sync_check;
 pub mod titles;
 
 pub use difficulty::tolerance_semitones;

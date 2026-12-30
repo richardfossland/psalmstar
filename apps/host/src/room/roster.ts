@@ -72,6 +72,8 @@ export class Roster {
   players: RoomPlayer[] = [];
   /** Spillere som synger nå, og ikke skal glemmes selv om de faller ut. */
   private locked = new Set<string>();
+  /** Forsinkelsen nye mobiler starter med. Lydsjekken legger til det høyttaleren bruker. */
+  startLatencyMs = PHONE_LATENCY_MS;
   private readonly frameListeners = new Set<(frames: readonly PitchFrame[]) => void>();
   private readonly now: () => number;
   private readonly randomId: () => string;
@@ -160,7 +162,7 @@ export class Roster {
           color: win.color,
           avatar: win.id,
           source: { kind: "phone" },
-          latencyMs: PHONE_LATENCY_MS,
+          latencyMs: this.startLatencyMs,
           connected: true,
         },
         key: this.randomId(),
@@ -175,10 +177,12 @@ export class Roster {
     this.changed();
   }
 
-  /** Målt mens spilleren sang. Neste sang starter med den. */
+  /** Målt i lydsjekken eller mens spilleren sang. Neste sang starter med den. */
   setLatency(id: string, latencyMs: number): void {
     const p = this.byId(id);
-    if (p) p.player = { ...p.player, latencyMs };
+    if (!p) return;
+    p.player = { ...p.player, latencyMs };
+    this.changed(); // så den er med etter en omlasting
   }
 
   // ---------- Til mobilene ----------

@@ -7,6 +7,7 @@ import { DevBar } from "./screens/game/DevBar";
 import { GameScreen } from "./screens/game/GameScreen";
 import { Lobby } from "./screens/lobby/Lobby";
 import { pickSingers, SongSelect } from "./screens/songs/SongSelect";
+import { SyncCheck, type SyncState } from "./screens/sync/SyncCheck";
 import { tauriBackend } from "./screens/start/backend";
 import { StartScreen } from "./screens/start/StartScreen";
 import { useWakeLock } from "./ui";
@@ -14,6 +15,8 @@ import { uiText } from "./uiText";
 import { createWebBackend, startErrorText } from "./web/backend";
 import { startRoomRound } from "./web/roomRound";
 import type { WebRound } from "./web/round";
+import { applySync, MAX_ADJUST_MS, readSetup, runSyncCheck, saveSetup, type SoundSetup } from "./web/syncCheck";
+import { PHONE_LATENCY_MS } from "./room/roster";
 import { practiceSong, webSongs, type WebSong, withSound, type Sound } from "./web/songs";
 
 // Tre måter å kjøre storskjermen på:
@@ -64,7 +67,7 @@ function LiveApp() {
   );
 }
 
-type View = { v: "lobby" } | { v: "songs" } | { v: "local" } | { v: "game"; n: number; feed: GameFeed; practice: boolean };
+type View = { v: "lobby" } | { v: "sync"; next: "lobby" | "songs"; state: SyncState } | { v: "songs" } | { v: "local" } | { v: "game"; n: number; feed: GameFeed; practice: boolean };
 
 function WebApp() {
   const room = useMemo(() => new HostRoom(), []);
@@ -81,8 +84,20 @@ function WebApp() {
   /** Den siste runden ble startet uten mobiler. */
   const lastLocal = useRef(false);
 
+  /** Lydanlegget: leses av runden hver ramme, så «Tidligere» og «Senere» virker mens sangen går. */
+  const [setup, setSetup] = useState(readSetup);
+  const setupNow = useRef(setup);
+  const changeSetup = (c: Partial<SoundSetup>) => {
+    setupNow.current = { ...setupNow.current, ...c };
+    saveSetup(setupNow.current);
+    setSetup(setupNow.current);
+  };
+  const displayDelayMs = useCallback(() => setupNow.current.speakerMs + setupNow.current.adjustMs, []);
+  const syncAbort = useRef<AbortController | null>(null);
+
   useWakeLock();
   useEffect(() => {
+    room.roster.startLatencyMs = PHONE_LATENCY_MS + setupNow.current.speakerMs;
     void room.start();
     return () => room.stop();
   }, [room]);
@@ -92,7 +107,7 @@ function WebApp() {
       createWebBackend((r) => {
         round.current?.stop();
         round.current = r;
-      }),
+      }, displayDelayMs),
     [],
   );
   const showRound = (practice: boolean) => {
@@ -119,6 +134,7 @@ function WebApp() {
         singers,
         difficulty: practice ? "easy" : difficulty,
         practice,
+        displayDelayMs,
         // Bare hvis prøvelinja fortsatt er det som vises.
         onFinished: practice ? () => setTimeout(() => round.current === r && leaveGame("lobby"), 1500) : undefined,
       });
@@ -133,6 +149,34 @@ function WebApp() {
     } finally {
       setBusy(false);
     }
+  };
+  /** Kalles rett fra klikket, som `startRoom`. */
+  const runSync = async (next: "lobby" | "songs") => {
+    syncAbort.current?.abort();
+    const abort = (syncAbort.current = new AbortController());
+    const ctx = new AudioContext({ latencyHint: "interactive" });
+    setError(null);
+    setView({ v: "sync", next, state: { s: "running" } });
+    try {
+      const result = await runSyncCheck(ctx, room.roster, abort.signal);
+      if (!result || abort.signal.aborted) return;
+      const speakerMs = applySync(room.roster, result);
+      // Ny måling gjelder et nytt oppsett, så den gamle finjusteringen passer ikke lenger.
+      changeSetup(speakerMs === null ? { asked: true } : { speakerMs, adjustMs: 0, asked: true });
+      setView({ v: "sync", next, state: { s: "done", result } });
+    } catch (e) {
+      console.error(e);
+      if (abort.signal.aborted) return;
+      setError(startErrorText(e));
+      setView({ v: "sync", next, state: { s: "offer" } });
+    }
+  };
+  const leaveSync = (to: "lobby" | "songs") => {
+    syncAbort.current?.abort();
+    room.roster.allToLobby();
+    changeSetup({ asked: true });
+    setError(null);
+    setView({ v: to });
   };
   const songOf = (id: string) => {
     const song = webSongs().find((s) => s.summary.id === id);
@@ -153,10 +197,25 @@ function WebApp() {
           error={error}
           onSongs={() => {
             setError(null);
-            setView({ v: "songs" });
+            setView(setup.asked ? { v: "songs" } : { v: "sync", next: "songs", state: { s: "offer" } });
           }}
           onPractice={() => void startRoom(practiceSong(), pickSingers(here(), null), true)}
+          onSync={() => {
+            setError(null);
+            setView({ v: "sync", next: "lobby", state: { s: "offer" } });
+          }}
           onLocal={() => setView({ v: "local" })}
+        />
+      );
+    case "sync":
+      return (
+        <SyncCheck
+          room={room}
+          state={view.state}
+          error={error}
+          next={view.next === "songs" ? uiText.lobby.velgSang : uiText.sangvalg.tilbake}
+          onRun={() => void runSync(view.next)}
+          onNext={() => leaveSync(view.next)}
         />
       );
     case "songs":
@@ -214,6 +273,10 @@ function WebApp() {
             onNewSong={back}
             onAgain={local ? undefined : again}
           />
+          <ScreenTiming
+            adjustMs={setup.adjustMs}
+            onAdjust={(ms) => changeSetup({ adjustMs: Math.min(MAX_ADJUST_MS, Math.max(-MAX_ADJUST_MS, ms)) })}
+          />
           <button class="corner-button in-game" onClick={back}>
             {view.practice ? uiText.sangvalg.tilbake : uiText.start.avslutt}
           </button>
@@ -221,4 +284,23 @@ function WebApp() {
       );
     }
   }
+}
+
+const ADJUST_STEP_MS = 40;
+
+/** Finjustering av bildet mot lyden i rommet, mens sangen går. */
+function ScreenTiming({ adjustMs, onAdjust }: { adjustMs: number; onAdjust: (ms: number) => void }) {
+  const t = uiText.bildet;
+  return (
+    <div class="timing" role="group" aria-label={t.navn}>
+      <span>{t.navn}</span>
+      <button title={t.tidligereHjelp} onClick={() => onAdjust(adjustMs - ADJUST_STEP_MS)}>
+        {t.tidligere}
+      </button>
+      <output>{adjustMs > 0 ? `+${adjustMs}` : adjustMs} ms</output>
+      <button title={t.senereHjelp} onClick={() => onAdjust(adjustMs + ADJUST_STEP_MS)}>
+        {t.senere}
+      </button>
+    </div>
+  );
 }
