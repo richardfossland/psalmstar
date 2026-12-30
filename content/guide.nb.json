@@ -128,5 +128,53 @@
       "tittel": "Her gikk noe galt",
       "tekst": "Last siden på nytt, så får du plassen din tilbake."
     }
+  },
+  "arrangor": {
+    "tittel": "Slik gjør dere",
+    "klart": {
+      "tittel": "Før dere begynner",
+      "steg": [
+        "Koble PC-en til TV eller projektor, helst med kabel.",
+        "Bruk en god høyttaler. Sett den nær skjermen, vendt mot sangerne.",
+        "Alle skanner koden og slår på mikrofonen på mobilen.",
+        "Ta lydsjekken. Da passer teksten til musikken i rommet deres.",
+        "Stå et par skritt fra hverandre når flere synger samtidig.",
+        "La siden stå åpen på PC-en og mobilene hele kvelden."
+      ]
+    },
+    "maaterTittel": "Velg en spillemåte",
+    "maater": {
+      "duel": "Én til fire synger om kapp.",
+      "singAlong": "Alle hjelper hverandre. Fint å starte med.",
+      "teams": "To lag synger annenhver salme.",
+      "passTheMic": "To til tolv deler salmen mellom seg.",
+      "turnering": "Tre til seksten synger seg fram til en finale.",
+      "solo": "Én synger alene, uten mobil."
+    },
+    "hjelp": {
+      "tittel": "Når noe ikke virker",
+      "svar": [
+        [
+          "Mobilen hører ingenting",
+          "Gi siden lov til å bruke mikrofonen, og last den på nytt."
+        ],
+        [
+          "Teksten kommer for tidlig eller sent",
+          "Ta lydsjekken på nytt, eller juster nederst til høyre mens dere synger."
+        ],
+        [
+          "En mobil falt ut",
+          "Åpne siden igjen. Plassen og poengene er der fortsatt."
+        ],
+        [
+          "Noen får poeng uten å synge",
+          "Hold mobilen nær munnen, og skru ned høyttaleren litt."
+        ],
+        [
+          "Skjermen henger",
+          "Last siden på nytt på PC-en. Rommet og poengene blir husket."
+        ]
+      ]
+    }
   }
 }

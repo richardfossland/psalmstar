@@ -31,12 +31,14 @@ interface Props {
   onPractice: () => void;
   onSync: () => void;
   onSolo: () => void;
+  onCup: () => void;
+  onArrange: () => void;
   busy: boolean;
   error: string | null;
 }
 
 /** Rosevinduet med QR-koden i midten. Hver som blir med, tenner et felt. */
-export function Lobby({ room, onSongs, onPractice, onSync, onSolo, busy, error }: Props) {
+export function Lobby({ room, onSongs, onPractice, onSync, onSolo, onCup, onArrange, busy, error }: Props) {
   const code = room.code.value;
   const players = room.players.value;
   const status = room.status.value;
@@ -125,9 +127,17 @@ export function Lobby({ room, onSongs, onPractice, onSync, onSolo, busy, error }
                 </p>
               )}
               <div class="actions">
-                <button class="primary" disabled={!here} onClick={onSongs}>
-                  {t.velgSang}
-                </button>
+                <div class="ways">
+                  <button class="primary" disabled={!here} onClick={onSongs}>
+                    {t.velgSang}
+                  </button>
+                  <button class="secondary" disabled={!here} onClick={onCup}>
+                    {t.turnering}
+                  </button>
+                  <button class="secondary" aria-label={t.solo} onClick={onSolo}>
+                    {t.soloKort}
+                  </button>
+                </div>
                 <div class="links">
                   <button class="link" disabled={!here || busy} onClick={onPractice}>
                     {t.prove}
@@ -135,8 +145,8 @@ export function Lobby({ room, onSongs, onPractice, onSync, onSolo, busy, error }
                   <button class="link" disabled={!here || busy} onClick={onSync}>
                     {t.lydsjekk}
                   </button>
-                  <button class="link" onClick={onSolo}>
-                    {t.solo}
+                  <button class="link" onClick={onArrange}>
+                    {t.arrangor}
                   </button>
                 </div>
               </div>

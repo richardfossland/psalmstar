@@ -1,13 +1,45 @@
 {
-  "_kommentar": "Replikker per hendelse. Én velges tilfeldig, uten gjentakelse i samme sang.",
-  "songStart": [],
-  "combo5": [],
-  "combo10": ["Nå hørte de deg helt ned på kirkekaffen.", "«Rop med fryd for Herren, all jorden!» Salme 100,1"],
-  "combo20": [],
-  "threeMisses": ["Organisten har lagt seg ned på gulvet."],
-  "goldenHit": ["Der satt den! Organisten smiler i speilet."],
-  "perfectLine": [],
-  "silence": ["«Å tie har sin tid.» Men ikke akkurat nå! Forkynneren 3,7", "Syng ut! Salmenes bok er helt enig."],
-  "leadChange": ["Nå bytter dere plass på benken."],
-  "songEnd": []
+  "_kommentar": "Kommentatoren i spillet. Høyst 58 tegn per replikk, så den står på én linje. Ingen replikk skal peke ut én sanger. Når noe skjer, avgjøres i crates/psalmstar-core/src/commentary.rs.",
+  "replikker": {
+    "combo10": [
+      "Nå hørte de dere helt ned på kirkekaffen.",
+      "«Rop med fryd for Herren, all jorden!» Salme 100,1",
+      "Noen på bakerste benk har begynt å nynne.",
+      "Klokkeren har sluttet å se på klokka."
+    ],
+    "combo20": [
+      "Organisten vurderer et ekstra vers.",
+      "Det klirrer i kaffekoppene. Bare fortsett!",
+      "Selv kirkerottene har kommet fram for å høre."
+    ],
+    "threeMisses": [
+      "Organisten har lagt seg ned på gulvet.",
+      "En modig variant. Den står ikke i koralboka.",
+      "Melodien venter tålmodig på dere.",
+      "Ingen fare. Halve benken bommer på den linja."
+    ],
+    "goldenHit": [
+      "Der satt den! Organisten smiler i speilet.",
+      "Den tonen fortjener en ekstra vaffel.",
+      "Gyllen tone! Kaffen er herved nytraktet.",
+      "Så fint at noen glemte å hoste."
+    ],
+    "perfectLine": [
+      "Den linja kan henge i våpenhuset.",
+      "Rett i koralboka!",
+      "Vakkert. Noen la fra seg mobilen.",
+      "Kirketjeneren nikker fra døra."
+    ],
+    "silence": [
+      "«Å tie har sin tid.» Men ikke akkurat nå! Forkynneren 3,7",
+      "Vi savner stemmene deres. Syng ut!",
+      "Orgelet føler seg litt alene.",
+      "Så stille at vi hører kaffetrakteren."
+    ],
+    "leadChange": [
+      "Nå bytter dere plass på benken.",
+      "Ny på førsteplass! Kaffen er lik for alle.",
+      "Her går det unna som på julebasaren."
+    ]
+  }
 }

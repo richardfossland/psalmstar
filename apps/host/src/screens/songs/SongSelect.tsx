@@ -42,6 +42,8 @@ interface Props {
   onMelody: (on: boolean) => void;
   onBack: () => void;
   onStart: (singers: string[]) => void;
+  /** Salmen gjelder en kamp i turneringen, så det er bestemt hvem som synger. */
+  match?: { label: string; ids: readonly string[] };
   busy: boolean;
   error: string | null;
 }
@@ -56,8 +58,8 @@ export function SongSelect(p: Props) {
   const teams = p.mode === "teams";
   const team = teamTurn(p.evening, here);
   // I lagspill går turen på omgang innad i laget som skal synge.
-  const singers = teams ? pickSingers(here.filter((id) => teamOf[id] === team), null, p.turns) : pickSingers(here, p.chosen, p.turns, maxSingers(p.mode));
-  const enough = here.length === 0 || (teams ? here.length : singers.length) >= minPlayers(p.mode);
+  const singers = p.match ? here.filter((id) => p.match!.ids.includes(id)) : teams ? pickSingers(here.filter((id) => teamOf[id] === team), null, p.turns) : pickSingers(here, p.chosen, p.turns, maxSingers(p.mode));
+  const enough = p.match ? singers.length === 2 : here.length === 0 || (teams ? here.length : singers.length) >= minPlayers(p.mode);
   const wishes = countWishes(p.room.players.value);
   const song = webSongs().find((s) => s.summary.id === p.songId);
 
@@ -69,9 +71,9 @@ export function SongSelect(p: Props) {
           links={
             <>
           <button class="link" onClick={p.onBack}>
-            {t.tilbake}
+            {p.match ? uiText.turnering.tilTurnering : t.tilbake}
           </button>
-          {p.evening.singers.length > 0 && (
+          {!p.match && p.evening.singers.length > 0 && (
             <button class="link" onClick={p.onFinale}>
               {t.avslutt}
             </button>
@@ -102,13 +104,15 @@ export function SongSelect(p: Props) {
           <section class="chosen" aria-label={t.valgt}>
             {song && <SongTitle song={song} />}
             <Listen busy={p.busy} previewing={p.previewing} onPreview={p.onPreview} melody={p.melody} onMelody={p.onMelody} />
-            <button class="mode-row" onClick={() => setPanel("mode")}>
-              <span>{uiText.spillemaate.tittel}</span>
-              <b>{uiText.spillemaate[p.mode].navn}</b>
-            </button>
+            {!p.match && (
+              <button class="mode-row" onClick={() => setPanel("mode")}>
+                <span>{uiText.spillemaate.tittel}</span>
+                <b>{uiText.spillemaate[p.mode].navn}</b>
+              </button>
+            )}
             <div class="heading">
-              <h3>{teams && singers.length ? t.lagSynger.replace("{lag}", uiText.lag[team]) : t.hvemSynger}</h3>
-              {players.length > 1 && (
+              <h3>{p.match ? p.match.label : teams && singers.length ? t.lagSynger.replace("{lag}", uiText.lag[team]) : t.hvemSynger}</h3>
+              {!p.match && players.length > 1 && (
                 <button class="link" onClick={() => setPanel("people")}>
                   {t.bytt}
                 </button>
@@ -117,7 +121,7 @@ export function SongSelect(p: Props) {
             {players.length === 0 ? (
               <p class="dim">{t.ingen}</p>
             ) : !enough ? (
-              <p class="dim">{uiText.spillemaate.forFaa}</p>
+              <p class="dim">{p.match ? uiText.turnering.beggeMaa : uiText.spillemaate.forFaa}</p>
             ) : singers.length > MAX_PLAYERS ? (
               <p class="everyone">{t.alleSynger.replace("{n}", String(singers.length))}</p>
             ) : (

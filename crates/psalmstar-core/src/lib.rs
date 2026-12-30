@@ -2,6 +2,7 @@
 //! PsalmStar sine regler. Kjør `cargo test -p psalmstar-core`.
 //!
 //! - [`session::ScoringSession`]: `PitchFrame` inn, [`protocol::HostEvent`] ut. Ren logikk.
+//! - [`commentary`]: når kommentatoren har noe å si.
 //! - [`titles`]: tittel fra poeng (`content/titles.nb.json`).
 //! - [`meta`]: `psalmstar.json` med validering.
 //! - [`song_view`]: `SongView` fra encore `Song`.
@@ -11,6 +12,7 @@
 //!
 //! Regelvalg og avvik fra Encore står i `SCORING.md`.
 
+pub mod commentary;
 pub mod difficulty;
 pub mod fake_singer;
 pub mod latency;

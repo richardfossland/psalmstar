@@ -56,6 +56,14 @@ Trykk «Syng solo» i lobbyen. Prøv med og uten hodetelefoner, i Chrome og Safa
 - [ ] Rekorden står i sangvalget, også etter at siden er lastet på nytt.
 - [ ] Uten hodetelefoner: hvor mange poeng gir orgelet alene når du er stille?
 
+## Turnering og kommentator
+
+1. Trykk «Turnering» i lobbyen med minst tre med. Trekk kampene og syng fram til en vinner.
+2. Får de to neste beskjed på mobilen i tide?
+3. Lukk siden på en mobil som skal synge. «Meld av» skal sende den andre videre.
+4. Syng en kamp om igjen med «Syng igjen». Bare det siste resultatet skal gjelde.
+5. Legger dere merke til kommentatoren øverst til venstre? Kommer replikkene for ofte eller for sjelden (høyst hvert tolvte sekund)?
+
 ## Lydsjekken med ekte utstyr
 
 Ta lydsjekken og syng én salme med hvert oppsett: PC-høyttaler, TV eller projektor, Bluetooth og bil (ikke under kjøring for føreren).

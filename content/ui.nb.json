@@ -60,7 +60,10 @@
     "feilet": "Fikk ikke laget et rom. Sjekk nettet på denne maskinen.",
     "provIgjen": "Prøv igjen",
     "overtatt": "Rommet er åpent i en annen fane.",
-    "nyttRom": "Lag nytt rom"
+    "nyttRom": "Lag nytt rom",
+    "turnering": "Turnering",
+    "soloKort": "Solo",
+    "arrangor": "Slik gjør dere"
   },
   "fullskjerm": {
     "paa": "Fullskjerm",
@@ -234,5 +237,57 @@
     "sjekk": "Sjekk mikrofonen",
     "ov": "Øv litt mer på",
     "altSitter": "Alle linjene sitter."
+  },
+  "turnering": {
+    "tittel": "Turnering",
+    "hvem": "Hvem er med?",
+    "slik": "Slik går det",
+    "steg": [
+      "To og to synger samme salme.",
+      "Den som får flest poeng, går videre.",
+      "Til slutt står to igjen i finalen."
+    ],
+    "erMed": "{n} er med. Trykk på et navn for å ta noen ut.",
+    "forFaa": "Dere må være minst tre.",
+    "trekk": "Trekk kampene",
+    "oppsett": "Kampene",
+    "neste": "Neste kamp",
+    "velgSalme": "Velg salme",
+    "tilTurnering": "Til turneringen",
+    "venter": "Venter",
+    "staarOver": "Står over",
+    "likt": "Det ble helt likt. Syng en salme til, eller trekk lodd.",
+    "lodd": "Trekk lodd",
+    "borte": "{navn} er borte. Vent litt, eller la den andre gå videre.",
+    "beggeBorte": "Begge er borte. Vent litt, eller meld dem av.",
+    "meldAv": "Meld av {navn}",
+    "avbryt": "Avbryt turneringen",
+    "avbrytSikker": "Trykk en gang til for å avbryte",
+    "ny": "Ny turnering",
+    "vinner": "Kveldens kantor",
+    "vinnerTekst": "Vinneren får æren av å samle inn kaffekoppene.",
+    "videre": "{navn} går videre til {runde}",
+    "vant": "{navn} vant turneringen!",
+    "uavgjort": "Helt likt! Kampen må avgjøres.",
+    "mobil": "Du er i neste kamp! Du møter {navn} i {runde}.",
+    "runder": {
+      "final": {
+        "navn": "Finale",
+        "bestemt": "finalen"
+      },
+      "semiFinal": {
+        "navn": "Semifinale",
+        "bestemt": "semifinalen"
+      },
+      "quarterFinal": {
+        "navn": "Kvartfinale",
+        "bestemt": "kvartfinalen"
+      },
+      "roundOf16": {
+        "navn": "Åttedelsfinale",
+        "bestemt": "åttedelsfinalen"
+      }
+    },
+    "beggeMaa": "Begge må være koblet til."
   }
 }

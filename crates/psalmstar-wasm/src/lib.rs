@@ -10,8 +10,10 @@
 //! som frames kommer fra mikrofon eller relé → `tick(t)` med sangklokka gir hendelsene for alle
 //! frames med `t` ≤ klokka → `finish` ved sangslutt.
 
+use psalmstar_core::commentary::Commentator;
 use psalmstar_core::encore_core::parse_ultrastar_txt;
 use psalmstar_core::fake_singer::FakeSinger;
+use psalmstar_core::modes::tournament::{MatchId, Placement, RoundKind, Tournament};
 use psalmstar_core::protocol::{Difficulty, GameMode, HostEvent, Lane, PitchFrame};
 use psalmstar_core::sync_check::{find_delay, SyncNote};
 use psalmstar_core::{song_view, PsalmStarMeta, ScoringSession, Titles};
@@ -46,6 +48,7 @@ pub struct RoundConfig {
 /// Ren kjerne: sang + `ScoringSession` + kø med frames som venter på sangklokka.
 pub struct Engine {
     session: ScoringSession,
+    commentator: Commentator,
     song_loaded: HostEvent,
     /// Frames som ikke er nådd av klokka ennå.
     queue: Vec<PitchFrame>,
@@ -90,6 +93,7 @@ impl Engine {
         };
         Ok(Self {
             session,
+            commentator: Commentator::new(&view, &config.lanes, config.mode),
             song_loaded: HostEvent::SongLoaded {
                 song: view,
                 lanes: config.lanes,
@@ -152,6 +156,10 @@ impl Engine {
         for f in &due {
             events.extend(self.session.process_frame(f));
         }
+        // Etter siste linje er det resultatet som snakker.
+        if song_ms.is_finite() {
+            events.extend(self.commentator.react(&events, song_ms));
+        }
         events
     }
 
@@ -193,6 +201,84 @@ pub fn fake_frames(
         ..Default::default()
     };
     Ok(singer.frames(&song, part_index, player_id))
+}
+
+/// Det skjermen trenger for å tegne turneringen. `tournament` sendes uendret inn igjen ved neste steg.
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+struct TournamentView {
+    kinds: Vec<RoundKind>,
+    next: Option<MatchId>,
+    champion: Option<String>,
+    placements: Vec<Placement>,
+    tournament: Tournament,
+}
+
+impl TournamentView {
+    fn of(tournament: Tournament) -> Self {
+        Self {
+            kinds: (0..tournament.rounds.len())
+                .filter_map(|r| tournament.round_kind(r))
+                .collect(),
+            next: tournament.next_match().map(|m| m.id),
+            champion: tournament.champion().map(str::to_string),
+            placements: tournament.placements(),
+            tournament,
+        }
+    }
+}
+
+#[derive(serde::Deserialize)]
+#[serde(
+    tag = "type",
+    rename_all = "camelCase",
+    rename_all_fields = "camelCase"
+)]
+enum TournamentStep {
+    Report {
+        id: MatchId,
+        score_a: u32,
+        score_b: u32,
+    },
+    Lot {
+        id: MatchId,
+    },
+    Withdraw {
+        player_id: String,
+    },
+}
+
+/// Trekker en turnering. `entrants_json`: tabell av spiller-id-er.
+pub fn draw_tournament(entrants_json: &str, seed: u32) -> Result<String, String> {
+    let entrants: Vec<String> = serde_json::from_str(entrants_json).map_err(|e| e.to_string())?;
+    let t = Tournament::new(&entrants, u64::from(seed)).map_err(|e| e.to_string())?;
+    serde_json::to_string(&TournamentView::of(t)).map_err(|e| e.to_string())
+}
+
+/// Ett steg videre: et resultat, loddtrekning etter uavgjort, eller en som faller fra.
+pub fn step_tournament(tournament_json: &str, step_json: &str) -> Result<String, String> {
+    let mut t: Tournament = serde_json::from_str(tournament_json).map_err(|e| e.to_string())?;
+    match serde_json::from_str(step_json).map_err(|e| e.to_string())? {
+        TournamentStep::Report {
+            id,
+            score_a,
+            score_b,
+        } => t.report_result(id, score_a, score_b).map(|_| ()),
+        TournamentStep::Lot { id } => t.decide_by_lot(id).map(|_| ()),
+        TournamentStep::Withdraw { player_id } => t.withdraw(&player_id),
+    }
+    .map_err(|e| e.to_string())?;
+    serde_json::to_string(&TournamentView::of(t)).map_err(|e| e.to_string())
+}
+
+#[wasm_bindgen(js_name = drawTournament)]
+pub fn draw_tournament_js(entrants_json: &str, seed: u32) -> Result<String, JsError> {
+    draw_tournament(entrants_json, seed).map_err(|e| JsError::new(&e))
+}
+
+#[wasm_bindgen(js_name = stepTournament)]
+pub fn step_tournament_js(tournament_json: &str, step_json: &str) -> Result<String, JsError> {
+    step_tournament(tournament_json, step_json).map_err(|e| JsError::new(&e))
 }
 
 /// wasm-bindgen-skallet. Alt inn og ut er JSON-strenger.
@@ -390,6 +476,10 @@ mod tests {
         wasm_events.extend(engine.finish());
 
         assert_eq!(finals(&direct_events), finals(&wasm_events));
+        // Kommentatoren kommer i tillegg, og rører ikke resten.
+        let said = wasm_events.len();
+        wasm_events.retain(|e| !matches!(e, HostEvent::Commentary { .. }));
+        assert!(wasm_events.len() < said);
         assert_eq!(direct_events, wasm_events);
     }
 
@@ -491,5 +581,42 @@ mod tests {
         engine.tick(10_000.0);
         engine.push_frame(frame(10_000.0 + MAX_FUTURE_MS - 1.0));
         assert_eq!(engine.queue.len(), 1, "grensen følger klokka");
+    }
+}
+
+#[cfg(test)]
+mod tournament_tests {
+    use super::*;
+    use serde_json::{json, Value};
+
+    #[test]
+    fn a_whole_tournament_through_json() {
+        let step = |v: &Value, s: Value| -> Value {
+            let t = v["tournament"].to_string();
+            serde_json::from_str(&step_tournament(&t, &s.to_string()).unwrap()).unwrap()
+        };
+        let mut v: Value =
+            serde_json::from_str(&draw_tournament(r#"["a","b","c","d","e"]"#, u32::MAX).unwrap())
+                .unwrap();
+        assert_eq!(v["kinds"], json!(["quarterFinal", "semiFinal", "final"]));
+        let id = v["next"].clone();
+        v = step(
+            &v,
+            json!({ "type": "report", "id": id, "scoreA": 5, "scoreB": 5 }),
+        );
+        assert_eq!(v["next"], id, "uavgjort spilles om");
+        v = step(&v, json!({ "type": "lot", "id": id }));
+        assert_ne!(v["next"], id);
+        let gone = v["tournament"]["rounds"][1][0]["a"]["playerId"].clone();
+        v = step(&v, json!({ "type": "withdraw", "playerId": gone }));
+        while !v["next"].is_null() {
+            v = step(
+                &v,
+                json!({ "type": "report", "id": v["next"], "scoreA": 9, "scoreB": 2 }),
+            );
+        }
+        assert!(v["champion"].is_string());
+        assert_eq!(v["placements"].as_array().unwrap().len(), 5);
+        assert!(step_tournament("{}", "{}").is_err());
     }
 }

@@ -5,6 +5,7 @@ import type { Player, SongView } from "@psalmstar/protocol";
 import { useEffect, useRef, useState } from "preact/hooks";
 import guide from "../../../../../content/guide.nb.json";
 import { computeLayout, type Rect } from "../../game/layout";
+import { pickLine, SAY_MS } from "../../game/commentator";
 import { legIndexAt, lightsPane, paneLines, type PlayerState } from "../../game/state";
 import type { GameStore } from "../../game/store";
 import { Lancet, litClip, spaced } from "../../ui";
@@ -26,7 +27,15 @@ export interface SoloHud {
   onMic: () => void;
 }
 
+/** En kamp i turneringen. */
+export interface MatchHud {
+  label: string;
+  /** Hvem som gikk videre. Tom til kampen er ferdig. */
+  outcome: string;
+}
+
 export interface HudProps {
+  match?: MatchHud;
   solo?: SoloHud;
   store: GameStore;
   /** Prøvelinja: tips i stedet for tittel, ingen poeng og ikke noe resultat. */
@@ -48,11 +57,19 @@ export interface HudProps {
 
 const at = (r: Rect) => ({ left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px` });
 
-export function Hud({ solo, store, practice = false, isConnected, onNewSong, onAgain, next = [], evening, before, team, onFinale }: HudProps) {
+export function Hud({ match, solo, store, practice = false, isConnected, onNewSong, onAgain, next = [], evening, before, team, onFinale }: HudProps) {
   const root = useRef<HTMLDivElement>(null);
   // Det som gjør at laget må bygges på nytt. Resten (poeng, lys, framdrift) skrives rett i DOM hver frame.
   const [key, setKey] = useState("");
   const shown = useRef(new Map<string, number>());
+  /** Replikken fra kommentatoren. Den låner plassen til tittelen, så den aldri dekker noter eller tekst. */
+  const [says, setSays] = useState<string | null>(null);
+  const heard = useRef(store.state.commentary);
+  useEffect(() => {
+    if (!says) return;
+    const id = setTimeout(() => setSays(null), SAY_MS);
+    return () => clearTimeout(id);
+  }, [says]);
 
   useEffect(() => {
     let id = 0;
@@ -65,6 +82,10 @@ export function Hud({ solo, store, practice = false, isConnected, onNewSong, onA
       const el = root.current;
       if (!el) return;
       const songMs = store.now(now);
+      if (st.commentary !== heard.current) {
+        heard.current = st.commentary;
+        if (st.commentary && !practice) setSays(pickLine(st.commentary.event));
+      }
       if (isConnected) for (const p of st.players) store.setConnected(p.player.id, isConnected(p.player.id));
       const tip = practice ? tipAt(songMs) : 0;
       const leg = legIndexAt(st.legs, songMs);
@@ -113,10 +134,14 @@ export function Hud({ solo, store, practice = false, isConnected, onNewSong, onA
           <h1 class="tip" aria-live="polite">
             {guide.prove.tips[tipAt(st.songMs)]!.tekst}
           </h1>
+        ) : says && !done ? (
+          <p key={says} class="says">
+            {says}
+          </p>
         ) : (
           <>
             <h1>{st.song.title}</h1>
-            <p>{team && !done ? uiText.sangvalg.lagSynger.replace("{lag}", team) : st.song.artist}</p>
+            <p>{match ? match.label : team && !done ? uiText.sangvalg.lagSynger.replace("{lag}", team) : st.song.artist}</p>
           </>
         )}
         <div class="progress" aria-hidden="true">
@@ -164,6 +189,7 @@ export function Hud({ solo, store, practice = false, isConnected, onNewSong, onA
           shared={st.mode === "singAlong" ? st.song : null}
           together={st.together}
           team={team}
+          match={match}
           evening={evening}
           before={before}
           onFinale={onFinale}

@@ -13,7 +13,7 @@ import {
   type Mic,
 } from "@psalmstar/audio-web";
 import type { HostEvent, LineView, PitchFrame } from "@psalmstar/protocol";
-import init, { WasmSession, fakeFramesJson, syncDelayMs } from "../../../../crates/psalmstar-wasm/pkg/psalmstar_wasm.js";
+import init, { WasmSession, drawTournament, fakeFramesJson, stepTournament, syncDelayMs } from "../../../../crates/psalmstar-wasm/pkg/psalmstar_wasm.js";
 import scoringWasmUrl from "../../../../crates/psalmstar-wasm/pkg/psalmstar_wasm_bg.wasm?url";
 import pitchWasmUrl from "../../../../crates/pitch-wasm/pkg/pitch_wasm_bg.wasm?url";
 import workletUrl from "../../../../crates/pitch-wasm/pkg/pitch-worklet.js?url";
@@ -50,7 +50,7 @@ export interface WebRound {
 }
 
 let wasmReady: Promise<unknown> | null = null;
-export { syncDelayMs };
+export { drawTournament, stepTournament, syncDelayMs };
 export const loadScoring = () => (wasmReady ??= init({ module_or_path: scoringWasmUrl }));
 
 /**

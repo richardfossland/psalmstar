@@ -6,6 +6,7 @@ import { CountUp, Icon, Lancet, spaced } from "../../ui";
 import { uiText } from "../../uiText";
 import type { Evening } from "../../web/evening";
 import { EveningCard } from "../finale/Finale";
+import type { MatchHud } from "./Hud";
 import { Rose } from "./Rose";
 
 /** Så mange av dem som står for tur, får plass på bunnlinja. */
@@ -20,6 +21,7 @@ export function Results({
   shared,
   together,
   team,
+  match,
   evening,
   before,
   onFinale,
@@ -33,6 +35,7 @@ export function Results({
   shared: SongView | null;
   together: number | null;
   team?: string;
+  match?: MatchHud;
   evening?: Evening;
   before?: Evening;
   onFinale?: () => void;
@@ -96,6 +99,11 @@ export function Results({
           {team} <b>{spaced(together)}</b>
         </p>
       )}
+      {match?.outcome && (
+        <p class="team-points" role="status">
+          <b>{match.outcome}</b>
+        </p>
+      )}
       </div>
       {evening && <EveningCard evening={evening} before={before} onFinale={onFinale} />}
       <footer>
@@ -122,7 +130,7 @@ export function Results({
         )}
         {onNewSong && (
           <button class="primary" onClick={onNewSong}>
-            {uiText.resultatknapper.nySang}
+            {match ? uiText.turnering.tilTurnering : uiText.resultatknapper.nySang}
           </button>
         )}
       </footer>

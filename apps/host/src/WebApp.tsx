@@ -2,13 +2,15 @@
 import type { Difficulty } from "@psalmstar/protocol";
 import type { ComponentChildren } from "preact";
 import { useCallback, useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { Arrange } from "./screens/arrange/Arrange";
+import { CupScreen, roundName } from "./screens/cup/CupScreen";
 import { ErrorBoundary } from "./ErrorBoundary";
 import type { GameFeed } from "./feed";
 import { HostRoom } from "./room/hostRoom";
 import { PHONE_LATENCY_MS } from "./room/roster";
 import { Finale } from "./screens/finale/Finale";
 import { GameScreen } from "./screens/game/GameScreen";
-import type { SoloHud } from "./screens/game/Hud";
+import type { MatchHud, SoloHud } from "./screens/game/Hud";
 import { ScreenTiming } from "./screens/game/ScreenTiming";
 import { Lobby } from "./screens/lobby/Lobby";
 import { maxSingers, minPlayers, nextSingers, type PlayMode } from "./screens/songs/singers";
@@ -19,6 +21,7 @@ import { SyncCheck, type SyncState } from "./screens/sync/SyncCheck";
 import { useWakeLock } from "./ui";
 import { uiText } from "./uiText";
 import { addRound, assignTeams, moveToOtherTeam, NEW_EVENING, readEvening, saveEvening, shuffleTeams, standings, teamTurn, turnsOf, type TeamId } from "./web/evening";
+import { drawCup, matchOf, nextMatch, readCup, reportOf, saveCup, stepCup, type Cup, type Match } from "./web/cup";
 import type { GroupId } from "./web/groups";
 import { startRoomRound } from "./web/roomRound";
 import { bestOf, readSolo, saveSolo, withRun, type SoloState } from "./web/solo";
@@ -29,14 +32,18 @@ import { applySync, runSyncCheck } from "./web/syncCheck";
 import { useRound } from "./web/useRound";
 import { useSound } from "./web/useSound";
 
+type SyncNext = "lobby" | "songs" | "cup";
 type View =
   | { v: "lobby" }
-  | { v: "sync"; next: "lobby" | "songs"; state: SyncState }
-  | { v: "songs" }
+  | { v: "sync"; next: SyncNext; state: SyncState }
+  /** `match`: salmen gjelder neste kamp i turneringen. */
+  | { v: "songs"; match?: boolean }
+  | { v: "cup" }
+  | { v: "arrange" }
   /** Vinduet og mikrofonen, eller sangvalget. */
   | { v: "solo"; step: "mic" | "songs" }
   | { v: "finale" }
-  | { v: "game"; n: number; feed: GameFeed; practice: boolean; solo?: SoloHud };
+  | { v: "game"; n: number; feed: GameFeed; practice: boolean; solo?: SoloHud; match?: Match };
 
 const songOf = (id: string) => webSongs().find((s) => s.summary.id === id);
 
@@ -63,6 +70,12 @@ export function WebApp() {
   const [solo, setSolo] = useState(readSolo);
   useEffect(() => saveSolo(solo), [solo]);
   const changeSolo = (c: Partial<SoloState>) => setSolo((s) => ({ ...s, ...c }));
+  const [cup, setCup] = useState(readCup);
+  useEffect(() => saveCup(cup), [cup]);
+  const cupNow = useRef(cup);
+  cupNow.current = cup;
+  /** Turneringen før kampen som vises, så den kan synges om igjen. */
+  const cupBefore = useRef<Cup | null>(null);
   /** Mikrofonen er prøvd i denne fanen. */
   const micReady = useRef(false);
 
@@ -107,43 +120,46 @@ export function WebApp() {
     round.stop();
     setView(to);
   };
-  const showRound = (feed: GameFeed, practice: boolean, solo?: SoloHud) => setView({ v: "game", n: ++games.current, feed, practice, solo });
+  const showRound = (feed: GameFeed, practice: boolean, more: { solo?: SoloHud; match?: Match } = {}) => setView({ v: "game", n: ++games.current, feed, practice, ...more });
 
   const here = () => room.roster.players.filter((p) => p.player.connected).map((p) => p.player.id);
 
   /** Kalles rett fra klikket: lydkonteksten må lages før første `await` (Safari). */
-  const startRoom = async (song: WebSong | undefined, singers: string[], practice: boolean, team: TeamId = 0) => {
+  const startRoom = async (song: WebSong | undefined, singers: string[], practice: boolean, team: TeamId = 0, match?: Match) => {
     if (!song || round.busy) return;
     preview.stop();
     const ctx = new AudioContext({ latencyHint: "interactive" });
+    const how = practice || match ? "duel" : mode;
+    if (match) cupBefore.current = cupNow.current;
     const r = await round.start(ctx, (base) =>
       startRoomRound(ctx, room.roster, {
         ...base,
         song,
         singers,
         difficulty: practice ? "easy" : difficulty,
-        mode: practice ? "duel" : mode,
+        mode: how,
         practice,
         onFinished: practice
           ? // Bare hvis prøvelinja fortsatt er det som vises.
             () => setTimeout(() => round.round.current === r && go({ v: "lobby" }), 1500)
           : ({ results, together }, players) => {
               before.current = latest.current;
-              setEvening((k) => addRound(k, { songId: song.summary.id, mode, players, results, together, team }));
+              setEvening((k) => addRound(k, { songId: song.summary.id, mode: how, players, results, together, team }));
               room.roster.fulfil(song.summary.id);
+              if (match && cupBefore.current) void stepCup(cupBefore.current, reportOf(match, results)).then(setCup, round.report);
               // Får ikke alle plass samtidig, er det noen andre sin tur.
-              if (here().length > maxSingers(mode)) setChosen(null);
+              if (!match && here().length > maxSingers(mode)) setChosen(null);
             },
       }),
     );
     if (!r) {
       // «Syng igjen» som ikke startet: tilbake til sangvalget, der feilen står.
-      setView((v) => (v.v === "game" ? { v: practice ? "lobby" : "songs" } : v));
+      setView((v) => (v.v === "game" ? (practice ? { v: "lobby" } : { v: "songs", match: !!match }) : v));
       return;
     }
     if (!practice) lastSingers.current = singers;
-    setSingingTeam(!practice && mode === "teams" ? team : null);
-    showRound(r.feed, practice);
+    setSingingTeam(how === "teams" ? team : null);
+    showRound(r.feed, practice, { match });
   };
 
   /** Kalles rett fra klikket, som `startRoom`. */
@@ -166,13 +182,13 @@ export function WebApp() {
         onFinished: (run) => setSolo((s) => withRun(s, song.summary.id, difficulty, run)),
       }),
     );
-    if (r) showRound(r.feed, false, { best, pace, onMic: () => go({ v: "solo", step: "mic" }) });
+    if (r) showRound(r.feed, false, { solo: { best, pace, onMic: () => go({ v: "solo", step: "mic" }) } });
     // «Syng igjen» som ikke startet: tilbake til sangvalget, der feilen står.
     else setView((v) => (v.v === "game" ? { v: "solo", step: "songs" } : v));
   };
 
   /** Kalles rett fra klikket, som `startRoom`. */
-  const runSync = async (next: "lobby" | "songs") => {
+  const runSync = async (next: SyncNext) => {
     syncAbort.current?.abort();
     const abort = (syncAbort.current = new AbortController());
     const ctx = new AudioContext({ latencyHint: "interactive" });
@@ -191,11 +207,11 @@ export function WebApp() {
       setView({ v: "sync", next, state: { s: "offer" } });
     }
   };
-  const openSync = (next: "lobby" | "songs") => {
+  const openSync = (next: SyncNext) => {
     round.setError(null);
     go({ v: "sync", next, state: { s: "offer" } });
   };
-  const leaveSync = (to: "lobby" | "songs") => {
+  const leaveSync = (to: SyncNext) => {
     syncAbort.current?.abort();
     room.roster.allToLobby();
     sound.change({ asked: true });
@@ -224,7 +240,23 @@ export function WebApp() {
       room.roster.setScreen(s.id, { screen: "result", score: s.points, title: uiText.kvelden.mobil, place: equal ? null : s.place });
   };
 
+  const upcoming = nextMatch(cup);
+  // De to som skal synge nå, får beskjed på mobilen.
+  const calling = view.v === "cup" || (view.v === "songs" && view.match) ? upcoming?.ids.join() : undefined;
+  useEffect(() => {
+    if (!calling || !upcoming || !cup) return;
+    const runde = uiText.turnering.runder[cup.view.kinds[upcoming.match.id.round]!].bestemt;
+    const name = (id: string) => room.roster.players.find((p) => p.player.id === id)?.player.name ?? cup.entrants.find((e) => e.id === id)!.name;
+    const [a, b] = upcoming.ids;
+    for (const [id, other] of [[a, b], [b, a]] as const)
+      room.roster.setScreen(id, { screen: "waiting", message: uiText.turnering.mobil.replace("{navn}", () => name(other)).replace("{runde}", runde) });
+    return () => {
+      for (const id of [a, b]) if (room.roster.players.find((p) => p.player.id === id)?.screen.screen === "waiting") room.roster.setScreen(id, { screen: "lobby" });
+    };
+  }, [calling, upcoming?.match.id.round]);
+
   const screen = (): ComponentChildren => {
+    const match = view.v === "songs" && view.match ? upcoming : null;
     switch (view.v) {
       case "lobby":
         return (
@@ -233,10 +265,17 @@ export function WebApp() {
             busy={round.busy}
             error={round.error}
             onSongs={() => {
-              if (!sound.setup.asked) return openSync("songs");
+              const to = cup ? "cup" : "songs"; // en turnering i gang går foran
+              if (!sound.setup.asked) return openSync(to);
               round.setError(null);
-              go({ v: "songs" });
+              go({ v: to });
             }}
+            onCup={() => {
+              if (!sound.setup.asked) return openSync("cup");
+              round.setError(null);
+              go({ v: "cup" });
+            }}
+            onArrange={() => go({ v: "arrange" })}
             onPractice={() => void startRoom(practiceSong(), nextSingers(here(), turns), true)}
             onSync={() => openSync("lobby")}
             onSolo={() => {
@@ -251,7 +290,7 @@ export function WebApp() {
             room={room}
             state={view.state}
             error={round.error}
-            next={view.next === "songs" ? uiText.lobby.velgSang : uiText.sangvalg.tilbake}
+            next={view.next === "songs" ? uiText.lobby.velgSang : view.next === "cup" ? uiText.turnering.tilTurnering : uiText.sangvalg.tilbake}
             onRun={() => void runSync(view.next)}
             onNext={() => leaveSync(view.next)}
           />
@@ -288,10 +327,35 @@ export function WebApp() {
             onChosen={setChosen}
             busy={round.busy}
             error={round.error}
-            onBack={() => go({ v: "lobby" })}
+            match={match ? { label: roundName(cup?.view.kinds[match.match.id.round]), ids: match.ids } : undefined}
+            onBack={() => go({ v: match ? "cup" : "lobby" })}
             onStart={(singers) => {
-              void startRoom(songOf(songId), singers, false, teamTurn(evening, here()));
+              // Rekkefølgen fra oppsettet: den øverste står til venstre.
+              if (match) void startRoom(songOf(songId), match.ids, false, 0, match.match);
+              else void startRoom(songOf(songId), singers, false, teamTurn(evening, here()));
             }}
+          />
+        );
+      case "arrange":
+        return <Arrange onBack={() => go({ v: "lobby" })} />;
+      case "cup":
+        return (
+          <CupScreen
+            cup={cup}
+            here={connected}
+            turns={turns}
+            onDraw={(players) => {
+              round.setError(null);
+              drawCup(players).then(setCup, round.report);
+            }}
+            onStep={(s) => cup && void stepCup(cup, s).then(setCup, round.report)}
+            onSing={() => {
+              round.setError(null);
+              go({ v: "songs", match: true });
+            }}
+            onEnd={() => setCup(null)}
+            onBack={() => go({ v: "lobby" })}
+            error={round.error}
           />
         );
       case "finale":
@@ -348,28 +412,49 @@ export function WebApp() {
     }
   };
 
+  const matchHud = ({ id }: Match): MatchHud => {
+    const t = uiText.turnering;
+    if (!cup) return { label: "", outcome: "" };
+    const label = roundName(cup.view.kinds[id.round]);
+    const m = matchOf(cup, id);
+    if (m.scoreA === null) return { label, outcome: "" };
+    if (!m.winner) return { label, outcome: t.uavgjort };
+    const name = connected.find((p) => p.id === m.winner)?.name ?? cup.entrants.find((e) => e.id === m.winner)?.name ?? "";
+    const next = cup.view.kinds[id.round + 1];
+    return { label, outcome: (next ? t.videre.replace("{runde}", t.runder[next].bestemt) : t.vant).replace("{navn}", () => name) };
+  };
+
   const game = (g: Extract<View, { v: "game" }>) => {
     const alone = g.solo !== undefined;
-    const back = () => go(alone ? { v: "solo", step: "songs" } : { v: g.practice ? "lobby" : "songs" });
+    const back = () => go(g.match ? { v: "cup" } : alone ? { v: "solo", step: "songs" } : { v: g.practice ? "lobby" : "songs" });
     // «Syng igjen» gjelder dem som fortsatt er her.
     const again = () => {
+      if (g.match) {
+        // Omkampen erstatter resultatet som står.
+        if (lastSingers.current.some((id) => !ids.includes(id)) || !cupBefore.current) return back();
+        setCup(cupBefore.current);
+        cupNow.current = cupBefore.current;
+        void startRoom(songOf(songId), lastSingers.current, false, 0, g.match);
+        return;
+      }
       const left = lastSingers.current.filter((id) => ids.includes(id));
       if (left.length >= minPlayers(mode)) void startRoom(songOf(songId), left, false);
       else back();
     };
     const nextTeam = teamTurn(evening, ids);
     const nextIds = mode === "teams" ? nextSingers(ids.filter((id) => evening.teamOf[id] === nextTeam), turns) : nextSingers(ids, turns, maxSingers(mode));
-    const next = alone || (mode !== "teams" && connected.length <= maxSingers(mode)) ? [] : connected.filter((p) => nextIds.includes(p.id));
+    const next = alone || g.match || (mode !== "teams" && connected.length <= maxSingers(mode)) ? [] : connected.filter((p) => nextIds.includes(p.id));
     return (
       <>
         <GameScreen
           key={g.n}
           next={next}
           solo={g.solo}
-          evening={alone ? undefined : evening}
+          match={g.match && matchHud(g.match)}
+          evening={alone || g.match ? undefined : evening}
           before={before.current}
           team={singingTeam === null ? undefined : uiText.lag[singingTeam]}
-          onFinale={alone ? undefined : openFinale}
+          onFinale={alone || g.match ? undefined : openFinale}
           feed={g.feed}
           practice={g.practice}
           isConnected={alone ? undefined : isConnected}
@@ -379,7 +464,7 @@ export function WebApp() {
         />
         <ScreenTiming adjustMs={sound.setup.adjustMs} onAdjust={sound.adjust} />
         <button class="corner-button in-game" onClick={back}>
-          {g.practice ? uiText.sangvalg.tilbake : uiText.start.avslutt}
+          {g.practice ? uiText.sangvalg.tilbake : g.match ? uiText.turnering.tilTurnering : uiText.start.avslutt}
         </button>
         {round.stalled && (
           <div class="overlay">
@@ -401,7 +486,7 @@ export function WebApp() {
   const link = room.status.value;
   return (
     <>
-      <ErrorBoundary key={view.v === "game" ? `game${view.n}` : view.v} onReload={reload} onBack={() => go(view.v === "game" ? (view.solo ? { v: "solo", step: "songs" } : { v: "songs" }) : { v: "lobby" })}>
+      <ErrorBoundary key={view.v === "game" ? `game${view.n}` : view.v} onReload={reload} onBack={() => go(view.v === "game" ? (view.match ? { v: "cup" } : view.solo ? { v: "solo", step: "songs" } : { v: "songs" }) : { v: "lobby" })}>
         {screen()}
       </ErrorBoundary>
       {round.outdated ? (
