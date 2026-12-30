@@ -30,13 +30,13 @@ interface Props {
   onSongs: () => void;
   onPractice: () => void;
   onSync: () => void;
-  onLocal: () => void;
+  onSolo: () => void;
   busy: boolean;
   error: string | null;
 }
 
 /** Rosevinduet med QR-koden i midten. Hver som blir med, tenner et felt. */
-export function Lobby({ room, onSongs, onPractice, onSync, onLocal, busy, error }: Props) {
+export function Lobby({ room, onSongs, onPractice, onSync, onSolo, busy, error }: Props) {
   const code = room.code.value;
   const players = room.players.value;
   const status = room.status.value;
@@ -135,8 +135,8 @@ export function Lobby({ room, onSongs, onPractice, onSync, onLocal, busy, error 
                   <button class="link" disabled={!here || busy} onClick={onSync}>
                     {t.lydsjekk}
                   </button>
-                  <button class="link" onClick={onLocal}>
-                    {t.utenMobil}
+                  <button class="link" onClick={onSolo}>
+                    {t.solo}
                   </button>
                 </div>
               </div>

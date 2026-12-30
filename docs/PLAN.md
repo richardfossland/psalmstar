@@ -26,6 +26,7 @@ Richard har bestemt at PsalmStar i første omgang skal være en **web-app** på 
 | Avspilling og klokke | symphonia + cpal i Rust | Web Audio (`AudioContext`). Lydutgangens tid er hovedklokka |
 | Poengberegning | Rust i Tauri | **Fortsatt Rust**, kompilert til WebAssembly og kjørt i nettleseren |
 | Vertens mikrofon | cpal, valgfri kanal | `getUserMedia`. Én mikrofon per enhet, uten kanalvalg |
+| Alene, uten mobil | Sangvalg med mikrofon per spiller | **Solo:** én sanger med mikrofonen på PC-en, mot sin egen rekord. Rekordene ligger bare i nettleseren (`localStorage`) |
 | Lydkort med flere kanaler | Kanal 1–8 per spiller | **Ikke i web-versjonen.** Venter til en lokal app |
 | Sanger | Mappe på PC-en | Frie salmer ligger på serveren. Egne sanger lastes inn i nettleseren og lagres der, uten opplasting |
 | Innlogging | Ingen | Ingen. Romkode og QR, som Chase og Quiz |

@@ -10,12 +10,24 @@ import type { GameStore } from "../../game/store";
 import { Lancet, litClip, spaced } from "../../ui";
 import { uiText } from "../../uiText";
 import type { Evening } from "../../web/evening";
+import type { SoloRun } from "../../web/solo";
+import { SoloResults } from "../solo/SoloResults";
 import { MAX_SCORE, Results } from "./Results";
 import { Rose } from "./Rose";
 
 const PROGRESS_PANES = 16;
 
+/** Når én synger alene mot sin egen rekord. */
+export interface SoloHud {
+  /** Rekorden før denne sangen. */
+  best: SoloRun | null;
+  /** Hvor mange poeng du ligger foran rekorden, eller `null` før første linje er ferdig. */
+  pace: { current: number | null };
+  onMic: () => void;
+}
+
 export interface HudProps {
+  solo?: SoloHud;
   store: GameStore;
   /** Prøvelinja: tips i stedet for tittel, ingen poeng og ikke noe resultat. */
   practice?: boolean;
@@ -36,7 +48,7 @@ export interface HudProps {
 
 const at = (r: Rect) => ({ left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px` });
 
-export function Hud({ store, practice = false, isConnected, onNewSong, onAgain, next = [], evening, before, team, onFinale }: HudProps) {
+export function Hud({ solo, store, practice = false, isConnected, onNewSong, onAgain, next = [], evening, before, team, onFinale }: HudProps) {
   const root = useRef<HTMLDivElement>(null);
   // Det som gjør at laget må bygges på nytt. Resten (poeng, lys, framdrift) skrives rett i DOM hver frame.
   const [key, setKey] = useState("");
@@ -73,14 +85,16 @@ export function Hud({ store, practice = false, isConnected, onNewSong, onAgain, 
         const prev = shown.current.get(p.player.id) ?? 0;
         const next = Math.abs(p.score - prev) < 1 ? p.score : prev + (p.score - prev) * Math.min(1, dt / 120);
         shown.current.set(p.player.id, next);
-        box.querySelector<HTMLElement>(".lit")!.style.clipPath = litClip(next / MAX_SCORE);
+        const lit = box.querySelector<HTMLElement>(".frame .lit");
+        if (lit) lit.style.clipPath = litClip(next / MAX_SCORE);
+        if (solo) setText(box.querySelector(".pace"), paceText(solo));
         setText(box.querySelector(".score"), spaced(next));
         setText(box.querySelector(".combo"), p.combo >= 2 ? uiText.kombo(p.combo) : "");
       }
     };
     id = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(id);
-  }, [store, practice, isConnected]);
+  }, [store, practice, isConnected, solo]);
 
   const st = store.state;
   const el = root.current;
@@ -112,7 +126,7 @@ export function Hud({ store, practice = false, isConnected, onNewSong, onAgain, 
         </div>
       </header>
       {st.mode === "singAlong" ? (
-        <Together song={st.song} players={st.players} r={L.lanes[0]!.window} />
+        <Together song={st.song} players={st.players} r={L.lanes[0]!.window} solo={solo} />
       ) : current ? (
         <>
           <div class="current">
@@ -131,7 +145,19 @@ export function Hud({ store, practice = false, isConnected, onNewSong, onAgain, 
             <PlayerWindow key={`${st.songSerial}-${p.player.id}`} p={p} r={L.lanes[i]!.window} small={L.lanes.length > 2} hideScore={practice} />
           ))
       )}
-      {done && (
+      {done && solo && (
+        <SoloResults
+          song={st.song}
+          player={st.players[0]!}
+          score={st.results![0]!.score}
+          title={st.results![0]!.title}
+          best={solo.best}
+          onMic={solo.onMic}
+          onNewSong={onNewSong}
+          onAgain={onAgain}
+        />
+      )}
+      {done && !solo && (
         <Results
           results={st.results!}
           players={st.players}
@@ -148,6 +174,15 @@ export function Hud({ store, practice = false, isConnected, onNewSong, onAgain, 
       )}
     </div>
   );
+}
+
+/** Før første linje er ferdig, står rekorden. Så står det hvor du ligger an. */
+function paceText({ best, pace }: SoloHud): string {
+  const t = uiText.solo;
+  if (!best) return "";
+  if (pace.current === null) return `${t.rekord} ${spaced(best.score)}`;
+  if (pace.current === 0) return t.likt;
+  return (pace.current > 0 ? t.foran : t.bak).replace("{n}", spaced(Math.abs(pace.current)));
 }
 
 const countdown = (noticeMs: number, startMs: number, now: number): string =>
@@ -167,20 +202,28 @@ function updatePanes(el: HTMLElement, song: SongView, p: PlayerState | undefined
   el.querySelectorAll(".lit-count").forEach((n) => setText(n, text));
 }
 
-function Together({ song, players, r }: { song: SongView; players: readonly PlayerState[]; r: Rect }) {
+function Together({ song, players, r, solo }: { song: SongView; players: readonly PlayerState[]; r: Rect; solo?: SoloHud }) {
   return (
-    <section class="singer together" style={at(r)}>
+    <section class={solo ? "singer together solo" : "singer together"} style={at(r)} data-player={solo && players[0]?.player.id}>
       <div style={{ height: `${r.w}px` }}>
         <Rose song={song} track={players[0]?.trackIndex ?? 0} />
       </div>
       <div class="lit-count" aria-live="off" />
-      <ul class={players.length > 14 ? "crew crowd" : "crew"}>
-        {players.map((p) => (
-          <li key={p.player.id} class={p.player.connected ? "" : "gone"} style={{ color: windowOf(p.player).text }}>
-            {p.player.name}
-          </li>
-        ))}
-      </ul>
+      {solo ? (
+        <>
+          <div class="score" />
+          <div class="pace" />
+          <div class="combo" />
+        </>
+      ) : (
+        <ul class={players.length > 14 ? "crew crowd" : "crew"}>
+          {players.map((p) => (
+            <li key={p.player.id} class={p.player.connected ? "" : "gone"} style={{ color: windowOf(p.player).text }}>
+              {p.player.name}
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

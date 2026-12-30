@@ -2,8 +2,10 @@
 import { useCallback, useRef, useState } from "preact/hooks";
 import type { Roster } from "../room/roster";
 import { isOutdated, startErrorText } from "./backend";
-import { startRoomRound, type RoomRoundOptions } from "./roomRound";
 import type { RoundOptions, WebRound } from "./round";
+
+/** Det hver runde får med seg, uansett hvem som synger. */
+export type RoundBase = { signal: AbortSignal } & Pick<RoundOptions, "displayDelayMs" | "onStalled" | "melody">;
 
 export function useRound(roster: Roster, displayDelayMs: () => number, melody: () => boolean) {
   const round = useRef<WebRound | null>(null);
@@ -26,7 +28,7 @@ export function useRound(roster: Roster, displayDelayMs: () => number, melody: (
     roster.allToLobby();
   }, [roster]);
 
-  const begin = useCallback((): { signal: AbortSignal } & Pick<RoundOptions, "displayDelayMs" | "onStalled" | "melody"> => {
+  const begin = useCallback((): RoundBase => {
     stop();
     const { signal } = (life.current = new AbortController());
     return { signal, displayDelayMs, melody: melody(), onStalled: (on) => !signal.aborted && setStalled(on) };
@@ -39,12 +41,12 @@ export function useRound(roster: Roster, displayDelayMs: () => number, melody: (
   }, []);
 
   /** Gir runden, eller `null` når den ble forlatt eller ikke kunne starte. `ctx` må være laget i klikket. */
-  const start = async (ctx: AudioContext, o: Omit<RoomRoundOptions, "signal" | "displayDelayMs" | "onStalled" | "melody">): Promise<WebRound | null> => {
+  const start = async (ctx: AudioContext, launch: (base: RoundBase) => Promise<WebRound>): Promise<WebRound | null> => {
     const base = begin();
     setBusy(true);
     setError(null);
     try {
-      const r = await startRoomRound(ctx, roster, { ...o, ...base });
+      const r = await launch(base);
       if (base.signal.aborted) {
         r.stop();
         return null;
@@ -62,8 +64,5 @@ export function useRound(roster: Roster, displayDelayMs: () => number, melody: (
     }
   };
 
-  /** Tar over en runde som er startet uten mobiler. */
-  const adopt = useCallback((r: WebRound) => void (round.current = r), []);
-
-  return { round, busy, error, setError, stalled, outdated, start, stop, begin, adopt, report };
+  return { round, busy, error, setError, stalled, outdated, start, stop, report };
 }

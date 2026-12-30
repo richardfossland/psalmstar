@@ -12,7 +12,7 @@ import { WebApp } from "./WebApp";
 // Tre måter å kjøre storskjermen på:
 // - Tauri-appen (parkert): sangvalg → HostEvent-er fra Rust.
 // - Nettleser (web-app): lobby med QR → mobilene synger → lyd og poeng i nettleseren (WASM).
-//   «Syng uten mobil» gir sangvalget fra W1 med mikrofonen på PC-en.
+//   «Syng solo» bruker mikrofonen på PC-en.
 // - `?feed=fake`: bare spillskjermen med falsk sanger i TypeScript, til utvikling av skjermen.
 export function App() {
   const q = new URLSearchParams(location.search);

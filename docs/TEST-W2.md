@@ -47,6 +47,15 @@ Trengs: PC med storskjerm og høyttaler, fire mobiler (minst én iPhone og én A
 6. Lås en mobil i fem minutter mellom to salmer. Den skal få plassen og poengene sine tilbake.
 7. Trykk «Avslutt kvelden». Poengene skal være summen av alt dere har sunget.
 
+## Solo
+
+Trykk «Syng solo» i lobbyen. Prøv med og uten hodetelefoner, i Chrome og Safari.
+
+- [ ] Vinduet lyser når du synger, og «Vi hører deg!» kommer.
+- [ ] Syng samme salme to ganger. Andre gang står det hvor du ligger mot rekorden etter hver linje.
+- [ ] Rekorden står i sangvalget, også etter at siden er lastet på nytt.
+- [ ] Uten hodetelefoner: hvor mange poeng gir orgelet alene når du er stille?
+
 ## Lydsjekken med ekte utstyr
 
 Ta lydsjekken og syng én salme med hvert oppsett: PC-høyttaler, TV eller projektor, Bluetooth og bil (ikke under kjøring for føreren).

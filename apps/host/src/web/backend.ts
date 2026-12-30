@@ -1,13 +1,10 @@
-// Sangvalget i nettleseren: sanger fra bygget, mikrofoner fra nettleseren, runden fra `round.ts`.
+// Mikrofonene på denne maskinen, og hva vi sier når noe ikke starter.
 import type { InputDeviceInfo } from "../api";
-import type { StartBackend } from "../screens/start/backend";
 import { uiText } from "../uiText";
 import { DEFAULT_MIC } from "./roundSetup";
-import { webSongs } from "./songs";
-import type { RoundOptions, WebRound } from "./round";
 
 /** Mikrofonene nettleseren viser. Navnene er tomme til brukeren har gitt tillatelse én gang. */
-async function listWebInputs(): Promise<InputDeviceInfo[]> {
+export async function listWebInputs(): Promise<InputDeviceInfo[]> {
   const standard: InputDeviceInfo = {
     id: DEFAULT_MIC,
     name: uiText.start.standardMikrofon,
@@ -52,41 +49,4 @@ export async function isOutdated(e: unknown): Promise<boolean> {
   } catch {
     return false; // nettet er nede
   }
-}
-
-/** `begin` gir valgene for en ny runde. `onRound` svarer om runden fortsatt er ønsket. */
-export function createWebBackend(begin: () => RoundOptions, onRound: (round: WebRound) => boolean): StartBackend {
-  const backend: StartBackend = {
-    listSongs: async () => webSongs().map((s) => s.summary),
-    listInputs: listWebInputs,
-    async start(request) {
-      // Lag lydkonteksten før første await, mens klikket fortsatt gjelder (Safari).
-      const ctx = new AudioContext({ latencyHint: "interactive" });
-      const song = webSongs().find((s) => s.summary.dir === request.songDir);
-      if (!song) {
-        void ctx.close();
-        throw new Error(uiText.start.ukjentSang);
-      }
-      // Også før første await, så «Tilbake» mens noe lastes, avbryter denne runden.
-      const opts = begin();
-      try {
-        const { startWebRound } = await import("./round");
-        const round = await startWebRound(ctx, request, song, {
-          ...opts,
-          // Den falske sangeren har ingen mikrofon å måle.
-          onLatency: (id, ms) => {
-            if (request.players.find((p) => p.id === id)?.input.kind === "host") backend.hostLatencyMs = ms;
-          },
-        });
-        if (onRound(round)) return;
-        round.stop();
-      } catch (e) {
-        if (ctx.state !== "closed") void ctx.close();
-        throw new Error(startErrorText(e));
-      }
-    },
-    channels: false,
-    hostLatencyMs: 0,
-  };
-  return backend;
 }

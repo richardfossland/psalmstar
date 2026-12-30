@@ -380,3 +380,41 @@ button:disabled { cursor: default; }
 .finale .evening.crowd { width: calc(480 * var(--u)); padding: calc(12 * var(--u)); }
 .finale .evening.crowd ol { columns: 2; column-gap: calc(16 * var(--u)); margin: 0; }
 .finale .evening.crowd li { font-size: calc(17 * var(--u)); break-inside: avoid; }
+
+/* Solo */
+.solo-setup > .lancet { position: absolute; left: calc(110 * var(--u)); top: calc(70 * var(--u)); height: calc(580 * var(--u)); }
+.solo-setup main { position: absolute; left: calc(560 * var(--u)); right: calc(80 * var(--u)); top: calc(54 * var(--u)); bottom: calc(40 * var(--u)); display: flex; flex-direction: column; font-size: calc(22 * var(--u)); line-height: 1.3; }
+.solo-setup h1 { font: 700 calc(84 * var(--u))/1 var(--font-heading); color: var(--glass-gold); }
+.solo-setup main > p { margin-top: calc(10 * var(--u)); max-width: 30em; }
+.solo-setup h2, .solo-setup label > span { margin-top: calc(20 * var(--u)); font-size: calc(20 * var(--u)); font-weight: 700; color: var(--text-dim); }
+.solo-setup .windows { margin-top: calc(8 * var(--u)); display: flex; gap: calc(10 * var(--u)); }
+.solo-setup .windows button { padding: calc(8 * var(--u)) calc(14 * var(--u)); border: 2px solid var(--edge); border-radius: calc(8 * var(--u)); background: none; }
+.solo-setup .windows .on { border-color: var(--glass-gold); background: #3a2c0c; }
+.solo-setup .windows .lancet { height: calc(92 * var(--u)); }
+.solo-setup label { display: flex; align-items: baseline; gap: calc(14 * var(--u)); }
+.solo-setup select { min-width: 0; max-width: calc(440 * var(--u)); min-height: calc(46 * var(--u)); padding: 0 calc(12 * var(--u)); border: 2px solid var(--edge); border-radius: calc(8 * var(--u)); background: var(--panel); color: var(--text); font: 700 calc(20 * var(--u)) var(--font-text); }
+.solo-setup main > .status, .solo-setup main > .warn { min-height: 1.3em; margin-top: calc(18 * var(--u)); font-size: calc(28 * var(--u)); font-weight: 800; }
+.solo-setup main > .status { color: #ffd873; }
+.solo-setup .buttons { margin-top: auto; display: flex; align-items: center; gap: calc(16 * var(--u)); }
+.solo-setup .buttons .link { font-size: calc(18 * var(--u)); }
+.solo-songs .tally { margin-left: auto; font-size: calc(20 * var(--u)); font-weight: 700; color: var(--text-dim); }
+.solo-songs header .link { margin-left: 0; }
+.song .lancet { flex: none; height: calc(38 * var(--u)); }
+.song .record { flex: none; margin-left: auto; font-size: calc(18 * var(--u)); font-variant-numeric: lining-nums tabular-nums; color: #ffd873; }
+.chosen .best { margin-top: calc(20 * var(--u)); display: flex; align-items: baseline; justify-content: space-between; font-size: calc(20 * var(--u)); font-weight: 700; color: var(--text-dim); }
+.chosen .best b { font-size: calc(34 * var(--u)); font-weight: 800; color: #ffd873; }
+.chosen > .mic { margin-top: auto; align-self: center; font-size: calc(19 * var(--u)); }
+.chosen > .mic + .primary { margin-top: calc(12 * var(--u)); }
+.together.solo .score { margin-top: calc(6 * var(--u)); font-size: calc(48 * var(--u)); }
+.together .pace { margin-top: calc(6 * var(--u)); min-height: 1.2em; font-size: calc(21 * var(--u)); font-weight: 700; line-height: 1.2; }
+.solo-results .shared { gap: calc(64 * var(--u)); }
+.solo-results .shared-rose { width: calc(500 * var(--u)); height: calc(500 * var(--u)); }
+.solo-results h2 { font-size: calc(64 * var(--u)); color: var(--glass-gold); }
+.solo-results .shared .points { margin-top: calc(6 * var(--u)); font-size: calc(76 * var(--u)); }
+.solo-results .verdict { margin-top: calc(8 * var(--u)); font-size: calc(26 * var(--u)); font-weight: 700; }
+.solo-results .verdict.record { color: #ffd873; }
+.solo-results section { margin-top: calc(22 * var(--u)); font-size: calc(24 * var(--u)); line-height: 1.35; }
+.solo-results h3 { margin: 0; font-size: calc(20 * var(--u)); color: var(--text-dim); }
+.solo-results ul { padding: 0; list-style: none; }
+.solo-results .next { font-size: calc(20 * var(--u)); font-weight: 700; }
+.solo-results .next span { font-weight: 500; color: var(--text-dim); }

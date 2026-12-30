@@ -26,6 +26,7 @@ export const uiText = {
   stafett: ui.stafett,
   rosevindu: ui.rosevindu,
   kvelden: ui.kvelden,
+  solo: ui.solo,
   sangerNavn: (n: number): string => ui.lobby.sangerNavn.replace("{n}", String(n)),
   mikrofonNavn: (n: number): string => ui.start.mikrofonNavn.replace("{n}", String(n)),
 };

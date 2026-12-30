@@ -8,17 +8,21 @@ import { HostRoom } from "./room/hostRoom";
 import { PHONE_LATENCY_MS } from "./room/roster";
 import { Finale } from "./screens/finale/Finale";
 import { GameScreen } from "./screens/game/GameScreen";
+import type { SoloHud } from "./screens/game/Hud";
 import { ScreenTiming } from "./screens/game/ScreenTiming";
 import { Lobby } from "./screens/lobby/Lobby";
 import { maxSingers, minPlayers, nextSingers, type PlayMode } from "./screens/songs/singers";
 import { SongSelect } from "./screens/songs/SongSelect";
-import { StartScreen } from "./screens/start/StartScreen";
+import { SoloSelect } from "./screens/solo/SoloSelect";
+import { SoloSetup } from "./screens/solo/SoloSetup";
 import { SyncCheck, type SyncState } from "./screens/sync/SyncCheck";
 import { useWakeLock } from "./ui";
 import { uiText } from "./uiText";
-import { createWebBackend } from "./web/backend";
 import { addRound, assignTeams, moveToOtherTeam, NEW_EVENING, readEvening, saveEvening, shuffleTeams, standings, teamTurn, turnsOf, type TeamId } from "./web/evening";
 import type { GroupId } from "./web/groups";
+import { startRoomRound } from "./web/roomRound";
+import { bestOf, readSolo, saveSolo, withRun, type SoloState } from "./web/solo";
+import { startSoloRound } from "./web/soloRound";
 import { usePreview } from "./web/preview";
 import { practiceSong, webSongs, type WebSong } from "./web/songs";
 import { applySync, runSyncCheck } from "./web/syncCheck";
@@ -29,9 +33,10 @@ type View =
   | { v: "lobby" }
   | { v: "sync"; next: "lobby" | "songs"; state: SyncState }
   | { v: "songs" }
-  | { v: "local" }
+  /** Vinduet og mikrofonen, eller sangvalget. */
+  | { v: "solo"; step: "mic" | "songs" }
   | { v: "finale" }
-  | { v: "game"; n: number; feed: GameFeed; practice: boolean };
+  | { v: "game"; n: number; feed: GameFeed; practice: boolean; solo?: SoloHud };
 
 const songOf = (id: string) => webSongs().find((s) => s.summary.id === id);
 
@@ -55,8 +60,11 @@ export function WebApp() {
   const [singingTeam, setSingingTeam] = useState<TeamId | null>(null);
   const lastSingers = useRef<string[]>([]);
   const games = useRef(0);
-  /** Den siste runden ble startet uten mobiler. */
-  const lastLocal = useRef(false);
+  const [solo, setSolo] = useState(readSolo);
+  useEffect(() => saveSolo(solo), [solo]);
+  const changeSolo = (c: Partial<SoloState>) => setSolo((s) => ({ ...s, ...c }));
+  /** Mikrofonen er prøvd i denne fanen. */
+  const micReady = useRef(false);
 
   const sound = useSound();
   const round = useRound(room.roster, sound.displayDelayMs, sound.melody);
@@ -99,26 +107,7 @@ export function WebApp() {
     round.stop();
     setView(to);
   };
-  const showRound = (feed: GameFeed, practice: boolean) => setView({ v: "game", n: ++games.current, feed, practice });
-
-  const localBackend = useMemo(
-    () => {
-      let life: AbortSignal | undefined;
-      return createWebBackend(
-        () => {
-          const o = round.begin();
-          life = o.signal;
-          return o;
-        },
-        (r) => {
-          if (life?.aborted) return false;
-          round.adopt(r);
-          return true;
-        },
-      );
-    },
-    [],
-  );
+  const showRound = (feed: GameFeed, practice: boolean, solo?: SoloHud) => setView({ v: "game", n: ++games.current, feed, practice, solo });
 
   const here = () => room.roster.players.filter((p) => p.player.connected).map((p) => p.player.id);
 
@@ -127,23 +116,26 @@ export function WebApp() {
     if (!song || round.busy) return;
     preview.stop();
     const ctx = new AudioContext({ latencyHint: "interactive" });
-    const r = await round.start(ctx, {
-      song,
-      singers,
-      difficulty: practice ? "easy" : difficulty,
-      mode: practice ? "duel" : mode,
-      practice,
-      onFinished: practice
-        ? // Bare hvis prøvelinja fortsatt er det som vises.
-          () => setTimeout(() => round.round.current === r && go({ v: "lobby" }), 1500)
-        : ({ results, together }, players) => {
-            before.current = latest.current;
-            setEvening((k) => addRound(k, { songId: song.summary.id, mode, players, results, together, team }));
-            room.roster.fulfil(song.summary.id);
-            // Får ikke alle plass samtidig, er det noen andre sin tur.
-            if (here().length > maxSingers(mode)) setChosen(null);
-          },
-    });
+    const r = await round.start(ctx, (base) =>
+      startRoomRound(ctx, room.roster, {
+        ...base,
+        song,
+        singers,
+        difficulty: practice ? "easy" : difficulty,
+        mode: practice ? "duel" : mode,
+        practice,
+        onFinished: practice
+          ? // Bare hvis prøvelinja fortsatt er det som vises.
+            () => setTimeout(() => round.round.current === r && go({ v: "lobby" }), 1500)
+          : ({ results, together }, players) => {
+              before.current = latest.current;
+              setEvening((k) => addRound(k, { songId: song.summary.id, mode, players, results, together, team }));
+              room.roster.fulfil(song.summary.id);
+              // Får ikke alle plass samtidig, er det noen andre sin tur.
+              if (here().length > maxSingers(mode)) setChosen(null);
+            },
+      }),
+    );
     if (!r) {
       // «Syng igjen» som ikke startet: tilbake til sangvalget, der feilen står.
       setView((v) => (v.v === "game" ? { v: practice ? "lobby" : "songs" } : v));
@@ -152,6 +144,31 @@ export function WebApp() {
     if (!practice) lastSingers.current = singers;
     setSingingTeam(!practice && mode === "teams" ? team : null);
     showRound(r.feed, practice);
+  };
+
+  /** Kalles rett fra klikket, som `startRoom`. */
+  const startSolo = async () => {
+    const song = songOf(songId);
+    if (!song || round.busy) return;
+    preview.stop();
+    const ctx = new AudioContext({ latencyHint: "interactive" });
+    const best = bestOf(solo, songId, difficulty);
+    const pace: SoloHud["pace"] = { current: null };
+    const r = await round.start(ctx, (base) =>
+      startSoloRound(ctx, {
+        ...base,
+        song,
+        difficulty,
+        solo,
+        best,
+        onPace: (diff) => (pace.current = diff),
+        onLatency: (latencyMs) => changeSolo({ latencyMs }),
+        onFinished: (run) => setSolo((s) => withRun(s, song.summary.id, difficulty, run)),
+      }),
+    );
+    if (r) showRound(r.feed, false, { best, pace, onMic: () => go({ v: "solo", step: "mic" }) });
+    // «Syng igjen» som ikke startet: tilbake til sangvalget, der feilen står.
+    else setView((v) => (v.v === "game" ? { v: "solo", step: "songs" } : v));
   };
 
   /** Kalles rett fra klikket, som `startRoom`. */
@@ -222,7 +239,10 @@ export function WebApp() {
             }}
             onPractice={() => void startRoom(practiceSong(), nextSingers(here(), turns), true)}
             onSync={() => openSync("lobby")}
-            onLocal={() => go({ v: "local" })}
+            onSolo={() => {
+              round.setError(null);
+              go({ v: "solo", step: micReady.current ? "songs" : "mic" });
+            }}
           />
         );
       case "sync":
@@ -270,7 +290,6 @@ export function WebApp() {
             error={round.error}
             onBack={() => go({ v: "lobby" })}
             onStart={(singers) => {
-              lastLocal.current = false;
               void startRoom(songOf(songId), singers, false, teamTurn(evening, here()));
             }}
           />
@@ -292,21 +311,37 @@ export function WebApp() {
             }}
           />
         );
-      case "local":
-        return (
-          <>
-            <StartScreen
-              backend={localBackend}
-              preview={{ id: preview.id, toggle: togglePreview }}
-              onStarted={() => {
-                lastLocal.current = true;
-                if (round.round.current) showRound(round.round.current.feed, false);
-              }}
-            />
-            <button class="corner-button" onClick={() => go({ v: "lobby" })}>
-              {uiText.sangvalg.tilbake}
-            </button>
-          </>
+      case "solo":
+        return view.step === "mic" ? (
+          <SoloSetup
+            solo={solo}
+            onChange={changeSolo}
+            auto={micReady.current}
+            onReady={() => {
+              micReady.current = true;
+              go({ v: "solo", step: "songs" });
+            }}
+            onBack={() => go({ v: "lobby" })}
+          />
+        ) : (
+          <SoloSelect
+            solo={solo}
+            songId={songId}
+            onSong={setSongId}
+            group={group}
+            onGroup={setGroup}
+            difficulty={difficulty}
+            onDifficulty={setDifficulty}
+            previewing={preview.id === songId}
+            onPreview={() => togglePreview(songId)}
+            melody={sound.setup.melody}
+            onMelody={(melody) => sound.change({ melody })}
+            onMic={() => go({ v: "solo", step: "mic" })}
+            onBack={() => go({ v: "lobby" })}
+            onStart={() => void startSolo()}
+            busy={round.busy}
+            error={round.error}
+          />
         );
       case "game":
         return game(view);
@@ -314,8 +349,8 @@ export function WebApp() {
   };
 
   const game = (g: Extract<View, { v: "game" }>) => {
-    const local = lastLocal.current && !g.practice;
-    const back = () => go({ v: g.practice ? "lobby" : local ? "local" : "songs" });
+    const alone = g.solo !== undefined;
+    const back = () => go(alone ? { v: "solo", step: "songs" } : { v: g.practice ? "lobby" : "songs" });
     // «Syng igjen» gjelder dem som fortsatt er her.
     const again = () => {
       const left = lastSingers.current.filter((id) => ids.includes(id));
@@ -324,22 +359,23 @@ export function WebApp() {
     };
     const nextTeam = teamTurn(evening, ids);
     const nextIds = mode === "teams" ? nextSingers(ids.filter((id) => evening.teamOf[id] === nextTeam), turns) : nextSingers(ids, turns, maxSingers(mode));
-    const next = local || (mode !== "teams" && connected.length <= maxSingers(mode)) ? [] : connected.filter((p) => nextIds.includes(p.id));
+    const next = alone || (mode !== "teams" && connected.length <= maxSingers(mode)) ? [] : connected.filter((p) => nextIds.includes(p.id));
     return (
       <>
         <GameScreen
           key={g.n}
           next={next}
-          evening={local ? undefined : evening}
+          solo={g.solo}
+          evening={alone ? undefined : evening}
           before={before.current}
           team={singingTeam === null ? undefined : uiText.lag[singingTeam]}
-          onFinale={local ? undefined : openFinale}
+          onFinale={alone ? undefined : openFinale}
           feed={g.feed}
           practice={g.practice}
-          isConnected={local ? undefined : isConnected}
+          isConnected={alone ? undefined : isConnected}
           onNewSong={back}
           // Lagene synger annenhver gang, så da er det ingen omkamp på samme lag.
-          onAgain={local || singingTeam !== null ? undefined : again}
+          onAgain={alone ? () => void startSolo() : singingTeam !== null ? undefined : again}
         />
         <ScreenTiming adjustMs={sound.setup.adjustMs} onAdjust={sound.adjust} />
         <button class="corner-button in-game" onClick={back}>
@@ -365,7 +401,7 @@ export function WebApp() {
   const link = room.status.value;
   return (
     <>
-      <ErrorBoundary key={view.v === "game" ? `game${view.n}` : view.v} onReload={reload} onBack={() => go({ v: view.v === "game" ? "songs" : "lobby" })}>
+      <ErrorBoundary key={view.v === "game" ? `game${view.n}` : view.v} onReload={reload} onBack={() => go(view.v === "game" ? (view.solo ? { v: "solo", step: "songs" } : { v: "songs" }) : { v: "lobby" })}>
         {screen()}
       </ErrorBoundary>
       {round.outdated ? (
@@ -375,7 +411,8 @@ export function WebApp() {
         </div>
       ) : (
         view.v !== "lobby" &&
-        view.v !== "local" &&
+        view.v !== "solo" &&
+        !(view.v === "game" && view.solo) &&
         (link === "lost" || link === "replaced") && (
           <div class="notice-bar" role="status">
             {link === "lost" ? uiText.lobby.brutt : uiText.lobby.overtatt}
