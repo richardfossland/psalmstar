@@ -46,6 +46,7 @@ const joinRepeats = (group) =>
  * @param {ReturnType<import("./abc.mjs").parseAbc>} abc
  * @param {{ melodi: string, tempo: number, forspill?: boolean, vers: string[][] }} opts
  * @returns tider i fjerdedeler. `phrases` er pustene, der orgelet slipper tangentene.
+ *   `downbeats` er første slag i hver takt, og `verses` er der versene starter.
  */
 export function buildSong(abc, opts) {
   const melody = abc.voices[opts.melodi];
@@ -103,7 +104,9 @@ export function buildSong(abc, opts) {
   );
   notes.push(...[...lines.flat(), ...unsung].map((n) => ({ voice: opts.melodi, midi: n.midi, start: n.start, dur: n.dur })));
   if (passes.length > opts.vers.length) phrases.unshift(abc.length - abc.introFrom);
-  return { notes, lines, phrases, length: at };
+  const downbeats = passes.flatMap((p) => abc.downbeats.filter((d) => d >= p.from - 1e-6).map((d) => p.at + d - p.from));
+  const verses = passes.slice(-opts.vers.length).map((p) => p.at);
+  return { notes, lines, phrases, length: at, measure: abc.measure, downbeats, verses };
 }
 
 /** UltraStar-tekst. Ett slag er en firedel av en fjerdedel, så `#BPM` er tempoet i fjerdedeler. */

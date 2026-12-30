@@ -104,7 +104,7 @@ Fasene under erstatter fase 0–6 i «Faser og milepæler». Hver fase har et kr
 
 **Status W2 (29. des.):** Rom med QR og romkode, lobby, mobilapp, klokkesynk, ny tilkobling, Wake Lock, duell for 1–4 mobiler, kirkeglass-utseende og prøvelinja er bygget. Resultatet av testene står i `docs/TEST-W2.md`. Riggtest med ekte mobiler gjenstår.
 
-**Status W3 (29. des.):** Første salme, «Den store, hvite flokk» i Griegs sats, er gått hele løypa fra noter til orgellyd og sang i spillet (`packages/noter`, `songs/`). 30. des. kom «Kirken den er et gammelt hus», «Glade jul» og «Nærmere deg, min Gud» til. Samme dag kom «Deilig er jorden» og sju engelske salmer, så det er tolv i alt. Gjenstår: piano, trommer og bass, bryter for melodistemmen, og egne sanger i nettleseren.
+**Status W3 (29. des.):** Første salme, «Den store, hvite flokk» i Griegs sats, er gått hele løypa fra noter til orgellyd og sang i spillet (`packages/noter`, `songs/`). 30. des. kom «Kirken den er et gammelt hus», «Glade jul» og «Nærmere deg, min Gud» til. Samme dag kom «Deilig er jorden» og sju engelske salmer, så det er tolv i alt. Så kom piano og band (piano, bass og trommer) til alle tolv, med valg i sangvalget. Gjenstår: bryter for melodistemmen, og egne sanger i nettleseren.
 
 **Klokke i W2:** Mellom mobil og vert er `PitchFrame.t` og `Pong.hostTime` vertens løpende klokke (`performance.now()`), ikke sangtid. Da holder synken fra sang til sang. Verten gjør tiden om til sangtid med `SongClock.songMsAtPerf`. Dette gjelder foran eldre tekst om klokker lenger ned.
 
@@ -114,7 +114,7 @@ Gjelder foran eldre tekst i planen.
 
 - **Sangere:** 2–4 i duell med hver sin notebane. Allsang med opptil 30 mobiler som fyller ett felles vindu. `MAX_PLAYERS_PER_ROOM` er 12 i dag og heves først når en belastningstest med 30 simulerte mobiler er bestått (forsinkelse, tap og bilder per sekund på storskjermen).
 - **Lyd lages fra noter:** Richard leverer firstemte noter (MusicXML eller MIDI) av frie salmer. Et skript i repoet lager både lydspor og UltraStar-fil fra samme kilde, så de passer sammen uten manuell timing. Stavelsene hentes fra teksten i MusicXML; MIDI uten tekst krever at teksten legges til. Instrumentlydene må ha en lisens som tillater dette i et offentlig repo (føres i THIRD_PARTY_NOTICES).
-- **Lydbilde:** hver sang kan ha flere spor fra samme noter: orgel (standard), piano, bass og trommer, og en svak melodistemme som kan slås av og på. Sporene lastes først når de velges. Bass og trommer trenger eget arrangement og kommer etter orgel og piano.
+- **Lydbilde:** hver sang kan ha flere spor fra samme noter: orgel (standard), piano, bass og trommer, og en svak melodistemme som kan slås av og på. Sporene lastes først når de velges. Bass og trommer arrangeres av `packages/noter/src/arrangement.mjs`. Hvert lydbilde er én ferdig mikset fil, så ingenting må holdes i takt i nettleseren.
 - **Startpakke:** 10 frie, prøvesungne salmer. Forslagslista står under «Sangbibliotek og rettigheter». Tekst, melodi, oversettelse og selve noteutgaven må være fri.
 - **Rekkefølge:** én sang gjennom hele løypa først (noter → lyd → spill), før de ni andre lages.
 

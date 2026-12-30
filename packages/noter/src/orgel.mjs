@@ -2,9 +2,9 @@
 // Hver tone er summen av noen piperekker (8', 4', 2' …) som er litt ustemte mot hverandre, med et lite
 // pust i ansatsen. Til slutt legges rommet på.
 
-const RATE = 44_100;
+export const RATE = 44_100;
 const TABLE = 4096;
-const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
+export const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
 
 function table(partials) {
   const t = new Float32Array(TABLE + 1);
@@ -32,7 +32,7 @@ const SOLO = [...MANUAL, { wave: PRINCIPAL, ratio: 1, gain: 0.45, cents: 0 }, { 
 const PEDAL = [...MANUAL.slice(0, 2), { wave: DARK, ratio: 0.5, gain: 0.6, cents: 0 }];
 
 /** Rolig pseudotilfeldighet, så samme kjøring gir samme fil. */
-function random(seed) {
+export function random(seed) {
   let s = seed >>> 0;
   return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32) * 2 - 1;
 }
@@ -83,12 +83,11 @@ export function renderOrgan(notes, { seconds, melody, bass }) {
 }
 
 /** Kirkerommet: åtte ekkolinjer som mates inn i hverandre (FDN), med demping av de lyse tonene. */
-function room(near, far, offset) {
+export function room(near, far, offset, { seconds = 2.2, wet = 0.22 } = {}) {
   const sizes = [1559, 1801, 2081, 2389, 2713, 3061, 3467, 3911].map((x) => x + offset);
   const lines = sizes.map((s) => new Float32Array(s));
   const pos = sizes.map(() => 0);
   const low = sizes.map(() => 0);
-  const seconds = 2.2;
   const gains = sizes.map((s) => 10 ** ((-3 * s) / (seconds * RATE)));
   const out = new Float32Array(near.length);
   const pre = Math.round(0.018 * RATE);
@@ -103,7 +102,7 @@ function room(near, far, offset) {
       lines[k][pos[k]] = input + (low[k] - sum / 4) * gains[k];
       if (++pos[k] === sizes[k]) pos[k] = 0;
     }
-    out[i] = near[i] + sum * 0.22;
+    out[i] = near[i] + sum * wet;
   }
   return out;
 }

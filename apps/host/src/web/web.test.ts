@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { StartRequest } from "../api";
 import { startErrorText } from "./backend";
 import { buildLanes, createFramePump, micDevices, roundConfigJson, toSongTime } from "./roundSetup";
-import { buildSongs, parseHeader, practiceSong, webSongs } from "./songs";
+import { buildSongs, parseHeader, practiceSong, webSongs, withSound } from "./songs";
 
 const req: StartRequest = {
   songDir: "duett-test",
@@ -17,6 +17,15 @@ const req: StartRequest = {
 };
 
 describe("web-sanger", () => {
+  it("salmene har orgel, piano og band, og testsangene bare sin egen lyd", () => {
+    const songs = webSongs();
+    const flokk = songs.find((s) => s.summary.id === "den-store-hvite-flokk")!;
+    expect(withSound(flokk, "orgel").audioUrl).toBe(flokk.audioUrl);
+    expect(withSound(flokk, "piano").audioUrl).toMatch(/piano\.mp3/);
+    expect(withSound(flokk, "band").audioUrl).toMatch(/band\.mp3/);
+    const duet = songs.find((s) => s.summary.parts.length === 2)!;
+    expect(withSound(duet, "band").audioUrl).toBe(duet.audioUrl);
+  });
   it("finner norske salmer først, så engelske og så testsangene, med duetten som duett", () => {
     const songs = webSongs();
     const ids = songs.map((s) => s.summary.id);
