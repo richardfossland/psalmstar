@@ -54,7 +54,9 @@ pnpm --filter @salmestar/worker build:spike                                     
 pnpm --filter @salmestar/worker exec wrangler deploy --name salmestar-w0
 ```
 
-Bruk ikke felles `CARGO_TARGET_DIR` med hovedmappa: da feiler WASM-bygget. Sjekk at `worker/public/index.html` og `worker/public/m/index.html` finnes før `wrangler deploy`, ellers legges en tom side ut. W2 ble lagt ut her 29. des.
+Bruk ikke felles `CARGO_TARGET_DIR` med hovedmappa: da feiler WASM-bygget. Sjekk at `worker/public/index.html` og `worker/public/m/index.html` finnes før `wrangler deploy`, ellers legges en tom side ut. W2 ble lagt ut her 29. des., første salme (W3) 30. des.
+
+Det første minuttet etter en deploy kan enkelte filer gi 404 mens versjonen sprer seg. Vent litt og last siden på nytt. Legg aldri ut rett før eller under en klubbkveld.
 
 Slett testen når W0 er ferdig: `wrangler delete --name salmestar-w0`.
 
