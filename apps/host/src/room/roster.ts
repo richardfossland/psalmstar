@@ -14,7 +14,7 @@ import {
 } from "@psalmstar/protocol";
 import { MAX_PLAYERS } from "../screens/start/setup";
 
-export const MAX_NAME = 14;
+const MAX_NAME = 14;
 /** Forsinkelsen en mobil starter med, til den er målt i første sang (se `latency.rs`). */
 export const PHONE_LATENCY_MS = 80;
 /** En mobil som har vært borte så lenge, vises ikke lenger. Plassen er der fortsatt når den kommer tilbake. */

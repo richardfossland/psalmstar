@@ -17,7 +17,7 @@ export interface DisplayLine {
 }
 
 /** Hvor lenge en ferdig linje blir stående hvis neste ikke har startet. */
-export const LINE_HOLD_MS = 350;
+const LINE_HOLD_MS = 350;
 
 /**
  * Hvilken linje skal vises som «nå»-linje på tidspunktet `t`?

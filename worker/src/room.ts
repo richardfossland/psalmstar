@@ -29,7 +29,7 @@ const DEAD_AFTER_MS = 75_000;
 
 const TYPES_FROM_PLAYER = new Set(["join", "ping", "frames", "wish"]);
 
-/** Bare de fire meldingstypene en mobil har lov til å sende, med en grov sjekk av formen. Resten droppes. */
+/** Bare meldingstypene en mobil har lov til å sende, med en grov sjekk av formen. Resten droppes. */
 function validFromPlayer(msg: unknown): msg is ClientMessage {
   if (!msg || typeof msg !== "object") return false;
   const m = msg as { type?: unknown; frames?: unknown; id?: unknown; songId?: unknown; protocolVersion?: unknown };

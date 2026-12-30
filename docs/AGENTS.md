@@ -1,5 +1,7 @@
 # Arbeidsstrømmer og agentbriefer
 
+> Testsidene i `spike/`, `worker/spike/` og `packages/audio-web/demo/`, som nevnes under, er slettet 30. des. 2026. De ligger i Git-historikken (`9162f8b`).
+
 Koordinatoren (hovedsessionen) eier `crates/psalmstar-protocol`, `CLAUDE.md`, `docs/`, rotfilene og all merging.
 Hver arbeidsstrøm kjører som egen session i egen worktree på egen gren (`ws/<bokstav>-<navn>`), på Sonnet.
 Etter hver bølge tar én Opus-review alt samlet, deretter merger koordinatoren.

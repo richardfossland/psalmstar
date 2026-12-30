@@ -23,7 +23,7 @@ function star(g: Graphics, cx: number, cy: number, r: number): void {
   g.poly(pts).fill(0xfff3cf).stroke({ width: 1.5, color: LEAD });
 }
 
-export const glassNoteStyle: NoteStyle = {
+const glassNoteStyle: NoteStyle = {
   drawNote({ g, x, y, w, h, kind, color, active, palette }) {
     const base = isGolden(kind) ? palette.gold : color;
     if (kind === "freestyle") {
@@ -98,7 +98,7 @@ function createDust(p: Palette): Background {
 }
 
 /** Lys tekstfarge til en spiller, som tall. */
-export const textColorOf = (p: { avatar: string; color: string }): number => parseColor(windowOf(p).text) ?? parseColor(GOLD)!;
+const textColorOf = (p: { avatar: string; color: string }): number => parseColor(windowOf(p).text) ?? parseColor(GOLD)!;
 
 export const kirkeglassTheme: SceneTheme = {
   id: "kirkeglass",

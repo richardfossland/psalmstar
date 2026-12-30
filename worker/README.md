@@ -8,12 +8,11 @@
 | --- | --- |
 | `/` | `apps/host/dist` (storskjerm) |
 | `/m/` | `apps/phone/dist` (mobil, bygger med `base: "./"`) |
-| `/spike/host.html`, `/spike/phone.html` | W0-testsidene (`worker/spike/`), bare med `SPIKE=1` (`pnpm build:spike`, og `pnpm dev`) |
 | `POST /api/rooms` | Lager rom. Svar: `RoomCreated` |
 | `GET /api/rooms/{code}/host` | WebSocket for verten. Tokenet sendes som under-protokoll: `new WebSocket(url, ["psalmstar", "token." + hostToken])`. Relé ekko-er `psalmstar`. Feil token gir 403 |
 | `GET /api/rooms/{code}/play` | WebSocket for mobil |
 
-`pnpm build` i `worker/` (uten testsidene; `pnpm build:spike` tar dem med) kjører `scripts/assemble.mjs`, som kopierer `apps/host/dist`, `apps/phone/dist` og `spike/` til `worker/public/` (ikke i git). Den bygger ikke appene; root-`pnpm build` bygger dem først (worker har dem som workspace-avhengigheter, så rekkefølgen blir riktig). Bare `/api/*` går gjennom Worker-koden (`run_worker_first`), resten serveres direkte av static assets.
+`pnpm build` i `worker/` kjører `scripts/assemble.mjs`, som kopierer `apps/host/dist` og `apps/phone/dist` til `worker/public/` (ikke i git). Den bygger ikke appene; root-`pnpm build` bygger dem først (worker har dem som workspace-avhengigheter, så rekkefølgen blir riktig). Bare `/api/*` går gjennom Worker-koden (`run_worker_first`), resten serveres direkte av static assets.
 
 ## Rommet (`src/room.ts`)
 
@@ -30,7 +29,7 @@
 - **Vertskode 4000:** erstattet av en nyere vertstilkobling. Vertsklienten skal ikke koble til på nytt automatisk ved 4000.
 - **Mobilappen under `/m/`:** navigasjon til ukjent adresse gir `/m/`-appen (ikke vertsappen), manglende filer gir 404.
 - **CSP** i `_headers` (se `scripts/assemble.mjs`): bare egen opprinnelse. `'unsafe-eval'` trengs foreløpig av PixiJS.
-- Reléet forstår bare meldingstypene `join`, `ping` og `frames` fra mobil. Alt annet droppes.
+- Reléet forstår bare meldingstypene `join`, `ping`, `frames` og `wish` fra mobil. Alt annet droppes.
 
 ## Kommandoer
 
@@ -40,7 +39,6 @@ pnpm --filter @psalmstar/worker typecheck
 pnpm --filter @psalmstar/worker dev         # wrangler dev på http://localhost:8787
 ```
 
-W0-test: åpne `http://localhost:8787/spike/host.html`, trykk «Lag rom», skann QR-koden (eller åpne lenken i en annen fane). På telefon kreves HTTPS for mikrofon (deploy til `*.workers.dev`), men «syntetisk tone» virker uten. `?auto` på vertssiden lager rom ved lasting; `?room=KODE&synth&auto` på mobilsiden starter uten klikk.
 
 ## Deploy
 

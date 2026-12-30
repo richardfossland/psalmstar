@@ -6,8 +6,6 @@
   "main": "src/index.ts",
   "scripts": {
     "build:wasm": "bash ../../crates/pitch-wasm/build.sh",
-    "dev": "pnpm build:wasm && vite demo",
-    "build": "pnpm build:wasm && vite build demo",
     "typecheck": "tsc -p ."
   },
   "dependencies": {

@@ -496,7 +496,6 @@ psalmstar/
     themes/
     sfx/
   songs-dev/             syntetiske testsanger for utvikling
-  spike/                 fase 0-test (frittstående)
   docs/
     PLAN.md
     AGENTS.md            arbeidsstrømmer og briefer

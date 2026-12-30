@@ -22,8 +22,8 @@ import {
 import { FONT_STACK, mix, parseColor, type Palette, type SceneTheme } from "./theme";
 
 /** Hvor mange ms notebanen viser, og hvor «nå»-streken står. */
-export const WINDOW_MS = 5000;
-export const NOW_FRAC = 0.2;
+const WINDOW_MS = 5000;
+const NOW_FRAC = 0.2;
 
 const POPUP_MS = 1600;
 

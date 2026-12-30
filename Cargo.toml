@@ -8,7 +8,6 @@ members = [
     "src-tauri",
 ]
 resolver = "2"
-exclude = ["spike"]
 
 [workspace.package]
 version = "0.1.0"

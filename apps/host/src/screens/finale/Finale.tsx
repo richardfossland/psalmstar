@@ -58,7 +58,7 @@ function TeamTotals({ evening }: { evening: Evening }) {
 }
 
 /** Hvem lagspillet endte med, og om noen har sunget færre ganger. */
-export function teamVerdict({ teams: [a, b] }: Evening): string | null {
+function teamVerdict({ teams: [a, b] }: Evening): string | null {
   if (!a.songs && !b.songs) return null;
   if (a.songs !== b.songs) {
     const n = Math.abs(a.songs - b.songs);

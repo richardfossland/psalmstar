@@ -1,8 +1,0 @@
-/target
-/certs
-/.lego/
-/worklet-src/node_modules
-# Aldri sjekk inn nøkler eller sertifikater
-*.key
-*.pem
-*.crt

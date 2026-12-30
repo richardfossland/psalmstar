@@ -6,7 +6,7 @@ import type { GameFeed, HostEventHandler } from "./types";
 type ListenFn = <T>(event: string, handler: EventCallback<T>) => Promise<UnlistenFn>;
 
 /** Navnet på Tauri-kommandoen skjermen kaller når den lytter på HOST_EVENT. */
-export const HOST_READY_COMMAND = "host_ready";
+const HOST_READY_COMMAND = "host_ready";
 
 /**
  * Tauri spiller ikke av hendelser på nytt. Rust må derfor vente på `host_ready` før den sender

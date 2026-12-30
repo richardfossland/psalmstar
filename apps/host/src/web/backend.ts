@@ -7,7 +7,7 @@ import { webSongs } from "./songs";
 import type { RoundOptions, WebRound } from "./round";
 
 /** Mikrofonene nettleseren viser. Navnene er tomme til brukeren har gitt tillatelse én gang. */
-export async function listWebInputs(): Promise<InputDeviceInfo[]> {
+async function listWebInputs(): Promise<InputDeviceInfo[]> {
   const standard: InputDeviceInfo = {
     id: DEFAULT_MIC,
     name: uiText.start.standardMikrofon,

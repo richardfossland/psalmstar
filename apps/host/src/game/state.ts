@@ -58,7 +58,7 @@ export const KEEP_MS = 9000;
 /** Lengden på én tonehøyderamme fra lydmotoren. */
 export const FRAME_MS = 20;
 /** Største hull mellom to trefframmer som fortsatt regnes som samme treff. */
-export const HIT_GAP_MS = 45;
+const HIT_GAP_MS = 45;
 
 export function createGameState(): GameState {
   return {

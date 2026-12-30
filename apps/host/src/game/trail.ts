@@ -4,7 +4,7 @@ import type { PitchPoint } from "./state";
 import { noteAt } from "./timeline";
 
 /** Største hull mellom to rammer som fortsatt tegnes som én sammenhengende strek. */
-export const MAX_TRAIL_GAP_MS = 90;
+const MAX_TRAIL_GAP_MS = 90;
 
 /** Treffer-stil gjelder bare for noter som teller: aldri over frie noter, selv om `hit` skulle være sann. */
 export function isHitPoint(lines: readonly LineView[], pt: PitchPoint): boolean {

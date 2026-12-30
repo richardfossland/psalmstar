@@ -133,9 +133,6 @@ importers:
       '@psalmstar/phone':
         specifier: workspace:*
         version: link:../apps/phone
-      qrcode-generator:
-        specifier: ^2.0.4
-        version: 2.0.4
       vitest:
         specifier: ^4.1.12
         version: 4.1.12(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2))
