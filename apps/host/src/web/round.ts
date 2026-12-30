@@ -57,6 +57,20 @@ export const loadScoring = () => (wasmReady ??= init({ module_or_path: scoringWa
  * Gjør alt klart til en runde. `ctx` må være laget i en brukerhandling (klikket på «Syng!»),
  * ellers lar ikke Safari den spille. Lyden starter først når skjermen begynner å lytte på feeden.
  */
+/** Venter på mikrofonen, men ikke lenger enn runden er ønsket: nettleseren kan spørre om lov så lenge den vil. */
+function unlessAborted(mic: Promise<Mic>, signal?: AbortSignal): Promise<Mic> {
+  if (!signal) return mic;
+  return new Promise((resolve, reject) => {
+    const abort = () => {
+      reject(signal.reason);
+      mic.then((m) => m.stop(), () => {}); // kommer tillatelsen senere, slås mikrofonen av igjen
+    };
+    if (signal.aborted) return abort();
+    signal.addEventListener("abort", abort, { once: true });
+    mic.then(resolve, reject).finally(() => signal.removeEventListener("abort", abort));
+  });
+}
+
 export async function startWebRound(
   ctx: AudioContext,
   req: WebRequest,
@@ -81,7 +95,7 @@ export async function startWebRound(
     // Mikrofoner først: klokka trenger inngangsforsinkelsen de oppgir.
     const mics = new Map<string, Mic>();
     for (const id of micDevices(req)) {
-      const mic = await openMic(ctx, id === DEFAULT_MIC ? undefined : id);
+      const mic = await unlessAborted(openMic(ctx, id === DEFAULT_MIC ? undefined : id), opts.signal);
       cleanups.push(() => mic.stop());
       mics.set(id, mic);
     }

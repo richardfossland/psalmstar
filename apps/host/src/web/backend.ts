@@ -67,10 +67,12 @@ export function createWebBackend(begin: () => RoundOptions, onRound: (round: Web
         void ctx.close();
         throw new Error(uiText.start.ukjentSang);
       }
+      // Også før første await, så «Tilbake» mens noe lastes, avbryter denne runden.
+      const opts = begin();
       try {
         const { startWebRound } = await import("./round");
         const round = await startWebRound(ctx, request, song, {
-          ...begin(),
+          ...opts,
           // Den falske sangeren har ingen mikrofon å måle.
           onLatency: (id, ms) => {
             if (request.players.find((p) => p.id === id)?.input.kind === "host") backend.hostLatencyMs = ms;
