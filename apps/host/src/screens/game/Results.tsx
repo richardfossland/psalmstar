@@ -2,7 +2,7 @@
 import { windowOf } from "@psalmstar/glass";
 import type { Player, PlayerResult, SongView } from "@psalmstar/protocol";
 import type { PlayerState } from "../../game/state";
-import { Icon, Lancet, spaced } from "../../ui";
+import { CountUp, Icon, Lancet, spaced } from "../../ui";
 import { uiText } from "../../uiText";
 import type { Evening } from "../../web/evening";
 import { EveningCard } from "../finale/Finale";
@@ -18,6 +18,7 @@ export function Results({
   together,
   team,
   evening,
+  before,
   onFinale,
   onNewSong,
   onAgain,
@@ -30,6 +31,7 @@ export function Results({
   together: number | null;
   team?: string;
   evening?: Evening;
+  before?: Evening;
   onFinale?: () => void;
   onNewSong?: () => void;
   onAgain?: () => void;
@@ -47,7 +49,7 @@ export function Results({
           <div>
             <div class="name">{uiText.rosevindu.sammen}</div>
             <h2 class="lit-count" />
-            <div class="points">{spaced(together ?? 0)}</div>
+            <div class="points"><CountUp to={together ?? 0} /></div>
           </div>
         </div>
       ) : (
@@ -65,7 +67,7 @@ export function Results({
                   {p.name}
                 </div>
                 <h2 class={r.title.length > 11 ? "long" : ""}>{r.title}</h2>
-                <div class="points">{spaced(r.score)}</div>
+                <div class="points"><CountUp to={r.score} /></div>
               </div>
             </section>
           );
@@ -92,7 +94,7 @@ export function Results({
         </p>
       )}
       </div>
-      {evening && <EveningCard evening={evening} onFinale={onFinale} />}
+      {evening && <EveningCard evening={evening} before={before} onFinale={onFinale} />}
       <footer>
         <div class="next">
           {next.length > 0 && (

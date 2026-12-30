@@ -47,6 +47,10 @@ export function WebApp() {
   const [evening, setEvening] = useState(readEvening);
   useEffect(() => saveEvening(evening), [evening]);
   const turns = turnsOf(evening);
+  /** Kvelden før den siste salmen. */
+  const before = useRef(evening);
+  const latest = useRef(evening);
+  latest.current = evening;
   /** Laget som synger i runden som vises. `null` når det ikke er lagspill. */
   const [singingTeam, setSingingTeam] = useState<TeamId | null>(null);
   const lastSingers = useRef<string[]>([]);
@@ -55,7 +59,7 @@ export function WebApp() {
   const lastLocal = useRef(false);
 
   const sound = useSound();
-  const round = useRound(room.roster, sound.displayDelayMs);
+  const round = useRound(room.roster, sound.displayDelayMs, sound.melody);
   const syncAbort = useRef<AbortController | null>(null);
   const preview = usePreview();
   useEffect(() => preview.stop, [view.v]);
@@ -133,6 +137,7 @@ export function WebApp() {
         ? // Bare hvis prøvelinja fortsatt er det som vises.
           () => setTimeout(() => round.round.current === r && go({ v: "lobby" }), 1500)
         : ({ results, together }, players) => {
+            before.current = latest.current;
             setEvening((k) => addRound(k, { songId: song.summary.id, mode, players, results, together, team }));
             room.roster.fulfil(song.summary.id);
             // Får ikke alle plass samtidig, er det noen andre sin tur.
@@ -255,6 +260,8 @@ export function WebApp() {
             }}
             previewing={preview.id === songId}
             onPreview={() => togglePreview(songId)}
+            melody={sound.setup.melody}
+            onMelody={(melody) => sound.change({ melody })}
             difficulty={difficulty}
             onDifficulty={setDifficulty}
             chosen={chosen}
@@ -324,6 +331,7 @@ export function WebApp() {
           key={g.n}
           next={next}
           evening={local ? undefined : evening}
+          before={before.current}
           team={singingTeam === null ? undefined : uiText.lag[singingTeam]}
           onFinale={local ? undefined : openFinale}
           feed={g.feed}

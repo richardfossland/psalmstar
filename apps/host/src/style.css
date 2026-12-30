@@ -27,7 +27,9 @@ button:disabled { cursor: default; }
 .stage { position: relative; width: calc(1280 * var(--u)); height: calc(720 * var(--u)); }
 
 .lobby .rose { position: absolute; left: calc(32 * var(--u)); top: calc(32 * var(--u)); width: calc(656 * var(--u)); height: calc(656 * var(--u)); }
-.lobby .rose > div:first-child { height: 100%; }
+.lobby .wheel { height: 100%; animation: rundt 120s linear infinite; will-change: rotate; }
+.lobby .wheel > div { position: absolute; inset: 0; }
+.lobby .petal { animation: lys 0.8s ease-out; }
 .lobby .qr { position: absolute; inset: 33%; border: calc(4 * var(--u)) solid var(--lead); border-radius: calc(6 * var(--u)); overflow: hidden; }
 .lobby main { position: absolute; left: calc(744 * var(--u)); top: calc(32 * var(--u)); width: calc(504 * var(--u)); height: calc(656 * var(--u)); display: flex; flex-direction: column; align-items: flex-start; }
 .logo { font: 700 calc(84 * var(--u))/0.95 var(--font-heading); color: var(--glass-gold); }
@@ -111,7 +113,7 @@ button:disabled { cursor: default; }
 
 /* Spillet: rosevinduet bakerst, så Pixi-lerretet, så vinduer og tekst i HTML. */
 .game { position: fixed; inset: 0; overflow: hidden; }
-.rose-bg { position: absolute; left: 50%; top: 46%; width: calc(900 * var(--u)); height: calc(900 * var(--u)); transform: translate(-50%, -50%); opacity: 0.55; }
+.rose-bg { position: absolute; left: 50%; top: 46%; width: calc(900 * var(--u)); height: calc(900 * var(--u)); transform: translate(-50%, -50%); opacity: 0.55; animation: rundt 360s linear infinite; will-change: rotate; }
 .game-host { position: absolute; inset: 0; }
 .game-host canvas { display: block; }
 .hud { position: absolute; inset: 0; }
@@ -219,7 +221,6 @@ button:disabled { cursor: default; }
 .sync-stage .many li .lancet { height: calc(130 * var(--u)); margin-bottom: calc(4 * var(--u)); }
 .sync-stage .listening .lancet { animation: listen 1.4s ease-in-out infinite alternate; }
 @keyframes listen { from { opacity: 0.55; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .sync-stage .listening .lancet { animation: none; } .sync-stage li .lit { transition: none; } }
 .sync-stage footer { display: flex; gap: calc(18 * var(--u)); }
 .sync-stage footer button { padding: 0 calc(32 * var(--u)); font-size: calc(26 * var(--u)); }
 .link:disabled { opacity: 0.4; }
@@ -240,6 +241,8 @@ button:disabled { cursor: default; }
 .screen:has(.lobby) ~ .fullscreen span { display: inline; }
 
 /* Spillemåte og ønsker i sangvalget */
+.listen { margin-top: calc(12 * var(--u)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(8 * var(--u)); }
+.chosen .listen .secondary { margin: 0; }
 .mode-row { margin-top: calc(12 * var(--u)); min-height: calc(48 * var(--u)); padding: 0 calc(14 * var(--u)); display: flex; align-items: center; justify-content: space-between; border: 2px solid var(--edge); border-radius: calc(8 * var(--u)); background: none; color: var(--text); font-size: calc(20 * var(--u)); font-weight: 700; cursor: pointer; }
 .mode-row span { color: var(--text-dim); }
 .mode-row b { color: #ffd873; }
@@ -260,7 +263,9 @@ button:disabled { cursor: default; }
 
 /* Felles rosevindu */
 [data-pane] .lit, [data-hub] .lit { opacity: 0; transition: opacity 0.6s; }
-[data-pane].on .lit, [data-hub].on .lit { opacity: 1; }
+[data-pane].on .lit, [data-hub].on .lit { opacity: 1; animation: glo 1.4s ease-out; }
+/* I resultatet tennes rutene én etter én. */
+.shared [data-pane] .lit { transition-delay: calc(var(--i) * 70ms); animation: none; }
 .lit-count { margin-top: calc(8 * var(--u)); font-size: calc(24 * var(--u)); font-weight: 800; line-height: 1.1; color: #ffd873; }
 .crew { margin: calc(6 * var(--u)) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 calc(12 * var(--u)); font-size: calc(18 * var(--u)); font-weight: 700; line-height: 1.25; }
 .crew .gone { opacity: 0.4; }
@@ -340,7 +345,6 @@ button:disabled { cursor: default; }
 .finale footer p { flex: 1; font-size: calc(22 * var(--u)); font-weight: 700; line-height: 1.25; }
 .finale footer span { display: block; font-size: calc(18 * var(--u)); font-weight: 500; color: var(--text-dim); }
 @keyframes tenn { from { opacity: 0; transform: translateY(calc(40 * var(--u))); } }
-@media (prefers-reduced-motion: reduce) { .step, .equal li { animation: none; } [data-pane] .lit, [data-hub] .lit { transition: none; } }
 
 /* Beskjeder når noe er galt */
 .message { display: grid; justify-items: center; gap: calc(16 * var(--u)); max-width: calc(760 * var(--u)); padding: calc(40 * var(--u)) calc(56 * var(--u)); border-radius: calc(10 * var(--u)); background: var(--panel); text-align: center; font-size: calc(28 * var(--u)); }
@@ -349,3 +353,12 @@ button:disabled { cursor: default; }
 .overlay { position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; background: rgb(15 13 24 / 0.8); }
 .notice-bar { position: fixed; left: 50%; bottom: calc(12 * var(--u)); z-index: 30; translate: -50% 0; display: flex; align-items: center; gap: calc(16 * var(--u)); padding: calc(10 * var(--u)) calc(20 * var(--u)); border-radius: calc(8 * var(--u)); border: 2px solid var(--glass-gold); background: var(--panel); font-size: calc(21 * var(--u)); font-weight: 700; white-space: nowrap; }
 .notice-bar button { min-height: calc(44 * var(--u)); padding: 0 calc(16 * var(--u)); border: 0; border-radius: calc(6 * var(--u)); background: var(--glass-gold); color: var(--on-gold); font-size: inherit; font-weight: 800; }
+
+/* Rolige bevegelser. Bare det som er lett å tegne. */
+.screen, .game { animation: lys 0.25s ease-out; }
+.result .lancet .lit { animation: fyll 1.8s cubic-bezier(0.33, 1, 0.68, 1); }
+@keyframes rundt { to { rotate: 360deg; } }
+@keyframes lys { from { opacity: 0; } }
+@keyframes glo { from { filter: brightness(2); } }
+@keyframes fyll { from { clip-path: inset(100% 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

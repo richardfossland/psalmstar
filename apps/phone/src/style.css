@@ -78,3 +78,10 @@ button { font: 800 22px var(--font-text); cursor: pointer; touch-action: manipul
 .wish.on b { border-color: var(--glass-gold); background: var(--glass-gold); color: var(--on-gold); }
 .sticky { position: sticky; bottom: 0; padding-bottom: calc(env(safe-area-inset-bottom) + 12px); background: linear-gradient(transparent, var(--bg) 20px); }
 .resting .pane, .resting .dark { opacity: 0.35; }
+
+/* Skjermene toner inn, og vinduet i resultatet fylles nedenfra. */
+.page, .singing { animation: lys 0.25s ease-out; }
+.live-window.small .lit { animation: fyll 1.8s cubic-bezier(0.33, 1, 0.68, 1); }
+@keyframes lys { from { opacity: 0; } }
+@keyframes fyll { from { clip-path: inset(100% 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

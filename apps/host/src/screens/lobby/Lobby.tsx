@@ -1,4 +1,4 @@
-import { roseSvg, windowOf } from "@psalmstar/glass";
+import { petalSvg, roseSvg, windowOf, type GlassWindow } from "@psalmstar/glass";
 import qrcode from "qrcode-generator";
 import { useMemo } from "preact/hooks";
 import guide from "../../../../../content/guide.nb.json";
@@ -19,6 +19,11 @@ export function qrSvg(data: string): string {
   return `<svg viewBox="0 0 ${n + 8} ${n + 8}" shape-rendering="crispEdges" style="display:block;width:100%;height:100%"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
 }
 
+const DARK_ROSE = roseSvg(656, { petals: Array(12).fill(null) });
+
+/** Et tent felt. Det toner inn når noen blir med, uten at hjulet stopper. */
+const Petal = ({ i, w }: { i: number; w: GlassWindow }) => <Svg class="petal" html={useMemo(() => petalSvg(656, i, 12, w), [i, w])} />;
+
 interface Props {
   room: HostRoom;
   onSongs: () => void;
@@ -36,21 +41,20 @@ export function Lobby({ room, onSongs, onPractice, onSync, onLocal, busy, error 
   const status = room.status.value;
   const here = players.some((p) => p.player.connected);
 
-  const petalKey = players.map((p) => `${p.petal}${p.player.avatar}${+p.player.connected}`).join();
-  const rose = useMemo(() => {
-    const petals = Array.from({ length: 12 }, (_, i) => {
-      const p = players.find((q) => q.petal === i && q.player.connected);
-      return p ? windowOf(p.player) : null;
-    });
-    return roseSvg(656, { petals });
-  }, [petalKey]);
   const qr = useMemo(() => (code ? qrSvg(room.joinUrl) : null), [code]);
 
   return (
     <div class="screen">
       <div class="stage lobby">
         <div class="rose">
-          <Svg html={rose} />
+          <div class="wheel">
+            <Svg html={DARK_ROSE} />
+            {players
+              .filter((p) => p.player.connected)
+              .map((p) => (
+                <Petal key={`${p.player.id}${p.petal}${p.player.avatar}`} i={p.petal} w={windowOf(p.player)} />
+              ))}
+          </div>
           {qr && status !== "replaced" && <Svg class="qr" html={qr} />}
         </div>
         <main>

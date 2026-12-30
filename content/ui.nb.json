@@ -131,7 +131,9 @@
     "flytt": "Trykk på et navn for å bytte lag.",
     "hoystAlle": "Trykk på et navn for å la noen hvile.",
     "lagSynger": "{lag} synger",
-    "avslutt": "Avslutt kvelden"
+    "avslutt": "Avslutt kvelden",
+    "melodi": "Melodistemme",
+    "melodiHjelp": "Spiller melodien svakt sammen med orgelet, til hjelp for dem som ikke kan salmen."
   },
   "resultatknapper": {
     "nySang": "Velg neste sang",

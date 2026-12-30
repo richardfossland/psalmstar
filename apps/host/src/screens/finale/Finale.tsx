@@ -1,17 +1,48 @@
 // Kvelden så langt (ved siden av resultatet) og avslutningen, der tredje-, andre- og førsteplassen kommer én etter én.
 import { windowOf } from "@psalmstar/glass";
-import { Icon, Lancet, spaced } from "../../ui";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import { BUILD_MS, calm, Icon, Lancet, spaced } from "../../ui";
 import { uiText } from "../../uiText";
 import { standings, type Evening, type Standing } from "../../web/evening";
 
 const t = uiText.kvelden;
 const CARD_ROWS = 5;
 
-export function EveningCard({ evening, onFinale }: { evening: Evening; onFinale?: () => void }) {
+/** Radene glir dit de skal når rekkefølgen endrer seg. */
+function useGlide(): { current: HTMLElement | null } {
+  const root = useRef<HTMLElement>(null);
+  const tops = useRef(new Map<string, number>());
+  useLayoutEffect(() => {
+    const was = tops.current;
+    tops.current = new Map();
+    const first = was.size === 0;
+    root.current?.querySelectorAll<HTMLElement>("li[data-id]").forEach((li) => {
+      const top = li.offsetTop;
+      const old = was.get(li.dataset.id!);
+      tops.current.set(li.dataset.id!, top);
+      if (first || calm() || old === top) return;
+      li.animate(old === undefined ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: `translateY(${old - top}px)` }, { transform: "none" }], {
+        duration: 700,
+        easing: "cubic-bezier(0.3, 0, 0.2, 1)",
+      });
+    });
+  });
+  return root;
+}
+
+/** Viser først stillingen før salmen (`before`), så den nye når resultatet er bygget opp. */
+export function EveningCard({ evening: now, before, onFinale }: { evening: Evening; before?: Evening; onFinale?: () => void }) {
+  const [settled, setSettled] = useState(() => calm() || !before?.singers.length);
+  useEffect(() => {
+    const id = setTimeout(() => setSettled(true), BUILD_MS + 200);
+    return () => clearTimeout(id);
+  }, []);
+  const evening = settled ? now : before!;
+  const root = useGlide();
   const rows = standings(evening);
-  const teams = evening.teams.some((x) => x.songs > 0);
+  const teams = now.teams.some((x) => x.songs > 0);
   return (
-    <aside class="evening">
+    <aside class="evening" ref={root}>
       <h2>{t.stilling}</h2>
       {teams && <TeamTotals evening={evening} />}
       <ol>
@@ -30,7 +61,7 @@ export function EveningCard({ evening, onFinale }: { evening: Evening; onFinale?
 
 function Row({ s }: { s: Standing }) {
   return (
-    <li>
+    <li data-id={s.id}>
       <span class="place">{s.place}</span>
       <Icon w={windowOf(s)} />
       <span class="who-name" style={{ color: windowOf(s).text }}>

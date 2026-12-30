@@ -9,9 +9,10 @@ import {
   SongPlayer,
   loadAudio,
   openMic,
+  playGuide,
   type Mic,
 } from "@psalmstar/audio-web";
-import type { HostEvent, PitchFrame } from "@psalmstar/protocol";
+import type { HostEvent, LineView, PitchFrame } from "@psalmstar/protocol";
 import init, { WasmSession, fakeFramesJson, syncDelayMs } from "../../../../crates/psalmstar-wasm/pkg/psalmstar_wasm.js";
 import scoringWasmUrl from "../../../../crates/psalmstar-wasm/pkg/psalmstar_wasm_bg.wasm?url";
 import pitchWasmUrl from "../../../../crates/pitch-wasm/pkg/pitch_wasm_bg.wasm?url";
@@ -34,6 +35,8 @@ export interface RoundOptions {
   onFinished?: (e: Extract<HostEvent, { type: "finished" }>) => void;
   /** Lyden har stoppet av seg selv (`true`), eller er i gang igjen (`false`). */
   onStalled?: (stalled: boolean) => void;
+  /** Spill melodien svakt sammen med orgelet. */
+  melody?: boolean;
   /** Avbryter hentingen av lyden. */
   signal?: AbortSignal;
 }
@@ -154,6 +157,12 @@ export async function startWebRound(
       cleanups.push(() => clearInterval(id));
     };
 
+    /** Tonene i stemmene som synges. En stemme flere deler, spilles bare én gang. */
+    let melody: LineView[][] = [];
+    const startMelody = (at: number) => {
+      for (const lines of melody) cleanups.push(playGuide(ctx, lines.flatMap((l) => l.notes).filter((n) => n.kind === "normal" || n.kind === "golden"), at));
+    };
+
     let started = false;
     const feed: GameFeed = {
       kind: "web",
@@ -162,13 +171,17 @@ export async function startWebRound(
         started = true;
         const off = inner.subscribe((e) => {
           handler(e);
+          if (first && opts.melody && e.type === "songLoaded") melody = [...new Set(e.lanes.map((l) => l.trackIndex))].map((i) => e.song.tracks[i] ?? []);
           if (first) opts.onEvent?.(e);
           if (first && e.type === "finished") opts.onFinished?.(e);
         });
         if (first) {
           watchAudio();
           player.play().then(
-            () => opts.onStarted?.(-clock.songMs()),
+            (at) => {
+              startMelody(at);
+              opts.onStarted?.(-clock.songMs());
+            },
             (e) => {
               console.error(e);
               opts.onStalled?.(true);

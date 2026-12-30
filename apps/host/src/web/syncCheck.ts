@@ -97,17 +97,20 @@ export interface SoundSetup {
   speakerMs: number;
   /** Finjusteringen med «Tidligere» og «Senere». */
   adjustMs: number;
+  /** Svak melodistemme oppå orgelet. */
+  melody: boolean;
   /** Lydsjekken er tatt eller hoppet over, så den foreslås ikke igjen. */
   asked: boolean;
 }
 
 export function readSetup(): SoundSetup {
-  const s: SoundSetup = { speakerMs: 0, adjustMs: 0, asked: false };
+  const s: SoundSetup = { speakerMs: 0, adjustMs: 0, melody: false, asked: false };
   try {
     const o = JSON.parse(sessionStorage.getItem(STORE) ?? "{}") as Partial<SoundSetup>;
     if (Number.isFinite(o.speakerMs)) s.speakerMs = o.speakerMs!;
     if (Number.isFinite(o.adjustMs)) s.adjustMs = o.adjustMs!;
     s.asked = o.asked === true;
+    s.melody = o.melody === true;
   } catch {
     /* ødelagt lagring: begynn på nytt */
   }

@@ -27,6 +27,8 @@ export interface HudProps {
   next?: readonly Player[];
   /** Kvelden så langt, ved siden av resultatet. */
   evening?: Evening;
+  /** Kvelden før denne salmen, så stillingen kan flytte på seg. */
+  before?: Evening;
   /** Laget som synger. */
   team?: string;
   onFinale?: () => void;
@@ -34,7 +36,7 @@ export interface HudProps {
 
 const at = (r: Rect) => ({ left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px` });
 
-export function Hud({ store, practice = false, isConnected, onNewSong, onAgain, next = [], evening, team, onFinale }: HudProps) {
+export function Hud({ store, practice = false, isConnected, onNewSong, onAgain, next = [], evening, before, team, onFinale }: HudProps) {
   const root = useRef<HTMLDivElement>(null);
   // Det som gjør at laget må bygges på nytt. Resten (poeng, lys, framdrift) skrives rett i DOM hver frame.
   const [key, setKey] = useState("");
@@ -137,6 +139,7 @@ export function Hud({ store, practice = false, isConnected, onNewSong, onAgain, 
           together={st.together}
           team={team}
           evening={evening}
+          before={before}
           onFinale={onFinale}
           onNewSong={onNewSong}
           onAgain={onAgain}

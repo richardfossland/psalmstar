@@ -12,7 +12,7 @@
     "@psalmstar/protocol": "workspace:*"
   },
   "devDependencies": {
-    "vite": "^8.0.0"
+    "@types/node": "^26.6.12"
   },
   "types": "src/index.ts"
 }

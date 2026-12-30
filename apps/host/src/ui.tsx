@@ -1,6 +1,6 @@
 // Små byggeklosser for skjermene rundt spillet.
 import { iconSvg, lancetSvg, type GlassWindow } from "@psalmstar/glass";
-import { useEffect, useMemo, useRef } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 
 export const Svg = ({ html, class: c }: { html: string; class?: string }) => (
   <div class={c} aria-hidden="true" dangerouslySetInnerHTML={{ __html: html }} />
@@ -38,6 +38,32 @@ export const litClip = (level: number): string => `inset(${(1 - Math.min(1, Math
 
 /** Tusenskille som ikke bryter linjen. */
 export const spaced = (n: number): string => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+
+/** Brukeren har bedt maskinen om mindre bevegelse. */
+export const calm = (): boolean => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Så lenge bygges resultatet opp. Samme tid og kurve som `fyll` i style.css. */
+export const BUILD_MS = 1800;
+
+/** Tall som teller opp. Skjermlesere får sluttsummen med en gang. */
+export function CountUp({ to }: { to: number }) {
+  const [n, setN] = useState(() => (calm() ? to : 0));
+  useEffect(() => {
+    if (calm()) return setN(to);
+    const start = performance.now();
+    let id = requestAnimationFrame(function step(now) {
+      const t = Math.min(1, Math.max(0, now - start) / BUILD_MS);
+      setN(to * (1 - (1 - t) ** 3));
+      if (t < 1) id = requestAnimationFrame(step);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [to]);
+  return (
+    <span role="img" aria-label={spaced(to)}>
+      {spaced(n)}
+    </span>
+  );
+}
 
 /** Hindrer at skjermen på PC-en slukker mens rommet er åpent. */
 export function useWakeLock(): void {

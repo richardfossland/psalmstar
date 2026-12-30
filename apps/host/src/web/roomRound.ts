@@ -29,6 +29,7 @@ export interface RoomRoundOptions {
   practice?: boolean;
   displayDelayMs?: () => number;
   onFinished?: (e: Extract<HostEvent, { type: "finished" }>, players: readonly Player[]) => void;
+  melody?: boolean;
   onStalled?: (stalled: boolean) => void;
   /** Runden er forlatt. Da er det andre som styrer mobilene. */
   signal?: AbortSignal;
@@ -67,6 +68,7 @@ export async function startRoomRound(ctx: AudioContext, roster: Roster, o: RoomR
       displayDelayMs: o.displayDelayMs,
       onStalled: o.onStalled,
       signal: o.signal,
+      melody: o.melody,
       onLatency: (id, ms) => roster.setLatency(id, ms),
       onStarted: (startsInMs) => {
         for (const { player } of roster.players) {

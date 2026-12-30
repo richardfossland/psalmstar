@@ -5,7 +5,7 @@ import { isOutdated, startErrorText } from "./backend";
 import { startRoomRound, type RoomRoundOptions } from "./roomRound";
 import type { RoundOptions, WebRound } from "./round";
 
-export function useRound(roster: Roster, displayDelayMs: () => number) {
+export function useRound(roster: Roster, displayDelayMs: () => number, melody: () => boolean) {
   const round = useRef<WebRound | null>(null);
   /** Lever like lenge som runden, fra klikket til den er forlatt. */
   const life = useRef<AbortController | null>(null);
@@ -26,11 +26,11 @@ export function useRound(roster: Roster, displayDelayMs: () => number) {
     roster.allToLobby();
   }, [roster]);
 
-  const begin = useCallback((): { signal: AbortSignal } & Pick<RoundOptions, "displayDelayMs" | "onStalled"> => {
+  const begin = useCallback((): { signal: AbortSignal } & Pick<RoundOptions, "displayDelayMs" | "onStalled" | "melody"> => {
     stop();
     const { signal } = (life.current = new AbortController());
-    return { signal, displayDelayMs, onStalled: (on) => !signal.aborted && setStalled(on) };
-  }, [stop, displayDelayMs]);
+    return { signal, displayDelayMs, melody: melody(), onStalled: (on) => !signal.aborted && setStalled(on) };
+  }, [stop, displayDelayMs, melody]);
 
   const report = useCallback((e: unknown) => {
     console.error(e);
@@ -39,7 +39,7 @@ export function useRound(roster: Roster, displayDelayMs: () => number) {
   }, []);
 
   /** Gir runden, eller `null` når den ble forlatt eller ikke kunne starte. `ctx` må være laget i klikket. */
-  const start = async (ctx: AudioContext, o: Omit<RoomRoundOptions, "signal" | "displayDelayMs" | "onStalled">): Promise<WebRound | null> => {
+  const start = async (ctx: AudioContext, o: Omit<RoomRoundOptions, "signal" | "displayDelayMs" | "onStalled" | "melody">): Promise<WebRound | null> => {
     const base = begin();
     setBusy(true);
     setError(null);

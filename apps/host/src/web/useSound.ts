@@ -12,5 +12,6 @@ export function useSound() {
   }, []);
   const adjust = (ms: number) => change({ adjustMs: Math.min(MAX_ADJUST_MS, Math.max(-MAX_ADJUST_MS, ms)) });
   const displayDelayMs = useCallback(() => now.current.speakerMs + now.current.adjustMs, []);
-  return { setup, change, adjust, displayDelayMs };
+  const melody = useCallback(() => now.current.melody, []);
+  return { setup, change, adjust, displayDelayMs, melody };
 }

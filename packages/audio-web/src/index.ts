@@ -2,6 +2,7 @@
 // Brukes av både verten (`SongClock` + `SongPlayer`) og mobilen (`OffsetClock`, ingen avspilling).
 export { AudioContextSource, OffsetClock, SongClock, TimeMapper } from "./clock";
 export type { ClockSample, ClockSource, SongClockOptions } from "./clock";
+export { playGuide } from "./guide-voice";
 export { openMic, micConstraints } from "./mic";
 export type { Mic } from "./mic";
 export { PitchNode, compilePitchWasm, fetchPitchWasm } from "./pitch-node";

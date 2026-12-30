@@ -144,6 +144,36 @@ export interface RoseOptions {
   dim?: number;
 }
 
+const PETAL_COLORS = [WINDOWS[0]!.shades[2], WINDOWS[1]!.shades[2], WINDOWS[0]!.shades[0], WINDOWS[2]!.shades[2]];
+
+/** Felt `i` av `n` i rosevinduet, tent med vinduet `p` eller mørkt. */
+function petal(size: number, i: number, n: number, p: GlassWindow | null, inner: number, dim: number): string {
+  const R = size / 2;
+  const w = (2 * Math.PI) / n;
+  const a = (i - 0.5) * w;
+  const m = a + w / 2;
+  const t = Math.max(dim, p ? 0 : 0.78);
+  const st = `stroke="${LEAD}" stroke-width="${f(size * 0.0046)}"`;
+  const L = (x: number): number => inner + (0.87 - inner) * x;
+  const q = (r: number, an: number): string => `${f(R + R * r * Math.sin(an))} ${f(R - R * r * Math.cos(an))}`;
+  const [s1, s2] = p ? [p.shades[1], p.shades[2]] : [PETAL_COLORS[(i + 1) % 4]!, PETAL_COLORS[(i + 2) % 4]!];
+  const sx = R + R * L(0.66) * Math.sin(m);
+  const sy = R - R * L(0.66) * Math.cos(m);
+  const small = Math.min(1, 12 / n + 0.2); // mange felt gir smale felt
+  return (
+    `<path d="${sector(R, R * inner, R * 0.9, a, a + w)}" fill="${mixHex(s2, BG, t)}" ${st}/>` +
+    `<path d="M${q(inner + 0.03, m)}Q${q(L(0.3), m + w * 0.3)} ${q(L(0.6), m + w * 0.42)}Q${q(L(0.9), m + w * 0.42)} ${q(0.87, m)}` +
+    `Q${q(L(0.9), m - w * 0.42)} ${q(L(0.6), m - w * 0.42)}Q${q(L(0.3), m - w * 0.3)} ${q(inner + 0.03, m)}Z" fill="${mixHex(s1, BG, t)}" ${st}/>` +
+    (p
+      ? symbolSvg(p.id, sx, sy, R * 0.085 * small, FLAME, size * 0.003)
+      : `<circle cx="${f(sx)}" cy="${f(sy)}" r="${f(R * 0.05 * small)}" fill="${mixHex(GOLD, BG, Math.max(dim, 0.75))}" ${st}/>`)
+  );
+}
+
+/** Bare det ene tente feltet, til å legge oppå et mørkt rosevindu av samme størrelse. */
+export const petalSvg = (size: number, i: number, n: number, win: GlassWindow, inner = 0.5): string =>
+  `<svg aria-hidden="true" viewBox="0 0 ${f(size)} ${f(size)}" style="display:block;width:100%;height:100%">${petal(size, i, n, win, inner, 0)}</svg>`;
+
 /** Rosevinduet. Navet er en ensfarget sirkel; QR-koden legges oppå av den som bruker det. */
 export function roseSvg(size: number, { petals, inner = 0.5, dim = 0 }: RoseOptions): string {
   const R = size / 2;
@@ -151,30 +181,11 @@ export function roseSvg(size: number, { petals, inner = 0.5, dim = 0 }: RoseOpti
   const T = 2 * Math.PI;
   const st = `stroke="${LEAD}" stroke-width="${f(size * 0.0046)}"`;
   const D = (c: string, t = 0): string => mixHex(c, BG, Math.max(dim, t));
-  const L = (t: number): number => inner + (0.87 - inner) * t;
-  const pal = [WINDOWS[0]!.shades[2], WINDOWS[1]!.shades[2], WINDOWS[0]!.shades[0], WINDOWS[2]!.shades[2]];
   let o = `<circle cx="${f(R)}" cy="${f(R)}" r="${f(R)}" fill="${LEAD}"/>`;
   for (let i = 0; i < n * 3; i++) {
-    o += `<path d="${sector(R, R * 0.9, R * 0.985, (i * T) / n / 3, ((i + 1) * T) / n / 3)}" fill="${D(i % 3 === 1 ? GOLDS[i % 4]! : pal[i % 4]!, 0.45)}" ${st}/>`;
+    o += `<path d="${sector(R, R * 0.9, R * 0.985, (i * T) / n / 3, ((i + 1) * T) / n / 3)}" fill="${D(i % 3 === 1 ? GOLDS[i % 4]! : PETAL_COLORS[i % 4]!, 0.45)}" ${st}/>`;
   }
-  petals.forEach((p, i) => {
-    const w = T / n;
-    const a = (i - 0.5) * w;
-    const m = a + w / 2;
-    const t = p ? 0 : 0.78;
-    const s1 = p ? p.shades[1] : pal[(i + 1) % 4]!;
-    const s2 = p ? p.shades[2] : pal[(i + 2) % 4]!;
-    const q = (r: number, an: number): string => `${f(R + R * r * Math.sin(an))} ${f(R - R * r * Math.cos(an))}`;
-    o += `<path d="${sector(R, R * inner, R * 0.9, a, a + w)}" fill="${D(s2, t)}" ${st}/>`;
-    o +=
-      `<path d="M${q(inner + 0.03, m)}Q${q(L(0.3), m + w * 0.3)} ${q(L(0.6), m + w * 0.42)}Q${q(L(0.9), m + w * 0.42)} ${q(0.87, m)}` +
-      `Q${q(L(0.9), m - w * 0.42)} ${q(L(0.6), m - w * 0.42)}Q${q(L(0.3), m - w * 0.3)} ${q(inner + 0.03, m)}Z" fill="${D(s1, t)}" ${st}/>`;
-    const sx = R + R * L(0.66) * Math.sin(m);
-    const sy = R - R * L(0.66) * Math.cos(m);
-    o += p
-      ? symbolSvg(p.id, sx, sy, R * 0.085, FLAME, size * 0.003)
-      : `<circle cx="${f(sx)}" cy="${f(sy)}" r="${f(R * 0.05)}" fill="${D(GOLD, 0.75)}" ${st}/>`;
-  });
+  petals.forEach((p, i) => (o += petal(size, i, n, p, inner, dim)));
   o += `<circle cx="${f(R)}" cy="${f(R)}" r="${f(R * inner)}" fill="${D(GOLD, 0.1)}" stroke="${LEAD}" stroke-width="${f(size * 0.006)}"/>`;
   return `<svg aria-hidden="true" viewBox="0 0 ${f(size)} ${f(size)}" style="display:block;width:100%;height:100%">${o}</svg>`;
 }
@@ -218,7 +229,7 @@ export function togetherSvg(size: number, n: number): string {
       const at = (r: number, an: number): string => `${f(R + R * r * Math.sin(an))} ${f(R - R * r * Math.cos(an))}`;
       const L = (t: number): number => r0 + (r1 - r0) * t;
       const leaf = `M${at(L(0.1), m)}Q${at(L(0.35), m + w * 0.42)} ${at(L(0.66), m + w * 0.36)}Q${at(L(0.92), m + w * 0.26)} ${at(L(0.92), m)}Q${at(L(0.92), m - w * 0.26)} ${at(L(0.66), m - w * 0.36)}Q${at(L(0.35), m - w * 0.42)} ${at(L(0.1), m)}Z`;
-      o += `<g data-pane="${pane++}">${both(sector(R, R * r0, R * r1, a, a + w), win.shades[2])}${both(leaf, (k + ring) % 5 === 2 ? GOLD : win.shades[0])}</g>`;
+      o += `<g data-pane="${pane}" style="--i:${pane++}">${both(sector(R, R * r0, R * r1, a, a + w), win.shades[2])}${both(leaf, (k + ring) % 5 === 2 ? GOLD : win.shades[0])}</g>`;
     }
   });
   const c = `cx="${f(R)}" cy="${f(R)}" r="${f(R * hub)}"`;

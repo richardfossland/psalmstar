@@ -78,8 +78,9 @@ export class SongPlayer {
     this.out.gain.value = v;
   }
 
-  /** Starter fra `fromMs`. `leadSec` er en kort forsinkelse så starten er nøyaktig planlagt. */
-  async play(fromMs = 0, leadSec = 0.15): Promise<void> {
+  /** Starter fra `fromMs`. `leadSec` er en kort forsinkelse så starten er nøyaktig planlagt.
+   *  Gir lydtiden (s) da sangtid 0 høres. */
+  async play(fromMs = 0, leadSec = 0.15): Promise<number> {
     this.stopNode();
     if (this.ctx.state !== "running") await this.ctx.resume();
     const src = this.ctx.createBufferSource();
@@ -97,6 +98,7 @@ export class SongPlayer {
     this.node = src;
     this.clock.poll();
     this.clock.start(when, fromMs);
+    return when - fromMs / 1000;
   }
 
   stop(): void {

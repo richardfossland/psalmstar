@@ -43,6 +43,9 @@ interface Props {
   /** Utdraget av den valgte sangen spilles. */
   previewing: boolean;
   onPreview: () => void;
+  /** Svak melodistemme oppå orgelet. */
+  melody: boolean;
+  onMelody: (on: boolean) => void;
   onBack: () => void;
   onStart: (singers: string[]) => void;
   busy: boolean;
@@ -197,9 +200,14 @@ export function SongSelect(p: Props) {
                 </div>
               </div>
             )}
-            <button class="secondary" disabled={p.busy} onClick={p.onPreview}>
-              {p.previewing ? t.stopp : t.utdrag}
-            </button>
+            <div class="listen">
+              <button class="secondary" disabled={p.busy} onClick={p.onPreview}>
+                {p.previewing ? t.stopp : t.utdrag}
+              </button>
+              <button class={p.melody ? "chip on" : "chip"} aria-pressed={p.melody} title={t.melodiHjelp} disabled={p.busy} onClick={() => p.onMelody(!p.melody)}>
+                {t.melodi}
+              </button>
+            </div>
             <button class="mode-row" onClick={() => setPanel("mode")}>
               <span>{uiText.spillemaate.tittel}</span>
               <b>{uiText.spillemaate[p.mode].navn}</b>
