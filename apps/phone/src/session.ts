@@ -10,6 +10,7 @@ import {
   type Player,
   type RejectCode,
   type ServerMessage,
+  type WishSong,
 } from "@psalmstar/protocol";
 import { ClockSync, LiveSocket, type SocketStatus } from "@psalmstar/room";
 import { FrameBuffer, levelOf, VoiceCheck } from "./frames";
@@ -60,6 +61,11 @@ export class PhoneSession {
   readonly heard = signal(false);
   /** Vi ønsket et vindu som var tatt, og fikk et annet. */
   readonly swapped = signal(false);
+
+  /** Sangene som kan ønskes, og ønsket storskjermen har notert for oss. */
+  readonly songs = signal<readonly WishSong[]>([]);
+  readonly wish = signal<string | null>(null);
+  readonly wishing = signal(false);
 
   readonly saved = readSaved();
   private socket: LiveSocket<ServerMessage, ClientMessage> | null = null;
@@ -116,6 +122,11 @@ export class PhoneSession {
     this.step.value = "soundcheck";
     this.connect();
     void this.keepAwake();
+  }
+
+  /** Ett ønske om gangen. Det samme en gang til tar det tilbake. */
+  toggleWish(songId: string): void {
+    if (this.joined) this.socket?.send({ type: "wish", songId: this.wish.value === songId ? null : songId });
   }
 
   soundcheckDone(): void {
@@ -199,9 +210,20 @@ export class PhoneSession {
         if (!SENDS.has(was)) this.frames.clear();
         this.screen.value = m.screen;
         // Runden og lydsjekken venter ikke på lydprøven.
-        if (SENDS.has(m.screen.screen)) this.soundcheckDone();
+        if (SENDS.has(m.screen.screen)) {
+          this.soundcheckDone();
+          this.wishing.value = false;
+        }
+        // Et lite dytt i hånda når turen nærmer seg (Android).
+        if (m.screen.screen === "singing" && m.screen.cue === "ready") navigator.vibrate?.(200);
         return;
       }
+      case "songs":
+        this.songs.value = m.songs;
+        return;
+      case "wished":
+        this.wish.value = m.songId;
+        return;
       case "arm":
         return;
       case "rejected":

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { drawSingers, nextSingers, pickSingers } from "./singers";
+import { drawSingers, maxSingers, MODES, nextSingers, pickSingers } from "./singers";
 
 const here = ["a", "b", "c", "d", "e", "f"];
 
@@ -21,5 +21,12 @@ describe("hvem som synger", () => {
   it("trekker fire ulike, eller alle når de er færre", () => {
     for (const r of [0, 0.4, 0.999]) expect(new Set(drawSingers(here, () => r)).size).toBe(4);
     expect(drawSingers(["a", "b"])).toEqual(["a", "b"]);
+  });
+});
+
+describe("spillemåter", () => {
+  it("alle i rommet får være med når de deler vindu eller linjer", () => {
+    expect(MODES.map(maxSingers)).toEqual([4, 12, 4, 12]);
+    expect(pickSingers(here, null, new Map(), maxSingers("passTheMic"))).toEqual(here);
   });
 });

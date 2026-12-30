@@ -15,6 +15,8 @@ const load = (): ReturnType<typeof createGameState> => {
   const s = createGameState();
   applyEvent(s, {
     type: "songLoaded",
+    mode: "duel",
+    legs: [],
     song,
     lanes: [
       { player: player("a"), trackIndex: 0 },
@@ -111,7 +113,7 @@ describe("applyEvent", () => {
   });
   it("finished lagrer resultatene", () => {
     const s = load();
-    const ev: HostEvent = { type: "finished", results: [{ playerId: "a", score: 9000, title: "Kantor" }] };
+    const ev: HostEvent = { type: "finished", results: [{ playerId: "a", score: 9000, title: "Kantor" }], together: null };
     applyEvent(s, ev);
     expect(s.phase).toBe("finished");
     expect(s.results).toHaveLength(1);
@@ -119,7 +121,7 @@ describe("applyEvent", () => {
   it("ny sang nullstiller poeng", () => {
     const s = load();
     applyEvent(s, { type: "score", playerId: "a", score: 500, combo: 2 });
-    applyEvent(s, { type: "songLoaded", song, lanes: [{ player: player("a"), trackIndex: 0 }] });
+    applyEvent(s, { type: "songLoaded", song, lanes: [{ player: player("a"), trackIndex: 0 }], mode: "duel", legs: [] });
     expect(s.players).toHaveLength(1);
     expect(s.players[0]!.score).toBe(0);
     expect(s.songSerial).toBe(2);

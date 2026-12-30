@@ -14,11 +14,12 @@ use encore_core::{
     ScoreCalculator, Song,
 };
 use psalmstar_protocol::{
-    Difficulty, GameMode, HostEvent, Lane, LineRating, PitchFrame, PlayerResult,
+    Difficulty, GameMode, HostEvent, Lane, LineRating, PitchFrame, PlayerResult, RelayLeg,
 };
 
 use crate::difficulty::{octave_free_distance, tolerance_semitones};
 use crate::latency::LatencyTracker;
+use crate::modes::{plan_pass_mic, LineSpan, ModeError, PassMicConfig};
 use crate::song_view::ULTRASTAR_TO_MIDI;
 use crate::titles::Titles;
 
@@ -36,6 +37,8 @@ pub const SING_ALONG_SLOT_MS: f64 = 20.0;
 /// Allsang: en mikrofon som ikke har levert noe på så lenge (sangtid, ms) i forhold til den
 /// fremste, regnes som falt ut, og bøttene slutter å vente på den.
 pub const SING_ALONG_STALL_MS: f64 = 300.0;
+/// Stafett: så lenge før og etter strekket sitt (ms) vises tonen til sangeren.
+pub const RELAY_EDGE_MS: f64 = 400.0;
 
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
 pub enum SessionError {
@@ -310,7 +313,9 @@ fn pitch_result(frame: &PitchFrame, midi: f32) -> PitchResult {
 pub struct ScoringSession {
     song: Song,
     tolerance: f32,
-    sing_along: bool,
+    mode: GameMode,
+    /// Stafett: hvem som har hvilke linjer. Tom ellers.
+    legs: Vec<RelayLeg>,
     titles: Titles,
     mics: Vec<Mic>,
     tracks: Vec<Track>,
@@ -394,12 +399,73 @@ impl ScoringSession {
         Ok(Self {
             song,
             tolerance: tolerance_semitones(difficulty),
-            sing_along,
+            mode,
+            legs: Vec::new(),
             titles,
             mics,
             tracks,
             finished: false,
         })
+    }
+
+    /// Stafett: deler linjene mellom sangerne. Hver sanger får poeng bare av sine egne linjer, og de
+    /// er verdt 10 000 til sammen, uansett hvor mange som deler salmen. Kalles før første ramme.
+    pub fn plan_relay(&mut self, seed: u64) -> Result<&[RelayLeg], ModeError> {
+        let part = self.mics[0].pipeline.config.part_index;
+        let lines = &self.song.parts[part].lines;
+        // Linjer uten noter å få poeng for, gis ikke bort som en egen tur.
+        let numbers: Vec<usize> = (0..lines.len())
+            .filter(|&i| {
+                lines[i]
+                    .notes
+                    .iter()
+                    .any(|n| n.note_type != NoteType::Freestyle)
+            })
+            .collect();
+        let spans: Vec<LineSpan> = numbers
+            .iter()
+            .map(|&i| LineSpan {
+                start_ms: lines[i].notes[0].start_ms,
+                end_ms: lines[i].notes[lines[i].notes.len() - 1].end_ms,
+            })
+            .collect();
+        let ids: Vec<String> = self.mics.iter().map(|m| m.player_id.clone()).collect();
+        let config = PassMicConfig::for_everyone(spans.len(), ids.len());
+        let plan = plan_pass_mic(&spans, &ids, seed, &config)?;
+        for m in &mut self.mics {
+            let mut own = self.song.clone();
+            for (k, &i) in numbers.iter().enumerate() {
+                if plan.singer_for_line(k) != Some(m.player_id.as_str()) {
+                    for n in &mut own.parts[part].lines[i].notes {
+                        n.note_type = NoteType::Freestyle;
+                    }
+                }
+            }
+            m.pipeline.config.part_index = part;
+            self.tracks[m.track] = Track::new(&own, part, vec![m.player_id.clone()]);
+        }
+        self.legs = plan
+            .segments
+            .iter()
+            .map(|s| RelayLeg {
+                player_id: s.player_id.clone(),
+                first_line: numbers[s.first_line] as u32,
+                last_line: numbers[s.last_line] as u32,
+                start_ms: s.start_ms,
+                end_ms: s.end_ms,
+                notice_ms: s.notice_at_ms.unwrap_or(0.0),
+            })
+            .collect();
+        Ok(&self.legs)
+    }
+
+    /// Stafett: er det (nesten) turen til denne sangeren nå? Ellers synger alle hele tiden.
+    fn on_turn(&self, player_id: &str, song_ms: f64) -> bool {
+        self.legs.is_empty()
+            || self.legs.iter().any(|l| {
+                l.player_id == player_id
+                    && (l.start_ms - RELAY_EDGE_MS..=l.end_ms + RELAY_EDGE_MS).contains(&song_ms)
+            })
     }
 
     /// Oppdaterer inngangsforsinkelsen etter kalibrering.
@@ -454,13 +520,16 @@ impl ScoringSession {
         if self.finished {
             return events;
         }
-        let Some(mic) = self
+        let Some(at) = self
             .mics
-            .iter_mut()
-            .find(|m| m.player_id == frame.player_id)
+            .iter()
+            .position(|m| m.player_id == frame.player_id)
         else {
             return events;
         };
+        let latency = self.mics[at].pipeline.config.mic_latency_ms;
+        let on_turn = self.on_turn(&frame.player_id, frame.t - latency);
+        let mic = &mut self.mics[at];
         let pitch = frame
             .midi
             .filter(|m| m.is_finite())
@@ -473,25 +542,30 @@ impl ScoringSession {
             Some(&self.song),
         );
         processed.is_hit = is_hit(&processed, self.tolerance);
-        if let (Some(tracker), Some(p), true) = (&mut mic.tracker, &pitch, processed.is_voicing) {
+        if let (Some(tracker), Some(p), true) =
+            (&mut mic.tracker, &pitch, processed.is_voicing && on_turn)
+        {
             // Gjelder fra neste ramme. Encore gir ikke poeng for sangtid som alt er regnet.
             if let Some(ms) = tracker.push(frame.t, p.midi_note, before) {
                 mic.pipeline.config.mic_latency_ms = ms;
             }
         }
 
-        events.push(HostEvent::Pitch {
-            player_id: mic.player_id.clone(),
-            song_ms: processed.mic_local_ms,
-            // Oktaven er allerede flyttet inn til notebjelken (`display_pitch` er i UltraStar-tone).
-            midi: processed
-                .is_voicing
-                .then_some(processed.display_pitch + ULTRASTAR_TO_MIDI as f32),
-            hit: processed.is_hit,
-        });
+        // I stafett kan mobilen til den som venter, høre den som synger. Det skal ikke tegnes.
+        if on_turn {
+            events.push(HostEvent::Pitch {
+                player_id: mic.player_id.clone(),
+                song_ms: processed.mic_local_ms,
+                // Oktaven er allerede flyttet inn til notebjelken (`display_pitch` er i UltraStar-tone).
+                midi: processed
+                    .is_voicing
+                    .then_some(processed.display_pitch + ULTRASTAR_TO_MIDI as f32),
+                hit: processed.is_hit,
+            });
+        }
 
         let track = &mut self.tracks[mic.track];
-        if self.sing_along {
+        if self.mode == GameMode::SingAlong {
             track.add_sing_along(mic.pos, processed, &mut events);
         } else {
             track.feed(&processed, &mut events);
@@ -522,8 +596,11 @@ impl ScoringSession {
                     title: self.titles.title_for(score).to_string(),
                 }
             })
-            .collect();
-        events.push(HostEvent::Finished { results });
+            .collect::<Vec<_>>();
+        let sum: u64 = results.iter().map(|r| u64::from(r.score)).sum();
+        let together = matches!(self.mode, GameMode::SingAlong | GameMode::Teams)
+            .then(|| (sum as f64 / results.len() as f64).round() as u32);
+        events.push(HostEvent::Finished { results, together });
         events
     }
 }

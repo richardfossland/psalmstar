@@ -255,7 +255,7 @@ pub fn run_round(
             recv(audio_events) -> e => match e {
                 Ok(AudioEvent::SongEnded) => {
                     let events = session.finish();
-                    if let Some(HostEvent::Finished { results }) = events.last() {
+                    if let Some(HostEvent::Finished { results, .. }) = events.last() {
                         for r in results {
                             eprintln!("[spill] ferdig: {} fikk {} poeng ({})", r.player_id, r.score, r.title);
                         }
@@ -338,7 +338,7 @@ pub async fn game_start(
     }
 
     let replay = Arc::new(Mutex::new(Replay {
-        song_loaded: Some(HostEvent::SongLoaded { song: loaded.view(), lanes }),
+        song_loaded: Some(HostEvent::SongLoaded { song: loaded.view(), lanes, mode: request.mode, legs: Vec::new() }),
         ..Default::default()
     }));
     let stop = Arc::new(AtomicBool::new(false));
@@ -506,7 +506,7 @@ mod tests {
     }
 
     fn final_scores(events: &[HostEvent]) -> HashMap<String, u32> {
-        let Some(HostEvent::Finished { results }) = events.last() else { panic!("siste hendelse er ikke Finished") };
+        let Some(HostEvent::Finished { results, .. }) = events.last() else { panic!("siste hendelse er ikke Finished") };
         results.iter().map(|r| (r.player_id.clone(), r.score)).collect()
     }
 

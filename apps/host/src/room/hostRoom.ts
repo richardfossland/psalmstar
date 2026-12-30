@@ -3,6 +3,7 @@ import { signal } from "@preact/signals";
 import type { HostToRelay, RelayToHost, RoomCreated } from "@psalmstar/protocol";
 import { LiveSocket, type SocketStatus } from "@psalmstar/room";
 import { uiText } from "../uiText";
+import { wishSongs } from "../web/wishes";
 import { Roster, type RoomPlayer } from "./roster";
 
 const STORE = "psalmstar.rom";
@@ -35,6 +36,7 @@ export class HostRoom {
     this.roster = new Roster({
       send: (m) => void this.socket?.send(m),
       fallbackName: uiText.sangerNavn,
+      songs: wishSongs(),
       onChange: () => {
         this.players.value = [...this.roster.players];
         this.save();

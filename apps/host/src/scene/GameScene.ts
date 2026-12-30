@@ -68,12 +68,14 @@ export class GameScene {
 
     // Hvilke stemmer er i bruk? Én tekstblokk per stemme (maks to).
     const tracks = [...new Set(st.players.map((p) => p.trackIndex))].sort((a, b) => a - b).slice(0, 2);
-    const layout = computeLayout(this.width, this.height, st.players.length, tracks.length);
+    const layout = computeLayout(this.width, this.height, st.players.length, tracks.length, st.mode);
     this.layout = layout;
 
-    this.lanes = st.players.slice(0, 4).map((ps, i) => {
+    const shared = st.mode === "singAlong" || st.mode === "passTheMic";
+    const groups = shared ? [st.players] : st.players.slice(0, 4).map((ps) => [ps]);
+    this.lanes = groups.map((singers, i) => {
       const lane = new LaneView(this.theme, this.palette);
-      lane.setup(layout.lanes[i]!, ps, song.tracks[ps.trackIndex] ?? []);
+      lane.setup(layout.lanes[i]!, singers, song.tracks[singers[0]?.trackIndex ?? 0] ?? [], st.legs);
       this.game.addChild(lane.root);
       return lane;
     });

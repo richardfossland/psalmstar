@@ -48,6 +48,12 @@ sendes for hver spiller med samme verdier. `Finished` gir alle samme poeng og ti
 Hver spiller har egen `Track` på sin egen stemme (`Lane.track_index`). I duett scores P1 og P2
 uavhengig av hverandre.
 
+## Stafett og lag
+
+- **Stafett (`PassTheMic`):** `ScoringSession::plan_relay` deler linjene med `plan_pass_mic`. Strekkene er så korte at alle får minst én tur (høyst fire linjer). For hver sanger er de andres linjer frie noter, så egne linjer er verdt 10 000 til sammen. Tonen tegnes, og forsinkelsen måles, bare på egen tur.
+- **Lag (`Teams`):** hver sanger får sine egne poeng. `Finished.together` er snittet av dem som sang.
+- **Felles vindu (`SingAlong`):** `Finished.together` er den felles poengsummen.
+
 ## Forsinkelse
 
 Lyden bruker tid fra høyttaler til øre, og fra stemme gjennom mikrofon og nettleser. Nettleseren oppgir bare litt av dette.

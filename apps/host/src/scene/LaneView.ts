@@ -1,9 +1,9 @@
-// Én spillers rullende notebane. Vindu, navn og poeng er HTML (screens/game/Hud.tsx).
+// En rullende notebane: for én spiller, eller for alle når de synger de samme linjene (felles vindu og stafett). Vindu, navn og poeng er HTML (screens/game/Hud.tsx).
 import { Container, Graphics, Text } from "pixi.js";
-import type { LineRating, LineView } from "@psalmstar/protocol";
+import type { LineRating, LineView, RelayLeg } from "@psalmstar/protocol";
 import { symbolSvg, windowOf } from "@psalmstar/glass";
 import type { LaneLayout } from "../game/layout";
-import type { PlayerState } from "../game/state";
+import { legIndexAt, type PlayerState } from "../game/state";
 import { uiText } from "../uiText";
 import { isHitPoint, trailSegments } from "../game/trail";
 import {
@@ -39,7 +39,10 @@ export class LaneView {
   private readonly badge = new Graphics();
   private readonly popupText: Text;
 
-  private ps!: PlayerState;
+  private singers: readonly PlayerState[] = [];
+  private legs: readonly RelayLeg[] = [];
+  /** Alle synger samtidig på samme bane. */
+  private crowd = false;
   private lines: readonly LineView[] = [];
   private range: PitchRange = { min: 55, max: 66 };
   private layout!: LaneLayout;
@@ -66,16 +69,28 @@ export class LaneView {
   }
 
   /** Kobler banen til en spiller og en stemme. Kalles ved ny sang og ved endret størrelse. */
-  setup(layout: LaneLayout, ps: PlayerState, lines: readonly LineView[]): void {
+  setup(layout: LaneLayout, singers: readonly PlayerState[], lines: readonly LineView[], legs: readonly RelayLeg[] = []): void {
     this.layout = layout;
-    this.ps = ps;
+    this.singers = singers;
+    this.legs = legs;
+    this.crowd = singers.length > 1 && legs.length === 0;
     this.lines = lines;
-    this.color = parseColor(ps.player.color) ?? this.palette.blue;
+    this.color = this.crowd ? this.palette.blue : this.colorOf(singers[0]);
     this.range = trackPitchRange(lines);
     const hw = layout.highway;
     this.vp = { x: hw.x, width: hw.w, nowFrac: NOW_FRAC, windowMs: WINDOW_MS };
     this.noteH = noteHeight(this.range, hw.h);
     this.drawStatic();
+  }
+
+  private colorOf(ps: PlayerState | undefined): number {
+    return (ps && parseColor(ps.player.color)) ?? this.palette.blue;
+  }
+
+  /** Fargen på en note: i stafett følger den sangeren som har linja. */
+  private colorAt(startMs: number): number {
+    const leg = this.legs[legIndexAt(this.legs, startMs)];
+    return leg ? this.colorOf(this.singers.find((s) => s.player.id === leg.playerId)) : this.color;
   }
 
   private drawStatic(): void {
@@ -109,15 +124,15 @@ export class LaneView {
     this.nowLine.moveTo(nx, hw.y).lineTo(nx, hw.y + hw.h).stroke({ width: 3, color: p.gold });
 
     // Symbolet til spilleren, så banen kjennes igjen uten å skille på farge.
-    const win = windowOf(this.ps.player);
-    const r = Math.min(13, hw.h * 0.16);
     this.badge.clear();
+    if (this.singers.length !== 1) return;
+    const win = windowOf(this.singers[0]!.player);
+    const r = Math.min(13, hw.h * 0.16);
     this.badge.svg(`<svg>${symbolSvg(win.id, 0, 0, r, win.text, 1.5)}</svg>`);
     this.badge.position.set(hw.x + hw.w - r * 2, hw.y + hw.h / 2);
   }
 
   update(now: number): void {
-    const ps = this.ps;
     const { highway: hw } = this.layout;
     const style = this.theme.noteStyle;
     const range = this.range;
@@ -137,34 +152,37 @@ export class LaneView {
         w,
         h: this.noteH,
         kind: n.kind,
-        color: this.color,
+        color: this.colorAt(n.startMs),
         active: now >= n.startMs && now < n.endMs,
         palette: this.palette,
       };
       style.drawNote(d);
-      for (const span of n.kind === "freestyle" ? [] : ps.hits) {
-        if (span.end < n.startMs) continue;
-        if (span.start > n.endMs) break;
-        const o = overlap(span.start, span.end, n.startMs, n.endMs);
-        if (!o) continue;
-        const hx = timeToX(o[0], now, this.vp);
-        const hwid = Math.max(2, timeToX(o[1], now, this.vp) - hx);
-        style.drawHit({ ...d, x: hx, w: hwid });
+      for (const ps of n.kind === "freestyle" ? [] : this.singers) {
+        for (const span of ps.hits) {
+          if (span.end < n.startMs) continue;
+          if (span.start > n.endMs) break;
+          const o = overlap(span.start, span.end, n.startMs, n.endMs);
+          if (!o) continue;
+          const hx = timeToX(o[0], now, this.vp);
+          const hwid = Math.max(2, timeToX(o[1], now, this.vp) - hx);
+          style.drawHit({ ...d, x: hx, w: hwid });
+        }
       }
       style.drawOver?.(d);
     }
 
-    this.drawTrail(now, from);
+    this.trail.clear();
+    for (const ps of this.singers) this.drawTrail(ps, now, from);
 
-    this.root.alpha = ps.player.connected ? 1 : 0.4;
+    this.root.alpha = this.singers.some((ps) => ps.player.connected) ? 1 : 0.4;
 
     this.updatePopup(now);
   }
 
-  private drawTrail(now: number, from: number): void {
+  private drawTrail(ps: PlayerState, now: number, from: number): void {
     const g = this.trail;
-    g.clear();
-    const trail = this.ps.trail;
+    const color = this.colorOf(ps);
+    const trail = ps.trail;
     if (trail.length === 0) return;
     const hw = this.layout.highway;
     const yOf = (midi: number): number => Math.max(hw.y + 4, Math.min(hw.y + hw.h - 4, midiToY(midi, this.range, hw.y, hw.h)));
@@ -179,22 +197,29 @@ export class LaneView {
       for (let i = 0; i < pts.length; i += 4) g.moveTo(pts[i]!, pts[i + 1]!).lineTo(pts[i + 2]!, pts[i + 3]!);
       g.stroke({ width, color, alpha, cap: "round", join: "round" });
     };
-    stroke(miss, 4, 0xffffff, 0.75);
-    stroke(hit, 9, mix(this.color, 0xffffff, 0.2), 0.3);
-    stroke(hit, 4, 0xffffff, 1);
+    if (this.crowd) {
+      // Mange streker oppå hverandre: tynne, i fargen til hver sanger, så man finner sin egen.
+      stroke(miss, 3, mix(color, 0xffffff, 0.35), 0.6);
+      stroke(hit, 3, mix(color, 0xffffff, 0.35), 0.9);
+    } else {
+      stroke(miss, 4, 0xffffff, 0.75);
+      stroke(hit, 9, mix(color, 0xffffff, 0.2), 0.3);
+      stroke(hit, 4, 0xffffff, 1);
+    }
 
     // Markør i enden av kurven: «her synger du nå».
     const last = trail[trail.length - 1]!;
     if (last.midi !== null && now - last.t < 160) {
       const x = timeToX(last.t, now, this.vp);
       const y = yOf(last.midi);
-      g.circle(x, y, 11).fill({ color: this.color, alpha: 0.35 });
-      g.circle(x, y, 6.5).fill({ color: isHitPoint(this.lines, last) ? 0xffffff : mix(this.color, 0xffffff, 0.35) });
+      g.circle(x, y, 11).fill({ color, alpha: 0.35 });
+      g.circle(x, y, 6.5).fill({ color: isHitPoint(this.lines, last) ? 0xffffff : mix(color, 0xffffff, 0.35) });
     }
   }
 
   private updatePopup(now: number): void {
-    const pop = this.ps.popup;
+    // Den ferskeste. I et felles vindu er de like for alle.
+    const pop = this.singers.reduce<PlayerState["popup"]>((a, s) => (s.popup && (!a || s.popup.atMs > a.atMs) ? s.popup : a), null);
     const t = this.popupText;
     if (!pop) {
       t.visible = false;

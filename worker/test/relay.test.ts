@@ -210,9 +210,11 @@ describe("ruting", () => {
     phone.send(join());
     phone.send({ type: "ping", id: 7, clientSent: 12 });
     phone.send(frames);
+    phone.send({ type: "wish", songId: "deilig-er-jorden" });
     expect(await host.next()).toEqual({ type: "fromPlayer", conn, msg: join() });
     expect(await host.next()).toEqual({ type: "fromPlayer", conn, msg: { type: "ping", id: 7, clientSent: 12 } });
     expect(await host.next()).toEqual({ type: "fromPlayer", conn, msg: frames });
+    expect(await host.next()).toEqual({ type: "fromPlayer", conn, msg: { type: "wish", songId: "deilig-er-jorden" } });
     expect(await phone2.quiet()).toBe(0); // andre mobiler ser ingenting
     expect(await phone.quiet()).toBe(0);
   });
@@ -366,6 +368,7 @@ describe("grenser", () => {
   it("ignorerer søppel og ukjente meldingstyper", async () => {
     const { phone, host } = await roomWithPlayer();
     phone.send("ikke json");
+    phone.send({ type: "wish", songId: 7 });
     phone.send({ type: "toAll", msg: { type: "state", screen: { screen: "lobby" } } }); // forsøk på å late som vert
     phone.send({ type: "ping", id: 1, clientSent: 1 });
     expect(((await host.next()) as { msg: ClientMessage }).msg.type).toBe("ping");

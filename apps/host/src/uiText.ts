@@ -19,6 +19,11 @@ export const uiText = {
   lydsjekk: ui.lydsjekk,
   bildet: ui.bildet,
   resultatknapper: ui.resultatknapper,
+  spillemaate: ui.spillemaate,
+  lag: ui.lag as [string, string],
+  stafett: ui.stafett,
+  rosevindu: ui.rosevindu,
+  kvelden: ui.kvelden,
   sangerNavn: (n: number): string => ui.lobby.sangerNavn.replace("{n}", String(n)),
   mikrofonNavn: (n: number): string => ui.start.mikrofonNavn.replace("{n}", String(n)),
 };

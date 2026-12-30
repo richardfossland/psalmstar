@@ -1,0 +1,78 @@
+import type { GameMode, Player } from "@psalmstar/protocol";
+import { beforeAll, describe, expect, it } from "vitest";
+import { addRound, assignTeams, moveToOtherTeam, NEW_EVENING, readEvening, saveEvening, shuffleTeams, standings, teamTurn, turnsOf, type Evening, type TeamId } from "./evening";
+
+const player = (id: string): Player => ({ id, name: id.toUpperCase(), color: "#fff", avatar: "fisk", source: { kind: "phone" }, latencyMs: 0, connected: true });
+const sing = (e: Evening, scores: Record<string, number>, o: { mode?: GameMode; team?: TeamId; together?: number; songId?: string } = {}) =>
+  addRound(e, {
+    songId: o.songId ?? "s",
+    mode: o.mode ?? "duel",
+    team: o.team ?? 0,
+    together: o.together ?? null,
+    players: Object.keys(scores).map(player),
+    results: Object.entries(scores).map(([playerId, score]) => ({ playerId, score, title: "" })),
+  });
+
+describe("toppliste", () => {
+  it("legger alle poeng sammen, og like poeng gir samme plass", () => {
+    let e = sing(NEW_EVENING, { a: 5000, b: 7000 });
+    e = sing(e, { a: 4000, c: 9000 }, { songId: "t" });
+    expect(standings(e).map((s) => [s.id, s.points, s.songs, s.place])).toEqual([
+      ["a", 9000, 2, 1],
+      ["c", 9000, 1, 1],
+      ["b", 7000, 1, 3],
+    ]);
+    expect(e.sung).toEqual(["s", "t"]);
+    expect(turnsOf(e).get("a")).toBe(2);
+  });
+  it("samme salme to ganger gir poeng begge ganger, men står én gang som sunget", () => {
+    const e = sing(sing(NEW_EVENING, { a: 10 }), { a: 20 });
+    expect(standings(e)[0]!.points).toBe(30);
+    expect(e.sung).toEqual(["s"]);
+  });
+  it("lagpoeng samles bare i lagspill", () => {
+    let e = sing(NEW_EVENING, { a: 100, b: 300 }, { mode: "teams", team: 0, together: 200 });
+    e = sing(e, { c: 500 }, { mode: "teams", team: 1, together: 500 });
+    e = sing(e, { a: 900 }, { mode: "singAlong", together: 900 });
+    expect(e.teams).toEqual([
+      { points: 200, songs: 1 },
+      { points: 500, songs: 1 },
+    ]);
+  });
+});
+
+describe("lag", () => {
+  it("fordeler jevnt, lar de som har lag være, og setter nye på det minste", () => {
+    const e = assignTeams(NEW_EVENING, ["a", "b", "c"]);
+    expect(e.teamOf).toEqual({ a: 0, b: 1, c: 0 });
+    expect(assignTeams(e, ["a", "c", "d"]).teamOf.d).toBe(1);
+    expect(assignTeams(e, ["a", "b"])).toBe(e);
+    expect(moveToOtherTeam(e, "a").teamOf.a).toBe(1);
+  });
+  it("trekning gir like store lag", () => {
+    const here = ["a", "b", "c", "d", "e"];
+    const of = shuffleTeams(NEW_EVENING, here).teamOf;
+    expect(here.filter((id) => of[id] === 0)).toHaveLength(3);
+  });
+  it("lagene synger annenhver gang, men et lag uten folk hoppes over", () => {
+    let e = assignTeams(NEW_EVENING, ["a", "b"]);
+    expect(teamTurn(e, ["a", "b"])).toBe(0);
+    e = sing(e, { a: 1 }, { mode: "teams", team: 0, together: 1 });
+    expect(teamTurn(e, ["a", "b"])).toBe(1);
+    expect(teamTurn(e, ["a"])).toBe(0);
+  });
+});
+
+describe("lagring", () => {
+  beforeAll(() => {
+    const m = new Map<string, string>();
+    Object.assign(globalThis, { sessionStorage: { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => m.set(k, v) } });
+  });
+  it("overlever en omlasting, og tåler ødelagt lagring", () => {
+    const e = sing(NEW_EVENING, { a: 5 });
+    saveEvening(e);
+    expect(readEvening()).toEqual(e);
+    sessionStorage.setItem("psalmstar.kveld", "{");
+    expect(readEvening()).toEqual(NEW_EVENING);
+  });
+});

@@ -97,6 +97,7 @@
     "sokHjelp": "Søk etter sang",
     "grupper": "Vis sanger",
     "gruppe": {
+      "onsker": "Ønsker",
       "kjent": "Mest kjente",
       "jul": "Advent og jul",
       "paaske": "Påske",
@@ -121,11 +122,72 @@
     "syng": "Syng!",
     "starter": "Starter …",
     "utdrag": "Hør utdrag",
-    "stopp": "Stopp"
+    "stopp": "Stopp",
+    "onsketAv": "{n} ønsker denne",
+    "alleSynger": "Alle {n} synger",
+    "trekkLag": "Bland lagene",
+    "flytt": "Trykk på et navn for å bytte lag.",
+    "hoystAlle": "Trykk på et navn for å la noen hvile.",
+    "lagSynger": "{lag} synger",
+    "avslutt": "Avslutt kvelden"
   },
   "resultatknapper": {
     "nySang": "Velg neste sang",
     "igjen": "Syng igjen",
     "nesteTur": "Neste tur"
+  },
+  "spillemaate": {
+    "tittel": "Spillemåte",
+    "ferdig": "Ferdig",
+    "forFaa": "Her må minst to være med.",
+    "duel": {
+      "navn": "Hver for seg",
+      "tekst": "Opptil fire synger samtidig. Hver har sitt eget vindu."
+    },
+    "singAlong": {
+      "navn": "Fyll rosevinduet",
+      "tekst": "Alle synger sammen. Hver linje dere treffer, tenner en rute."
+    },
+    "teams": {
+      "navn": "Lag mot lag",
+      "tekst": "To lag synger annenhver salme. Laget får snittet av sangerne sine."
+    },
+    "passTheMic": {
+      "navn": "Stafett",
+      "tekst": "Dere bytter på linjene. Skjermen teller ned til neste sanger."
+    }
+  },
+  "lag": [
+    "Orgelpipene",
+    "Kirkeklokkene"
+  ],
+  "stafett": {
+    "neste": "Neste",
+    "gjorKlar": "Gjør deg klar"
+  },
+  "rosevindu": {
+    "ruter": "{n} av {av} ruter lyser",
+    "helt": "Hele vinduet lyser!",
+    "sammen": "Dette fikk dere til sammen"
+  },
+  "kvelden": {
+    "stilling": "Kvelden så langt",
+    "poeng": "poeng",
+    "salmer": "{n} salmer",
+    "enSalme": "1 salme",
+    "tittel": "Takk for sangen!",
+    "undertittel": "{n} salmer sunget i kveld",
+    "enUndertittel": "Én salme sunget i kveld",
+    "plass": "{n}. plass",
+    "uavgjort": "Lagene står likt",
+    "lagForan": "{lag} fikk flest poeng",
+    "lagUlikt": "{lag} har én tur igjen.",
+    "lagUliktFlere": "{lag} har {n} turer igjen.",
+    "sitat": "«Således skal de siste bli de første, og de første de siste.»",
+    "sted": "Matteus 20,16",
+    "fortsett": "Syng mer",
+    "ny": "Start en ny kveld",
+    "mobil": "Kvelden samlet",
+    "alleLikt": "Dette sang dere sammen"
   }
 }

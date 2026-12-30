@@ -77,7 +77,7 @@ export class FakeSession {
   }
 
   start(): HostEvent[] {
-    return [{ type: "songLoaded", song: this.scenario.song, lanes: this.scenario.lanes }];
+    return [{ type: "songLoaded", song: this.scenario.song, lanes: this.scenario.lanes, mode: "duel", legs: [] }];
   }
 
   private scoreOf(r: LaneRun): number {
@@ -146,6 +146,7 @@ export class FakeSession {
       this.finished = true;
       out.push({
         type: "finished",
+        together: null,
         results: this.runs.map((r) => {
           const score = this.scoreOf(r);
           return { playerId: r.playerId, score, title: titleFor(score) };

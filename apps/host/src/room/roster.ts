@@ -10,6 +10,7 @@ import {
   type PitchFrame,
   type Player,
   type RelayToHost,
+  type WishSong,
 } from "@psalmstar/protocol";
 import { MAX_PLAYERS } from "../screens/start/setup";
 
@@ -32,6 +33,8 @@ export interface RoomPlayer {
   goneAt: number | null;
   /** Plassen i rosevinduet (0–11). */
   petal: number;
+  /** Sangen mobilen ønsker seg. */
+  wish: string | null;
 }
 
 export interface RosterOptions {
@@ -42,6 +45,8 @@ export interface RosterOptions {
   /** Reservenavn, f.eks. «Sanger 2». */
   fallbackName?: (n: number) => string;
   randomId?: () => string;
+  /** Sangene mobilene kan ønske seg. */
+  songs?: readonly WishSong[];
 }
 
 /** Navn fra en mobil: uten styretegn, uten doble mellomrom, og kort nok til skjermen. */
@@ -120,6 +125,14 @@ export class Roster {
           msg: { type: "pong", id: msg.id, clientSent: msg.clientSent, hostTime: this.now() },
         });
         return;
+      case "wish": {
+        const p = this.byConn(conn);
+        if (!p) return;
+        const known = this.opts.songs?.some((s) => s.id === msg.songId);
+        this.setWish(p, known ? msg.songId : null);
+        this.changed();
+        return;
+      }
       case "frames": {
         const p = this.byConn(conn);
         if (!p) return;
@@ -170,10 +183,24 @@ export class Roster {
         screen: { screen: "lobby" },
         goneAt: null,
         petal: PETAL_ORDER.find((i) => !used.has(i)) ?? 0,
+        wish: null,
       };
       this.players = [...this.players, p];
     }
     this.welcome(p);
+    if (this.opts.songs) this.toPlayer(p, { type: "songs", songs: [...this.opts.songs] });
+    this.toPlayer(p, { type: "wished", songId: p.wish });
+    this.changed();
+  }
+
+  private setWish(p: RoomPlayer, songId: string | null): void {
+    p.wish = songId;
+    this.toPlayer(p, { type: "wished", songId });
+  }
+
+  /** Sangen er sunget, så ønskene om den er oppfylt. */
+  fulfil(songId: string): void {
+    for (const p of this.players) if (p.wish === songId) this.setWish(p, null);
     this.changed();
   }
 
@@ -221,12 +248,13 @@ export class Roster {
   /**
    * Låser plassene til dem som skal synge, og sørger for at ingen av dem har samme vindu.
    * Den som må bytte, får beskjed på mobilen. Gir spillerne i rekkefølgen de står på skjermen.
+   * Er det lov til å være flere enn det finnes vinduer (`max`), beholder alle sitt eget.
    */
-  prepareSingers(ids: readonly string[]): Player[] {
-    const singers = ids.flatMap((id) => this.byId(id) ?? []).slice(0, MAX_PLAYERS);
+  prepareSingers(ids: readonly string[], max = MAX_PLAYERS): Player[] {
+    const singers = ids.flatMap((id) => this.byId(id) ?? []).slice(0, max);
     const done: RoomPlayer[] = [];
     for (const p of singers) {
-      const win = this.freeWindow(windowOf(p.player), done);
+      const win = max > MAX_PLAYERS ? windowOf(p.player) : this.freeWindow(windowOf(p.player), done);
       if (win.id !== p.player.avatar) {
         p.player = { ...p.player, avatar: win.id, color: win.color };
         this.welcome(p);
@@ -264,14 +292,15 @@ export class Roster {
   // ---------- Lagring (omlasting av storskjermen) ----------
 
   save(): string {
-    return JSON.stringify(this.players.map(({ player, key, petal }) => ({ player, key, petal })));
+    return JSON.stringify(this.players.map(({ player, key, petal, wish }) => ({ player, key, petal, wish })));
   }
 
   /** Leser plassene etter omlasting. Alle regnes som borte til mobilen melder seg med nøkkelen sin. */
   restore(json: string): void {
-    const l = JSON.parse(json) as Pick<RoomPlayer, "player" | "key" | "petal">[];
+    const l = JSON.parse(json) as Pick<RoomPlayer, "player" | "key" | "petal" | "wish">[];
     this.players = l.map((p) => ({
       ...p,
+      wish: p.wish ?? null,
       player: { ...p.player, connected: false },
       conn: null,
       goneAt: this.now(),

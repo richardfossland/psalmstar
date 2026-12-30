@@ -16,6 +16,7 @@ const join = (conn: string, name: string, avatar = "stjerne", rejoin: { playerId
   });
 const to = (conn: string): ServerMessage[] =>
   sent.flatMap((m) => (m.type === "toPlayer" && m.conn === conn ? [m.msg] : []));
+const lastScreen = (conn: string) => to(conn).filter((m) => m.type === "state").at(-1);
 const welcome = (conn: string) => {
   const w = to(conn).filter((m) => m.type === "welcome").at(-1);
   if (w?.type !== "welcome") throw new Error("ingen welcome");
@@ -33,7 +34,7 @@ describe("bli med", () => {
   it("gir plass, vindu, nøkkel og skjerm", () => {
     join("c1", "Ingrid", "fisk");
     expect(welcome("c1").player).toMatchObject({ name: "Ingrid", avatar: "fisk", source: { kind: "phone" }, connected: true });
-    expect(to("c1").at(-1)).toEqual({ type: "state", screen: { screen: "lobby" } });
+    expect(lastScreen("c1")).toEqual({ type: "state", screen: { screen: "lobby" } });
   });
   it("gir et ledig vindu når ønsket er tatt, og reservenavn når navnet er tomt", () => {
     join("c1", "A");
@@ -44,6 +45,54 @@ describe("bli med", () => {
     join("c1", "A");
     join("c1", "A");
     expect(r.players).toHaveLength(1);
+  });
+});
+
+describe("ønsker", () => {
+  const songs = [
+    { id: "a", title: "A", known: true },
+    { id: "b", title: "B", known: false },
+  ];
+  const wish = (conn: string, songId: string | null) => r.handle({ type: "fromPlayer", conn, msg: { type: "wish", songId } });
+  beforeEach(() => {
+    r = new Roster({ send: (m) => sent.push(m), now: () => t, randomId: () => `id${++n}`, songs });
+  });
+  it("gir mobilen sanglista, og ett ønske om gangen", () => {
+    join("c1", "A");
+    expect(to("c1")).toContainEqual({ type: "songs", songs });
+    wish("c1", "a");
+    wish("c1", "b");
+    expect(r.players[0]!.wish).toBe("b");
+    expect(to("c1").at(-1)).toEqual({ type: "wished", songId: "b" });
+    wish("c1", null);
+    expect(r.players[0]!.wish).toBeNull();
+  });
+  it("tar ikke imot ukjente sanger, eller ønsker fra noen uten plass", () => {
+    join("c1", "A");
+    wish("c1", "<b>finnes ikke</b>");
+    wish("c9", "a");
+    expect(r.players[0]!.wish).toBeNull();
+  });
+  it("ønsket er oppfylt når sangen er sunget, og huskes ellers over omlasting", () => {
+    join("c1", "A");
+    join("c2", "B");
+    wish("c1", "a");
+    wish("c2", "b");
+    r.fulfil("a");
+    expect(to("c1").at(-1)).toEqual({ type: "wished", songId: null });
+    const next = new Roster({ send: () => {}, songs });
+    next.restore(r.save());
+    expect(next.players.map((p) => p.wish)).toEqual([null, "b"]);
+  });
+});
+
+describe("mange sangere", () => {
+  it("alle beholder vinduet sitt når flere enn fire synger", () => {
+    for (let i = 0; i < 6; i++) join(`c${i}`, `S${i}`);
+    const before = r.players.map((p) => p.player.avatar);
+    const ids = r.players.map((p) => p.player.id);
+    expect(r.prepareSingers(ids, 12).map((p) => p.avatar)).toEqual(before);
+    expect(r.prepareSingers(ids)).toHaveLength(4);
   });
 });
 
@@ -62,13 +111,13 @@ describe("ny tilkobling", () => {
   it("gir plassen og skjermen tilbake med riktig nøkkel", () => {
     join("c1", "Ingrid");
     const { player, rejoinKey } = welcome("c1");
-    r.setScreen(player.id, { screen: "singing", songTitle: "X", singAlong: false });
+    r.setScreen(player.id, { screen: "singing", songTitle: "X", singAlong: false, cue: null });
     r.handle({ type: "playerDisconnected", conn: "c1" });
     expect(r.players[0]!.player.connected).toBe(false);
     join("c9", "Ingrid", "stjerne", { playerId: player.id, key: rejoinKey });
     expect(r.players).toHaveLength(1);
     expect(r.players[0]!.player).toMatchObject({ id: player.id, connected: true });
-    expect(to("c9").at(-1)).toMatchObject({ type: "state", screen: { screen: "singing" } });
+    expect(lastScreen("c9")).toMatchObject({ type: "state", screen: { screen: "singing" } });
   });
   it("feil nøkkel gir en ny plass, ikke den gamle", () => {
     join("c1", "Ingrid");

@@ -29,6 +29,8 @@ export interface RoundOptions {
   onLatency?: (playerId: string, latencyMs: number) => void;
   /** Se `WebFeedOptions.displayDelayMs`. */
   displayDelayMs?: () => number;
+  /** Alt skjermen får, i samme rekkefølge. */
+  onEvent?: (e: HostEvent) => void;
   onFinished?: (e: Extract<HostEvent, { type: "finished" }>) => void;
 }
 
@@ -137,6 +139,7 @@ export async function startWebRound(
         started = true;
         const off = inner.subscribe((e) => {
           handler(e);
+          if (first) opts.onEvent?.(e);
           if (first && e.type === "finished") opts.onFinished?.(e);
         });
         if (first) void player.play().then(() => opts.onStarted?.(-clock.songMs()));

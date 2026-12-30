@@ -62,7 +62,11 @@
     },
     "syng": {
       "tekst": "Se på storskjermen og syng!",
-      "proveTekst": "Prøvelinja: se på storskjermen og syng!"
+      "proveTekst": "Prøvelinja: se på storskjermen og syng!",
+      "sammen": "Dere fyller samme vindu. Syng med!",
+      "rest": "Andre synger. Følg med, turen din kommer.",
+      "ready": "Snart din tur!",
+      "sing": "Din tur. Syng!"
     },
     "resultat": {
       "plass": "{n}. plass",
@@ -108,6 +112,18 @@
       "mangler": "Fant ingen mikrofon på denne enheten.",
       "ustottet": "Denne nettleseren kan ikke bruke mikrofonen her. Åpne siden i Safari (iPhone) eller Chrome (Android).",
       "feil": "Mikrofonen startet ikke. Last siden på nytt og prøv igjen."
+    },
+    "onsk": {
+      "knapp": "Ønsk en salme",
+      "bytt": "Bytt ønske",
+      "valgt": "Du ønsker deg «{tittel}».",
+      "tittel": "Ønsk en salme",
+      "tekst": "Ønskene dukker opp på storskjermen.",
+      "sok": "Søk etter salme",
+      "onsk": "Ønsk",
+      "onsket": "Ønsket",
+      "ingen": "Fant ingen salme med «{sok}».",
+      "tilbake": "Tilbake"
     }
   }
 }

@@ -19,7 +19,7 @@ use serde::{Deserialize, Serialize};
 use super::rng::SeededRng;
 use super::{check_unique, competition_places, ModeError};
 
-pub const MAX_PLAYERS: usize = 10;
+pub const MAX_PLAYERS: usize = psalmstar_protocol::room::MAX_PLAYERS_PER_ROOM;
 
 /// Når en linje synges: første notestart til siste noteslutt, i sangtid (ms).
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -120,6 +120,18 @@ fn build_segments(lines: &[LineSpan], owners: &[String], notice_ms: f64) -> Vec<
 
 fn gap_before(lines: &[LineSpan], i: usize) -> f64 {
     (lines[i].start_ms - lines[i - 1].end_ms).max(0.0)
+}
+
+impl PassMicConfig {
+    /// Så korte strekk at alle rekker å synge minst én gang, men høyst fire linjer.
+    pub fn for_everyone(lines: usize, players: usize) -> Self {
+        let max_lines = (lines / players.max(1)).clamp(1, 4);
+        Self {
+            min_lines: max_lines.min(2),
+            max_lines,
+            ..Self::default()
+        }
+    }
 }
 
 /// Lager planen. Samme frø og samme inndata gir alltid samme plan.
@@ -526,7 +538,7 @@ mod tests {
             ModeError::NoLines
         );
         assert!(plan_pass_mic(&lines(4), &[], 0, &cfg).is_err());
-        assert!(plan_pass_mic(&lines(4), &ids(11), 0, &cfg).is_err());
+        assert!(plan_pass_mic(&lines(4), &ids(MAX_PLAYERS + 1), 0, &cfg).is_err());
         let mut bad = lines(4);
         bad[2].end_ms = bad[2].start_ms - 1.0;
         assert_eq!(

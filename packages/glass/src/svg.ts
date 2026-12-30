@@ -178,3 +178,50 @@ export function roseSvg(size: number, { petals, inner = 0.5, dim = 0 }: RoseOpti
   o += `<circle cx="${f(R)}" cy="${f(R)}" r="${f(R * inner)}" fill="${D(GOLD, 0.1)}" stroke="${LEAD}" stroke-width="${f(size * 0.006)}"/>`;
   return `<svg aria-hidden="true" viewBox="0 0 ${f(size)} ${f(size)}" style="display:block;width:100%;height:100%">${o}</svg>`;
 }
+
+/** Hvor mange ruter det er i hver ring, innerst først. Rutene blir omtrent like store. */
+export function paneRings(n: number): number[] {
+  const rings = n <= 8 ? 1 : n <= 24 ? 2 : 3;
+  if (rings === 1) return [n];
+  const weight = Array.from({ length: rings }, (_, i) => i + 1.4);
+  const sum = weight.reduce((a, b) => a + b, 0);
+  const out = weight.map((w) => Math.floor((n * w) / sum));
+  out[rings - 1]! += n - out.reduce((a, b) => a + b, 0);
+  return out;
+}
+
+/**
+ * Fellesvinduet: ett rosevindu med `n` ruter og et nav. Hver rute er en gruppe med `data-pane`, navet har
+ * `data-hub`. Laget `.lit` ligger oppå det mørke og vises av den som bruker det (klassen `on` på gruppen).
+ */
+export function togetherSvg(size: number, n: number): string {
+  const R = size / 2;
+  const T = 2 * Math.PI;
+  const st = `stroke="${LEAD}" stroke-width="${f(size * 0.007)}" stroke-linejoin="round"`;
+  const dark = (c: string): string => mixHex(c, BG, 0.78);
+  const both = (d: string, c: string): string => `<path d="${d}" fill="${dark(c)}" ${st}/><path class="lit" d="${d}" fill="${c}" ${st}/>`;
+  const hub = 0.2;
+  const rings = paneRings(n);
+  const step = (0.9 - hub) / rings.length;
+  let o = `<circle cx="${f(R)}" cy="${f(R)}" r="${f(R)}" fill="${LEAD}"/>`;
+  for (let i = 0; i < 36; i++) {
+    o += `<path d="${sector(R, R * 0.915, R * 0.985, (i * T) / 36, ((i + 1) * T) / 36)}" fill="${mixHex(i % 3 === 1 ? GOLDS[i % 4]! : WINDOWS[i % 4]!.shades[2], BG, 0.4)}" ${st}/>`;
+  }
+  let pane = 0;
+  rings.forEach((count, ring) => {
+    const [r0, r1] = [hub + ring * step, hub + (ring + 1) * step];
+    const w = T / count;
+    for (let k = 0; k < count; k++) {
+      const a = (k - 0.5) * w;
+      const m = a + w / 2;
+      const win = WINDOWS[(k + ring) % 4]!;
+      const at = (r: number, an: number): string => `${f(R + R * r * Math.sin(an))} ${f(R - R * r * Math.cos(an))}`;
+      const L = (t: number): number => r0 + (r1 - r0) * t;
+      const leaf = `M${at(L(0.1), m)}Q${at(L(0.35), m + w * 0.42)} ${at(L(0.66), m + w * 0.36)}Q${at(L(0.92), m + w * 0.26)} ${at(L(0.92), m)}Q${at(L(0.92), m - w * 0.26)} ${at(L(0.66), m - w * 0.36)}Q${at(L(0.35), m - w * 0.42)} ${at(L(0.1), m)}Z`;
+      o += `<g data-pane="${pane++}">${both(sector(R, R * r0, R * r1, a, a + w), win.shades[2])}${both(leaf, (k + ring) % 5 === 2 ? GOLD : win.shades[0])}</g>`;
+    }
+  });
+  const c = `cx="${f(R)}" cy="${f(R)}" r="${f(R * hub)}"`;
+  o += `<g data-hub=""><circle ${c} fill="${dark(GOLD)}" ${st}/><g class="lit"><circle ${c} fill="${GOLD}" ${st}/>${symbolSvg("stjerne", R, R, R * hub * 0.72, FLAME, size * 0.005)}</g></g>`;
+  return `<svg aria-hidden="true" viewBox="0 0 ${f(size)} ${f(size)}" style="display:block;width:100%;height:100%">${o}</svg>`;
+}

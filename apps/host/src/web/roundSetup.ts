@@ -4,7 +4,11 @@ import type { InputChoice, PlayerSetup, StartRequest } from "../api";
 
 /** Som `StartRequest` fra Tauri, men en spiller kan også synge i en mobil (over reléet). */
 export type WebPlayer = Omit<PlayerSetup, "input"> & { input: InputChoice | { kind: "phone" } };
-export type WebRequest = Omit<StartRequest, "players"> & { players: WebPlayer[] };
+export type WebRequest = Omit<StartRequest, "players"> & {
+  players: WebPlayer[];
+  /** Stafett: avgjør rekkefølgen og hvor det byttes. */
+  seed?: number;
+};
 
 /** Samme oppsett som `game.rs` lager i Tauri: én bane per spiller. */
 export function buildLanes(req: WebRequest): Lane[] {
@@ -29,7 +33,7 @@ export function buildLanes(req: WebRequest): Lane[] {
 
 /** JSON til `WasmSession` (`RoundConfig` i `crates/psalmstar-wasm`). */
 export function roundConfigJson(req: WebRequest): string {
-  return JSON.stringify({ lanes: buildLanes(req), difficulty: req.difficulty, mode: req.mode, followLatency: true });
+  return JSON.stringify({ lanes: buildLanes(req), difficulty: req.difficulty, mode: req.mode, followLatency: true, seed: req.seed ?? 0 });
 }
 
 /**

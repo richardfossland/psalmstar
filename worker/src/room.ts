@@ -27,14 +27,15 @@ type Attachment =
 /** Tilkoblinger som har vært stille så lenge regnes som døde (klienter sender "ping" hvert 25. sekund). */
 const DEAD_AFTER_MS = 75_000;
 
-const TYPES_FROM_PLAYER = new Set(["join", "ping", "frames"]);
+const TYPES_FROM_PLAYER = new Set(["join", "ping", "frames", "wish"]);
 
-/** Bare de tre meldingstypene en mobil har lov til å sende, med en grov sjekk av formen. Resten droppes. */
+/** Bare de fire meldingstypene en mobil har lov til å sende, med en grov sjekk av formen. Resten droppes. */
 function validFromPlayer(msg: unknown): msg is ClientMessage {
   if (!msg || typeof msg !== "object") return false;
-  const m = msg as { type?: unknown; frames?: unknown; id?: unknown; protocolVersion?: unknown };
+  const m = msg as { type?: unknown; frames?: unknown; id?: unknown; songId?: unknown; protocolVersion?: unknown };
   if (typeof m.type !== "string" || !TYPES_FROM_PLAYER.has(m.type)) return false;
   if (m.type === "frames") return Array.isArray(m.frames);
+  if (m.type === "wish") return m.songId === null || typeof m.songId === "string";
   if (m.type === "ping") return typeof m.id === "number";
   return typeof m.protocolVersion === "number";
 }

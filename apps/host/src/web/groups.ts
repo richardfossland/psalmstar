@@ -3,7 +3,8 @@ import { WINDOWS, type GlassWindow, type SymbolId } from "@psalmstar/glass";
 import type { WebSong } from "./songs";
 
 export const GROUPS = ["kjent", "jul", "paaske", "aaret", "barn", "engelsk", "alle"] as const;
-export type GroupId = (typeof GROUPS)[number];
+/** «onsker» er ikke et merke på sangene, men det mobilene har ønsket seg (se `wishes.ts`). */
+export type GroupId = (typeof GROUPS)[number] | "onsker";
 
 type Season = "jul" | "paaske" | "aaret";
 
@@ -16,6 +17,8 @@ function season({ tags }: WebSong): Season {
 export function inGroup(s: WebSong, g: GroupId): boolean {
   if (s.test) return false;
   switch (g) {
+    case "onsker":
+      return false;
     case "alle":
       return true;
     case "kjent":

@@ -2,8 +2,9 @@
 import type { PhoneScreen } from "./PhoneScreen";
 import type { Player } from "./Player";
 import type { RejectCode } from "./RejectCode";
+import type { WishSong } from "./WishSong";
 
 /**
  * Vert → mobil.
  */
-export type ServerMessage = { "type": "welcome", protocolVersion: number, player: Player, rejoinKey: string, } | { "type": "pong", id: number, clientSent: number, hostTime: number, } | { "type": "state", screen: PhoneScreen, } | { "type": "arm", startsInMs: number, noiseCalibrationMs: number, } | { "type": "rejected", code: RejectCode, } | { "type": "hostStatus", connected: boolean, };
+export type ServerMessage = { "type": "welcome", protocolVersion: number, player: Player, rejoinKey: string, } | { "type": "pong", id: number, clientSent: number, hostTime: number, } | { "type": "state", screen: PhoneScreen, } | { "type": "songs", songs: Array<WishSong>, } | { "type": "wished", songId: string | null, } | { "type": "arm", startsInMs: number, noiseCalibrationMs: number, } | { "type": "rejected", code: RejectCode, } | { "type": "hostStatus", connected: boolean, };

@@ -109,6 +109,12 @@ Fasene under erstatter fase 0–6 i «Faser og milepæler». Hver fase har et kr
 
 **Status W3 (29. des.):** Første salme, «Den store, hvite flokk» i Griegs sats, er gått hele løypa fra noter til orgellyd og sang i spillet (`packages/noter`, `songs/`). 30. des. kom «Kirken den er et gammelt hus», «Glade jul» og «Nærmere deg, min Gud» til. Samme dag kom «Deilig er jorden» og sju engelske salmer, så det er tolv i alt. Piano og band ble prøvd og tatt ut igjen samme dag: sangene har bare orgel. Samme dag kom ti sanger til (tre norske, sju engelske), så det er 22 i alt, og «Hør utdrag» i sangvalget. Deretter kom ti norske salmer fra Landstads kirkesalmebog 1893, så det er 32 i alt. Så kom tolv av de mest kjente norske salmene, blant dem «Påskemorgen slukker sorgen», «Jeg er så glad hver julekveld» og «Gud signe vårt dyre fedreland», så det er 44 i alt. Samme dag kom nytt sangvalg: liste med grupper (merkene `kjent`, `jul`, `påske`, `barn` og `engelsk` i psalmstar.json), søk, «Trekk en salme» og farge etter årstid, enklere lobby, og «Neste tur», der de som har sunget minst, står først. Gjenstår: «Ønsk en salme» fra mobilen (krever ny melding i protokollen), bryter for melodistemmen, og egne sanger i nettleseren.
 
+**Spillemåter og kveldens toppliste (30. des., Richards valg):**
+- **Hver for seg** (opptil 4), **Fyll rosevinduet** (alle, opptil 12, felles poeng, én rute per linje som er minst «Bra»), **Lag mot lag** (Orgelpipene og Kirkeklokkene synger annenhver salme) og **Stafett** (opptil 12 bytter på linjene).
+- I lagspill får laget **snittet** av dem som sang, så et stort lag ikke vinner på antallet. Snittene legges sammen gjennom kvelden. I stafett er sangerens egne linjer verdt 10 000 til sammen. Begge regnes i Rust.
+- Topplista legger alle poeng sammen. Den lever bare i fanen på storskjermen (`sessionStorage`) og sendes ikke noe sted.
+- **Ønsk en salme:** hver mobil har ett ønske om gangen (`Wish`, protokoll 5). Verten ser dem i gruppa «Ønsker» og bestemmer selv. Ønsket fjernes når salmen er sunget.
+
 **Klokke i W2:** Mellom mobil og vert er `PitchFrame.t` og `Pong.hostTime` vertens løpende klokke (`performance.now()`), ikke sangtid. Da holder synken fra sang til sang. Verten gjør tiden om til sangtid med `SongClock.songMsAtPerf`. Dette gjelder foran eldre tekst om klokker lenger ned.
 
 ### Beslutninger 29. des.: sangere, lyd og sanger

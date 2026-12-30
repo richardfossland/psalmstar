@@ -57,7 +57,7 @@ fn final_score(events: &[HostEvent], player: &str) -> u32 {
     events
         .iter()
         .find_map(|e| match e {
-            HostEvent::Finished { results } => results
+            HostEvent::Finished { results, .. } => results
                 .iter()
                 .find(|r| r.player_id == player)
                 .map(|r| r.score),
@@ -245,7 +245,7 @@ fn sing_along_with_a_good_and_a_bad_mic_scores_at_least_the_good_one_alone() {
     let titles: Vec<_> = events
         .iter()
         .filter_map(|e| match e {
-            HostEvent::Finished { results } => {
+            HostEvent::Finished { results, .. } => {
                 Some(results.iter().map(|r| r.title.clone()).collect::<Vec<_>>())
             }
             _ => None,
@@ -493,14 +493,14 @@ fn finished_gives_titles_from_the_content_file() {
     let song = song("skala-test");
     let mut s = session(&song, &[lane("p1", 0)], Difficulty::Medium, GameMode::Duel);
     let events = run(&mut s, perfect().frames(&song, 0, "p1"));
-    let Some(HostEvent::Finished { results }) = events.last() else {
+    let Some(HostEvent::Finished { results, .. }) = events.last() else {
         panic!()
     };
     assert_eq!(results[0].title, "Domkantor");
 
     let mut s = session(&song, &[lane("p1", 0)], Difficulty::Medium, GameMode::Duel);
     let events = run(&mut s, Vec::new());
-    let Some(HostEvent::Finished { results }) = events.last() else {
+    let Some(HostEvent::Finished { results, .. }) = events.last() else {
         panic!()
     };
     assert_eq!(results[0].title, "Kirkerotte");
@@ -1075,4 +1075,131 @@ fn hymns_are_valid_and_free() {
         count += 1;
     }
     assert!(count >= 1);
+}
+
+fn relay_of(song: &Song, ids: &[&str], seed: u64) -> ScoringSession {
+    let lanes: Vec<Lane> = ids.iter().map(|id| lane(id, 0)).collect();
+    let mut s = session(song, &lanes, Difficulty::Medium, GameMode::PassTheMic);
+    s.plan_relay(seed).unwrap();
+    s
+}
+
+/// `n` linjer med fire noter hver.
+fn many_lines(n: usize) -> Song {
+    let mut txt = String::from("#TITLE:T\n#ARTIST:A\n#MP3:a.wav\n#BPM:120\n#GAP:1000\n");
+    for i in 0..n {
+        let b = i * 24;
+        for k in 0..4 {
+            txt += &format!(": {} 4 {} la\n", b + k * 5, k * 2);
+        }
+        if i + 1 < n {
+            txt += &format!("- {}\n", b + 22);
+        }
+    }
+    parse_ultrastar_txt(&(txt + "E\n")).unwrap()
+}
+
+#[test]
+fn relay_gives_everyone_a_turn_and_covers_every_line() {
+    for n in [12, 13, 15, 17, 23, 36] {
+        let song = many_lines(n);
+        for players in 2..=12 {
+            let ids: Vec<String> = (0..players).map(|i| format!("p{i}")).collect();
+            let refs: Vec<&str> = ids.iter().map(String::as_str).collect();
+            for seed in 0..20 {
+                let lanes: Vec<Lane> = refs.iter().map(|id| lane(id, 0)).collect();
+                let mut s = session(&song, &lanes, Difficulty::Medium, GameMode::PassTheMic);
+                let legs = s.plan_relay(seed).unwrap();
+                assert!(
+                    ids.iter().all(|id| legs.iter().any(|l| &l.player_id == id)),
+                    "{n} linjer, {players} sangere, frø {seed}"
+                );
+                assert_eq!(legs[0].first_line, 0);
+                assert_eq!(legs.last().unwrap().last_line as usize, n - 1);
+                for w in legs.windows(2) {
+                    assert_eq!(w[0].last_line + 1, w[1].first_line);
+                    assert_ne!(w[0].player_id, w[1].player_id);
+                    assert!(w[1].notice_ms <= w[1].start_ms);
+                }
+            }
+        }
+    }
+}
+
+/// Den som synger rent på sine linjer, får full pott, og å synge på andres tur gir ingenting.
+#[test]
+fn relay_counts_only_own_lines() {
+    let song = many_lines(12);
+    let mut s = relay_of(&song, &["a", "b"], 3);
+    let mut events = Vec::new();
+    // «a» synger hele salmen, «b» er stille.
+    for f in perfect().frames(&song, 0, "a") {
+        events.extend(s.process_frame(&f));
+    }
+    events.extend(s.finish());
+    let Some(HostEvent::Finished { results, together }) = events.last() else {
+        panic!("mangler Finished");
+    };
+    assert_eq!(*together, None);
+    assert!(results[0].score >= 9_900, "{}", results[0].score);
+    assert_eq!(results[1].score, 0);
+    // Hver linje er rangert én gang, for den som hadde den.
+    let rated = |id: &str| {
+        events
+            .iter()
+            .filter(|e| matches!(e, HostEvent::LineRated { player_id, .. } if player_id == id))
+            .count()
+    };
+    assert_eq!(rated("a") + rated("b"), 12);
+    assert!(rated("b") > 0);
+}
+
+#[test]
+fn relay_draws_pitch_only_on_own_turn() {
+    let song = many_lines(12);
+    let mut s = relay_of(&song, &["a", "b"], 3);
+    let mut drawn = 0;
+    let frames = perfect().frames(&song, 0, "a");
+    let total = frames.len();
+    for f in &frames {
+        drawn += s
+            .process_frame(f)
+            .iter()
+            .filter(|e| matches!(e, HostEvent::Pitch { .. }))
+            .count();
+    }
+    assert!(
+        drawn > total / 4 && drawn < total * 3 / 4,
+        "{drawn} av {total}"
+    );
+}
+
+#[test]
+fn together_is_shared_score_or_team_average() {
+    let song = many_lines(12);
+    let lanes = [lane("a", 0), lane("b", 0)];
+    for (mode, expect_full) in [
+        (GameMode::SingAlong, true),
+        (GameMode::Teams, false),
+        (GameMode::Duel, false),
+    ] {
+        let mut s = session(&song, &lanes, Difficulty::Medium, mode);
+        for f in perfect().frames(&song, 0, "a") {
+            s.process_frame(&f);
+        }
+        let events = s.finish();
+        let Some(HostEvent::Finished { results, together }) = events.last() else {
+            panic!("mangler Finished");
+        };
+        match mode {
+            GameMode::Duel => assert_eq!(*together, None),
+            GameMode::Teams => {
+                assert_eq!(
+                    *together,
+                    Some((f64::from(results[0].score) / 2.0).round() as u32)
+                );
+            }
+            _ => assert_eq!(expect_full, together.unwrap() > 9_000),
+        }
+    }
 }

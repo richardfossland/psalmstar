@@ -38,6 +38,9 @@ pub struct RoundConfig {
     /// Mål forsinkelsen til hver sanger underveis (se `psalmstar_core::latency`).
     #[serde(default)]
     pub follow_latency: bool,
+    /// Stafett: frøet som avgjør rekkefølgen og hvor det byttes.
+    #[serde(default)]
+    pub seed: u32,
 }
 
 /// Ren kjerne: sang + `ScoringSession` + kø med frames som venter på sangklokka.
@@ -77,11 +80,21 @@ impl Engine {
         if config.follow_latency {
             session.follow_latency();
         }
+        let legs = if config.mode == GameMode::PassTheMic {
+            session
+                .plan_relay(u64::from(config.seed))
+                .map_err(|e| e.to_string())?
+                .to_vec()
+        } else {
+            Vec::new()
+        };
         Ok(Self {
             session,
             song_loaded: HostEvent::SongLoaded {
                 song: view,
                 lanes: config.lanes,
+                mode: config.mode,
+                legs,
             },
             queue: Vec::new(),
             last_tick_ms: 0.0,
@@ -327,7 +340,7 @@ mod tests {
 
     fn finals(events: &[HostEvent]) -> Vec<(String, u32)> {
         match events.last() {
-            Some(HostEvent::Finished { results }) => results
+            Some(HostEvent::Finished { results, .. }) => results
                 .iter()
                 .map(|r| (r.player_id.clone(), r.score))
                 .collect(),
@@ -460,10 +473,19 @@ mod tests {
         let (txt, meta) = dev_song("skala-test");
         let lanes = [lane("p1", 0)];
         let mut engine = Engine::new(&txt, &meta, &config(&lanes)).unwrap();
-        let frame = |t: f64| PitchFrame { player_id: "p1".into(), t, midi: Some(60.0), clarity: 0.9, rms: 0.2 };
+        let frame = |t: f64| PitchFrame {
+            player_id: "p1".into(),
+            t,
+            midi: Some(60.0),
+            clarity: 0.9,
+            rms: 0.2,
+        };
         engine.push_frame(frame(MAX_FUTURE_MS + 1.0));
         engine.push_frame(frame(f64::NAN));
-        assert!(engine.queue.is_empty(), "for langt fram eller ugyldig tid skal forkastes");
+        assert!(
+            engine.queue.is_empty(),
+            "for langt fram eller ugyldig tid skal forkastes"
+        );
         engine.push_frame(frame(MAX_FUTURE_MS - 1.0));
         assert_eq!(engine.queue.len(), 1);
         engine.tick(10_000.0);

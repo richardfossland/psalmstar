@@ -25,6 +25,14 @@ Trengs: PC med storskjerm og høyttaler, fire mobiler (minst én iPhone og én A
 6. Slå av Wi-Fi på en mobil i noen sekunder. Den skal komme tilbake.
 7. Last storskjermen på nytt i lobbyen. Alle skal bli værende i rommet.
 
+## Spillemåter, ønsker og toppliste
+
+1. Ønsk hver deres salme på mobilen. Alle skal stå i «Ønsker» på storskjermen, og forsvinne når de er sunget.
+2. Fyll rosevinduet med alle. Er det for lett når mange synger? Noter hvor mange ruter som ble tent.
+3. Stafett med minst fire. Rekker dere å ta over når skjermen teller ned? Se om mobilen sier «Din tur» i tide.
+4. Lag mot lag, to salmer. Lagene skal bytte på av seg selv.
+5. Trykk «Avslutt kvelden». Poengene skal være summen av alt dere har sunget.
+
 ## Lydsjekken med ekte utstyr
 
 Ta lydsjekken og syng én salme med hvert oppsett: PC-høyttaler, TV eller projektor, Bluetooth og bil (ikke under kjøring for føreren).

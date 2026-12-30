@@ -1,6 +1,6 @@
 import { useSignalEffect } from "@preact/signals";
 import { iconSvg, lancetSvg, paneSvg, WINDOWS, windowOf, type GlassWindow, type SymbolId } from "@psalmstar/glass";
-import type { PhoneScreen } from "@psalmstar/protocol";
+import type { PhoneScreen, WishSong } from "@psalmstar/protocol";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { PhoneSession } from "./session";
 import { fill, platform, text, windowName } from "./text";
@@ -183,9 +183,10 @@ function SoundCheck({ s }: { s: PhoneSession }) {
 
 function InRoom({ s }: { s: PhoneSession }) {
   const screen = s.screen.value;
+  if (s.wishing.value) return <Wishes s={s} />;
   switch (screen.screen) {
     case "singing":
-      return <Singing s={s} />;
+      return <Singing s={s} r={screen} />;
     case "listening":
       return <Listening s={s} />;
     case "result":
@@ -204,6 +205,9 @@ function Waiting({ s, message }: { s: PhoneSession; message: string | null }) {
       {s.swapped.value && <p>{text.vent.byttet}</p>}
       <p class="dim">{message || text.vent.tekst}</p>
       <StatusBar s={s} />
+      <div class="bottom">
+        <WishButton s={s} />
+      </div>
     </main>
   );
 }
@@ -219,7 +223,62 @@ function Listening({ s }: { s: PhoneSession }) {
   );
 }
 
-function Singing({ s }: { s: PhoneSession }) {
+function WishButton({ s }: { s: PhoneSession }) {
+  if (!s.songs.value.length) return null;
+  const title = s.songs.value.find((x) => x.id === s.wish.value)?.title;
+  return (
+    <>
+      {title && <p>{fill(text.onsk.valgt, { tittel: title })}</p>}
+      <button class="secondary" onClick={() => (s.wishing.value = true)}>
+        {title ? text.onsk.bytt : text.onsk.knapp}
+      </button>
+    </>
+  );
+}
+
+const plain = (x: string): string => x.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, "");
+
+/** De mest kjente først. Søket ser gjennom alle. */
+export function findWishes(songs: readonly WishSong[], query: string): WishSong[] {
+  const words = plain(query).split(" ").filter(Boolean);
+  if (!words.length) return songs.filter((x) => x.known);
+  return songs.filter((x) => words.every((w) => plain(x.title).includes(w)));
+}
+
+function Wishes({ s }: { s: PhoneSession }) {
+  const [query, setQuery] = useState("");
+  const t = text.onsk;
+  const songs = findWishes(s.songs.value, query);
+  return (
+    <main class="page wishes">
+      <h1 class="heading">{t.tittel}</h1>
+      <p class="dim">{t.tekst}</p>
+      <StatusBar s={s} />
+      <input type="search" value={query} placeholder={t.sok} aria-label={t.sok} autocomplete="off" enterkeyhint="search" onInput={(e) => setQuery(e.currentTarget.value)} />
+      {songs.length === 0 && <p role="status">{t.ingen.replace("{sok}", () => query.trim())}</p>}
+      <ul>
+        {songs.map((x) => {
+          const on = x.id === s.wish.value;
+          return (
+            <li key={x.id}>
+              <button class={on ? "wish on" : "wish"} aria-pressed={on} onClick={() => s.toggleWish(x.id)}>
+                <span>{x.title}</span>
+                <b>{on ? t.onsket : t.onsk}</b>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <div class="bottom sticky">
+        <button class="primary" onClick={() => (s.wishing.value = false)}>
+          {t.tilbake}
+        </button>
+      </div>
+    </main>
+  );
+}
+
+function Singing({ s, r }: { s: PhoneSession; r: Extract<PhoneScreen, { screen: "singing" }> }) {
   const w = myWindow(s);
   const dark = useRef<HTMLDivElement>(null);
   const pane = useMemo(() => paneSvg(390, 844, w), [w]);
@@ -229,7 +288,7 @@ function Singing({ s }: { s: PhoneSession }) {
     if (dark.current) dark.current.style.transform = `scaleY(${1 - v})`;
   });
   return (
-    <main class="singing">
+    <main class={r.cue === "rest" ? "singing resting" : "singing"}>
       <Svg class="pane" html={pane} />
       <div class="dark" ref={dark} />
       <div class="medal" style={{ borderColor: "#07060c" }}>
@@ -237,7 +296,7 @@ function Singing({ s }: { s: PhoneSession }) {
         <h1>{s.player.value?.name}</h1>
       </div>
       <div class="foot">
-        {!s.micLost.value && s.link.value === "open" && s.hostHere.value ? <p>{text.syng.tekst}</p> : <StatusBar s={s} />}
+        {!s.micLost.value && s.link.value === "open" && s.hostHere.value ? <p aria-live="polite">{r.cue ? text.syng[r.cue] : r.singAlong ? text.syng.sammen : text.syng.tekst}</p> : <StatusBar s={s} />}
       </div>
     </main>
   );
@@ -255,7 +314,7 @@ function Result({ s, r }: { s: PhoneSession; r: Extract<PhoneScreen, { screen: "
     <main class="page center">
       <div class="live-window small">
         <Svg html={off} />
-        <div class="lit" style={{ clipPath: `inset(${100 - r.score / 100}% 0 0 0)` }} dangerouslySetInnerHTML={{ __html: on }} />
+        <div class="lit" style={{ clipPath: `inset(${Math.max(0, 100 - r.score / 100)}% 0 0 0)` }} dangerouslySetInnerHTML={{ __html: on }} />
       </div>
       <h1 class="title">{r.title}</h1>
       <div class="score">{spaced(r.score)}</div>
@@ -266,7 +325,7 @@ function Result({ s, r }: { s: PhoneSession; r: Extract<PhoneScreen, { screen: "
           {text.resultat.sitat}
           <span>{text.resultat.sted}</span>
         </p>
-        <p class="dim">{text.resultat.vent}</p>
+        <WishButton s={s} />
       </div>
     </main>
   );

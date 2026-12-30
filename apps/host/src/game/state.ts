@@ -1,7 +1,7 @@
 // Spilltilstand på skjermen, bygget bare av HostEvent-er. Skjermen regner ingen poeng selv:
 // `score`, `combo` og rangeringer kommer ferdige fra Rust.
 import { SEEK_THRESHOLD_MS } from "./clock";
-import type { HostEvent, LineRating, Player, PlayerResult, SongView } from "@psalmstar/protocol";
+import type { GameMode, HostEvent, LineRating, LineView, Player, PlayerResult, RelayLeg, SongView } from "@psalmstar/protocol";
 
 export interface PitchPoint {
   t: number;
@@ -41,6 +41,11 @@ export interface GameState {
   players: PlayerState[];
   byId: Map<string, PlayerState>;
   results: PlayerResult[] | null;
+  mode: GameMode;
+  /** Stafett: hvem som har hvilke linjer. */
+  legs: readonly RelayLeg[];
+  /** Poengene sangerne fikk sammen (felles vindu og lag). */
+  together: number | null;
   /** Siste kommentatorhendelse (tegnes først i bølge 2). */
   commentary: { event: string; atMs: number } | null;
   songMs: number;
@@ -62,6 +67,9 @@ export function createGameState(): GameState {
     players: [],
     byId: new Map(),
     results: null,
+    mode: "duel",
+    legs: [],
+    together: null,
     commentary: null,
     songMs: 0,
     songSerial: 0,
@@ -112,6 +120,9 @@ export function applyEvent(state: GameState, event: HostEvent, nowSongMs = state
       state.phase = "playing";
       state.song = event.song;
       state.results = null;
+      state.mode = event.mode;
+      state.legs = event.legs;
+      state.together = null;
       state.commentary = null;
       state.songMs = 0;
       state.songSerial++;
@@ -168,7 +179,22 @@ export function applyEvent(state: GameState, event: HostEvent, nowSongMs = state
     case "finished": {
       state.phase = "finished";
       state.results = event.results;
+      state.together = event.together;
       return;
     }
   }
 }
+
+/** Ett strekk om gangen vises i stafett: det siste som har startet, eller det første før sangen er i gang. */
+export function legIndexAt(legs: readonly RelayLeg[], songMs: number): number {
+  let i = 0;
+  while (i + 1 < legs.length && legs[i + 1]!.startMs <= songMs) i++;
+  return i;
+}
+
+/** Linjene som har hver sin rute i fellesvinduet: de det går an å få poeng for. */
+export const paneLines = (lines: readonly LineView[]): number[] =>
+  lines.flatMap((l, i) => (l.notes.some((n) => n.kind !== "freestyle") ? [i] : []));
+
+/** Ruta tennes når linja ble minst «Bra». */
+export const lightsPane = (r: LineRating | undefined): boolean => r === "good" || r === "great" || r === "perfect";

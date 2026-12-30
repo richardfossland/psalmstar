@@ -23,7 +23,7 @@ pub mod room;
 pub use room::RejectCode;
 
 /// Protokollversjon. Økes ved brytende endringer; mobilen viser «oppdater siden» ved avvik.
-pub const PROTOCOL_VERSION: u32 = 4;
+pub const PROTOCOL_VERSION: u32 = 5;
 
 /// Én tonehøydemåling fra én mikrofon, ca. hvert 20. ms.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -103,9 +103,33 @@ pub enum PhoneScreen {
     Waiting { message: String },
     /// Lydsjekk: mobilen skal sende frames mens storskjermen spiller en fanfare. Alle er stille.
     Listening,
-    /// Mobilen skal sende frames. `sing_along` = alle synger sammen.
-    Singing { song_title: String, sing_along: bool },
+    /// Mobilen skal sende frames. `sing_along` = alle synger sammen. `cue` er satt i stafett.
+    Singing { song_title: String, sing_along: bool, cue: Option<SingCue> },
     Result { score: u32, title: String, place: Option<u32> },
+}
+
+/// Stafett: hvor nær sin tur sangeren er.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export, export_to = "packages/protocol/src/generated/")]
+pub enum SingCue {
+    /// Andre synger.
+    Rest,
+    /// Turen kommer om få sekunder.
+    Ready,
+    /// Din tur.
+    Sing,
+}
+
+/// En sang mobilen kan ønske seg.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export, export_to = "packages/protocol/src/generated/")]
+pub struct WishSong {
+    pub id: String,
+    pub title: String,
+    /// Med i «Mest kjente». Vises før det søkes.
+    pub known: bool,
 }
 
 /// Ny tilkobling for en spiller som allerede har vært med.
@@ -140,6 +164,8 @@ pub enum ClientMessage {
     Ping { id: u32, client_sent: f64 },
     /// Ca. 5 frames per pakke, ca. 10 pakker i sekundet. `t` er vertens løpende klokke, som i `Pong`.
     Frames { frames: Vec<PitchFrame> },
+    /// Ønsker en sang, eller tar ønsket tilbake (`None`). Hver mobil har ett ønske om gangen.
+    Wish { song_id: Option<String> },
 }
 
 /// Vert → mobil.
@@ -154,6 +180,10 @@ pub enum ServerMessage {
     /// fram: `performance.now()` på storskjermen, ikke sangtid.
     Pong { id: u32, client_sent: f64, host_time: f64 },
     State { screen: PhoneScreen },
+    /// Sangene som kan ønskes. Sendes rett etter `Welcome`.
+    Songs { songs: Vec<WishSong> },
+    /// Ønsket verten har notert for denne mobilen. `None` når det er sunget eller tatt tilbake.
+    Wished { song_id: Option<String> },
     /// Sangtid 0 høres om `starts_in_ms`; mål støygulv de første `noise_calibration_ms`.
     Arm { starts_in_ms: f64, noise_calibration_ms: f64 },
     /// Avvist av verten eller reléet. Mobilen slår opp norsk tekst for `code` i `content/`.
@@ -247,12 +277,27 @@ pub struct PlayerResult {
     pub title: String,
 }
 
+/// Stafett: linjene én sanger har på rad (første og siste er med).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export, export_to = "packages/protocol/src/generated/")]
+pub struct RelayLeg {
+    pub player_id: String,
+    pub first_line: u32,
+    pub last_line: u32,
+    pub start_ms: f64,
+    pub end_ms: f64,
+    /// Når skjermen begynner å telle ned til dette strekket.
+    pub notice_ms: f64,
+}
+
 /// Rust-kjernen → storskjermen.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[serde(tag = "type", rename_all = "camelCase", rename_all_fields = "camelCase")]
 #[ts(export, export_to = "packages/protocol/src/generated/")]
 pub enum HostEvent {
-    SongLoaded { song: SongView, lanes: Vec<Lane> },
+    /// `legs` er bare fylt ut i stafett (`GameMode::PassTheMic`).
+    SongLoaded { song: SongView, lanes: Vec<Lane>, mode: GameMode, legs: Vec<RelayLeg> },
     /// Sangklokka, ca. 60 ganger i sekundet mens sangen spilles.
     Tick { song_ms: f64 },
     /// Tonen som skal tegnes for en spiller (oktav allerede flyttet inn i notebjelken).
@@ -261,7 +306,9 @@ pub enum HostEvent {
     LineRated { player_id: String, line_index: u32, rating: LineRating },
     /// Kommentatoren reagerer. `event` er en nøkkel i content/commentary.nb.json.
     Commentary { event: String },
-    Finished { results: Vec<PlayerResult> },
+    /// `together` er poengene sangerne fikk sammen: felles sum når alle fyller samme vindu, og
+    /// snittet når de synger for et lag. `None` når de synger hver for seg.
+    Finished { results: Vec<PlayerResult>, together: Option<u32> },
 }
 
 #[cfg(test)]
@@ -285,8 +332,8 @@ mod tests {
 
     #[test]
     fn phone_screen_fields_are_camel_case() {
-        let s = PhoneScreen::Singing { song_title: "X".into(), sing_along: false };
-        assert_eq!(serde_json::to_string(&s).unwrap(), r#"{"screen":"singing","songTitle":"X","singAlong":false}"#);
+        let s = PhoneScreen::Singing { song_title: "X".into(), sing_along: false, cue: None };
+        assert_eq!(serde_json::to_string(&s).unwrap(), r#"{"screen":"singing","songTitle":"X","singAlong":false,"cue":null}"#);
     }
 
     #[test]

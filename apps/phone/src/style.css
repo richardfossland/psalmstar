@@ -69,3 +69,12 @@ button { font: 800 22px var(--font-text); cursor: pointer; touch-action: manipul
 .score { margin-top: 14px; font-size: 56px; font-weight: 800; line-height: 1; }
 .quote { font-size: 23px; font-weight: 700; line-height: 1.25; }
 .quote span { display: block; margin-top: 4px; font-size: 18px; font-weight: 500; color: var(--text-dim); }
+
+.wishes ul { margin: 14px 0 0; padding: 0; list-style: none; }
+.wishes li { border-bottom: 1px solid var(--edge); }
+.wishes [role="status"] { margin-top: 16px; }
+.wish { width: 100%; min-height: 60px; padding: 8px 0; display: flex; align-items: center; justify-content: space-between; gap: 14px; border: 0; background: none; color: var(--text); text-align: left; font-size: 20px; line-height: 1.2; }
+.wish b { flex: none; min-width: 92px; padding: 8px 12px; border: 2px solid var(--edge); border-radius: 8px; text-align: center; font-size: 18px; }
+.wish.on b { border-color: var(--glass-gold); background: var(--glass-gold); color: var(--on-gold); }
+.sticky { position: sticky; bottom: 0; padding-bottom: calc(env(safe-area-inset-bottom) + 12px); background: linear-gradient(transparent, var(--bg) 20px); }
+.resting .pane, .resting .dark { opacity: 0.35; }

@@ -1,6 +1,8 @@
 // Ren logikk: hvor ting står på skjermen for 1–4 spillere og 1–2 tekstblokker.
 // Målene er fra designet (1280 × 720) og skaleres med skjermen.
 
+import type { GameMode } from "@psalmstar/protocol";
+
 export interface Rect {
   x: number;
   y: number;
@@ -22,6 +24,8 @@ export interface ScreenLayout {
   scale: number;
   header: Rect;
   lanes: LaneLayout[];
+  /** Stafett: vinduet til den som står for tur, på motsatt side av den som synger. */
+  next: Rect | null;
   /** Én tekstblokk per stemme som er i bruk (1 eller 2). */
   lyrics: Rect[];
 }
@@ -37,21 +41,24 @@ function sideOf(i: number, n: number): "left" | "right" {
 /** Høyden navnet og poengene trenger under vinduet (designmål). */
 const CAPTION = 92;
 
-export function computeLayout(width: number, height: number, laneCount: number, lyricBlocks: number): ScreenLayout {
-  const n = clamp(Math.round(laneCount), 1, 4);
+export function computeLayout(width: number, height: number, laneCount: number, lyricBlocks: number, mode: GameMode = "duel"): ScreenLayout {
+  const relay = mode === "passTheMic";
+  const together = mode === "singAlong";
+  // Synger de samme linjer, er det nok med én bane.
+  const n = relay || together ? 1 : clamp(Math.round(laneCount), 1, 4);
   const blocks = clamp(Math.round(lyricBlocks), 1, 2);
   const s = Math.min(width / 1280, height / 720);
   const header: Rect = { x: 32 * s, y: 18 * s, w: width - 64 * s, h: 48 * s };
 
   // Vinduene langs sidene.
-  const winW = (n <= 2 ? 150 : 96) * s;
+  const winW = (together ? 330 : n <= 2 ? 150 : 96) * s;
   const gap = 10 * s;
   const edge = 28 * s;
   const count = { left: 0, right: 0 };
   for (let i = 0; i < n; i++) count[sideOf(i, n)]++;
   const sideW = (c: number): number => (c === 0 ? edge : edge + c * winW + (c - 1) * gap + 24 * s);
   const left = sideW(count.left);
-  const right = sideW(count.right);
+  const right = sideW(relay ? 1 : count.right);
 
   const lyricsH = (blocks === 2 ? 232 : 184) * s;
   const lyricsTop = height - 16 * s - lyricsH;
@@ -87,5 +94,6 @@ export function computeLayout(width: number, height: number, laneCount: number, 
       highway: { x: left, y: top0 + i * (laneH + laneGap), w: width - left - right, h: laneH },
     };
   });
-  return { width, height, scale: s, header, lanes, lyrics };
+  const next = relay ? { x: width - edge - winW, y: top, w: winW, h: winH } : null;
+  return { width, height, scale: s, header, lanes, next, lyrics };
 }
