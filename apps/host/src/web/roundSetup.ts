@@ -1,5 +1,5 @@
 // Rene hjelpere for web-runden (testbare uten nettleser og WASM).
-import type { Lane, PitchFrame } from "@salmestar/protocol";
+import type { Lane, PitchFrame } from "@psalmstar/protocol";
 import type { InputChoice, PlayerSetup, StartRequest } from "../api";
 
 /** Som `StartRequest` fra Tauri, men en spiller kan også synge i en mobil (over reléet). */
@@ -27,7 +27,7 @@ export function buildLanes(req: WebRequest): Lane[] {
   }));
 }
 
-/** JSON til `WasmSession` (`RoundConfig` i `crates/salmestar-wasm`). */
+/** JSON til `WasmSession` (`RoundConfig` i `crates/psalmstar-wasm`). */
 export function roundConfigJson(req: WebRequest): string {
   return JSON.stringify({ lanes: buildLanes(req), difficulty: req.difficulty, mode: req.mode });
 }

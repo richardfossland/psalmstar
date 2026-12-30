@@ -1,8 +1,11 @@
-# SalmeStar – implementeringsplan
+# PsalmStar – implementeringsplan
 
 18\. des. 2026 · @Richard Fossland · revidert 19. des. 2026 (to ganger)
 
-> **Revisjon 19. des. kveld:** SalmeStar blir en web-app først. Seksjonen «Web-app først» rett under
+> **Nytt navn 30. des.:** Spillet het SalmeStar til og med 30. des. 2026. Nå heter det PsalmStar og ligger på
+> `psalmstar.sundaysuite.app`. Teksten i spillet er fortsatt på norsk.
+>
+> **Revisjon 19. des. kveld:** PsalmStar blir en web-app først. Seksjonen «Web-app først» rett under
 > gjelder foran alt annet. Tauri-delene beholdes til en eventuell lokal app senere.
 >
 > **Revisjon 19. des.:** Etter søk etter lignende prosjekter gjenbruker vi kjernen fra
@@ -11,7 +14,7 @@
 
 ## Web-app først – 19. des. kveld (gjeldende)
 
-Richard har bestemt at SalmeStar i første omgang skal være en **web-app** på `salmestar.sundaysuite.app`, som Turnering, Sjakk og Quiz. En lokal app kan komme senere. Derfor blir Tauri-arbeidet (`src-tauri/`, Rust-lyd og `game.rs`) liggende urørt. Seksjonen under gjelder foran både «Endringer 19. des.» og resten av dokumentet der de er uenige.
+Richard har bestemt at PsalmStar i første omgang skal være en **web-app** på `psalmstar.sundaysuite.app`, som Turnering, Sjakk og Quiz. En lokal app kan komme senere. Derfor blir Tauri-arbeidet (`src-tauri/`, Rust-lyd og `game.rs`) liggende urørt. Seksjonen under gjelder foran både «Endringer 19. des.» og resten av dokumentet der de er uenige.
 
 ### Hva som endres
 
@@ -19,7 +22,7 @@ Richard har bestemt at SalmeStar i første omgang skal være en **web-app** på 
 | --- | --- | --- |
 | Hvor det kjører | Installert app på PC-en | Nettleser på PC-en mot projektor (Chrome eller Edge anbefales, Safari skal virke) |
 | Nett | Lokalt wifi, uten internett | **Krever internett.** Wifi eller mobildata på mobilene, internett på PC-en |
-| Mobil som mikrofon | HTTPS på lokalnett (største risiko, reiseruter anbefalt) | Vanlig HTTPS på `salmestar.sundaysuite.app`. Klientisolasjon på skolenett spiller ingen rolle, fordi alt går via internett |
+| Mobil som mikrofon | HTTPS på lokalnett (største risiko, reiseruter anbefalt) | Vanlig HTTPS på `psalmstar.sundaysuite.app`. Klientisolasjon på skolenett spiller ingen rolle, fordi alt går via internett |
 | Avspilling og klokke | symphonia + cpal i Rust | Web Audio (`AudioContext`). Lydutgangens tid er hovedklokka |
 | Poengberegning | Rust i Tauri | **Fortsatt Rust**, kompilert til WebAssembly og kjørt i nettleseren |
 | Vertens mikrofon | cpal, valgfri kanal | `getUserMedia`. Én mikrofon per enhet, uten kanalvalg |
@@ -27,7 +30,7 @@ Richard har bestemt at SalmeStar i første omgang skal være en **web-app** på 
 | Sanger | Mappe på PC-en | Frie salmer ligger på serveren. Egne sanger lastes inn i nettleseren og lagres der, uten opplasting |
 | Innlogging | Ingen | Ingen. Romkode og QR, som Chase og Quiz |
 
-Det som står seg: storskjermen (Preact og PixiJS), `encore-core`, `salmestar-core`, protokollen i `crates/salmestar-protocol`, sangformatet, humortekstene i `content/` og testene.
+Det som står seg: storskjermen (Preact og PixiJS), `encore-core`, `psalmstar-core`, protokollen i `crates/psalmstar-protocol`, sangformatet, humortekstene i `content/` og testene.
 
 ### Arkitektur
 
@@ -35,7 +38,7 @@ Det som står seg: storskjermen (Preact og PixiJS), `encore-core`, `salmestar-co
  Mobil (nettleser)                Cloudflare                   Storskjerm (nettleser på PC-en)
  ┌───────────────────┐   wss    ┌──────────────────────┐  wss  ┌────────────────────────────────┐
  │ getUserMedia      │ ───────▶ │ Worker               │ ────▶ │ Rom-tilkobling (vert)          │
- │ AudioWorklet:     │ PitchFrame│  └ Durable Object   │       │ salmestar-wasm:                │
+ │ AudioWorklet:     │ PitchFrame│  └ Durable Object   │       │ psalmstar-wasm:                │
  │  PitchDetector    │  i pakker │    per rom (ruter,  │       │  ScoringSession → HostEvent    │
  │  (encore-core,    │ ◀─────── │    lagrer ingenting) │ ◀──── │ Web Audio: avspilling + klokke │
  │  WASM)            │ klokke,   └──────────────────────┘       │ getUserMedia: vertens mikrofon │
@@ -44,14 +47,14 @@ Det som står seg: storskjermen (Preact og PixiJS), `encore-core`, `salmestar-co
 ```
 
 - **Verten er nettleseren på storskjermen.** Den eier spillet, spiller av lyden og regner poengene, slik Tauri-verten gjorde. Serveren regner ingenting.
-- **`crates/salmestar-wasm` (ny)** er et tynt lag med wasm-bindgen over `ScoringSession`: last sang, legg til spillere, send inn frames, les ut `HostEvent`. Det er de samme JSON-typene Tauri sender i dag. Storskjermen får en ny `webFeed.ts` ved siden av `fakeFeed.ts` og `tauriFeed.ts`, og selve skjermen endres ikke.
+- **`crates/psalmstar-wasm` (ny)** er et tynt lag med wasm-bindgen over `ScoringSession`: last sang, legg til spillere, send inn frames, les ut `HostEvent`. Det er de samme JSON-typene Tauri sender i dag. Storskjermen får en ny `webFeed.ts` ved siden av `fakeFeed.ts` og `tauriFeed.ts`, og selve skjermen endres ikke.
 - **Mobilen bruker samme `PitchDetector`** (encore-core som WASM) i en AudioWorklet. Den sender bare `PitchFrame`-er, samlet i pakker omtrent ti ganger i sekundet. Det går aldri lyd over nettet.
 - **Relé: én Cloudflare Durable Object per rom**, med WebSocket Hibernation, slik Chase gjør (ADR-033 der). Romkoden er objektets navn.
   - Reléet sender mobilenes pakker bare til verten, og vertens meldinger bare til riktig mobil.
   - Det lagrer ingenting utover hvem som er koblet til, og logger ikke tonehøyde.
   - Verten får et hemmelig vertstoken når rommet lages, så ingen andre kan late som de er verten.
 - **Hvorfor ikke Supabase broadcast** (som SundayRoom): Supabase teller hver melding én gang per mottaker på kanalen. Fire mobiler med ti pakker i sekundet og ni mottakere blir rundt 360 meldinger i sekundet, mens gratisplanen tåler 100 for hele det delte prosjektet. Reléet ruter direkte og har ikke dette taket.
-- **Hvorfor ikke Next.js:** skjermene er allerede Preact og Vite, og spillet er én side med lerret. Bygget legges ut som statiske filer i samme Worker som reléet (Workers static assets) og deployes med `wrangler`. Domenet blir `salmestar.sundaysuite.app` som de andre. Det trengs verken database eller tjenestenøkkel.
+- **Hvorfor ikke Next.js:** skjermene er allerede Preact og Vite, og spillet er én side med lerret. Bygget legges ut som statiske filer i samme Worker som reléet (Workers static assets) og deployes med `wrangler`. Domenet blir `psalmstar.sundaysuite.app` som de andre. Det trengs verken database eller tjenestenøkkel.
 - **Ideer vi tar fra SundayRoom:** romkode med fire bokstaver og spiller-id i localStorage, slik at samme mobil blir samme spiller etter brudd. Verten lagrer også tilstanden fortløpende, så en omlasting av storskjermen gjenopptar runden. Vi bygger ikke på SundayRoom-koden nå, fordi den går over Supabase og ikke er deployet.
 
 ### Tid og forsinkelse
@@ -70,7 +73,7 @@ Det som står seg: storskjermen (Preact og PixiJS), `encore-core`, `salmestar-co
 
 ### Regler som endres
 
-- «Ingen skytjenester, ingen eksterne kall» blir: **ingen kall til andre enn vår egen Worker** på `salmestar.sundaysuite.app`. Ingen analyse, ingen sporing, ingen CDN-fonter, ingen tredjepartsskript. Fonter og lyd ligger i bygget.
+- «Ingen skytjenester, ingen eksterne kall» blir: **ingen kall til andre enn vår egen Worker** på `psalmstar.sundaysuite.app`. Ingen analyse, ingen sporing, ingen CDN-fonter, ingen tredjepartsskript. Fonter og lyd ligger i bygget.
 - «Poeng regnes i Rust» gjelder fortsatt, nå via WASM.
 - Ingen innlogging, ingen kontoer og ingen lagring av lyd gjelder fortsatt.
 
@@ -83,7 +86,7 @@ Fasene under erstatter fase 0–6 i «Faser og milepæler». Hver fase har et kr
    - Richard tester på iPhone (Safari) og Android (Chrome), over skolens wifi, kirkas wifi og mobildata.
    - **Krav:** begge mobiltypene virker, median forsinkelse fra mobil til vert er under 250 ms, og ingen faller ut på fem minutter.
 2. **W1 – Web-vert med én spiller**
-   - `salmestar-wasm`, avspilling og klokke med Web Audio, vertens mikrofon via `getUserMedia`, og `webFeed.ts`. Sangvalget og spillskjermen fra fase 1 gjenbrukes.
+   - `psalmstar-wasm`, avspilling og klokke med Web Audio, vertens mikrofon via `getUserMedia`, og `webFeed.ts`. Sangvalget og spillskjermen fra fase 1 gjenbrukes.
    - **Krav:** de tre testsangene spilles fra start til slutt i Chrome og Safari med vertens mikrofon. Poengene fra WASM er lik poengene fra de samme testene i Rust (felles testdata).
 3. **W2 – Mobil som mikrofon**
    - Rom med QR og romkode, lobby, join, klokkesynk, ny tilkobling etter brudd, Wake Lock og duell med 2–4 mobiler.
@@ -93,7 +96,7 @@ Fasene under erstatter fase 0–6 i «Faser og milepæler». Hver fase har et kr
    - **Krav:** Richard importerer en sang fra Yass i nettleseren uten å åpne koden.
 5. **W4 – Alle spillmoduser:** lag mot lag, Send mikrofonen videre, turnering (4/8/16) og allsang med menighetsmåler.
 6. **W5 – Humor og design:** kommentator, titler, lydeffekter, utfordringskort, kirkeglass-UI og fire animerte temaer.
-7. **W6 – Produksjon:** deploy til `salmestar.sundaysuite.app` og riggtest med en ekte gruppe. **Krav:** en hel klubbkveld kjøres uten hjelp fra utvikler.
+7. **W6 – Produksjon:** deploy til `psalmstar.sundaysuite.app` og riggtest med en ekte gruppe. **Krav:** en hel klubbkveld kjøres uten hjelp fra utvikler.
 
 **Senere (lokal app, ikke planlagt nå):** samme web-bygg pakkes i Tauri, med en LAN-transport bak det samme grensesnittet, uten internett. Lydkort med flere kanaler, kalibrering og pakking for macOS og Windows kommer da tilbake. Rust-lyden og `game.rs` vi allerede har, er utgangspunktet.
 
@@ -132,7 +135,7 @@ Ingen skal trenge å lese en bruksanvisning. Veilederen ligger der spørsmålet 
 ### Kostnad og drift
 
 - Durable Objects og WebSocket-meldinger er billige ved denne bruken: fire mobiler i to timer er noen titalls tusen meldinger. Gratisplanen holder (se `worker/README.md`). Chase kjører allerede Durable Objects på samme konto.
-- Deploy følger suitens regler for trygg deploy, men uten tjenestenøkkel, fordi SalmeStar ikke har noen database.
+- Deploy følger suitens regler for trygg deploy, men uten tjenestenøkkel, fordi PsalmStar ikke har noen database.
 
 ---
 
@@ -142,7 +145,7 @@ Ingen skal trenge å lese en bruksanvisning. Veilederen ligger der spørsmålet 
 
 - `crates/encore-core` er en kopi av Encores kjerne (MIT, commit i `crates/encore-core/UPSTREAM`): UltraStar-parser (BPM-skifter, relativ modus, duett, alle notetyper, UTF-8 med Windows-1252-reserve), McLeod-tonehøyde (`PitchDetector`), tonehøydekjede (`PitchPipeline`) og poengberegning (`ScoreCalculator`, 10 000 poeng, oktavfri, combo, linjerangering).
   - Vi endrer den så lite som mulig. Nødvendige endringer føres i `crates/encore-core/PATCHES.md`, slik at vi kan hente oppdateringer.
-  - SalmeStar-regler legges oppå i `crates/salmestar-core`.
+  - PsalmStar-regler legges oppå i `crates/psalmstar-core`.
 - Lydinngang og avspilling (cpal og symphonia) hentes fra `encore-audio` (MIT). Kopierte filer får en kildekommentar øverst.
 - Tonehøyde og tidsstempling på mobil tar utgangspunkt i [OpenStar](https://github.com/Marcowich0/OpenStar) (Apache-2.0, `crates/detector-wasm`, `crates/capture-clock`), eller pitchy (0BSD).
 - Byttepunkter for «Send mikrofonen videre» tar utgangspunkt i `generate-player-changes.ts` fra [AllKaraoke](https://github.com/Asvarox/allkaraoke) (MIT).
@@ -150,9 +153,9 @@ Ingen skal trenge å lese en bruksanvisning. Veilederen ligger der spørsmålet 
 
 **Arkitektur**
 
-- **Poeng regnes i Rust, ikke TypeScript.** Alle tonepakker havner uansett i Rust, fra mobil via axum og fra lydkort via cpal. Storskjermen tegner bare `HostEvent`-er fra `crates/salmestar-protocol`.
+- **Poeng regnes i Rust, ikke TypeScript.** Alle tonepakker havner uansett i Rust, fra mobil via axum og fra lydkort via cpal. Storskjermen tegner bare `HostEvent`-er fra `crates/psalmstar-protocol`.
 - **Avspilling skjer i Rust** (symphonia dekoder, cpal spiller av). Lydutgangens posisjon er hovedklokka. Det fjerner forskjellen i kodekstøtte mellom webview-ene og problemet med to klokker på verten.
-- **Protokolltypene defineres i Rust** (`crates/salmestar-protocol`). TypeScript genereres med ts-rs til `packages/protocol/src/generated/`.
+- **Protokolltypene defineres i Rust** (`crates/psalmstar-protocol`). TypeScript genereres med ts-rs til `packages/protocol/src/generated/`.
 - **Frontend: Preact og signals**, som i SundayRec, i stedet for Svelte. PixiJS tegner spillet.
 - Mobilen kan bruke samme `PitchDetector` kompilert til WASM, slik at det er én detektor overalt. Dette avgjøres i fase 0/2.
 
@@ -171,7 +174,7 @@ Ingen skal trenge å lese en bruksanvisning. Veilederen ligger der spørsmålet 
 
 - Kalibreringen måler hele runden: lyd ut → høyttaler/HDMI → mikrofon. HDMI til TV kan legge til 50–200 ms.
 - cpal-tidsstempler kobles eksplisitt til sangklokka. Mobiler synkroniseres med ping/pong.
-- Encore bruker toleranse i hele halvtoner i `match_pitch`. «Vanskelig ±0,5» må løses i `salmestar-core` eller som en patch.
+- Encore bruker toleranse i hele halvtoner i `match_pitch`. «Vanskelig ±0,5» må løses i `psalmstar-core` eller som en patch.
 
 **Arbeidsform**
 
@@ -181,7 +184,7 @@ Ingen skal trenge å lese en bruksanvisning. Veilederen ligger der spørsmålet 
 
 ## Mål og rammer
 
-SalmeStar er et ironisk SingStar-spill med salmer og lovsang for ungdomsklubb, tensing og klasserom. Det skal først og fremst være morsomt i sosiale lag, ikke et seriøst øvingsverktøy.
+PsalmStar er et ironisk SingStar-spill med salmer og lovsang for ungdomsklubb, tensing og klasserom. Det skal først og fremst være morsomt i sosiale lag, ikke et seriøst øvingsverktøy.
 
 **Krav som er bestemt:**
 
@@ -220,7 +223,7 @@ Verten er en Tauri 2-app, samme stack som SundayRec (Rust og Preact). Rust tar s
 | Avspilling | symphonia + cpal i Rust | Lydutgangens posisjon er hovedklokka |
 | QR-kode | qrcode-crate eller qrcode (npm) | Vises på lobby-skjermen |
 | Lagring | JSON-filer i appens datamappe | Highscores og innstillinger lokalt, ingen database |
-| Poeng og parser | encore-core + salmestar-core (Rust) | Gjenbrukt fra Encore, testdekket |
+| Poeng og parser | encore-core + psalmstar-core (Rust) | Gjenbrukt fra Encore, testdekket |
 | Tester | cargo test (Rust) og Vitest (TS) | Poengberegning og parser må være testdekket |
 
 **Viktig prinsipp:** tonehøyden beregnes der lyden tas opp (mobil eller vert). Bare små pakker med {tid, tone, volum} sendes over nettet, aldri lydstrøm. Det holder trafikken liten og tåler dårlig wifi.
@@ -235,7 +238,7 @@ Rust-kjernen sender tonehøyde fra lydkortet til frontenden som Tauri-hendelser,
 
 ## Sangformat og UltraStar-import
 
-SalmeStar bruker UltraStar-formatet (.txt) uendret, så sanger laget i Yass eller UltraStar Creator virker direkte. Det SalmeStar trenger i tillegg, ligger i en egen fil `salmestar.json` ved siden av.
+PsalmStar bruker UltraStar-formatet (.txt) uendret, så sanger laget i Yass eller UltraStar Creator virker direkte. Det PsalmStar trenger i tillegg, ligger i en egen fil `psalmstar.json` ved siden av.
 
 **En sang er en mappe:**
 
@@ -244,7 +247,7 @@ songs/deilig-er-jorden/
   song.txt          UltraStar-fil (tekst, noter, timing)
   audio.ogg         akkompagnement (ogg eller mp3)
   cover.jpg         valgfritt
-  salmestar.json    SalmeStar-metadata
+  psalmstar.json    PsalmStar-metadata
 ```
 
 **Parseren skal støtte:**
@@ -256,7 +259,7 @@ songs/deilig-er-jorden/
 - Tegnsett: UTF-8 først. Er filen ugyldig UTF-8, prøv Windows-1252, slik at æ, ø og å blir riktige i eldre filer.
 - Relativ modus (`#RELATIVE:YES`) regnes om til absolutte beats ved import.
 
-**salmestar.json (eksempel):**
+**psalmstar.json (eksempel):**
 
 ```json
 {
@@ -280,7 +283,7 @@ songs/deilig-er-jorden/
 
 1. Richard drar en mappe eller zip inn i «Sangbibliotek»-skjermen.
 2. Parseren validerer: lyd finnes, BPM > 0, noter i stigende rekkefølge, ingen overlapp, minst én linje.
-3. Mangler `salmestar.json`, åpnes et skjema for kategori, tema og rettigheter. Rettighetsfeltet er påkrevd.
+3. Mangler `psalmstar.json`, åpnes et skjema for kategori, tema og rettigheter. Rettighetsfeltet er påkrevd.
 4. Sangen kopieres til `songs/<id>/`, og en importrapport viser advarsler (f.eks. «note 34 er 3 oktaver over resten»).
 5. Biblioteket indekseres på nytt og lagres som `library.json` for rask oppstart.
 
@@ -410,7 +413,7 @@ Eksempler på replikker:
 - Notebjelker som glassmaleri-segmenter med gull-kant. Truffet del lyser opp.
 - Menyer som overhead-lysark på en prosjektor med litt skjev vinkel og støvkorn.
 - Overskrifter i en gotisk tittelskrift (f.eks. UnifrakturMaguntia, OFL) og brødtekst i en lesbar sans.
-- Animerte temabakgrunner i PixiJS: stjernehimmel (jul), solnedgang over fjord (sommer), kirkeinteriør med lys, 90-talls lovsangsbakgrunn med lysstråler og due. Hver sang peker på ett tema i `salmestar.json`.
+- Animerte temabakgrunner i PixiJS: stjernehimmel (jul), solnedgang over fjord (sommer), kirkeinteriør med lys, 90-talls lovsangsbakgrunn med lysstråler og due. Hver sang peker på ett tema i `psalmstar.json`.
 
 ## Skjermer og brukerflyt
 
@@ -418,7 +421,7 @@ Verten styres med mus og tastatur av arrangøren. Mobilene brukes bare til å bl
 
 **En typisk kveld:**
 
-1. Arrangøren starter SalmeStar på PC-en. Tittelskjerm med orgelbrus.
+1. Arrangøren starter PsalmStar på PC-en. Tittelskjerm med orgelbrus.
 2. Lobby: QR-kode og adresse (f.eks. `https://192.168.1.20:7443`) vises stort. Ungdommene skanner, godtar sertifikatvarselet én gang, gir mikrofontilgang og skriver navn.
 3. Arrangøren kobler eventuelle kablede mikrofoner til spillere (kanal 1, kanal 2 osv.).
 4. Modusvalg: Duell, Lag mot lag, Send mikrofonen videre, Turnering eller Allsang. Utfordringskort av/på. Vanskelighetsgrad.
@@ -458,14 +461,14 @@ Verten styres med mus og tastatur av arrangøren. Mobilene brukes bare til å bl
 Ett monorepo med to frontends (storskjerm og mobil). Format, poeng og protokoll ligger i Rust-crater. TypeScript-typene genereres fra Rust.
 
 ```
-salmestar/
+psalmstar/
   CLAUDE.md
   THIRD_PARTY_NOTICES.md
   Cargo.toml             Cargo-workspace
   crates/
     encore-core/         kopi av Encores kjerne (MIT): parser, tonehøyde, poeng
-    salmestar-core/      SalmeStar-regler: poengøkt, titler, moduser, salmestar.json, falsk sanger
-    salmestar-protocol/  alle meldingstyper (mobil ↔ vert, Rust → storskjerm), genererer TS
+    psalmstar-core/      PsalmStar-regler: poengøkt, titler, moduser, psalmstar.json, falsk sanger
+    psalmstar-protocol/  alle meldingstyper (mobil ↔ vert, Rust → storskjerm), genererer TS
   src-tauri/
     src/
       lib.rs
@@ -490,7 +493,7 @@ salmestar/
     AGENTS.md            arbeidsstrømmer og briefer
 ```
 
-**Kjernetyper.** Typene under var utkastet. Gjeldende typer ligger i `crates/salmestar-protocol/src/lib.rs` (protokoll) og `crates/encore-core/src/ultrastar/model.rs` (sang):
+**Kjernetyper.** Typene under var utkastet. Gjeldende typer ligger i `crates/psalmstar-protocol/src/lib.rs` (protokoll) og `crates/encore-core/src/ultrastar/model.rs` (sang):
 
 ```ts
 type NoteType = "normal" | "golden" | "freestyle" | "rap" | "goldenRap";
@@ -515,7 +518,7 @@ interface Song {
   bpm: number;
   gapMs: number;
   tracks: Line[][];              // [P1] eller [P1, P2] ved duett
-  salmestar: SalmeStarMeta;
+  psalmstar: PsalmStarMeta;
 }
 
 interface PitchFrame {
@@ -536,7 +539,7 @@ interface Player {
 }
 ```
 
-**Protokoll (JSON, `crates/salmestar-protocol`). Transporten er WebSocket eller fetch/SSE, se fase 0:**
+**Protokoll (JSON, `crates/psalmstar-protocol`). Transporten er WebSocket eller fetch/SSE, se fase 0:**
 
 | Retning | Melding | Innhold |
 | --- | --- | --- |
@@ -548,7 +551,7 @@ interface Player {
 | Mobil → vert | `frames` | 5 `PitchFrame` per pakke (ca. 10 pakker i sekundet) |
 | Vert → mobil | `result` | poeng, tittel, plassering |
 
-**Lagring:** `library.json`, `highscores.json` og `settings.json` i Tauri sin app-datamappe. Sangene ligger i `~/SalmeStar/songs/`, slik at Richard lett kan sikkerhetskopiere dem.
+**Lagring:** `library.json`, `highscores.json` og `settings.json` i Tauri sin app-datamappe. Sangene ligger i `~/PsalmStar/songs/`, slik at Richard lett kan sikkerhetskopiere dem.
 
 ## Faser og milepæler
 
@@ -560,7 +563,7 @@ Syv faser. Hver fase slutter med et krav som må være oppfylt før neste starte
    - Test transport (a)–(c) fra «Endringer 19. des.» og klientisolasjon på skolens nett, kirkas nett og egen reiseruter.
    - Krav: minst én transport virker på både iPhone og Android, og forsinkelsen fra mobil til vert er under 150 ms. Feiler iPhone på alle, velg reserve (d): vertens egen mikrofon og lydanlegg som hovedløsning.
 2. **Fase 1 – Kjerne og én spiller**
-   - encore-core inn i `crates/`, SalmeStar-regler i `salmestar-core` med tester.
+   - encore-core inn i `crates/`, PsalmStar-regler i `psalmstar-core` med tester.
    - Tauri-vert som spiller av lyd i Rust og tegner notebjelker og tekst i PixiJS.
    - Vertens standardmikrofon via cpal og `PitchDetector` som eneste inngang.
    - Krav: tre testsanger kan spilles fra start til slutt, og poengtestene passerer.
@@ -582,7 +585,7 @@ Syv faser. Hver fase slutter med et krav som må være oppfylt før neste starte
    - Kanalvalg per spiller (f.eks. trådløse mikrofoner via Qu-5 over USB), kalibrering av hele runden ut → inn.
    - Tauri-bygg for macOS og Windows, ikon og installasjonsveiledning.
    - Støtte for lisensfil som låser opp `licensed`-sangpakker (forberedelse til lovsang).
-   - Krav: SalmeStar installeres på en ny PC og kjøres med trådløse mikrofoner på under 10 minutter.
+   - Krav: PsalmStar installeres på en ny PC og kjøres med trådløse mikrofoner på under 10 minutter.
 
 ## Sangbibliotek og rettigheter
 
@@ -605,7 +608,7 @@ Første pakke er 10 salmer der tekst og melodi er fri, med akkompagnement som Ri
 
 **Rutine for hver sang:**
 
-1. Fyll ut rettighetsfeltene i `salmestar.json` med navn og dødesår for tekst, melodi og oversettelse.
+1. Fyll ut rettighetsfeltene i `psalmstar.json` med navn og dødesår for tekst, melodi og oversettelse.
 2. Spill inn eget akkompagnement uten vokal, gjerne med en svak melodistemme som støtte.
 3. Lag UltraStar-filen i Yass: legg stavelser på tidslinjen og juster tonehøyde etter salmeboka.
 4. Importer og test med to sangere før sangen havner i pakken.

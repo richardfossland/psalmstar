@@ -36,7 +36,7 @@ mod end_to_end;
 pub use engine::{AudioEngine, AudioStatus, SongInfo};
 pub use input::InputDeviceInfo;
 
-use salmestar_protocol::HOST_EVENT;
+use psalmstar_protocol::HOST_EVENT;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use tauri::{AppHandle, Emitter, State};

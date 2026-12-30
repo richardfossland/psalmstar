@@ -1,5 +1,5 @@
 {
-  "name": "@salmestar/protocol",
+  "name": "@psalmstar/protocol",
   "private": true,
   "type": "module",
   "main": "src/index.ts",

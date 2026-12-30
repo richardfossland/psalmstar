@@ -1,4 +1,4 @@
-// Typene er generert fra crates/salmestar-protocol. Ikke rediger generated/ for hånd.
+// Typene er generert fra crates/psalmstar-protocol. Ikke rediger generated/ for hånd.
 export type { PitchFrame } from "./generated/PitchFrame";
 export type { Player } from "./generated/Player";
 export type { MicSource } from "./generated/MicSource";
@@ -22,12 +22,12 @@ export type { RelayToHost } from "./generated/RelayToHost";
 export type { RejectCode } from "./generated/RejectCode";
 
 /** Tauri-hendelsesnavnet for HostEvent. Må være lik HOST_EVENT i Rust. */
-export const HOST_EVENT = "salmestar://host";
+export const HOST_EVENT = "psalmstar://host";
 
-/** Må være lik PROTOCOL_VERSION i crates/salmestar-protocol/src/lib.rs. */
+/** Må være lik PROTOCOL_VERSION i crates/psalmstar-protocol/src/lib.rs. */
 export const PROTOCOL_VERSION = 3;
 
-// Rom og relé. Må være lik konstantene i crates/salmestar-protocol/src/room.rs.
+// Rom og relé. Må være lik konstantene i crates/psalmstar-protocol/src/room.rs.
 export const ROOM_CODE_LEN = 4;
 export const ROOM_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ";
 export const MAX_PLAYERS_PER_ROOM = 12;

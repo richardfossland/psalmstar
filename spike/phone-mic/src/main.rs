@@ -42,7 +42,7 @@ const APP_JS: &str = include_str!("../static/app.js");
 const WORKLET_JS: &str = include_str!("../static/pitch-worklet.js");
 
 #[derive(Parser, Debug)]
-#[command(about = "SalmeStar fase 0: test av mobilmikrofon over lokalt nett")]
+#[command(about = "PsalmStar fase 0: test av mobilmikrofon over lokalt nett")]
 struct Args {
     /// LAN-IP som skal stå i sertifikatet og i QR-koden. Standard: første private IPv4-adresse.
     #[arg(long)]
@@ -56,7 +56,7 @@ struct Args {
     /// Vertsnavn i ekte sertifikat, f.eks. salme.sundaysuite.app. Brukes i QR-kode og lenker.
     #[arg(long)]
     host: Option<String>,
-    /// Mappe for det selvsignerte sertifikatet og nøkkelen. Standard: ~/.salmestar/spike-certs
+    /// Mappe for det selvsignerte sertifikatet og nøkkelen. Standard: ~/.psalmstar/spike-certs
     /// (utenfor repoet, så nøkkelen aldri havner i git).
     #[arg(long)]
     cert_dir: Option<PathBuf>,
@@ -72,7 +72,7 @@ struct Args {
     quiet: bool,
 }
 
-/// Samme form som `PitchFrame` i `crates/salmestar-protocol`.
+/// Samme form som `PitchFrame` i `crates/psalmstar-protocol`.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 struct PitchFrame {
@@ -381,7 +381,7 @@ async fn main() -> Result<()> {
     let help_url = format!("http://{host}:{}", args.http_port);
     let test_url = format!("https://{host}:{}", args.https_port);
     eprintln!();
-    eprintln!("SalmeStar fase 0 – mobilmikrofon");
+    eprintln!("PsalmStar fase 0 – mobilmikrofon");
     eprintln!("  Hjelpeside (QR peker hit): {help_url}");
     eprintln!("  Testside (HTTPS):          {test_url}");
     eprintln!("  På denne maskinen:         https://localhost:{}", args.https_port);

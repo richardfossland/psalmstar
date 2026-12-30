@@ -1,6 +1,6 @@
 // Mobilen i rommet: tilkobling, plass, klokkesynk, mikrofon og hva skjermen skal vise.
 import { signal } from "@preact/signals";
-import { windowOf, type SymbolId } from "@salmestar/glass";
+import { windowOf, type SymbolId } from "@psalmstar/glass";
 import {
   PROTOCOL_VERSION,
   ROOM_CODE_ALPHABET,
@@ -10,12 +10,12 @@ import {
   type Player,
   type RejectCode,
   type ServerMessage,
-} from "@salmestar/protocol";
-import { ClockSync, LiveSocket, type SocketStatus } from "@salmestar/room";
+} from "@psalmstar/protocol";
+import { ClockSync, LiveSocket, type SocketStatus } from "@psalmstar/room";
 import { FrameBuffer, levelOf, VoiceCheck } from "./frames";
 import { micErrorOf, PhoneMic, type MicError } from "./mic";
 
-const STORE = "salmestar.mobil";
+const STORE = "psalmstar.mobil";
 
 interface Saved {
   name: string;

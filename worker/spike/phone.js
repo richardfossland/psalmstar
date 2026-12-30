@@ -3,7 +3,7 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 const NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-const PROTOCOL_VERSION = 3; // = PROTOCOL_VERSION i @salmestar/protocol
+const PROTOCOL_VERSION = 3; // = PROTOCOL_VERSION i @psalmstar/protocol
 const PLAYER_ID = "w0-" + Math.random().toString(36).slice(2, 6);
 const params = new URLSearchParams(location.search);
 

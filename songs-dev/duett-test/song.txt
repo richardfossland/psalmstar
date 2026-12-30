@@ -1,6 +1,6 @@
 #VERSION:1.0.0
 #TITLE:Duetten
-#ARTIST:SalmeStar testsang
+#ARTIST:PsalmStar testsang
 #MP3:audio.wav
 #BPM:100
 #GAP:1200

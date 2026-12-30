@@ -29,4 +29,4 @@ Skriv ned: mobiltype, om noen falt ut, og om streken henger etter sangen.
 
 ## Lokalt på utviklermaskinen
 
-`pnpm build`, så `pnpm --filter @salmestar/worker build` og `pnpm --filter @salmestar/worker dev`, og åpne http://localhost:8787. Ikke kjør `pnpm test:worker` samtidig: den bygger sidene på nytt og starter serveren om.
+`pnpm build`, så `pnpm --filter @psalmstar/worker build` og `pnpm --filter @psalmstar/worker dev`, og åpne http://localhost:8787. Ikke kjør `pnpm test:worker` samtidig: den bygger sidene på nytt og starter serveren om.

@@ -11,7 +11,7 @@ import {
   type RelayToHost,
   type RoomCreated,
   type ServerMessage,
-} from "@salmestar/protocol";
+} from "@psalmstar/protocol";
 
 // ---------- hjelpere ----------
 
@@ -76,7 +76,7 @@ async function open(path: string, headers: Record<string, string> = {}): Promise
   return new Sock(res.webSocket!);
 }
 
-const hostHeaders = (token: string) => ({ "Sec-WebSocket-Protocol": `salmestar, token.${token}` });
+const hostHeaders = (token: string) => ({ "Sec-WebSocket-Protocol": `psalmstar, token.${token}` });
 const openHost = (r: RoomCreated) => open(`/api/rooms/${r.code}/host`, hostHeaders(r.hostToken));
 const openPlayer = (code: string) => open(`/api/rooms/${code}/play`);
 
@@ -137,17 +137,17 @@ describe("vert", () => {
     expect((await get(`/api/rooms/${r.code}/host`)).status).toBe(403);
     // Tokenet i URL-en gjelder ikke lenger
     expect((await get(`/api/rooms/${r.code}/host?token=${r.hostToken}`)).status).toBe(403);
-    expect((await get(`/api/rooms/${r.code}/host?token=${r.hostToken}`, { "Sec-WebSocket-Protocol": "salmestar" })).status).toBe(403);
-    // Riktig token uten at "salmestar" er med
+    expect((await get(`/api/rooms/${r.code}/host?token=${r.hostToken}`, { "Sec-WebSocket-Protocol": "psalmstar" })).status).toBe(403);
+    // Riktig token uten at "psalmstar" er med
     expect((await get(`/api/rooms/${r.code}/host`, { "Sec-WebSocket-Protocol": `token.${r.hostToken}` })).status).toBe(403);
     expect((await get(`/api/rooms/ZZZZ/host`, hostHeaders(r.hostToken))).status).toBe(403);
   });
 
-  it("godtar token i under-protokollen og ekko-er salmestar (uten tokenet)", async () => {
+  it("godtar token i under-protokollen og ekko-er psalmstar (uten tokenet)", async () => {
     const r = await createRoom();
     const res = await SELF.fetch(`https://t/api/rooms/${r.code}/host`, { headers: { Upgrade: "websocket", ...hostHeaders(r.hostToken) } });
     expect(res.status).toBe(101);
-    expect(res.headers.get("Sec-WebSocket-Protocol")).toBe("salmestar");
+    expect(res.headers.get("Sec-WebSocket-Protocol")).toBe("psalmstar");
     res.webSocket!.accept();
   });
 

@@ -11,7 +11,7 @@ import {
   type RejectCode,
   type RelayToHost,
   type ServerMessage,
-} from "@salmestar/protocol";
+} from "@psalmstar/protocol";
 import { isValidRoomCode, randomConnId, tokensEqual } from "./codes";
 
 /** Mobiler som sender oftere enn dette (meldinger per sekund) blir avvist med tooMuchTraffic. */
@@ -70,11 +70,11 @@ export class Room extends DurableObject<Env> {
     const closed = kv.get<boolean>("closed") === true;
 
     if (role === "host") {
-      // Tokenet ligger i Sec-WebSocket-Protocol (["salmestar", "token.<token>"]), aldri i URL-en,
+      // Tokenet ligger i Sec-WebSocket-Protocol (["psalmstar", "token.<token>"]), aldri i URL-en,
       // siden URL-er havner i logger. Feil token avvises før oppgradering, uten å røpe om rommet finnes.
       const offered = (request.headers.get("Sec-WebSocket-Protocol") ?? "").split(",").map((p) => p.trim());
       const given = offered.find((p) => p.startsWith("token."))?.slice("token.".length) ?? "";
-      if (!offered.includes("salmestar") || !isValidRoomCode(code) || !token || closed || !tokensEqual(given, token)) {
+      if (!offered.includes("psalmstar") || !isValidRoomCode(code) || !token || closed || !tokensEqual(given, token)) {
         return new Response("forbidden", { status: 403 });
       }
       return this.acceptHost(code);
@@ -120,7 +120,7 @@ export class Room extends DurableObject<Env> {
     const conns = this.playerSockets().map(([, conn]) => conn);
     this.sendToHost(server, { type: "ready", code, conns });
     this.broadcastPlayers({ type: "hostStatus", connected: true });
-    return new Response(null, { status: 101, webSocket: client, headers: { "Sec-WebSocket-Protocol": "salmestar" } });
+    return new Response(null, { status: 101, webSocket: client, headers: { "Sec-WebSocket-Protocol": "psalmstar" } });
   }
 
   private async acceptPlayer(early: RejectCode | null): Promise<Response> {

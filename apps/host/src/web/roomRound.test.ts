@@ -16,7 +16,7 @@ describe("runde med mobiler", () => {
     expect(pickSingers(here, here)).toHaveLength(4);
   });
   it("QR-koden har hvit kant på fire ruter", () => {
-    const svg = qrSvg("https://salmestar.sundaysuite.app/m/#KXBR");
+    const svg = qrSvg("https://psalmstar.sundaysuite.app/m/#KXBR");
     const xs = [...svg.matchAll(/M(\d+) (\d+)h1/g)].map((m) => Number(m[1]));
     expect(Math.min(...xs)).toBe(4);
   });

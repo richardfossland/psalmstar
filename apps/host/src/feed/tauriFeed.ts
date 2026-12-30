@@ -1,6 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type EventCallback, type UnlistenFn } from "@tauri-apps/api/event";
-import { HOST_EVENT, type HostEvent } from "@salmestar/protocol";
+import { HOST_EVENT, type HostEvent } from "@psalmstar/protocol";
 import type { GameFeed, HostEventHandler } from "./types";
 
 type ListenFn = <T>(event: string, handler: EventCallback<T>) => Promise<UnlistenFn>;

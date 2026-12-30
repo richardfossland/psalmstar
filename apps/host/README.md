@@ -5,7 +5,7 @@ Tegner spillet med PixiJS, bare fra `HostEvent`-er. Skjermen regner ingen poeng 
 ## Kjøre i nettleser uten Rust
 
 ```bash
-pnpm --filter @salmestar/host dev
+pnpm --filter @psalmstar/host dev
 ```
 
 Åpne `http://localhost:1420/`. Utenfor Tauri bruker skjermen `fakeFeed` (en falsk sanger i TS).
@@ -32,4 +32,4 @@ All vanlig brukertekst (rangeringsord, «Resultat», «Kombo», ventetekst) ligg
   (`createBackground` og `noteStyle`) og sendes inn som `theme` til `GameScreen`.
 - `src/screens/game/` Preact-skjermen som eier Pixi-appen.
 
-Måle bildekostnad i dev-modus (konsollen): `window.__salmestar` gir `{ app, scene, store }`.
+Måle bildekostnad i dev-modus (konsollen): `window.__psalmstar` gir `{ app, scene, store }`.

@@ -1,5 +1,5 @@
 {
-  "name": "@salmestar/host",
+  "name": "@psalmstar/host",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,10 +9,10 @@
   },
   "dependencies": {
     "@preact/signals": "^2.0.0",
-    "@salmestar/audio-web": "workspace:*",
-    "@salmestar/glass": "workspace:*",
-    "@salmestar/protocol": "workspace:*",
-    "@salmestar/room": "workspace:*",
+    "@psalmstar/audio-web": "workspace:*",
+    "@psalmstar/glass": "workspace:*",
+    "@psalmstar/protocol": "workspace:*",
+    "@psalmstar/room": "workspace:*",
     "@tauri-apps/api": "^2.13.0",
     "pixi.js": "^8.24.0",
     "preact": "^10.27.0",

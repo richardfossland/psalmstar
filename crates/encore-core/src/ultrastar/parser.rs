@@ -321,7 +321,7 @@ pub fn parse_from_str(content: &str) -> Result<(Song, Vec<String>), ParseError> 
                     }
                 }
             }
-            // SalmeStar-patch (se PATCHES.md): «B beat bpm» i notedelen er standard
+            // PsalmStar-patch (se PATCHES.md): «B beat bpm» i notedelen er standard
             // UltraStar for tempobytte. I relativ modus er beat relativ til gjeldende linje.
             'B' | 'b' => {
                 let mut parts = line[1..].split_whitespace();
@@ -481,7 +481,7 @@ pub fn parse_from_str(content: &str) -> Result<(Song, Vec<String>), ParseError> 
     ))
 }
 
-// SalmeStar-patch (se PATCHES.md): tester for «B beat bpm» i notedelen.
+// PsalmStar-patch (se PATCHES.md): tester for «B beat bpm» i notedelen.
 #[cfg(test)]
 mod b_line_tests {
     use super::*;

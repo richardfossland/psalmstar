@@ -1,4 +1,4 @@
-import type { PitchFrame } from "@salmestar/protocol";
+import type { PitchFrame } from "@psalmstar/protocol";
 import { describe, expect, it } from "vitest";
 import type { StartRequest } from "../api";
 import { startErrorText } from "./backend";
@@ -36,11 +36,11 @@ describe("web-sanger", () => {
     expect(practiceSong()?.audioUrl).toMatch(/audio\.wav/);
   });
 
-  it("hopper over sanger uten lydfil eller salmestar.json", () => {
+  it("hopper over sanger uten lydfil eller psalmstar.json", () => {
     const txt = "#TITLE:X\n#MP3:a.mp3\n: 0 1 60 la\nE";
     expect(buildSongs({ "/s/x/song.txt": txt }, {}, { "/s/x/a.mp3": "u" })).toEqual([]);
-    expect(buildSongs({ "/s/x/song.txt": txt }, { "/s/x/salmestar.json": "{}" }, {})).toEqual([]);
-    expect(buildSongs({ "/s/x/song.txt": txt }, { "/s/x/salmestar.json": "{}" }, { "/s/x/a.mp3": "u" })[0]!.summary.id).toBe("x");
+    expect(buildSongs({ "/s/x/song.txt": txt }, { "/s/x/psalmstar.json": "{}" }, {})).toEqual([]);
+    expect(buildSongs({ "/s/x/song.txt": txt }, { "/s/x/psalmstar.json": "{}" }, { "/s/x/a.mp3": "u" })[0]!.summary.id).toBe("x");
   });
 
   it("leser UltraStar-hodet", () => {

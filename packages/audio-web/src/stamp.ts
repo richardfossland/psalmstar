@@ -1,4 +1,4 @@
-import type { PitchFrame } from "@salmestar/protocol";
+import type { PitchFrame } from "@psalmstar/protocol";
 
 /** Måling fra workleten. `centerTime` er render-tid (s) for midten av analysevinduet. */
 export interface RawPitch {

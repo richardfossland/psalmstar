@@ -1,5 +1,5 @@
 // Enkel falsk sanger i TS for utvikling i nettleser. Ikke poengregler: Rust gjør det på ekte.
-import type { LineView, NoteView } from "@salmestar/protocol";
+import type { LineView, NoteView } from "@psalmstar/protocol";
 import { noteAt } from "../game/timeline";
 import { hash01 } from "./rng";
 

@@ -278,7 +278,7 @@ fn hermite(y0: f32, y1: f32, y2: f32, y3: f32, t: f32) -> f32 {
 }
 
 /// Reservedriver uten lydkort: kaller `Renderer::render` i sanntid fra en egen tråd.
-/// Brukes når maskinen mangler lydutgang og når `SALMESTAR_NULL_AUDIO=1` (tester, CI).
+/// Brukes når maskinen mangler lydutgang og når `PSALMSTAR_NULL_AUDIO=1` (tester, CI).
 pub struct NullDriver {
     stop: Arc<AtomicBool>,
     thread: Option<JoinHandle<()>>,
@@ -292,7 +292,7 @@ impl NullDriver {
         let stop = Arc::new(AtomicBool::new(false));
         let thread_stop = Arc::clone(&stop);
         let thread = std::thread::Builder::new()
-            .name("salmestar-null-audio".into())
+            .name("psalmstar-null-audio".into())
             .spawn(move || {
                 let mut buf = vec![0.0f32; NULL_BLOCK_FRAMES * renderer.out_channels];
                 let block_ns = (NULL_BLOCK_FRAMES as u64 * 1_000_000_000) / u64::from(renderer.out_rate);

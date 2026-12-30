@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { HOST_EVENT, type HostEvent } from "@salmestar/protocol";
+import { HOST_EVENT, type HostEvent } from "@psalmstar/protocol";
 import { createTauriFeed } from "./tauriFeed";
 
 function fakeListen() {

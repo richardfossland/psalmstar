@@ -1,7 +1,7 @@
-// Cloudflare Worker for SalmeStar: ruter /api/* til rom (Durable Object per romkode).
+// Cloudflare Worker for PsalmStar: ruter /api/* til rom (Durable Object per romkode).
 // Statiske filer (storskjerm på /, mobil på /m/) serveres av Workers static assets. Bare /api/* og
 // navigasjon på /m/* (SPA-reserve) går gjennom denne koden; se `run_worker_first` i wrangler.jsonc.
-import { PROTOCOL_VERSION, type RoomCreated, type ServerMessage } from "@salmestar/protocol";
+import { PROTOCOL_VERSION, type RoomCreated, type ServerMessage } from "@psalmstar/protocol";
 import { isValidRoomCode, randomRoomCode, randomToken } from "./codes";
 
 export { Room } from "./room";

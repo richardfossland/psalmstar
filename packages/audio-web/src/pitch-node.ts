@@ -1,4 +1,4 @@
-import type { PitchFrame } from "@salmestar/protocol";
+import type { PitchFrame } from "@psalmstar/protocol";
 import { stampFrame, type RawPitch, type RenderToSong } from "./stamp";
 
 export interface PitchNodeUrls {
@@ -63,7 +63,7 @@ export class PitchNode {
     processorOptions: { module: WebAssembly.Module } | { bytes: ArrayBuffer },
     mode: "module" | "bytes",
   ): Promise<PitchNode> {
-    const node = new AudioWorkletNode(ctx, "salmestar-pitch", {
+    const node = new AudioWorkletNode(ctx, "psalmstar-pitch", {
       numberOfInputs: 1,
       numberOfOutputs: 1,
       outputChannelCount: [1],

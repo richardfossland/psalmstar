@@ -26,11 +26,11 @@ pub fn pick_lan_ip() -> Option<IpAddr> {
     candidates.first().map(|(_, ip)| *ip)
 }
 
-/// Standardmappe for sertifikat og nøkkel: `~/.salmestar/spike-certs`, utenfor repoet.
+/// Standardmappe for sertifikat og nøkkel: `~/.psalmstar/spike-certs`, utenfor repoet.
 pub fn default_cert_dir() -> PathBuf {
     let home = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE"));
     match home {
-        Some(h) => PathBuf::from(h).join(".salmestar").join("spike-certs"),
+        Some(h) => PathBuf::from(h).join(".psalmstar").join("spike-certs"),
         None => PathBuf::from("certs"),
     }
 }
@@ -78,8 +78,8 @@ pub fn ensure_self_signed(dir: &Path, ip: IpAddr, regenerate: bool) -> Result<(P
         SanType::DnsName("localhost".try_into()?),
     ];
     let mut dn = DistinguishedName::new();
-    dn.push(DnType::CommonName, "SalmeStar fase 0");
-    dn.push(DnType::OrganizationName, "SalmeStar");
+    dn.push(DnType::CommonName, "PsalmStar fase 0");
+    dn.push(DnType::OrganizationName, "PsalmStar");
     params.distinguished_name = dn;
     // Apple godtar bare ganske kort levetid på tjenersertifikat; ett år holder for testen.
     params.not_before = OffsetDateTime::now_utc() - Duration::days(1);

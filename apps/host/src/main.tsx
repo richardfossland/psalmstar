@@ -1,8 +1,8 @@
 import { render } from "preact";
 import { App } from "./App";
 import { installErrorForwarding } from "./hostLog";
-import "@salmestar/glass/src/fonts.css";
-import "@salmestar/glass/src/tokens.css";
+import "@psalmstar/glass/src/fonts.css";
+import "@psalmstar/glass/src/tokens.css";
 import "./style.css";
 
 installErrorForwarding();

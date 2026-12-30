@@ -10,12 +10,12 @@
   "kombo": "Kombo ×{n}",
   "resultat": "Resultat",
   "venter": {
-    "tittel": "SalmeStar",
+    "tittel": "PsalmStar",
     "tekst": "Venter på sang …"
   },
   "start": {
     "overskrift": "Velg sang",
-    "ingenSanger": "Fant ingen sanger. Legg sangmapper i ~/SalmeStar/songs/.",
+    "ingenSanger": "Fant ingen sanger. Legg sangmapper i ~/PsalmStar/songs/.",
     "vanskelighet": "Vanskelighetsgrad",
     "lett": "Lett",
     "middels": "Middels",

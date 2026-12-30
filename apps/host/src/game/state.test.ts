@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { HostEvent, SongView } from "@salmestar/protocol";
+import type { HostEvent, SongView } from "@psalmstar/protocol";
 import { line, note, player } from "./fixtures";
 import { addHit, applyEvent, createGameState, KEEP_MS } from "./state";
 

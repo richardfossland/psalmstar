@@ -1,5 +1,5 @@
 // En runde der mobilene i rommet synger: gjør klar spillerne, sier fra til mobilene, og starter lyden.
-import type { Difficulty, PlayerResult } from "@salmestar/protocol";
+import type { Difficulty, PlayerResult } from "@psalmstar/protocol";
 import guide from "../../../../content/guide.nb.json";
 import type { Roster } from "../room/roster";
 import type { WebRound } from "./round";

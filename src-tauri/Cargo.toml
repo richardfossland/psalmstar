@@ -1,13 +1,13 @@
 [package]
-name = "salmestar"
-description = "SalmeStar – vertsappen"
+name = "psalmstar"
+description = "PsalmStar – vertsappen"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
 
 [lib]
-name = "salmestar_lib"
+name = "psalmstar_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
@@ -18,8 +18,8 @@ ts-rs = "12"
 tauri = { version = "2", features = [] }
 serde = { workspace = true }
 serde_json = { workspace = true }
-salmestar-core = { path = "../crates/salmestar-core" }
-salmestar-protocol = { path = "../crates/salmestar-protocol" }
+psalmstar-core = { path = "../crates/psalmstar-core" }
+psalmstar-protocol = { path = "../crates/psalmstar-protocol" }
 encore-core = { path = "../crates/encore-core" }
 anyhow = { workspace = true }
 crossbeam-channel = "0.5"

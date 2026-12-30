@@ -1,7 +1,7 @@
 // Én spillers rullende notebane. Vindu, navn og poeng er HTML (screens/game/Hud.tsx).
 import { Container, Graphics, Text } from "pixi.js";
-import type { LineRating, LineView } from "@salmestar/protocol";
-import { symbolSvg, windowOf } from "@salmestar/glass";
+import type { LineRating, LineView } from "@psalmstar/protocol";
+import { symbolSvg, windowOf } from "@psalmstar/glass";
 import type { LaneLayout } from "../game/layout";
 import type { PlayerState } from "../game/state";
 import { uiText } from "../uiText";

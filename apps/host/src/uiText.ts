@@ -1,5 +1,5 @@
 // Brukertekst på storskjermen. Selve teksten ligger i content/ui.nb.json, så den kan redigeres uten kode.
-import type { LineRating } from "@salmestar/protocol";
+import type { LineRating } from "@psalmstar/protocol";
 import ui from "../../../content/ui.nb.json";
 
 export const uiText = {

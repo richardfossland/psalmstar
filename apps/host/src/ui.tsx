@@ -1,5 +1,5 @@
 // Små byggeklosser for skjermene rundt spillet.
-import { iconSvg, lancetSvg, type GlassWindow } from "@salmestar/glass";
+import { iconSvg, lancetSvg, type GlassWindow } from "@psalmstar/glass";
 import { useEffect, useMemo, useRef } from "preact/hooks";
 
 export const Svg = ({ html, class: c }: { html: string; class?: string }) => (

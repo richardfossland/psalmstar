@@ -1,5 +1,5 @@
 // Syntetiske sanger og spillere til `fakeFeed`. Bare utviklingsdata, ingen ekte salmer.
-import type { LineView, Lane, NoteKind, NoteView, Player, SongView } from "@salmestar/protocol";
+import type { LineView, Lane, NoteKind, NoteView, Player, SongView } from "@psalmstar/protocol";
 
 type Syl = [text: string, midi: number, beats: number, kind?: NoteKind];
 

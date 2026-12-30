@@ -7,7 +7,7 @@ const txts = import.meta.glob<string>(["../../../../songs/*/song.txt", "../../..
   import: "default",
   eager: true,
 });
-const metas = import.meta.glob<string>(["../../../../songs/*/salmestar.json", "../../../../songs-dev/*/salmestar.json"], {
+const metas = import.meta.glob<string>(["../../../../songs/*/psalmstar.json", "../../../../songs-dev/*/psalmstar.json"], {
   query: "?raw",
   import: "default",
   eager: true,
@@ -45,7 +45,7 @@ export function buildSongs(
   const songs: WebSong[] = [];
   for (const [path, txt] of Object.entries(txtFiles)) {
     const dir = path.slice(0, path.lastIndexOf("/"));
-    const metaJson = metaFiles[`${dir}/salmestar.json`];
+    const metaJson = metaFiles[`${dir}/psalmstar.json`];
     const h = parseHeader(txt);
     const audioName = h.get("MP3") ?? h.get("AUDIO");
     const audioUrl = audioName ? audioFiles[`${dir}/${audioName}`] : undefined;

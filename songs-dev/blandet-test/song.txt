@@ -1,6 +1,6 @@
 #VERSION:1.0.0
 #TITLE:Blandet
-#ARTIST:SalmeStar testsang
+#ARTIST:PsalmStar testsang
 #MP3:audio.wav
 #BPM:120
 #BPM: 40 90

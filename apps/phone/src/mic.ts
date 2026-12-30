@@ -1,6 +1,6 @@
 // Mikrofonen i mobilen: Web Audio, tonehøyde i en AudioWorklet (WASM) og tidsstempel mot vertens klokke.
-import { AudioContextSource, OffsetClock, openMic, PitchNode, type Mic } from "@salmestar/audio-web";
-import type { PitchFrame } from "@salmestar/protocol";
+import { AudioContextSource, OffsetClock, openMic, PitchNode, type Mic } from "@psalmstar/audio-web";
+import type { PitchFrame } from "@psalmstar/protocol";
 import pitchWasmUrl from "../../../crates/pitch-wasm/pkg/pitch_wasm_bg.wasm?url";
 import workletUrl from "../../../crates/pitch-wasm/pkg/pitch-worklet.js?url";
 

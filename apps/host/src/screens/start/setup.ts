@@ -1,5 +1,5 @@
-import type { Difficulty, GameMode } from "@salmestar/protocol";
-import { WINDOWS } from "@salmestar/glass";
+import type { Difficulty, GameMode } from "@psalmstar/protocol";
+import { WINDOWS } from "@psalmstar/glass";
 import type { InputChoice, PlayerSetup, SongSummary, StartRequest } from "../../api";
 
 export const MAX_PLAYERS = 4;

@@ -2393,6 +2393,56 @@ dependencies = [
 ]
 
 [[package]]
+name = "psalmstar"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "cpal",
+ "crossbeam-channel",
+ "encore-core",
+ "psalmstar-core",
+ "psalmstar-protocol",
+ "rtrb",
+ "serde",
+ "serde_json",
+ "symphonia",
+ "tauri",
+ "tauri-build",
+ "ts-rs",
+]
+
+[[package]]
+name = "psalmstar-core"
+version = "0.1.0"
+dependencies = [
+ "encore-core",
+ "psalmstar-protocol",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "psalmstar-protocol"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "ts-rs",
+]
+
+[[package]]
+name = "psalmstar-wasm"
+version = "0.1.0"
+dependencies = [
+ "psalmstar-core",
+ "psalmstar-protocol",
+ "serde",
+ "serde_json",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "quick-xml"
 version = "0.42.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2556,56 +2606,6 @@ name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
-
-[[package]]
-name = "salmestar"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "cpal",
- "crossbeam-channel",
- "encore-core",
- "rtrb",
- "salmestar-core",
- "salmestar-protocol",
- "serde",
- "serde_json",
- "symphonia",
- "tauri",
- "tauri-build",
- "ts-rs",
-]
-
-[[package]]
-name = "salmestar-core"
-version = "0.1.0"
-dependencies = [
- "encore-core",
- "salmestar-protocol",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "salmestar-protocol"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "ts-rs",
-]
-
-[[package]]
-name = "salmestar-wasm"
-version = "0.1.0"
-dependencies = [
- "salmestar-core",
- "salmestar-protocol",
- "serde",
- "serde_json",
- "wasm-bindgen",
-]
 
 [[package]]
 name = "same-file"

@@ -1,6 +1,6 @@
 // Tekstblokk for én stemme: nåværende linje med stavelsesmarkør, og neste linje under.
 import { Container, Graphics, Text } from "pixi.js";
-import type { LineView } from "@salmestar/protocol";
+import type { LineView } from "@psalmstar/protocol";
 import type { Rect } from "../game/layout";
 import { displayLine, layoutSyllables, lineText, markerPosition, sungSyllables, type SungSyllable } from "../game/lyrics";
 import { FONT_STACK, type Palette } from "./theme";

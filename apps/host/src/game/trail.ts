@@ -1,5 +1,5 @@
 // Ren logikk: hvilke deler av tonekurven som skal tegnes, og i hvilken stil.
-import type { LineView } from "@salmestar/protocol";
+import type { LineView } from "@psalmstar/protocol";
 import type { PitchPoint } from "./state";
 import { noteAt } from "./timeline";
 

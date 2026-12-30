@@ -1,4 +1,4 @@
-import type { HostEvent } from "@salmestar/protocol";
+import type { HostEvent } from "@psalmstar/protocol";
 import { SCENARIOS, type ScenarioId } from "./demoSongs";
 import { FakeSession } from "./fakeSession";
 import type { GameFeed, HostEventHandler } from "./types";

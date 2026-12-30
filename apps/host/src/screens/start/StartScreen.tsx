@@ -1,4 +1,4 @@
-import type { Difficulty, GameMode } from "@salmestar/protocol";
+import type { Difficulty, GameMode } from "@psalmstar/protocol";
 import { useEffect, useState } from "preact/hooks";
 import type { InputChoice, InputDeviceInfo, SongSummary } from "../../api";
 import { uiText } from "../../uiText";
@@ -53,7 +53,7 @@ export function StartScreen({ backend, onStarted }: Props) {
 
   return (
     <main class="start">
-      <h1>SalmeStar</h1>
+      <h1>PsalmStar</h1>
       <section>
         <h2>{t.overskrift}</h2>
         {songs && songs.length === 0 && <p>{backend.channels ? t.ingenSanger : t.ingenSangerWeb}</p>}

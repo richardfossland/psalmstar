@@ -1,5 +1,5 @@
 // Web-runden (W1): lyd og klokke med Web Audio, tonehøyde fra mikrofonen i en AudioWorklet
-// (pitch-wasm), og poeng fra salmestar-wasm via `webFeed`. Skjermen får de samme `HostEvent`-ene
+// (pitch-wasm), og poeng fra psalmstar-wasm via `webFeed`. Skjermen får de samme `HostEvent`-ene
 // som fra Tauri. Se «Web-app først» i docs/PLAN.md.
 import {
   AudioContextSource,
@@ -10,10 +10,10 @@ import {
   loadAudio,
   openMic,
   type Mic,
-} from "@salmestar/audio-web";
-import type { HostEvent, PitchFrame } from "@salmestar/protocol";
-import init, { WasmSession, fakeFramesJson } from "../../../../crates/salmestar-wasm/pkg/salmestar_wasm.js";
-import scoringWasmUrl from "../../../../crates/salmestar-wasm/pkg/salmestar_wasm_bg.wasm?url";
+} from "@psalmstar/audio-web";
+import type { HostEvent, PitchFrame } from "@psalmstar/protocol";
+import init, { WasmSession, fakeFramesJson } from "../../../../crates/psalmstar-wasm/pkg/psalmstar_wasm.js";
+import scoringWasmUrl from "../../../../crates/psalmstar-wasm/pkg/psalmstar_wasm_bg.wasm?url";
 import pitchWasmUrl from "../../../../crates/pitch-wasm/pkg/pitch_wasm_bg.wasm?url";
 import workletUrl from "../../../../crates/pitch-wasm/pkg/pitch-worklet.js?url";
 import { createWebFeed, type GameFeed } from "../feed";

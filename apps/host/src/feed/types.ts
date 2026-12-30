@@ -1,4 +1,4 @@
-import type { HostEvent } from "@salmestar/protocol";
+import type { HostEvent } from "@psalmstar/protocol";
 
 export type HostEventHandler = (event: HostEvent) => void;
 

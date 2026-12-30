@@ -1,5 +1,5 @@
 // Klokkesynk på mobilen: hvor mye vertens `performance.now()` ligger foran vår egen.
-import type { ClientMessage } from "@salmestar/protocol";
+import type { ClientMessage } from "@psalmstar/protocol";
 
 const KEEP = 10;
 

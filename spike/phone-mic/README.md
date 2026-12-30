@@ -2,7 +2,7 @@
 
 Mål: finne ut hvilken transport som virker for mobilmikrofon på **iPhone (Safari)** og **Android (Chrome)** uten internett. Største risiko er at Safari avviser `wss://` mot selvsignert sertifikat selv etter at du har godtatt varselet.
 
-Dette er en frittstående testserver. Ingenting her er en del av selve spillet, og ingenting går ut på internett. Det sendes ikke lyd, bare tone og volum (`PitchFrame`, samme form som i `crates/salmestar-protocol`).
+Dette er en frittstående testserver. Ingenting her er en del av selve spillet, og ingenting går ut på internett. Det sendes ikke lyd, bare tone og volum (`PitchFrame`, samme form som i `crates/psalmstar-protocol`).
 
 ## Hva som testes
 
@@ -23,7 +23,7 @@ Du trenger Rust (`cargo`). Fra denne mappen:
 cargo run --release
 ```
 
-Første gang lages et selvsignert sertifikat for maskinens wifi-adresse i `~/.salmestar/spike-certs/` (utenfor repoet, nøkkelen får rettigheter 0600; bytt mappe med `--cert-dir`). Det gjenbrukes til IP-en endrer seg. Terminalen viser:
+Første gang lages et selvsignert sertifikat for maskinens wifi-adresse i `~/.psalmstar/spike-certs/` (utenfor repoet, nøkkelen får rettigheter 0600; bytt mappe med `--cert-dir`). Det gjenbrukes til IP-en endrer seg. Terminalen viser:
 
 - hjelpesiden `http://<ip>:7080` og en **QR-kode** til den
 - testsiden `https://<ip>:7443`
@@ -35,7 +35,7 @@ Valg:
 | --- | --- |
 | `--ip 192.168.8.2` | Bruk denne adressen, hvis programmet velger feil nettverkskort |
 | `--regenerate` | Lag nytt sertifikat |
-| `--cert-dir mappe` | Hvor det selvsignerte sertifikatet og nøkkelen lagres (standard `~/.salmestar/spike-certs`) |
+| `--cert-dir mappe` | Hvor det selvsignerte sertifikatet og nøkkelen lagres (standard `~/.psalmstar/spike-certs`) |
 | `--quiet` | Én sammendragslinje i sekundet i stedet for én linje per pakke |
 | `--cert fil.pem --key nokkel.pem --host navn.sundaysuite.app` | Ekte sertifikat, transport (c) |
 
@@ -123,12 +123,12 @@ Eksempel med [lego](https://go-acme.github.io/lego/) og Cloudflare som DNS-lever
 ```bash
 brew install lego
 export CLOUDFLARE_DNS_API_TOKEN=…   # token med «Edit zone DNS» for sundaysuite.app
-lego --path ~/.salmestar/lego --email deg@example.no --dns cloudflare --domains salme.sundaysuite.app run
+lego --path ~/.psalmstar/lego --email deg@example.no --dns cloudflare --domains salme.sundaysuite.app run
 ```
 
 **Bruk alltid `--path` utenfor repoet.** Mappen inneholder privatnøkkelen til sertifikatet og ACME-kontonøkkelen, og repoet er offentlig. (`.gitignore` stopper `*.key`, `*.pem`, `*.crt` og `.lego/` som siste sikring, men ikke stol på den alene.)
 
-Filene havner i `~/.salmestar/lego/certificates/`: `salme.sundaysuite.app.crt` (hele kjeden) og `salme.sundaysuite.app.key`. Sertifikatet varer 90 dager.
+Filene havner i `~/.psalmstar/lego/certificates/`: `salme.sundaysuite.app.crt` (hele kjeden) og `salme.sundaysuite.app.key`. Sertifikatet varer 90 dager.
 
 (`acme.sh --issue --dns dns_cf -d salme.sundaysuite.app` og `certbot` med DNS-plugin gjør det samme.)
 
@@ -152,8 +152,8 @@ Ting som kan stjele navneoppslaget: mobilens «privat DNS»/DoH (Android) og iCl
 
 ```bash
 cargo run --release -- \
-  --cert ~/.salmestar/lego/certificates/salme.sundaysuite.app.crt \
-  --key ~/.salmestar/lego/certificates/salme.sundaysuite.app.key \
+  --cert ~/.psalmstar/lego/certificates/salme.sundaysuite.app.crt \
+  --key ~/.psalmstar/lego/certificates/salme.sundaysuite.app.key \
   --host salme.sundaysuite.app
 ```
 
@@ -185,5 +185,5 @@ Egen lokal sertifikatutsteder (CA): verten lager en CA og signerer tjenersertifi
 - `src/main.rs`: axum-ruter, begge transporter, ping/pong og forsinkelsesmåling. `src/cert.rs`: rcgen, valg av IP og QR.
 - `static/`: `index.html` og `app.js` (testsiden), `help.html` (hjelpesiden), `pitch-worklet.js` (**ferdig bygget**, sjekket inn).
 - Pitchy (MIT) og fft.js (MIT) er bundlet inn i `static/pitch-worklet.js` fra `worklet-src/`. Lisensteksten ligger i `static/LICENSES.txt`. Bygg på nytt med `cd worklet-src && npm install && npm run build`. Dette trengs bare hvis worklet-koden endres. Alt er innebygd i binæren, så den kjører uten filer ved siden av.
-- Meldingsformene er `ClientMessage`/`ServerMessage` fra `crates/salmestar-protocol` (`ping`/`pong`/`frames`), med tre tillegg som bare gjelder testen: `hello` (enhetsinfo), `seq` i `frames` og `ack` (kvittering med forsinkelse).
+- Meldingsformene er `ClientMessage`/`ServerMessage` fra `crates/psalmstar-protocol` (`ping`/`pong`/`frames`), med tre tillegg som bare gjelder testen: `hello` (enhetsinfo), `seq` i `frames` og `ack` (kvittering med forsinkelse).
 - Klokkesynk: median av 10 ping/pong ved start og et nytt ping hvert 5. sekund (sist 10 gjelder). `t` i hver frame er mobilens tid pluss median-offset, trukket tilbake til vinduets midtpunkt (ca. 21 ms).

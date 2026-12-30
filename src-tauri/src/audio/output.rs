@@ -62,7 +62,7 @@ impl OutputStatus {
 // Kilder
 // ---------------------------------------------------------------------------
 
-/// Ingen lydkort: klokka går i sanntid uten lyd. Bare når det er bedt om (`SALMESTAR_NULL_AUDIO`).
+/// Ingen lydkort: klokka går i sanntid uten lyd. Bare når det er bedt om (`PSALMSTAR_NULL_AUDIO`).
 pub struct NullOutput;
 
 impl OutputSource for NullOutput {

@@ -5,7 +5,7 @@ Lager en ferdig sang av noter og tekst. Samme noter gir både lyden og sangfila,
     pnpm lag:sang den-store-hvite-flokk
 
 - Inn: `noter/sanger/<id>.json` (tekst, tempo, rettigheter) og ABC-fila den peker på.
-- Ut: `songs/<id>/` med `song.txt`, `audio.mp3` og `salmestar.json`. Rediger ikke disse for hånd.
+- Ut: `songs/<id>/` med `song.txt`, `audio.mp3` og `psalmstar.json`. Rediger ikke disse for hånd.
 
 Trenger `ffmpeg`. Sangen kommer med i spillet av seg selv ved neste bygg.
 

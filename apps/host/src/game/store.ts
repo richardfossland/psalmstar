@@ -1,4 +1,4 @@
-import type { HostEvent } from "@salmestar/protocol";
+import type { HostEvent } from "@psalmstar/protocol";
 import { SongClock } from "./clock";
 import { applyEvent, createGameState, type GameState } from "./state";
 

@@ -1,7 +1,7 @@
 // HTML-laget over notebanene: topplinje, kirkevinduene med navn og poeng, tips i prøvelinja og resultatet.
 // Vinduene fylles med poengene (10 000 = helt tent). Alt leses av GameStore; ingenting regnes ut her.
-import { windowOf } from "@salmestar/glass";
-import type { PlayerResult } from "@salmestar/protocol";
+import { windowOf } from "@psalmstar/glass";
+import type { PlayerResult } from "@psalmstar/protocol";
 import { useEffect, useRef, useState } from "preact/hooks";
 import guide from "../../../../../content/guide.nb.json";
 import { computeLayout, type Rect } from "../../game/layout";

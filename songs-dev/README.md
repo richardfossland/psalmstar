@@ -7,12 +7,12 @@ Syntetiske testsanger for utvikling. Ingen ekte innspillinger eller beskyttet te
 | `blandet-test` | Gylne, frie og rap-noter (`*`, `F`, `R`, `G`) og BPM-skifte på beat 40 (120 → 90) |
 | `prove-linje` | Prøvelinja fra lobbyen (W2): to linjer på rundt 15 sekunder, én gyllen note. Vises ikke i sangvalget |
 
-Hver mappe har `song.txt`, `audio.wav` (sinus med overtoner, rap som støy) og `salmestar.json`.
+Hver mappe har `song.txt`, `audio.wav` (sinus med overtoner, rap som støy) og `psalmstar.json`.
 
-Filene lages av `crates/salmestar-core/examples/make_test_songs.rs`, så ikke rediger dem for hånd:
+Filene lages av `crates/psalmstar-core/examples/make_test_songs.rs`, så ikke rediger dem for hånd:
 
 ```
-cargo run -p salmestar-core --example make_test_songs
+cargo run -p psalmstar-core --example make_test_songs
 ```
 
 Lyden lages fra den innleste sangen, så den følger parserens timing også etter BPM-skiftet.

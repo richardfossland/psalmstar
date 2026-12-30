@@ -1,9 +1,9 @@
 // Kontrakten for utskiftbare temaer. Scenen (GameScene) kjenner bare disse grensesnittene;
 // W5 lager flere temaer ved å implementere `SceneTheme`.
 import type { Container, Graphics } from "pixi.js";
-import type { NoteKind } from "@salmestar/protocol";
+import type { NoteKind } from "@psalmstar/protocol";
 
-/** Farger som tall (0xRRGGBB). Leses fra CSS-variablene i @salmestar/glass. */
+/** Farger som tall (0xRRGGBB). Leses fra CSS-variablene i @psalmstar/glass. */
 export interface Palette {
   blue: number;
   ruby: number;

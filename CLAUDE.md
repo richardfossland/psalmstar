@@ -1,16 +1,16 @@
-# SalmeStar
+# PsalmStar
 
 Ironisk SingStar-spill med salmer for ungdomsklubb, tensing og klasserom.
 Full plan: `docs/PLAN.md`. **«Web-app først» er gjeldende**, deretter «Endringer 19. des.», deretter resten.
-SalmeStar bygges nå som web-app på `salmestar.sundaysuite.app`. Tauri-delene (`src-tauri/`) beholdes til en eventuell lokal app, men utvikles ikke videre nå.
+PsalmStar bygges nå som web-app på `psalmstar.sundaysuite.app`. Tauri-delene (`src-tauri/`) beholdes til en eventuell lokal app, men utvikles ikke videre nå.
 Arbeidsstrømmer og briefer: `docs/AGENTS.md`.
 
 ## Stack
-- Web: `apps/host` (storskjerm) og `apps/phone` (mobil) i nettleseren. `crates/salmestar-wasm` (poeng) og `crates/pitch-wasm` (tonehøyde) er Rust kompilert til WASM. `packages/audio-web` står for Web Audio og mikrofon. `worker/` er Cloudflare Worker med én Durable Object per rom.
+- Web: `apps/host` (storskjerm) og `apps/phone` (mobil) i nettleseren. `crates/psalmstar-wasm` (poeng) og `crates/pitch-wasm` (tonehøyde) er Rust kompilert til WASM. `packages/audio-web` står for Web Audio og mikrofon. `worker/` er Cloudflare Worker med én Durable Object per rom.
 - Tauri 2 (Rust) i `src-tauri/` (parkert). Preact + signals + TS + Vite i `apps/host` (storskjerm) og `apps/phone` (mobil). PixiJS tegner spillet.
 - `crates/encore-core`: kopi av Encores kjerne (MIT). Parser, tonehøyde og poeng. **Endre så lite som mulig**, og før hver endring i `crates/encore-core/PATCHES.md`.
-- `crates/salmestar-core`: SalmeStar-regler oppå encore-core.
-- `crates/salmestar-protocol`: alle meldingstyper. TS genereres til `packages/protocol/src/generated/` (rediger aldri disse for hånd).
+- `crates/psalmstar-core`: PsalmStar-regler oppå encore-core.
+- `crates/psalmstar-protocol`: alle meldingstyper. TS genereres til `packages/protocol/src/generated/` (rediger aldri disse for hånd).
 - Tauri-delen: axum mot mobil, cpal + symphonia for lyd (parkert). pnpm-workspace + Cargo-workspace.
 
 ## Regler
@@ -19,16 +19,16 @@ Arbeidsstrømmer og briefer: `docs/AGENTS.md`.
 - Ingen lydstrøm over nettverket, bare `PitchFrame`-pakker.
 - Ingen innlogging. Ingen kall til andre enn vår egen Worker. Ingen analyse, sporing, CDN-fonter eller tredjepartsskript. Fonter og lyd ligger i bygget.
 - Reléet lagrer og logger ikke tonehøyde. Egne sanger lastes aldri opp, de lagres bare i nettleseren.
-- UltraStar-formatet leses uendret. SalmeStar-data ligger i `salmestar.json`.
+- UltraStar-formatet leses uendret. PsalmStar-data ligger i `psalmstar.json`.
 - **Aldri kopier GPL-kode** (UltraStar Deluxe, Vocaluxe, Performous, aubio/AllKaraoke `yin*`). MIT/Apache/0BSD-kode får kildekommentar øverst i fila og en linje i `THIRD_PARTY_NOTICES.md`.
-- `crates/salmestar-protocol` er kontrakten mellom arbeidsstrømmene. Endringer der går via koordinatoren.
+- `crates/psalmstar-protocol` er kontrakten mellom arbeidsstrømmene. Endringer der går via koordinatoren.
 - Hold deg innenfor filene din arbeidsstrøm eier (se `docs/AGENTS.md`). `src-tauri/src/lib.rs` får bare én `mod`-linje og registreringer per strøm.
 - Kjør alle sjekker under før hver commit.
 
 ## Kommandoer
 - `pnpm install` – første gang
-- `pnpm build:wasm` – bygg `salmestar-wasm` og `pitch-wasm` (trengs før typesjekk, test og dev av storskjermen)
-- `pnpm --filter @salmestar/host dev` – storskjermen som web-app på http://localhost:1420 (`?feed=fake` gir bare spillskjermen med falsk sanger)
+- `pnpm build:wasm` – bygg `psalmstar-wasm` og `pitch-wasm` (trengs før typesjekk, test og dev av storskjermen)
+- `pnpm --filter @psalmstar/host dev` – storskjermen som web-app på http://localhost:1420 (`?feed=fake` gir bare spillskjermen med falsk sanger)
 - `pnpm dev` – Tauri-vert i utviklingsmodus (parkert)
 - `pnpm lag:sang <id>` – lag lyd og sangfil av notene i `noter/` (se `packages/noter/README.md`)
 - `pnpm test:worker` – reléets tester (Cloudflare Worker)

@@ -1,4 +1,4 @@
-# SalmeStar – Worker og relé (strøm G)
+# PsalmStar – Worker og relé (strøm G)
 
 Én Cloudflare Worker som serverer de statiske byggene og slipper mobil og storskjerm til samme rom.
 
@@ -10,7 +10,7 @@
 | `/m/` | `apps/phone/dist` (mobil, bygger med `base: "./"`) |
 | `/spike/host.html`, `/spike/phone.html` | W0-testsidene (`worker/spike/`), bare med `SPIKE=1` (`pnpm build:spike`, og `pnpm dev`) |
 | `POST /api/rooms` | Lager rom. Svar: `RoomCreated` |
-| `GET /api/rooms/{code}/host` | WebSocket for verten. Tokenet sendes som under-protokoll: `new WebSocket(url, ["salmestar", "token." + hostToken])`. Relé ekko-er `salmestar`. Feil token gir 403 |
+| `GET /api/rooms/{code}/host` | WebSocket for verten. Tokenet sendes som under-protokoll: `new WebSocket(url, ["psalmstar", "token." + hostToken])`. Relé ekko-er `psalmstar`. Feil token gir 403 |
 | `GET /api/rooms/{code}/play` | WebSocket for mobil |
 
 `pnpm build` i `worker/` (uten testsidene; `pnpm build:spike` tar dem med) kjører `scripts/assemble.mjs`, som kopierer `apps/host/dist`, `apps/phone/dist` og `spike/` til `worker/public/` (ikke i git). Den bygger ikke appene; root-`pnpm build` bygger dem først (worker har dem som workspace-avhengigheter, så rekkefølgen blir riktig). Bare `/api/*` går gjennom Worker-koden (`run_worker_first`), resten serveres direkte av static assets.
@@ -35,29 +35,28 @@
 ## Kommandoer
 
 ```bash
-pnpm --filter @salmestar/worker test        # vitest + workerd (Miniflare)
-pnpm --filter @salmestar/worker typecheck
-pnpm --filter @salmestar/worker dev         # wrangler dev på http://localhost:8787
+pnpm --filter @psalmstar/worker test        # vitest + workerd (Miniflare)
+pnpm --filter @psalmstar/worker typecheck
+pnpm --filter @psalmstar/worker dev         # wrangler dev på http://localhost:8787
 ```
 
 W0-test: åpne `http://localhost:8787/spike/host.html`, trykk «Lag rom», skann QR-koden (eller åpne lenken i en annen fane). På telefon kreves HTTPS for mikrofon (deploy til `*.workers.dev`), men «syntetisk tone» virker uten. `?auto` på vertssiden lager rom ved lasting; `?room=KODE&synth&auto` på mobilsiden starter uten klikk.
 
 ## Deploy
 
-**W0-test (ute siden 29. des. 2026):** https://salmestar-w0.richard-fossland.workers.dev, med testsidene. Egen Worker, `salmestar-w0`, så den ikke tar navnet til den ekte appen.
+**Ute på https://psalmstar.sundaysuite.app** siden 30. des. 2026 (Worker `psalmstar`, custom domain i `wrangler.jsonc`).
 
 Deploy fra en egen, ren worktree på `origin/main`, ikke fra hovedmappa:
 
 ```bash
-pnpm install --frozen-lockfile && pnpm build                                        # i roten
-pnpm --filter @salmestar/worker build:spike                                         # tar med /spike/
-pnpm --filter @salmestar/worker exec wrangler deploy --name salmestar-w0
+pnpm install --frozen-lockfile && pnpm build                    # i roten, uten testsidene
+pnpm --filter @psalmstar/worker exec wrangler deploy
 ```
 
-Bruk ikke felles `CARGO_TARGET_DIR` med hovedmappa: da feiler WASM-bygget. Sjekk at `worker/public/index.html` og `worker/public/m/index.html` finnes før `wrangler deploy`, ellers legges en tom side ut. W2 ble lagt ut her 29. des., første salme (W3) 30. des.
+Bruk ikke felles `CARGO_TARGET_DIR` med hovedmappa: da feiler WASM-bygget. Sjekk at `worker/public/index.html` og `worker/public/m/index.html` finnes før `wrangler deploy`, ellers legges en tom side ut.
 
-Det første minuttet etter en deploy kan enkelte filer gi 404 mens versjonen sprer seg. Vent litt og last siden på nytt. Legg aldri ut rett før eller under en klubbkveld.
+Det første minuttet etter en deploy kan enkelte filer gi 404 mens versjonen sprer seg. Vent litt og last siden på nytt. Legg aldri ut rett før eller under en klubbkveld. På ustabilt nett kan opplastingen stoppe med «fetch failed»: kjør kommandoen om igjen.
 
-Slett testen når W0 er ferdig: `wrangler delete --name salmestar-w0`.
+**Gammel testutgave:** https://salmestar-w0.richard-fossland.workers.dev, fra før spillet byttet navn fra SalmeStar til PsalmStar 30. des. 2026. Den oppdateres ikke. Legg aldri ut med `--name salmestar-w0` fra denne konfigurasjonen: da flyttes adressen over til testutgaven. Slett den med `wrangler delete --name salmestar-w0`.
 
-**Produksjon (W6, ikke gjort):** `pnpm build` uten testsidene, `wrangler deploy` (navnet `salmestar`), og `salmestar.sundaysuite.app` som custom domain i `wrangler.jsonc`. Workers Free holder (Durable Objects med SQLite er med).
+Workers Free holder (Durable Objects med SQLite er med).

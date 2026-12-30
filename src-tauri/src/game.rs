@@ -1,7 +1,7 @@
-//! Spillrunden: kobler lyd (`audio`) → poengøkt (`salmestar-core`) → storskjerm (`HostEvent`).
+//! Spillrunden: kobler lyd (`audio`) → poengøkt (`psalmstar-core`) → storskjerm (`HostEvent`).
 //!
 //! Flyt:
-//! 1. `game_list_songs` lister sanger i `songs-dev/` (bare i utviklingsbygg) og `~/SalmeStar/songs/`.
+//! 1. `game_list_songs` lister sanger i `songs-dev/` (bare i utviklingsbygg) og `~/PsalmStar/songs/`.
 //! 2. `game_start` laster sangen, lager `ScoringSession`, åpner mikrofoner og starter en
 //!    rundetråd. Avspillingen starter IKKE ennå.
 //! 3. Storskjermen lytter på `HOST_EVENT` og kaller `host_ready`. Da sendes `SongLoaded` og
@@ -14,9 +14,9 @@
 use crate::audio::player::AudioEvent;
 use crate::audio::{AudioEngine, AudioState};
 use crossbeam_channel::{select, Receiver};
-use salmestar_core::fake_singer::FakeSinger;
-use salmestar_core::{load_song_dir, LoadedSong, ScoringSession, Titles};
-use salmestar_protocol::{
+use psalmstar_core::fake_singer::FakeSinger;
+use psalmstar_core::{load_song_dir, LoadedSong, ScoringSession, Titles};
+use psalmstar_protocol::{
     Difficulty, GameMode, HostEvent, Lane, MicSource, PitchFrame, Player, HOST_EVENT,
 };
 use serde::{Deserialize, Serialize};
@@ -30,7 +30,7 @@ use tauri::{AppHandle, Emitter, State};
 use ts_rs::TS;
 
 /// Tauri-hendelsen for enhetsvarsler fra lydmotoren (`AudioEvent` som JSON).
-pub const AUDIO_EVENT: &str = "salmestar://audio";
+pub const AUDIO_EVENT: &str = "psalmstar://audio";
 
 /// Hvor en spillers tonehøyde kommer fra i fase 1.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -113,7 +113,7 @@ fn song_roots() -> Vec<PathBuf> {
         roots.push(Path::new(env!("CARGO_MANIFEST_DIR")).join("../songs-dev"));
     }
     if let Some(home) = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")) {
-        roots.push(PathBuf::from(home).join("SalmeStar").join("songs"));
+        roots.push(PathBuf::from(home).join("PsalmStar").join("songs"));
     }
     roots
 }
@@ -352,7 +352,7 @@ pub async fn game_start(
     let thread = {
         let (replay, stop, engine, app) = (Arc::clone(&replay), Arc::clone(&stop), Arc::clone(&engine), app.clone());
         std::thread::Builder::new()
-            .name("salmestar-runde".into())
+            .name("psalmstar-runde".into())
             .spawn(move || {
                 let app_audio = app.clone();
                 run_round(

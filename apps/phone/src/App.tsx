@@ -1,6 +1,6 @@
 import { useSignalEffect } from "@preact/signals";
-import { iconSvg, lancetSvg, paneSvg, WINDOWS, windowOf, type GlassWindow, type SymbolId } from "@salmestar/glass";
-import type { PhoneScreen } from "@salmestar/protocol";
+import { iconSvg, lancetSvg, paneSvg, WINDOWS, windowOf, type GlassWindow, type SymbolId } from "@psalmstar/glass";
+import type { PhoneScreen } from "@psalmstar/protocol";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { PhoneSession } from "./session";
 import { fill, platform, text, windowName } from "./text";
@@ -34,7 +34,7 @@ function CodeEntry({ s }: { s: PhoneSession }) {
         s.setCode(value);
       }}
     >
-      <h1 class="logo">SalmeStar</h1>
+      <h1 class="logo">PsalmStar</h1>
       <label class="gap" for="kode">
         {text.kode.sporsmal}
       </label>
@@ -75,7 +75,7 @@ function Join({ s }: { s: PhoneSession }) {
         void s.join(name, avatar); // rett fra trykket: Safari krever det for lyd
       }}
     >
-      <h1 class="logo">SalmeStar</h1>
+      <h1 class="logo">PsalmStar</h1>
       <p class="dim room">
         {text.bliMed.rom} <strong>{s.code}</strong>
       </p>
@@ -285,7 +285,7 @@ function Rejected({ s }: { s: PhoneSession }) {
   const again = code === "tooMuchTraffic" || code === "roomFull";
   return (
     <main class="page center">
-      <h1 class="logo gap">SalmeStar</h1>
+      <h1 class="logo gap">PsalmStar</h1>
       <p class="big">{text.avvist[code]}</p>
       <div class="bottom">
         {code === "wrongVersion" ? (

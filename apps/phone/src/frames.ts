@@ -1,5 +1,5 @@
 // Pakker frames til verten: samler, runder av, og tar vare på litt når nettet er borte.
-import type { PitchFrame } from "@salmestar/protocol";
+import type { PitchFrame } from "@psalmstar/protocol";
 
 /** Rundt 3 sekunder med frames. Eldre enn det er uten verdi når nettet kommer tilbake. */
 export const MAX_BUFFER = 150;

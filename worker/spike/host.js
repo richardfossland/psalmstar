@@ -60,7 +60,7 @@ async function create() {
 function connect() {
   const proto = location.protocol === "https:" ? "wss" : "ws";
   // Vertstokenet sendes som under-protokoll, ikke i URL-en.
-  ws = new WebSocket(`${proto}://${location.host}/api/rooms/${room.code}/host`, ["salmestar", "token." + room.hostToken]);
+  ws = new WebSocket(`${proto}://${location.host}/api/rooms/${room.code}/host`, ["psalmstar", "token." + room.hostToken]);
   ws.onopen = () => {
     $("status").textContent = "koblet til reléet"; $("status").className = "ok";
     clearInterval(keepalive);

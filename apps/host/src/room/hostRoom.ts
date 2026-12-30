@@ -1,11 +1,11 @@
 // Storskjermens rom mot reléet: lager rommet, holder forbindelsen og gir skjermene signaler å tegne av.
 import { signal } from "@preact/signals";
-import type { HostToRelay, RelayToHost, RoomCreated } from "@salmestar/protocol";
-import { LiveSocket, type SocketStatus } from "@salmestar/room";
+import type { HostToRelay, RelayToHost, RoomCreated } from "@psalmstar/protocol";
+import { LiveSocket, type SocketStatus } from "@psalmstar/room";
 import { uiText } from "../uiText";
 import { Roster, type RoomPlayer } from "./roster";
 
-const STORE = "salmestar.rom";
+const STORE = "psalmstar.rom";
 /** Reléets kode når en nyere fane har tatt over rommet. */
 const REPLACED = 4000;
 
@@ -97,7 +97,7 @@ export class HostRoom {
     const socket = new LiveSocket<RelayToHost, HostToRelay>({
       // Tokenet går som under-protokoll, aldri i adressen.
       connect: () =>
-        new WebSocket(`${proto}://${location.host}/api/rooms/${code}/host`, ["salmestar", `token.${hostToken}`]),
+        new WebSocket(`${proto}://${location.host}/api/rooms/${code}/host`, ["psalmstar", `token.${hostToken}`]),
       onMessage: (m) => this.roster.handle(m),
       onStatus: (s) => {
         if (this.socket === socket && this.status.value !== "replaced") this.status.value = s;

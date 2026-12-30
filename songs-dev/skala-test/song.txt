@@ -1,6 +1,6 @@
 #VERSION:1.0.0
 #TITLE:Skalaen
-#ARTIST:SalmeStar testsang
+#ARTIST:PsalmStar testsang
 #MP3:audio.wav
 #BPM:120
 #GAP:1500

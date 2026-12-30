@@ -1,5 +1,5 @@
-import type { PitchFrame } from "@salmestar/protocol";
-import { MAX_MESSAGE_BYTES } from "@salmestar/protocol";
+import type { PitchFrame } from "@psalmstar/protocol";
+import { MAX_MESSAGE_BYTES } from "@psalmstar/protocol";
 import { describe, expect, it } from "vitest";
 import guide from "../../../content/guide.nb.json";
 import { FrameBuffer, levelOf, MAX_BUFFER, MAX_PER_PACKET, VoiceCheck } from "./frames";

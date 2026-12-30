@@ -74,7 +74,7 @@ describe("sang", () => {
     const built = buildSong(parseAbc(read(`noter/${sp.noter}`)), sp);
     const txt = toUltraStar(built, { tittel: sp.tittel, artist: sp.artist, lyd: "audio.mp3", tempo: sp.tempo, startMs: 1000 });
     expect(read(`songs/${id}/song.txt`)).toBe(txt);
-    expect(JSON.parse(read(`songs/${id}/salmestar.json`))).toEqual({ id, ...sp.meta });
+    expect(JSON.parse(read(`songs/${id}/psalmstar.json`))).toEqual({ id, ...sp.meta });
   });
 });
 

@@ -1,5 +1,5 @@
 {
-  "name": "@salmestar/phone",
+  "name": "@psalmstar/phone",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,10 +9,10 @@
   },
   "dependencies": {
     "@preact/signals": "^2.0.0",
-    "@salmestar/audio-web": "workspace:*",
-    "@salmestar/glass": "workspace:*",
-    "@salmestar/protocol": "workspace:*",
-    "@salmestar/room": "workspace:*",
+    "@psalmstar/audio-web": "workspace:*",
+    "@psalmstar/glass": "workspace:*",
+    "@psalmstar/protocol": "workspace:*",
+    "@psalmstar/room": "workspace:*",
     "preact": "^10.27.0"
   },
   "devDependencies": {

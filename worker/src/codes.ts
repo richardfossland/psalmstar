@@ -1,4 +1,4 @@
-import { ROOM_CODE_ALPHABET, ROOM_CODE_LEN } from "@salmestar/protocol";
+import { ROOM_CODE_ALPHABET, ROOM_CODE_LEN } from "@psalmstar/protocol";
 
 /** Romkode av ROOM_CODE_ALPHABET. Avvisningsprøving gir jevn fordeling uten skjevhet. */
 export function randomRoomCode(): string {

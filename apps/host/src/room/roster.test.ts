@@ -1,5 +1,5 @@
-import type { ClientMessage, HostToRelay, ServerMessage } from "@salmestar/protocol";
-import { PROTOCOL_VERSION } from "@salmestar/protocol";
+import type { ClientMessage, HostToRelay, ServerMessage } from "@psalmstar/protocol";
+import { PROTOCOL_VERSION } from "@psalmstar/protocol";
 import { beforeEach, describe, expect, it } from "vitest";
 import { cleanFrames, cleanName, FORGET_MS, Roster } from "./roster";
 

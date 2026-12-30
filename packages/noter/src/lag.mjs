@@ -1,6 +1,6 @@
 // Lager en ferdig sang av noter og tekst: `pnpm lag:sang den-store-hvite-flokk`
 //   inn: noter/sanger/<id>.json (tekst, tempo, rettigheter) og ABC-fila den peker på
-//   ut:  songs/<id>/song.txt, audio.mp3 og salmestar.json
+//   ut:  songs/<id>/song.txt, audio.mp3 og psalmstar.json
 // Trenger ffmpeg. Samme noter gir både lyd og sangfil, så de går alltid i takt.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -41,7 +41,7 @@ const wav = toWav(renderOrgan(notes, { seconds: sec(song.length) + TAIL_SEC, mel
 
 const out = join(root, "songs", id);
 mkdirSync(out, { recursive: true });
-const tmp = mkdtempSync(join(tmpdir(), "salmestar-"));
+const tmp = mkdtempSync(join(tmpdir(), "psalmstar-"));
 try {
   writeFileSync(join(tmp, "a.wav"), wav);
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", join(tmp, "a.wav"), "-c:a", "libmp3lame", "-b:a", "128k", "-map_metadata", "-1", join(out, "audio.mp3")]);
@@ -52,5 +52,5 @@ writeFileSync(
   join(out, "song.txt"),
   toUltraStar(song, { tittel: spec.tittel, artist: spec.artist, lyd: "audio.mp3", tempo: spec.tempo, startMs: LEAD_SEC * 1000 }),
 );
-writeFileSync(join(out, "salmestar.json"), `${JSON.stringify({ id, ...spec.meta }, null, 2)}\n`);
+writeFileSync(join(out, "psalmstar.json"), `${JSON.stringify({ id, ...spec.meta }, null, 2)}\n`);
 console.log(`${id}: ${sec(song.length).toFixed(0)} s, ${song.lines.length} linjer, ${song.lines.flat().length} toner`);

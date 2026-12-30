@@ -9,7 +9,7 @@
 //! vite at klokka står, i stedet for å gjette seg videre fra siste Tick.
 
 use super::clock::{now_ns, SongClock};
-use salmestar_protocol::HostEvent;
+use psalmstar_protocol::HostEvent;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::thread::JoinHandle;
@@ -29,7 +29,7 @@ pub fn spawn_ticker(
     sink: EventSink,
 ) -> JoinHandle<()> {
     std::thread::Builder::new()
-        .name("salmestar-tick".into())
+        .name("psalmstar-tick".into())
         .spawn(move || {
             let mut deadline = now_ns();
             // (posisjon, tidspunkt) for siste frosne Tick.

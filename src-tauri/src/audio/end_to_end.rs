@@ -18,7 +18,7 @@ use super::input::{spawn_mic, InputTiming};
 use super::player::tests::{Rig, BLOCK, SR};
 use super::player::{AudioEvent, Song};
 use crossbeam_channel::bounded;
-use salmestar_protocol::{HostEvent, PitchFrame};
+use psalmstar_protocol::{HostEvent, PitchFrame};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -28,7 +28,7 @@ fn testdata(name: &str) -> PathBuf {
 }
 
 fn temp_wav(name: &str, freq: f64, seconds: f64, rate: u32, channels: u16) -> PathBuf {
-    let dir = std::env::temp_dir().join(format!("salmestar-lyd-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("psalmstar-lyd-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join(name);
     let frames = (seconds * f64::from(rate)) as usize;
@@ -82,7 +82,7 @@ fn wav_ogg_and_mp3_decode_to_the_same_440_hz_tone() {
 fn decoding_a_missing_or_broken_file_gives_a_norwegian_error() {
     let err = decode_file(Path::new("/finnes/ikke.ogg")).unwrap_err();
     assert!(format!("{err:#}").contains("Kunne ikke åpne"), "{err:#}");
-    let junk = std::env::temp_dir().join(format!("salmestar-lyd-{}-junk.ogg", std::process::id()));
+    let junk = std::env::temp_dir().join(format!("psalmstar-lyd-{}-junk.ogg", std::process::id()));
     std::fs::write(&junk, vec![0x42u8; 4096]).unwrap();
     assert!(decode_file(&junk).is_err());
 }
@@ -403,7 +403,7 @@ fn now_ns_is_monotone() {
 
 // ---------------------------------------------------------------------------
 // Mot ekte lydkort. Kjøres for hånd:
-//   cargo test -p salmestar real_ -- --ignored --nocapture --test-threads=1
+//   cargo test -p psalmstar real_ -- --ignored --nocapture --test-threads=1
 // ---------------------------------------------------------------------------
 
 #[test]

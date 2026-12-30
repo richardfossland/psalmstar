@@ -1,6 +1,6 @@
-# Tredjepartskode i SalmeStar
+# Tredjepartskode i PsalmStar
 
-| Hva | Hvor i SalmeStar | Kilde | Lisens |
+| Hva | Hvor i PsalmStar | Kilde | Lisens |
 | --- | --- | --- | --- |
 | Encore-kjernen (parser, tonehøyde, poeng) | `crates/encore-core/` | https://github.com/lagmoellertim/encore, commit i `crates/encore-core/UPSTREAM` | MIT, © 2026 Tim-Luca Lagmöller, se `crates/encore-core/LICENSE` |
 | Symphonia-oppsett for dekoding (probing, spor, pakker → stereo f32) | `src-tauri/src/audio/decode.rs` | https://github.com/lagmoellertim/encore, `crates/encore-audio/src/decode.rs`, commit `8223b56` | MIT, © 2026 Tim-Luca Lagmöller, lisensteksten står i `crates/encore-core/LICENSE` |

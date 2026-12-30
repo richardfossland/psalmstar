@@ -21,7 +21,7 @@ pub fn is_supported(format: SampleFormat) -> bool {
 /// Feilmelding for et format vi ikke støtter.
 pub fn unsupported_message(format: SampleFormat) -> String {
     format!(
-        "Lydenheten bruker sampleformatet {format:?}, som SalmeStar ikke støtter ennå (støttet: f32, i16, u16, i32, f64)"
+        "Lydenheten bruker sampleformatet {format:?}, som PsalmStar ikke støtter ennå (støttet: f32, i16, u16, i32, f64)"
     )
 }
 

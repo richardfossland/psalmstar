@@ -1,4 +1,4 @@
-import { roseSvg, windowOf } from "@salmestar/glass";
+import { roseSvg, windowOf } from "@psalmstar/glass";
 import qrcode from "qrcode-generator";
 import { useMemo } from "preact/hooks";
 import guide from "../../../../../content/guide.nb.json";
@@ -53,7 +53,7 @@ export function Lobby({ room, onSongs, onPractice, onLocal, busy, error }: Props
           {qr && status !== "replaced" && <Svg class="qr" html={qr} />}
         </div>
         <main>
-          <h1 class="logo">SalmeStar</h1>
+          <h1 class="logo">PsalmStar</h1>
           {status === "replaced" || status === "failed" ? (
             <div class="notice" role="alert">
               <p>{status === "replaced" ? t.overtatt : t.feilet}</p>

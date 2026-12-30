@@ -1,4 +1,4 @@
-import type { Difficulty } from "@salmestar/protocol";
+import type { Difficulty } from "@psalmstar/protocol";
 import { useCallback, useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { api } from "./api";
 import { createTauriFeed, isTauri, selectFeed, type GameFeed } from "./feed";

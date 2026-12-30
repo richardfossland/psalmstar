@@ -3,6 +3,6 @@
 <plist version="1.0">
 <dict>
   <key>NSMicrophoneUsageDescription</key>
-  <string>SalmeStar bruker mikrofonen for å høre hvor godt du synger. Lyden lagres ikke og sendes ingen steder.</string>
+  <string>PsalmStar bruker mikrofonen for å høre hvor godt du synger. Lyden lagres ikke og sendes ingen steder.</string>
 </dict>
 </plist>

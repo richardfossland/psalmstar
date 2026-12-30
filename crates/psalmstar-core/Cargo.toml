@@ -1,0 +1,14 @@
+[package]
+name = "psalmstar-core"
+description = "PsalmStar-regler oppå encore-core: poeng, titler, moduser og testverktøy."
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+encore-core = { path = "../encore-core" }
+psalmstar-protocol = { path = "../psalmstar-protocol" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { LineRating } from "@salmestar/protocol";
+import type { LineRating } from "@psalmstar/protocol";
 import { uiText } from "./uiText";
 
 describe("uiText", () => {

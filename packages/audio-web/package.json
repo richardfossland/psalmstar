@@ -1,5 +1,5 @@
 {
-  "name": "@salmestar/audio-web",
+  "name": "@psalmstar/audio-web",
   "private": true,
   "type": "module",
   "description": "Avspilling, sangklokke, mikrofon og tonehøyde i nettleseren (strøm F, bølge 2)",
@@ -11,7 +11,7 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@salmestar/protocol": "workspace:*"
+    "@psalmstar/protocol": "workspace:*"
   },
   "devDependencies": {
     "vite": "^8.0.0"

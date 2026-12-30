@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 
-// Testside for strøm F. `pnpm --filter @salmestar/audio-web dev` bygger WASM og starter denne.
+// Testside for strøm F. `pnpm --filter @psalmstar/audio-web dev` bygger WASM og starter denne.
 export default defineConfig({
   root: import.meta.dirname,
   clearScreen: false,

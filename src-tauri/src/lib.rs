@@ -18,7 +18,7 @@ struct AppInfo {
 
 #[tauri::command]
 fn app_info() -> AppInfo {
-    AppInfo { version: env!("CARGO_PKG_VERSION"), protocol_version: salmestar_protocol::PROTOCOL_VERSION }
+    AppInfo { version: env!("CARGO_PKG_VERSION"), protocol_version: psalmstar_protocol::PROTOCOL_VERSION }
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -44,5 +44,5 @@ pub fn run() {
             game::host_log,
         ])
         .run(tauri::generate_context!())
-        .expect("SalmeStar kunne ikke starte");
+        .expect("PsalmStar kunne ikke starte");
 }

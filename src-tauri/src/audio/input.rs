@@ -24,7 +24,7 @@ use anyhow::{anyhow, bail, Context, Result};
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
 use cpal::{FromSample, SampleFormat, SizedSample};
 use crossbeam_channel::{bounded, Receiver, Sender};
-use salmestar_protocol::PitchFrame;
+use psalmstar_protocol::PitchFrame;
 use serde::Serialize;
 use std::any::Any;
 use std::collections::HashMap;
@@ -301,7 +301,7 @@ pub fn spawn_mic(
     let mut worker = MicWorker::new(player_id.to_string(), sample_rate, clock, frames_tx, free_tx);
     let thread_running = Arc::clone(&running);
     let thread = std::thread::Builder::new()
-        .name(format!("salmestar-mic-{player_id}"))
+        .name(format!("psalmstar-mic-{player_id}"))
         .spawn(move || {
             while thread_running.load(Ordering::Relaxed) {
                 match work_rx.pop() {

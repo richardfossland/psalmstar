@@ -1,17 +1,17 @@
-// Felles test mot den byggede WASM-en. Hopper over (med melding) hvis `crates/salmestar-wasm/pkg`
-// ikke er bygd: kjør `crates/salmestar-wasm/build.sh` først.
+// Felles test mot den byggede WASM-en. Hopper over (med melding) hvis `crates/psalmstar-wasm/pkg`
+// ikke er bygd: kjør `crates/psalmstar-wasm/build.sh` først.
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { HostEvent, PitchFrame } from "@salmestar/protocol";
+import type { HostEvent, PitchFrame } from "@psalmstar/protocol";
 import { createWebFeed, type ScoringEngine } from "./webFeed";
 
 const ROOT = resolve(__dirname, "../../../..");
-const PKG = resolve(ROOT, "crates/salmestar-wasm/pkg");
-const WASM = resolve(PKG, "salmestar_wasm_bg.wasm");
+const PKG = resolve(ROOT, "crates/psalmstar-wasm/pkg");
+const WASM = resolve(PKG, "psalmstar_wasm_bg.wasm");
 const built = existsSync(WASM);
 if (!built) {
-  console.warn(`[webFeed.wasm.test] HOPPER OVER: ${WASM} finnes ikke. Kjør crates/salmestar-wasm/build.sh.`);
+  console.warn(`[webFeed.wasm.test] HOPPER OVER: ${WASM} finnes ikke. Kjør crates/psalmstar-wasm/build.sh.`);
 }
 
 interface Wasm {
@@ -22,7 +22,7 @@ interface Wasm {
 
 const song = (id: string) => ({
   txt: readFileSync(resolve(ROOT, "songs-dev", id, "song.txt"), "utf8"),
-  meta: readFileSync(resolve(ROOT, "songs-dev", id, "salmestar.json"), "utf8"),
+  meta: readFileSync(resolve(ROOT, "songs-dev", id, "psalmstar.json"), "utf8"),
 });
 
 const lane = (id: string, track: number) => ({
@@ -39,7 +39,7 @@ const lane = (id: string, track: number) => ({
 });
 
 async function load(): Promise<Wasm> {
-  const mod = (await import(/* @vite-ignore */ resolve(PKG, "salmestar_wasm.js"))) as Wasm;
+  const mod = (await import(/* @vite-ignore */ resolve(PKG, "psalmstar_wasm.js"))) as Wasm;
   mod.initSync({ module: readFileSync(WASM) });
   return mod;
 }
@@ -86,7 +86,7 @@ describe.skipIf(!built && !process.env.CI)("webFeed med ekte WASM", () => {
     expect(scores).toEqual({ p1: 10000, p2: 10000 });
   });
 
-  it("gir samme poengsum som Rust (pinnet i crates/salmestar-wasm, pinned_imperfect_duet_score)", async () => {
+  it("gir samme poengsum som Rust (pinnet i crates/psalmstar-wasm, pinned_imperfect_duet_score)", async () => {
     const { scores, events } = await playDuet([0.7, 0.4], 40, [3, 4]);
     expect(scores).toEqual({ p1: 8352, p2: 5019 });
     expect(events[0]?.type).toBe("songLoaded");

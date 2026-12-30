@@ -1,5 +1,5 @@
 // Små testdata for ren logikk.
-import type { LineView, NoteView, Player } from "@salmestar/protocol";
+import type { LineView, NoteView, Player } from "@psalmstar/protocol";
 
 export const note = (startMs: number, endMs: number, midi: number, text = "la", kind: NoteView["kind"] = "normal"): NoteView => ({
   startMs,

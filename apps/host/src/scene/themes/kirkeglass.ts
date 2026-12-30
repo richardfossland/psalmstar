@@ -1,6 +1,6 @@
 // Standardtema: noter som glassruter med blyinnfatning. Mørke til noen synger, tente når de treffes.
 // Rosevinduet bak ligger i HTML; Pixi tegner bare støvet i lyset.
-import { GOLD, windowOf } from "@salmestar/glass";
+import { GOLD, windowOf } from "@psalmstar/glass";
 import { Container, Graphics } from "pixi.js";
 import { mix, parseColor, type Background, type NoteDraw, type NoteStyle, type Palette, type SceneTheme } from "../theme";
 

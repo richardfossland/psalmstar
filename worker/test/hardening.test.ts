@@ -1,6 +1,6 @@
 import { SELF, env } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
-import { MAX_PLAYERS_PER_ROOM, PROTOCOL_VERSION, type ClientMessage, type RelayToHost, type RoomCreated, type ServerMessage } from "@salmestar/protocol";
+import { MAX_PLAYERS_PER_ROOM, PROTOCOL_VERSION, type ClientMessage, type RelayToHost, type RoomCreated, type ServerMessage } from "@psalmstar/protocol";
 import worker from "../src/index";
 
 // Samme hjelpere som i relay.test.ts, kortere her.
@@ -28,7 +28,7 @@ class Sock {
   }
 }
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const hostHeaders = (t: string) => ({ "Sec-WebSocket-Protocol": `salmestar, token.${t}` });
+const hostHeaders = (t: string) => ({ "Sec-WebSocket-Protocol": `psalmstar, token.${t}` });
 
 async function createRoom(headers: Record<string, string> = {}): Promise<RoomCreated> {
   const res = await SELF.fetch("https://t/api/rooms", { method: "POST", headers });

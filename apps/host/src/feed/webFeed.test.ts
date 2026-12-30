@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { HostEvent, PitchFrame } from "@salmestar/protocol";
+import type { HostEvent, PitchFrame } from "@psalmstar/protocol";
 import { createWebFeed, type FrameSource, type ScoringEngine } from "./webFeed";
 
 const SONG_LOADED = { type: "songLoaded", song: { id: "x", durationMs: 1000, tracks: [[]] }, lanes: [] };

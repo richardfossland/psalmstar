@@ -8,7 +8,7 @@ export default defineConfig({
   server: {
     port: 1420,
     strictPort: true,
-    // Rom og mobilside kommer fra `pnpm --filter @salmestar/worker dev` (port 8787).
+    // Rom og mobilside kommer fra `pnpm --filter @psalmstar/worker dev` (port 8787).
     proxy: {
       "/api": { target: "http://localhost:8787", ws: true },
       "/m": { target: "http://localhost:8787" },

@@ -1,5 +1,5 @@
-import { WINDOWS, windowOf } from "@salmestar/glass";
-import type { Difficulty } from "@salmestar/protocol";
+import { WINDOWS, windowOf } from "@psalmstar/glass";
+import type { Difficulty } from "@psalmstar/protocol";
 import { useEffect, useRef } from "preact/hooks";
 import type { HostRoom } from "../../room/hostRoom";
 import { Icon, Lancet } from "../../ui";

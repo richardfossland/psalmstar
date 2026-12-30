@@ -1,8 +1,8 @@
-import type { HostEvent, PitchFrame, SongView } from "@salmestar/protocol";
+import type { HostEvent, PitchFrame, SongView } from "@psalmstar/protocol";
 import type { GameFeed, HostEventHandler } from "./types";
 
 /**
- * Poengmotoren. `WasmSession` fra `crates/salmestar-wasm/pkg` oppfyller dette grensesnittet
+ * Poengmotoren. `WasmSession` fra `crates/psalmstar-wasm/pkg` oppfyller dette grensesnittet
  * uten omveier. Feeden importerer ikke `pkg/` selv, så den kan typesjekkes og testes uten
  * at WASM er bygd (koordinatoren laster modulen og gir en fabrikk).
  */

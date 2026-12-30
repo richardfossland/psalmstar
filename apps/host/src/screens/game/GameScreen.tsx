@@ -1,5 +1,5 @@
 import { Application } from "pixi.js";
-import { roseSvg } from "@salmestar/glass";
+import { roseSvg } from "@psalmstar/glass";
 import { useEffect, useMemo, useRef } from "preact/hooks";
 import type { GameFeed } from "../../feed";
 import { GameStore } from "../../game/store";
@@ -52,7 +52,7 @@ export function GameScreen({ feed, theme = kirkeglassTheme, onStore, ...hud }: P
       const scene = new GameScene(app, store, theme, palette);
       const unsubscribe = feed.subscribe((e) => store.dispatch(e, performance.now()));
       // Bare i utvikling: lar oss måle bildekostnad fra konsollen (se docs i rapporten).
-      if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__salmestar = { app, scene, store };
+      if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__psalmstar = { app, scene, store };
       const onResize = () => scene.resize(app.screen.width, app.screen.height);
       app.renderer.on("resize", onResize);
       app.ticker.add((t) => scene.update(performance.now(), t.deltaMS));

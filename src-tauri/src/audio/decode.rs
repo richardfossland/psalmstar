@@ -1,6 +1,6 @@
 // Kilde: Encore (https://github.com/lagmoellertim/encore), `crates/encore-audio/src/decode.rs`,
 // commit 8223b56. MIT-lisens, © 2026 Tim-Luca Lagmöller. Se THIRD_PARTY_NOTICES.md.
-// Endringer i SalmeStar: `SongAudio`/`decode_file` er nye (hele filen dekodes til minnet som
+// Endringer i PsalmStar: `SongAudio`/`decode_file` er nye (hele filen dekodes til minnet som
 // stereo f32); `probe_audio`, `open_audio_track`, `next_decoded` og `push_stereo` er
 // uendret bortsett fra at `pub(crate)` er byttet med `pub(super)` og at feltet
 // `AudioTrack::channels` er fjernet (ubrukt).

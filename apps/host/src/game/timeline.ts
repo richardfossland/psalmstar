@@ -1,5 +1,5 @@
 // Ren logikk: tid → x, MIDI → y og hvilke noter som er synlige. Ingen Pixi her.
-import type { LineView, NoteView } from "@salmestar/protocol";
+import type { LineView, NoteView } from "@psalmstar/protocol";
 
 /** Tidsaksen til én notebane. `nowFrac` er hvor «nå»-streken står (0–1 av bredden). */
 export interface Viewport {

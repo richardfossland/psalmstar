@@ -1,5 +1,5 @@
 // Ren logikk: hvilken tekstlinje som vises, og hvor stavelsesmarkøren står.
-import type { LineView, NoteView } from "@salmestar/protocol";
+import type { LineView, NoteView } from "@psalmstar/protocol";
 
 export type LinePhase =
   /** Linjen er neste og har ikke startet. */

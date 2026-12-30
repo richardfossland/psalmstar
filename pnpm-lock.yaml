@@ -26,16 +26,16 @@ importers:
       '@preact/signals':
         specifier: ^2.0.0
         version: 2.12.0(preact@10.29.8)
-      '@salmestar/audio-web':
+      '@psalmstar/audio-web':
         specifier: workspace:*
         version: link:../../packages/audio-web
-      '@salmestar/glass':
+      '@psalmstar/glass':
         specifier: workspace:*
         version: link:../../packages/glass
-      '@salmestar/protocol':
+      '@psalmstar/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
-      '@salmestar/room':
+      '@psalmstar/room':
         specifier: workspace:*
         version: link:../../packages/room
       '@tauri-apps/api':
@@ -63,16 +63,16 @@ importers:
       '@preact/signals':
         specifier: ^2.0.0
         version: 2.12.0(preact@10.29.8)
-      '@salmestar/audio-web':
+      '@psalmstar/audio-web':
         specifier: workspace:*
         version: link:../../packages/audio-web
-      '@salmestar/glass':
+      '@psalmstar/glass':
         specifier: workspace:*
         version: link:../../packages/glass
-      '@salmestar/protocol':
+      '@psalmstar/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
-      '@salmestar/room':
+      '@psalmstar/room':
         specifier: workspace:*
         version: link:../../packages/room
       preact:
@@ -88,7 +88,7 @@ importers:
 
   packages/audio-web:
     dependencies:
-      '@salmestar/protocol':
+      '@psalmstar/protocol':
         specifier: workspace:*
         version: link:../protocol
     devDependencies:
@@ -111,13 +111,13 @@ importers:
 
   packages/room:
     dependencies:
-      '@salmestar/protocol':
+      '@psalmstar/protocol':
         specifier: workspace:*
         version: link:../protocol
 
   worker:
     dependencies:
-      '@salmestar/protocol':
+      '@psalmstar/protocol':
         specifier: workspace:*
         version: link:../packages/protocol
     devDependencies:
@@ -127,10 +127,10 @@ importers:
       '@cloudflare/workers-types':
         specifier: ^5.20261217.1
         version: 5.20261217.1
-      '@salmestar/host':
+      '@psalmstar/host':
         specifier: workspace:*
         version: link:../apps/host
-      '@salmestar/phone':
+      '@psalmstar/phone':
         specifier: workspace:*
         version: link:../apps/phone
       qrcode-generator:

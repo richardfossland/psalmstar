@@ -1,7 +1,7 @@
 // Spiller av en `SongView` og lager `Pitch`/`Score`/`LineRated`/`Finished` som om Rust gjorde det.
 // Ren logikk uten klokke og I/O: kall `advance(songMs)` med økende tid. Poengene her er KUN
-// til utvikling av skjermen (forenklet); de ekte reglene ligger i crates/salmestar-core.
-import type { HostEvent, LineRating, NoteView } from "@salmestar/protocol";
+// til utvikling av skjermen (forenklet); de ekte reglene ligger i crates/psalmstar-core.
+import type { HostEvent, LineRating, NoteView } from "@psalmstar/protocol";
 import titles from "../../../../content/titles.nb.json";
 import { FRAME_MS } from "../game/state";
 import { scores, singerFrame } from "./fakeSinger";

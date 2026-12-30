@@ -44,7 +44,7 @@ const csp = [
   "img-src 'self' data: blob:",
   "media-src 'self' blob:",
   "font-src 'self'",
-  "connect-src 'self' wss://salmestar.sundaysuite.app",
+  "connect-src 'self' wss://psalmstar.sundaysuite.app",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "base-uri 'none'",

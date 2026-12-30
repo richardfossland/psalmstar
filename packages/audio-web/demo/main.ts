@@ -1,4 +1,4 @@
-import type { PitchFrame } from "@salmestar/protocol";
+import type { PitchFrame } from "@psalmstar/protocol";
 import { AudioContextSource, PitchNode, SongClock, SongPlayer, loadAudio, openMic, type Mic } from "../src";
 import wavUrl from "../../../songs-dev/skala-test/audio.wav?url";
 import workletUrl from "../../../crates/pitch-wasm/pkg/pitch-worklet.js?url";

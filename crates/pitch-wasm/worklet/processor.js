@@ -10,7 +10,7 @@
 // der `centerTime` er AudioContext-tid (sekunder, samme akse som `currentTime`) for midten av
 // analysevinduet. Omregning til sangtid gjøres på hovedtråden (se `stamp.ts`).
 /* global wasm_bindgen, AudioWorkletProcessor, registerProcessor, sampleRate, currentTime */
-class SalmeStarPitchProcessor extends AudioWorkletProcessor {
+class PsalmStarPitchProcessor extends AudioWorkletProcessor {
   constructor(options) {
     super();
     const o = (options && options.processorOptions) || {};
@@ -43,4 +43,4 @@ class SalmeStarPitchProcessor extends AudioWorkletProcessor {
   }
 }
 
-registerProcessor("salmestar-pitch", SalmeStarPitchProcessor);
+registerProcessor("psalmstar-pitch", PsalmStarPitchProcessor);

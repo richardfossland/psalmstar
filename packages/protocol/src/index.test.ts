@@ -13,13 +13,13 @@ import {
 
 describe("protokoll", () => {
   it("har samme versjon som Rust-craten", () => {
-    const rust = readFileSync(new URL("../../../crates/salmestar-protocol/src/lib.rs", import.meta.url), "utf8");
+    const rust = readFileSync(new URL("../../../crates/psalmstar-protocol/src/lib.rs", import.meta.url), "utf8");
     const m = rust.match(/PROTOCOL_VERSION: u32 = (\d+);/);
     expect(Number(m?.[1])).toBe(PROTOCOL_VERSION);
   });
 
   it("har samme hendelsesnavn som Rust-craten", () => {
-    const rust = readFileSync(new URL("../../../crates/salmestar-protocol/src/lib.rs", import.meta.url), "utf8");
+    const rust = readFileSync(new URL("../../../crates/psalmstar-protocol/src/lib.rs", import.meta.url), "utf8");
     expect(rust).toContain(`HOST_EVENT: &str = "${HOST_EVENT}";`);
   });
 
@@ -29,7 +29,7 @@ describe("protokoll", () => {
   });
 
   it("har samme rom-konstanter som Rust-craten", () => {
-    const rust = readFileSync(new URL("../../../crates/salmestar-protocol/src/room.rs", import.meta.url), "utf8");
+    const rust = readFileSync(new URL("../../../crates/psalmstar-protocol/src/room.rs", import.meta.url), "utf8");
     expect(rust).toContain(`ROOM_CODE_LEN: usize = ${ROOM_CODE_LEN};`);
     expect(rust).toContain(`ROOM_CODE_ALPHABET: &str = "${ROOM_CODE_ALPHABET}";`);
     expect(rust).toContain(`MAX_PLAYERS_PER_ROOM: usize = ${MAX_PLAYERS_PER_ROOM};`);

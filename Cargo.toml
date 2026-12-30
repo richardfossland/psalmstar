@@ -1,9 +1,9 @@
 [workspace]
 members = [
     "crates/encore-core",
-    "crates/salmestar-protocol",
-    "crates/salmestar-core",
-    "crates/salmestar-wasm",
+    "crates/psalmstar-protocol",
+    "crates/psalmstar-core",
+    "crates/psalmstar-wasm",
     "crates/pitch-wasm",
     "src-tauri",
 ]

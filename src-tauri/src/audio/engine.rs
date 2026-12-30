@@ -18,7 +18,7 @@ use super::player::{AudioEvent, Controls, Renderer, Song};
 use super::ticker::{spawn_ticker, EventSink};
 use anyhow::{anyhow, bail, Context, Result};
 use crossbeam_channel::{bounded, unbounded, Receiver, Sender, TrySendError};
-use salmestar_protocol::PitchFrame;
+use psalmstar_protocol::PitchFrame;
 use serde::Serialize;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -26,9 +26,9 @@ use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
 use std::time::Duration;
 
-/// Settes `SALMESTAR_NULL_AUDIO=1`, åpnes ingen lydutgang. Klokka går i sanntid likevel.
+/// Settes `PSALMSTAR_NULL_AUDIO=1`, åpnes ingen lydutgang. Klokka går i sanntid likevel.
 /// Brukes av tester og på maskiner uten lydkort.
-pub const NULL_AUDIO_ENV: &str = "SALMESTAR_NULL_AUDIO";
+pub const NULL_AUDIO_ENV: &str = "PSALMSTAR_NULL_AUDIO";
 
 /// Hvor ofte kontrolltråden ser etter ting.
 const CONTROL_PERIOD: Duration = Duration::from_millis(25);
@@ -129,7 +129,7 @@ impl AudioEngine {
             stop: Arc::clone(&stop),
         };
         let control = std::thread::Builder::new()
-            .name("salmestar-audio-control".into())
+            .name("psalmstar-audio-control".into())
             .spawn(move || control_main(parts, output_source, input_source))
             .context("kunne ikke starte lydtråden")?;
         ready_rx.recv().map_err(|_| anyhow!("Lydtråden stoppet under oppstart"))?;

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { HostEvent } from "@salmestar/protocol";
+import type { HostEvent } from "@psalmstar/protocol";
 import { SCENARIOS, SCENARIO_IDS } from "./demoSongs";
 import { createFakeFeed } from "./fakeFeed";
 import { FakeSession, ratingFor, titleFor } from "./fakeSession";

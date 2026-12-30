@@ -1,6 +1,6 @@
 // Vertens rom (W2): hvem som er med, hvilken mobil de sitter på, og hva mobilene skal vise.
 // Ren logikk uten nett og DOM: meldinger inn, meldinger ut via `send`.
-import { PETAL_ORDER, WINDOWS, windowOf, type GlassWindow } from "@salmestar/glass";
+import { PETAL_ORDER, WINDOWS, windowOf, type GlassWindow } from "@psalmstar/glass";
 import {
   MAX_PLAYERS_PER_ROOM,
   PROTOCOL_VERSION,
@@ -10,7 +10,7 @@ import {
   type PitchFrame,
   type Player,
   type RelayToHost,
-} from "@salmestar/protocol";
+} from "@psalmstar/protocol";
 import { MAX_PLAYERS } from "../screens/start/setup";
 
 export const MAX_NAME = 14;

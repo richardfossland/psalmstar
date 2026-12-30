@@ -6,6 +6,6 @@ import type { LineView } from "./LineView";
  */
 export type SongView = { id: string, title: string, artist: string, durationMs: number, 
 /**
- * Tema-id fra salmestar.json, f.eks. "vinter-stjernehimmel".
+ * Tema-id fra psalmstar.json, f.eks. "vinter-stjernehimmel".
  */
 theme: string, tracks: Array<Array<LineView>>, };

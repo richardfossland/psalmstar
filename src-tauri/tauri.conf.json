@@ -1,16 +1,16 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "SalmeStar",
-  "identifier": "app.sundaysuite.salmestar",
+  "productName": "PsalmStar",
+  "identifier": "app.sundaysuite.psalmstar",
   "build": {
-    "beforeDevCommand": "pnpm --filter @salmestar/host dev",
+    "beforeDevCommand": "pnpm --filter @psalmstar/host dev",
     "devUrl": "http://localhost:1420",
-    "beforeBuildCommand": "pnpm --filter @salmestar/host build && pnpm --filter @salmestar/phone build",
+    "beforeBuildCommand": "pnpm --filter @psalmstar/host build && pnpm --filter @psalmstar/phone build",
     "frontendDist": "../apps/host/dist"
   },
   "app": {
     "windows": [
-      { "title": "SalmeStar", "width": 1280, "height": 720, "minWidth": 960, "minHeight": 540 }
+      { "title": "PsalmStar", "width": 1280, "height": 720, "minWidth": 960, "minHeight": 540 }
     ],
     "security": { "csp": null }
   },

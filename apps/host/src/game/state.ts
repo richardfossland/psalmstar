@@ -1,7 +1,7 @@
 // Spilltilstand på skjermen, bygget bare av HostEvent-er. Skjermen regner ingen poeng selv:
 // `score`, `combo` og rangeringer kommer ferdige fra Rust.
 import { SEEK_THRESHOLD_MS } from "./clock";
-import type { HostEvent, LineRating, Player, PlayerResult, SongView } from "@salmestar/protocol";
+import type { HostEvent, LineRating, Player, PlayerResult, SongView } from "@psalmstar/protocol";
 
 export interface PitchPoint {
   t: number;
