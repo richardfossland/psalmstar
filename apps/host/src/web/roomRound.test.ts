@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { qrSvg } from "../screens/lobby/Lobby";
-import { pickSingers } from "../screens/songs/SongSelect";
+import { pickSingers } from "../screens/songs/singers";
 import { placesOf } from "./roomRound";
 
 describe("runde med mobiler", () => {
@@ -11,9 +11,9 @@ describe("runde med mobiler", () => {
   });
   it("velger de fire første når ingen er valgt, og aldri flere enn fire", () => {
     const here = ["a", "b", "c", "d", "e"];
-    expect(pickSingers(here, null)).toEqual(["a", "b", "c", "d"]);
-    expect(pickSingers(here, ["e", "b", "borte"])).toEqual(["b", "e"]);
-    expect(pickSingers(here, here)).toHaveLength(4);
+    expect(pickSingers(here, null, new Map())).toEqual(["a", "b", "c", "d"]);
+    expect(pickSingers(here, ["e", "b", "borte"], new Map())).toEqual(["b", "e"]);
+    expect(pickSingers(here, here, new Map())).toHaveLength(4);
   });
   it("QR-koden har hvit kant på fire ruter", () => {
     const svg = qrSvg("https://psalmstar.sundaysuite.app/m/#KXBR");

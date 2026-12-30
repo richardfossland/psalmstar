@@ -45,6 +45,7 @@
     "skann": "Skann koden, eller gå til",
     "venterPaaRom": "Lager rom …",
     "tennerFelt": "Hver som blir med, tenner et felt.",
+    "erMed": "{n} er med",
     "velgSang": "Velg sang",
     "prove": "Prøv en linje",
     "lydsjekk": "Lydsjekk",
@@ -92,7 +93,29 @@
     "tittel": "Velg sang",
     "hvemSynger": "Hvem synger?",
     "duett": "duett",
-    "hoyst": "Høyst {n} om gangen. De andre lytter til neste sang.",
+    "sok": "Søk",
+    "sokHjelp": "Søk etter sang",
+    "grupper": "Vis sanger",
+    "gruppe": {
+      "kjent": "Mest kjente",
+      "jul": "Advent og jul",
+      "paaske": "Påske",
+      "aaret": "Hele året",
+      "barn": "Barn",
+      "engelsk": "Engelske",
+      "alle": "Alle"
+    },
+    "ingenTreff": "Fant ingen sang med «{sok}».",
+    "ingenTreffHjelp": "Prøv et annet ord fra tittelen.",
+    "trekkSang": "Trekk en salme",
+    "sunget": "Sunget i dag",
+    "varighet": "{n} min",
+    "valgt": "Valgt sang",
+    "nivaa": "Nivå",
+    "bytt": "Bytt sangere",
+    "trekkSangere": "Trekk fire",
+    "ferdig": "Ferdig",
+    "hoyst": "Velg opptil {n}. De andre lytter til neste sang.",
     "ingen": "Ingen er med ennå. Skann koden i lobbyen.",
     "tilbake": "Til lobbyen",
     "syng": "Syng!",
@@ -101,7 +124,8 @@
     "stopp": "Stopp"
   },
   "resultatknapper": {
-    "nySang": "Velg ny sang",
-    "igjen": "Syng igjen"
+    "nySang": "Velg neste sang",
+    "igjen": "Syng igjen",
+    "nesteTur": "Neste tur"
   }
 }

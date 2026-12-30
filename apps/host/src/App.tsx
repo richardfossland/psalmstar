@@ -7,7 +7,9 @@ import { DevBar } from "./screens/game/DevBar";
 import { FullscreenButton } from "./screens/FullscreenButton";
 import { GameScreen } from "./screens/game/GameScreen";
 import { Lobby } from "./screens/lobby/Lobby";
-import { pickSingers, SongSelect } from "./screens/songs/SongSelect";
+import { MAX_PLAYERS } from "./screens/start/setup";
+import { nextSingers } from "./screens/songs/singers";
+import { SongSelect } from "./screens/songs/SongSelect";
 import { SyncCheck, type SyncState } from "./screens/sync/SyncCheck";
 import { tauriBackend } from "./screens/start/backend";
 import { StartScreen } from "./screens/start/StartScreen";
@@ -19,6 +21,7 @@ import type { WebRound } from "./web/round";
 import { applySync, MAX_ADJUST_MS, readSetup, runSyncCheck, saveSetup, type SoundSetup } from "./web/syncCheck";
 import { PHONE_LATENCY_MS } from "./room/roster";
 import { usePreview } from "./web/preview";
+import type { GroupId } from "./web/groups";
 import { practiceSong, webSongs, type WebSong } from "./web/songs";
 
 // Tre måter å kjøre storskjermen på:
@@ -84,6 +87,10 @@ function WebApp() {
   const [songId, setSongId] = useState(() => webSongs()[0]?.summary.id ?? "");
   const [difficulty, setDifficulty] = useState<Difficulty>("medium");
   const [chosen, setChosen] = useState<readonly string[] | null>(null);
+  const [group, setGroup] = useState<GroupId>("kjent");
+  /** Hvor mange sanger hver har sunget, så turen går på omgang. */
+  const [turns, setTurns] = useState<ReadonlyMap<string, number>>(new Map());
+  const [sung, setSung] = useState<ReadonlySet<string>>(new Set());
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const round = useRef<WebRound | null>(null);
@@ -153,7 +160,14 @@ function WebApp() {
         practice,
         displayDelayMs,
         // Bare hvis prøvelinja fortsatt er det som vises.
-        onFinished: practice ? () => setTimeout(() => round.current === r && leaveGame("lobby"), 1500) : undefined,
+        onFinished: practice
+          ? () => setTimeout(() => round.current === r && leaveGame("lobby"), 1500)
+          : () => {
+              setTurns((t) => new Map([...t, ...singers.map((id) => [id, (t.get(id) ?? 0) + 1] as const)]));
+              setSung((s) => new Set([...s, song.summary.id]));
+              // Får ikke alle plass samtidig, er det noen andre sin tur.
+              if (here().length > MAX_PLAYERS) setChosen(null);
+            },
       });
       round.current = r;
       if (!practice) lastSingers.current = singers;
@@ -213,7 +227,7 @@ function WebApp() {
             setError(null);
             setView(setup.asked ? { v: "songs" } : { v: "sync", next: "songs", state: { s: "offer" } });
           }}
-          onPractice={() => void startRoom(practiceSong(), pickSingers(here(), null), true)}
+          onPractice={() => void startRoom(practiceSong(), nextSingers(here(), turns), true)}
           onSync={() => {
             setError(null);
             setView({ v: "sync", next: "lobby", state: { s: "offer" } });
@@ -237,6 +251,10 @@ function WebApp() {
         <SongSelect
           room={room}
           songId={songId}
+          group={group}
+          onGroup={setGroup}
+          sung={sung}
+          turns={turns}
           onSong={(id) => {
             setSongId(id);
             // Den som hører på et utdrag og velger en ny sang, vil høre den nye.
@@ -282,10 +300,14 @@ function WebApp() {
         if (ids.length) void startRoom(songOf(songId), ids, false);
         else back();
       };
+      const connected = room.players.value.filter((p) => p.player.connected).map((p) => p.player);
+      const nextIds = nextSingers(connected.map((p) => p.id), turns);
+      const next = local || connected.length <= MAX_PLAYERS ? [] : connected.filter((p) => nextIds.includes(p.id));
       return (
         <>
           <GameScreen
             key={view.n}
+            next={next}
             feed={view.feed}
             practice={view.practice}
             isConnected={local ? undefined : isConnected}

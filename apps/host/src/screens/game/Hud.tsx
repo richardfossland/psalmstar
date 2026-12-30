@@ -1,13 +1,13 @@
 // HTML-laget over notebanene: topplinje, kirkevinduene med navn og poeng, tips i prøvelinja og resultatet.
 // Vinduene fylles med poengene (10 000 = helt tent). Alt leses av GameStore; ingenting regnes ut her.
 import { windowOf } from "@psalmstar/glass";
-import type { PlayerResult } from "@psalmstar/protocol";
+import type { Player, PlayerResult } from "@psalmstar/protocol";
 import { useEffect, useRef, useState } from "preact/hooks";
 import guide from "../../../../../content/guide.nb.json";
 import { computeLayout, type Rect } from "../../game/layout";
 import type { PlayerState } from "../../game/state";
 import type { GameStore } from "../../game/store";
-import { Lancet, litClip, spaced } from "../../ui";
+import { Icon, Lancet, litClip, spaced } from "../../ui";
 import { uiText } from "../../uiText";
 
 const MAX_SCORE = 10_000;
@@ -21,11 +21,13 @@ export interface HudProps {
   isConnected?: (playerId: string) => boolean;
   onNewSong?: () => void;
   onAgain?: () => void;
+  /** De som står for tur, når flere er med enn det er plass til. */
+  next?: readonly Player[];
 }
 
 const at = (r: Rect) => ({ left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px` });
 
-export function Hud({ store, practice = false, isConnected, onNewSong, onAgain }: HudProps) {
+export function Hud({ store, practice = false, isConnected, onNewSong, onAgain, next = [] }: HudProps) {
   const root = useRef<HTMLDivElement>(null);
   // Det som gjør at laget må bygges på nytt. Resten (poeng, lys, framdrift) skrives rett i DOM hver frame.
   const [key, setKey] = useState("");
@@ -92,7 +94,7 @@ export function Hud({ store, practice = false, isConnected, onNewSong, onAgain }
       {st.players.slice(0, L.lanes.length).map((p, i) => (
         <PlayerWindow key={`${st.songSerial}-${p.player.id}`} p={p} r={L.lanes[i]!.window} small={L.lanes.length > 2} hideScore={practice} />
       ))}
-      {done && <Results results={st.results!} players={st.players} onNewSong={onNewSong} onAgain={onAgain} />}
+      {done && <Results results={st.results!} players={st.players} onNewSong={onNewSong} onAgain={onAgain} next={next} />}
     </div>
   );
 }
@@ -119,11 +121,13 @@ function Results({
   players,
   onNewSong,
   onAgain,
+  next,
 }: {
   results: PlayerResult[];
   players: PlayerState[];
   onNewSong?: () => void;
   onAgain?: () => void;
+  next: readonly Player[];
 }) {
   const sorted = [...results].sort((a, b) => b.score - a.score);
   // Deler flere førsteplassen, står alle like store.
@@ -151,14 +155,29 @@ function Results({
         })}
       </div>
       <footer>
-        {onNewSong && (
-          <button class="primary" onClick={onNewSong}>
-            {uiText.resultatknapper.nySang}
-          </button>
-        )}
+        <div class="next">
+          {next.length > 0 && (
+            <>
+              <h2>{uiText.resultatknapper.nesteTur}</h2>
+              <ul>
+                {next.map((p) => (
+                  <li key={p.id} style={{ color: windowOf(p).text }}>
+                    <Icon w={windowOf(p)} />
+                    <span>{p.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
         {onAgain && (
           <button class="secondary" onClick={onAgain}>
             {uiText.resultatknapper.igjen}
+          </button>
+        )}
+        {onNewSong && (
+          <button class="primary" onClick={onNewSong}>
+            {uiText.resultatknapper.nySang}
           </button>
         )}
       </footer>

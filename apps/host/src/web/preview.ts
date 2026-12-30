@@ -8,8 +8,8 @@ const LEAD_SEC = 0.4;
 const FADE_IN_SEC = 0.15;
 const FADE_OUT_SEC = 1.2;
 
-/** Fra rett før første sungne tone, til slutten av en linje når utdraget er langt nok. */
-export function excerpt(txt: string): { fromSec: number; toSec: number } {
+/** Når første tone starter og hver linje slutter, i sekunder. */
+function lineTimes(txt: string): { start: number; ends: number[] } {
   const num = (s: string | undefined) => Number((s ?? "0").replace(",", "."));
   const gap = num(parseHeader(txt).get("GAP"));
   // `#BPM:120` gjelder fra starten, og `#BPM: 40 90` skifter til 90 ved slag 40.
@@ -28,8 +28,16 @@ export function excerpt(txt: string): { fromSec: number; toSec: number } {
     } else if (line.startsWith("-") && first !== null) ends.push(end);
   }
   ends.push(end);
-  const start = sec(first ?? 0);
-  const stop = ends.map(sec).find((e) => e - start >= MIN_SEC) ?? sec(end);
+  return { start: sec(first ?? 0), ends: ends.map(sec) };
+}
+
+/** Hele minutter fra lyden starter til siste tone, minst ett. */
+export const songMinutes = (txt: string): number => Math.max(1, Math.round(lineTimes(txt).ends.at(-1)! / 60));
+
+/** Fra rett før første sungne tone, til slutten av en linje når utdraget er langt nok. */
+export function excerpt(txt: string): { fromSec: number; toSec: number } {
+  const { start, ends } = lineTimes(txt);
+  const stop = ends.find((e) => e - start >= MIN_SEC) ?? ends.at(-1)!;
   return { fromSec: Math.max(0, start - LEAD_SEC), toSec: Math.min(stop, start + MAX_SEC) };
 }
 

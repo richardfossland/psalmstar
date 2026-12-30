@@ -78,30 +78,35 @@ export function Lobby({ room, onSongs, onPractice, onSync, onLocal, busy, error 
               ) : (
                 <p class="dim">{t.venterPaaRom}</p>
               )}
-              <ol class="how">
-                {guide.lobbySteg.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ol>
               {players.length === 0 ? (
-                <p class="dim">{t.tennerFelt}</p>
+                <>
+                  <ol class="how">
+                    {guide.lobbySteg.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ol>
+                  <p class="dim">{t.tennerFelt}</p>
+                </>
               ) : (
-                <ul class={players.length > 6 ? "who many" : "who"}>
-                  {players.map(({ player: p }) => (
-                    <li key={p.id} class={p.connected ? "" : "gone"} style={{ color: windowOf(p).text }}>
-                      <Icon w={windowOf(p)} />
-                      <span>{p.name}</span>
-                      <button
-                        class="remove"
-                        aria-label={t.fjern.replace("{navn}", p.name)}
-                        title={t.fjern.replace("{navn}", p.name)}
-                        onClick={() => room.roster.kick(p.id)}
-                      >
-                        ×
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+                <>
+                  <h2>{t.erMed.replace("{n}", String(players.filter((p) => p.player.connected).length))}</h2>
+                  <ul class={players.length > 8 ? "who many" : "who"}>
+                    {players.map(({ player: p }) => (
+                      <li key={p.id} class={p.connected ? "" : "gone"} style={{ color: windowOf(p).text }}>
+                        <Icon w={windowOf(p)} />
+                        <span>{p.name}</span>
+                        <button
+                          class="remove"
+                          aria-label={t.fjern.replace("{navn}", p.name)}
+                          title={t.fjern.replace("{navn}", p.name)}
+                          onClick={() => room.roster.kick(p.id)}
+                        >
+                          ×
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </>
               )}
               {status === "lost" && (
                 <p class="warn" role="status">
@@ -117,10 +122,10 @@ export function Lobby({ room, onSongs, onPractice, onSync, onLocal, busy, error 
                 <button class="primary" disabled={!here} onClick={onSongs}>
                   {t.velgSang}
                 </button>
-                <button class="secondary" disabled={!here || busy} onClick={onPractice}>
-                  {t.prove}
-                </button>
                 <div class="links">
+                  <button class="link" disabled={!here || busy} onClick={onPractice}>
+                    {t.prove}
+                  </button>
                   <button class="link" disabled={!here || busy} onClick={onSync}>
                     {t.lydsjekk}
                   </button>

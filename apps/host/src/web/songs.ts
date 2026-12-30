@@ -24,6 +24,10 @@ export interface WebSong {
   txt: string;
   metaJson: string;
   audioUrl: string;
+  /** Fra psalmstar.json. Styrer gruppene i sangvalget (se `groups.ts`). */
+  tags: readonly string[];
+  /** Testsang uten rettigheter å passe på, men heller ikke noe å synge på en kveld. */
+  test: boolean;
 }
 
 /** Leser UltraStar-hodet (`#NØKKEL:verdi`) uten å parse notene. Parseren i Rust gjør resten. */
@@ -50,7 +54,8 @@ export function buildSongs(
     const audioName = h.get("MP3") ?? h.get("AUDIO");
     const audioUrl = audioName ? audioFiles[`${dir}/${audioName}`] : undefined;
     if (!metaJson || !audioUrl) continue;
-    const id = (JSON.parse(metaJson) as { id?: string }).id ?? dir.slice(dir.lastIndexOf("/") + 1);
+    const meta = JSON.parse(metaJson) as { id?: string; category?: string; tags?: string[] };
+    const id = meta.id ?? dir.slice(dir.lastIndexOf("/") + 1);
     const duet = /^P2\s*$/m.test(txt);
     const parts = duet
       ? [h.get("DUETSINGERP1") ?? h.get("P1") ?? "P1", h.get("DUETSINGERP2") ?? h.get("P2") ?? "P2"]
@@ -60,13 +65,12 @@ export function buildSongs(
       txt,
       metaJson,
       audioUrl,
+      tags: meta.tags ?? [],
+      test: meta.category === "test",
     });
   }
   // Norske salmer først, så engelske, og testsangene til slutt.
-  const rank = (s: WebSong): number => {
-    const meta = JSON.parse(s.metaJson) as { category?: string; tags?: string[] };
-    return meta.category === "test" ? 2 : meta.tags?.includes("engelsk") ? 1 : 0;
-  };
+  const rank = (s: WebSong): number => (s.test ? 2 : s.tags.includes("engelsk") ? 1 : 0);
   return songs.sort((a, b) => rank(a) - rank(b) || a.summary.title.localeCompare(b.summary.title, "nb"));
 }
 
