@@ -1,0 +1,138 @@
+#VERSION:1.0.0
+#TITLE:Abide with Me
+#ARTIST:Henry F. Lyte / William H. Monk
+#MP3:audio.mp3
+#BPM:84
+#GAP:1000
+: 64 8 7 A
+: 72 4 7 bide 
+: 76 4 5 with 
+: 80 8 3 me; 
+: 88 8 10 fast 
+: 96 4 12 falls 
+: 100 4 10 the 
+: 104 4 10 ev
+: 108 4 8 en
+: 112 15 7 tide; 
+- 128
+: 128 8 7 The 
+: 136 4 8 dark
+: 140 4 10 ness 
+: 144 8 12 deep
+: 152 8 10 ens; 
+: 160 4 8 Lord 
+: 164 4 5 with 
+: 168 4 7 me 
+: 172 4 9 a
+* 176 15 10 bide. 
+- 192
+: 192 8 7 When 
+: 200 4 7 o
+: 204 4 5 ther 
+: 208 8 3 help
+: 216 8 10 ers 
+: 224 4 10 fail 
+: 228 4 8 and 
+: 232 4 8 com
+: 236 4 7 forts 
+: 240 15 5 flee, 
+- 256
+: 256 8 5 Help 
+: 264 4 7 of 
+: 268 4 8 the 
+: 272 4 7 help
+: 276 4 5 less, 
+: 280 4 3 O 
+: 284 4 8 a
+: 288 8 7 bide 
+: 296 8 5 with 
+* 304 15 3 me. 
+- 320
+: 320 8 7 Swift 
+: 328 4 7 to 
+: 332 4 5 its 
+: 336 8 3 close 
+: 344 8 10 ebbs 
+: 352 4 12 out 
+: 356 4 10 life's 
+: 360 4 10 lit
+: 364 4 8 tle 
+: 368 15 7 day; 
+- 384
+: 384 8 7 Earth's 
+: 392 4 8 joys 
+: 396 4 10 grow 
+: 400 8 12 dim; 
+: 408 8 10 its 
+: 416 4 8 glor
+: 420 4 5 ies 
+: 424 4 7 pass 
+: 428 4 9 a
+* 432 15 10 way; 
+- 448
+: 448 8 7 Change 
+: 456 4 7 and 
+: 460 4 5 de
+: 464 8 3 cay 
+: 472 8 10 in 
+: 480 4 10 all 
+: 484 4 8 a
+: 488 4 8 round 
+: 492 4 7 I 
+: 496 15 5 see; 
+- 512
+: 512 8 5 O 
+: 520 4 7 Thou 
+: 524 4 8 who 
+: 528 4 7 chan
+: 532 4 5 gest 
+: 536 4 3 not, 
+: 540 4 8 a
+: 544 8 7 bide 
+: 552 8 5 with 
+* 560 15 3 me. 
+- 576
+: 576 8 7 Hold 
+: 584 4 7 Thou 
+: 588 4 5 Thy 
+: 592 8 3 cross 
+: 600 8 10 be
+: 608 4 12 fore 
+: 612 4 10 my 
+: 616 4 10 clos
+: 620 4 8 ing 
+: 624 15 7 eyes; 
+- 640
+: 640 8 7 shine 
+: 648 4 8 through 
+: 652 4 10 the 
+: 656 8 12 gloom 
+: 664 8 10 and 
+: 672 4 8 point 
+: 676 4 5 me 
+: 680 4 7 to 
+: 684 4 9 the 
+* 688 15 10 skies. 
+- 704
+: 704 8 7 Heav'n's 
+: 712 4 7 morn
+: 716 4 5 ing 
+: 720 8 3 breaks, 
+: 728 8 10 and 
+: 736 4 10 earth's 
+: 740 4 8 vain 
+: 744 4 8 shad
+: 748 4 7 ows 
+: 752 15 5 flee; 
+- 768
+: 768 8 5 in 
+: 776 4 7 life, 
+: 780 4 8 in 
+: 784 4 7 death, 
+: 788 4 5 O 
+: 792 4 3 Lord, 
+: 796 4 8 a
+: 800 8 7 bide 
+: 808 8 5 with 
+* 816 15 3 me. 
+E

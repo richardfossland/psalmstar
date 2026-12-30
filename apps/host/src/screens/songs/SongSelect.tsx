@@ -44,6 +44,16 @@ export function SongSelect(p: Props) {
   useEffect(() => {
     row.current?.querySelector(".song-window.on")?.scrollIntoView({ inline: "center", block: "nearest" });
   }, [p.songId]);
+  // Hent lyden mens de velger, så sangen starter med en gang også på tregt nett.
+  useEffect(() => {
+    const url = webSongs().find((s) => s.summary.id === p.songId)?.audioUrl;
+    if (!url) return;
+    const stop = new AbortController();
+    fetch(url, { signal: stop.signal })
+      .then((r) => r.arrayBuffer())
+      .catch(() => {}); // runden henter selv, og sier fra om det ikke går
+    return () => stop.abort();
+  }, [p.songId]);
   return (
     <div class="screen">
       <div class="stage songs-stage">

@@ -62,9 +62,12 @@ export function buildSongs(
       audioUrl,
     });
   }
-  // Salmene først, testsangene til slutt.
-  const isTest = (s: WebSong): number => ((JSON.parse(s.metaJson) as { category?: string }).category === "test" ? 1 : 0);
-  return songs.sort((a, b) => isTest(a) - isTest(b) || a.summary.title.localeCompare(b.summary.title, "nb"));
+  // Norske salmer først, så engelske, og testsangene til slutt.
+  const rank = (s: WebSong): number => {
+    const meta = JSON.parse(s.metaJson) as { category?: string; tags?: string[] };
+    return meta.category === "test" ? 2 : meta.tags?.includes("engelsk") ? 1 : 0;
+  };
+  return songs.sort((a, b) => rank(a) - rank(b) || a.summary.title.localeCompare(b.summary.title, "nb"));
 }
 
 /** Prøvelinja fra lobbyen. Den er med i bygget, men ikke i sangvalget. */

@@ -54,6 +54,15 @@ describe("sang", () => {
       ["hel", 60, 0, 0.75], ["li", 62, 0.75, 0.25], ["ge ", 64, 1, 1], ["da", 69, 2, 1], ["ler ", 69, 3, 0.5], ["ned ", 60, 3.5, 1],
     ]);
   });
+  it("= er en tone bare orgelet spiller, og stiplet bindebue kan synges som én eller to", () => {
+    const abc = parseAbc("L: 1/4\nK: C\n[V: A] !()!C D2 E.-|E F");
+    const long = buildSong(abc, { melodi: "A", vers: [["= Sing choirs of"]] });
+    expect(long.lines[0].map((n) => [n.text, n.start, n.dur])).toEqual([["Sing ", 1, 2], ["choirs ", 3, 2], ["of ", 5, 1]]);
+    expect(long.notes).toHaveLength(4);
+    expect(long.notes.some((n) => n.start === 0 && n.midi === 60)).toBe(true);
+    const split = buildSong(abc, { melodi: "A", vers: [["O come all +ye faith"]] }).lines[0];
+    expect(split.map((n) => n.start)).toEqual([0, 1, 3, 4, 5]);
+  });
   it("orgelet spiller hver melodinote én gang", () => {
     const sung = song.lines.flat();
     const played = song.notes.filter((n) => n.voice === spec.melodi && n.start >= 12);
@@ -70,6 +79,25 @@ describe("sang", () => {
 });
 
 describe("orgel", () => {
+  it("melodien er like sterk gjennom hele tonen: pipene slår ikke hverandre ut", () => {
+    for (const midi of [60, 67, 74]) {
+      const o = renderOrgan([{ voice: "m", midi, startSec: 0, endSec: 1.5 }], { seconds: 1.5, melody: "m", bass: "b" });
+      const f = 440 * 2 ** ((midi - 69) / 12);
+      const level = (from) => {
+        let re = 0;
+        let im = 0;
+        const n = Math.round(0.2 * o.rate);
+        for (let i = 0; i < n; i++) {
+          const x = o.left[Math.round(from * o.rate) + i];
+          re += x * Math.cos((2 * Math.PI * f * i) / o.rate);
+          im += x * Math.sin((2 * Math.PI * f * i) / o.rate);
+        }
+        return Math.hypot(re, im) / n;
+      };
+      const levels = [0.1, 0.3, 0.5, 0.7, 0.9, 1.1].map(level);
+      expect(Math.min(...levels)).toBeGreaterThan(0.5 * Math.max(...levels));
+    }
+  });
   it("er stille før tonen, klinger under, og klipper ikke", () => {
     const o = renderOrgan([{ voice: "m", midi: 69, startSec: 0.2, endSec: 0.6 }], { seconds: 1, melody: "m", bass: "b" });
     const rms = (a, b) => Math.sqrt(o.left.slice(a * o.rate, b * o.rate).reduce((s, x) => s + x * x, 0) / ((b - a) * o.rate));

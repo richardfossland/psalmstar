@@ -17,15 +17,18 @@ const PRINCIPAL = table([1, 0.5, 0.32, 0.18, 0.12, 0.07, 0.04, 0.025]);
 const FLUTE = table([1, 0.08, 0.16, 0.02, 0.04]);
 const DARK = table([1, 0.35, 0.12, 0.05]);
 
-/** ratio = forhold til 8', cents = ustemthet. */
+/**
+ * ratio = forhold til 8', cents = ustemthet. Piper i samme leie skal ha 0 og starte i takt (se `ph`), ellers
+ * slår de hverandre ut, og melodien forsvinner. Bevegelsen i klangen kommer fra de lysere pipene.
+ */
 const MANUAL = [
   { wave: PRINCIPAL, ratio: 1, gain: 0.5, cents: 0 },
-  { wave: FLUTE, ratio: 1, gain: 0.35, cents: 2.5 },
+  { wave: FLUTE, ratio: 1, gain: 0.35, cents: 0 },
   { wave: PRINCIPAL, ratio: 2, gain: 0.24, cents: -1.5 },
   { wave: FLUTE, ratio: 4, gain: 0.08, cents: 1 },
 ];
 /** Melodien får en ekstra stemme, så den er lett å følge. */
-const SOLO = [...MANUAL, { wave: PRINCIPAL, ratio: 1, gain: 0.45, cents: -3 }, { wave: FLUTE, ratio: 2, gain: 0.28, cents: 2 }];
+const SOLO = [...MANUAL, { wave: PRINCIPAL, ratio: 1, gain: 0.45, cents: 0 }, { wave: FLUTE, ratio: 2, gain: 0.28, cents: 2 }];
 const PEDAL = [...MANUAL.slice(0, 2), { wave: DARK, ratio: 0.5, gain: 0.6, cents: 0 }];
 
 /** Rolig pseudotilfeldighet, så samme kjøring gir samme fil. */
@@ -56,7 +59,7 @@ export function renderOrgan(notes, { seconds, melody, bass }) {
     for (const r of ranks) {
       const f = hz(note.midi) * r.ratio * 2 ** (r.cents / 1200);
       const step = (f / RATE) * TABLE;
-      let ph = ((note.midi * 977 + r.ratio * 313 + r.cents * 71) % TABLE + TABLE) % TABLE;
+      let ph = (note.midi * 977 + r.ratio * 313) % TABLE;
       for (let i = a; i < end; i++) {
         const j = ph | 0;
         const s = r.wave[j] + (r.wave[j + 1] - r.wave[j]) * (ph - j);

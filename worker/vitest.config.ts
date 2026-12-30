@@ -7,8 +7,9 @@ export default defineConfig({
       main: "./src/index.ts",
       wrangler: { configPath: "./wrangler.jsonc" },
       miniflare: {
-        // Kort frist (50 ms), så stenging kan testes uten å vente i ti minutter.
-        bindings: { HOST_GRACE_MS_OVERRIDE: "50", DEAD_AFTER_MS_OVERRIDE: "300" },
+        // Kort frist (1 s), så stenging kan testes uten å vente i ti minutter. Ikke kortere: på en treg
+        // CI-maskin rakk ikke verten å koble til før rommet ble stengt.
+        bindings: { HOST_GRACE_MS_OVERRIDE: "1000", DEAD_AFTER_MS_OVERRIDE: "300" },
         // De ekte grensene fra wrangler.jsonc ville stoppet testene (alle kommer fra samme «IP»).
         // Ratebegrensningen testes i hardening.test.ts med falske bindinger.
         ratelimits: {

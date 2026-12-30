@@ -17,10 +17,13 @@ const req: StartRequest = {
 };
 
 describe("web-sanger", () => {
-  it("finner salmene først, og så testsangene, med duetten som duett", () => {
+  it("finner norske salmer først, så engelske og så testsangene, med duetten som duett", () => {
     const songs = webSongs();
-    expect(songs[0]!.summary).toMatchObject({ id: "den-store-hvite-flokk", title: "Den store, hvite flokk", parts: [""] });
-    expect(songs[0]!.audioUrl).toMatch(/audio\.mp3/);
+    const ids = songs.map((s) => s.summary.id);
+    const flokk = songs.find((s) => s.summary.id === "den-store-hvite-flokk")!;
+    expect(flokk.summary).toMatchObject({ title: "Den store, hvite flokk", parts: [""] });
+    expect(ids.indexOf("naermere-deg-min-gud")).toBeLessThan(ids.indexOf("amazing-grace"));
+    expect(flokk.audioUrl).toMatch(/audio\.mp3/);
     expect(songs.slice(-3).map((s) => s.summary.id).sort()).toEqual(["blandet-test", "duett-test", "skala-test"]);
     const duet = songs.find((s) => s.summary.id === "duett-test")!;
     expect(duet.summary.title).toBe("Duetten");

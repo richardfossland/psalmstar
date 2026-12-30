@@ -1,0 +1,55 @@
+{
+  "tittel": "What a Friend We Have in Jesus",
+  "artist": "Joseph M. Scriven / Charles C. Converse",
+  "noter": "open-hymnal/what-a-friend.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 92,
+  "vers": [
+    [
+      "What a Friend +we have +in Je-sus,",
+      "all our sins +and griefs +to bear!",
+      "What a priv-+i-lege +to car-ry",
+      "ev-ery-thing +to God +in *prayer!",
+      "O what peace +we of-+ten for-feit,",
+      "O what need-+less pain +we bear,",
+      "All be-cause +we do +not ca-rry",
+      "ev-ery-thing +to God +in *prayer."
+    ],
+    [
+      "Have we tri-+als and +temp-ta-tions?",
+      "Is there trou-+ble a-+ny-where?",
+      "We should ne-+ver be +dis-cour-aged;",
+      "take it to +the Lord +in *prayer.",
+      "Can we find +a friend +so faith-ful",
+      "who will all +our sor-+rows share?",
+      "Je-sus knows +our ev-+ery weak-ness;",
+      "take it to +the Lord +in *prayer."
+    ],
+    [
+      "Are we weak +and hea-+vy la-den,",
+      "cum-bered with +a load +of care?",
+      "Pre-cious Sa-+vior, still +our re-fuge,",
+      "take it to +the Lord +in *prayer.",
+      "Do your friends +des-pise, +for-sake you?",
+      "Take it to +the Lord +in prayer!",
+      "In His arms +He'll take +and shield you;",
+      "you will find +a so-+lace *there."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Joseph M. Scriven (d. 1886), 1855",
+      "melody": "Charles C. Converse (d. 1918), 1868. Sats: Book of Hymns and Tunes 1874",
+      "recording": "Laget av SalmeStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "bønn"
+    ]
+  }
+}

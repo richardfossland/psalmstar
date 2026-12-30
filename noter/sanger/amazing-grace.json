@@ -1,0 +1,49 @@
+{
+  "tittel": "Amazing Grace",
+  "artist": "John Newton / New Britain",
+  "noter": "open-hymnal/amazing-grace.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 88,
+  "vers": [
+    [
+      "A-maz-ing grace! How sweet the sound",
+      "That saved a wretch like *me!",
+      "I once was lost, but now am found;",
+      "Was blind, but now I *see."
+    ],
+    [
+      "'Twas grace that taught my heart to fear,",
+      "And grace my fears re-*lieved;",
+      "How pre-cious did that grace ap-pear",
+      "The hour I first be-*lieved."
+    ],
+    [
+      "Through ma-ny dan-gers, toils and snares,",
+      "I have al-rea-dy *come;",
+      "'Tis grace hath brought me safe thus far,",
+      "And grace will lead me *home."
+    ],
+    [
+      "The Lord has pro-mised good to me,",
+      "His Word my hope se-*cures;",
+      "He will my Shield and Por-tion be,",
+      "As long as life en-*dures."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "John Newton (d. 1807), 1779",
+      "melody": "New Britain, 1831. Sats: Edwin O. Excell (d. 1921), 1900",
+      "recording": "Laget av SalmeStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "nåde"
+    ]
+  }
+}

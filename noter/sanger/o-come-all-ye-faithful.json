@@ -1,0 +1,58 @@
+{
+  "tittel": "O Come, All Ye Faithful",
+  "artist": "Frederick Oakeley / John F. Wade",
+  "noter": "open-hymnal/o-come-all-ye-faithful.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 112,
+  "vers": [
+    [
+      "O come, all ye faith-ful,",
+      "joy-ful and tri-um-phant,",
+      "O come ye, +O come ye, +to Beth-le-hem.",
+      "Come and be-hold +Him,",
+      "born the King of an-*gels;",
+      "O come, let us a-dore Him,",
+      "O come, let us a-dore Him,",
+      "O come, let us a-dore Him,",
+      "Christ the *Lord."
+    ],
+    [
+      "= True God of true God,",
+      "Light from Light E-ter-nal,",
+      "= Lo, He shuns not +the Vir-gin's womb;",
+      "Son of the Fa-+ther,",
+      "be-got-ten, not cre-+a-*ted;",
+      "O come, let us a-dore Him,",
+      "O come, let us a-dore Him,",
+      "O come, let us a-dore Him,",
+      "Christ the *Lord."
+    ],
+    [
+      "= Sing, choirs of an-gels,",
+      "sing in ex-ul-ta-tion;",
+      "O sing, all +ye cit-+i-zens +of heav'n a-bove!",
+      "Glo-ry to God,",
+      "glo-ry in the high-*est;",
+      "O come, let us a-dore Him,",
+      "O come, let us a-dore Him,",
+      "O come, let us a-dore Him,",
+      "Christ the *Lord."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Latin ved John F. Wade (d. 1786), engelsk ved Frederick Oakeley (d. 1880), 1841",
+      "melody": "John F. Wade (d. 1786), 1743. Sats: A Hymnal 1916, uten navngitt arrangør",
+      "recording": "Laget av SalmeStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "jul"
+    ]
+  }
+}

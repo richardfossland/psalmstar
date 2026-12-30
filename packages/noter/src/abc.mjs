@@ -26,7 +26,7 @@ function parseLength(s) {
 /**
  * @returns {{ voices: Record<string, {start:number,dur:number,midi:number,group:number}[]>, length: number,
  *   introFrom: number|null }} `group` er felles for toner som deler stavelse (bue eller bjelke).
- *   Bundne toner er slått sammen til én.
+ *   Bundne toner er slått sammen til én, og `written` er antallet i notene.
  */
 export function parseAbc(abc) {
   const field = (k) => new RegExp(`^${k}:\\s*([^%\\n]*)`, "m").exec(abc)?.[1].trim();
@@ -49,7 +49,8 @@ export function parseAbc(abc) {
     let slur = 0;
     let beam = false; // forrige tegn var en kort tone uten mellomrom etter
     let tie = false;
-    const re = /\[[A-Z]:[^\]]*\]|!(\w+)!|([_=^]*)([A-Ga-gxz])([,']*)(\d*\/*\d*)|\|\]|\|\||\||\(|\)|-|\s+|./g;
+    let soft = false; // stiplet bindebue: to toner som kan synges som én eller to stavelser
+    const re = /\[[A-Z]:[^\]]*\]|!([^!]*)!|\.-|([_=^]*)([A-Ga-gxz])([,']*)(\d*\/*\d*)|\|\]|\|\||\||\(|\)|-|\s+|./g;
     for (const m of src.matchAll(re)) {
       const tok = m[0];
       if (m[3]) {
@@ -64,27 +65,30 @@ export function parseAbc(abc) {
           if (tie) {
             if (prev?.midi !== midi) throw new Error(`Bindebue til en annen tone i ${name} ved ${t}`);
             prev.dur += dur;
+            prev.written++;
           } else {
-            const joined = prev && ((slur > 0 && prev.slur === slur) || (beam && dur < 1));
+            const joined = prev && (soft || (slur > 0 && prev.slur === slur) || (beam && dur < 1));
             if (!joined) group++;
-            notes.push({ start: t, dur, midi, group, slur });
+            notes.push({ start: t, dur, midi, group: joined ? prev.group : group, slur, written: 1 });
           }
         }
-        tie = false;
+        tie = soft = false;
         beam = dur < 1;
         t += dur;
         continue;
       }
-      if (tok === "-") tie = true;
+      if (tok === "." || tok === "'") continue; // stiplet bue og artikulasjon: buen selv leses under
+      if (tok === ".-") soft = true;
+      else if (tok === "-") tie = true;
       else if (tok === "(") slur = ++group; // eget nummer, så to buer på rad ikke smelter sammen
       else if (tok === ")") slur = 0;
       else if (tok[0] === "|") acc = {};
       else if (m[1] === "sintro") introFrom = t;
       else if (/^\s+$/.test(tok)) beam = false;
-      else if (!m[1] && tok[0] !== "[") throw new Error(`Ukjent tegn «${tok}» i ${name} ved ${t}`);
+      else if (m[1] === undefined && tok[0] !== "[") throw new Error(`Ukjent tegn «${tok}» i ${name} ved ${t}`);
       if (tok !== "-" && !/^\s+$/.test(tok)) beam = false;
     }
-    voices[name] = notes.map(({ start, dur, midi, group: g }) => ({ start, dur, midi, group: g }));
+    voices[name] = notes.map(({ start, dur, midi, group: g, written }) => ({ start, dur, midi, group: g, written }));
     if (length && Math.abs(length - t) > 1e-6) throw new Error(`Stemmene er ulikt lange: ${name} er ${t}, ventet ${length}`);
     length = t;
   }

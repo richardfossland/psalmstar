@@ -2,7 +2,8 @@
 
 /**
  * «Den sto-re, *flokk» → stavelser. `*` foran en stavelse gjør den gyllen. `+` foran en stavelse lar den dele
- * tone med stavelsen før, for norsk tekst med flere stavelser enn notene har: «hel-+li-ge».
+ * tone med stavelsen før, for tekst med flere stavelser enn notene har: «hel-+li-ge». En
+ * enslig `=` er en tone orgelet spiller alene, for eksempel en opptakt verset ikke har ord til.
  */
 export function syllables(line) {
   return line
@@ -32,6 +33,15 @@ function shareOut(group, count) {
   throw new Error(`Kan ikke dele ${group.length} toner på ${count} stavelser`);
 }
 
+/** Samme tone to ganger på én stavelse synges som én lang. */
+const joinRepeats = (group) =>
+  group.reduce((out, n) => {
+    const prev = out.at(-1);
+    if (prev?.midi === n.midi) out[out.length - 1] = { ...prev, dur: prev.dur + n.dur };
+    else out.push(n);
+    return out;
+  }, []);
+
 /**
  * @param {ReturnType<import("./abc.mjs").parseAbc>} abc
  * @param {{ melodi: string, tempo: number, forspill?: boolean, vers: string[][] }} opts
@@ -50,6 +60,7 @@ export function buildSong(abc, opts) {
   }
   const lines = [];
   const phrases = [];
+  const unsung = []; // melodinoter uten tekst
   for (const [v, verse] of opts.vers.entries()) {
     let i = 0;
     for (const text of verse) {
@@ -59,15 +70,18 @@ export function buildSong(abc, opts) {
       const own = groups.slice(i, i + heads.length);
       i += heads.length;
       if (own.length !== heads.length) throw new Error(`Vers ${v + 1}: for få toner til «${text}»`);
-      const mine = own.flatMap((g, h) => shareOut(g, (heads[h + 1] ?? syl.length) - heads[h]));
+      const shared = own.flatMap((g, h) => shareOut(g, (heads[h + 1] ?? syl.length) - heads[h]));
+      const mine = shared.filter((_, k) => syl[k].text !== "=");
+      const sung = syl.filter((x) => x.text !== "=");
+      unsung.push(...shared.flatMap((g, k) => (syl[k].text === "=" ? g.map((n) => ({ ...n, start: at + n.start })) : [])));
       lines.push(
-        mine.flatMap((g, k) =>
+        mine.map(joinRepeats).flatMap((g, k) =>
           g.map((n, j) => ({
             start: at + n.start,
             dur: n.dur,
             midi: n.midi,
-            golden: syl[k].golden,
-            text: (j === 0 ? syl[k].text : "~") + (j === g.length - 1 && syl[k].endsWord ? " " : ""),
+            golden: sung[k].golden,
+            text: (j === 0 ? sung[k].text : "~") + (j === g.length - 1 && sung[k].endsWord ? " " : ""),
           })),
         ),
       );
@@ -87,7 +101,7 @@ export function buildSong(abc, opts) {
         ns.filter((n) => n.start >= p.from - 1e-6).map((n) => ({ voice, midi: n.midi, start: p.at + n.start - p.from, dur: n.dur })),
       ),
   );
-  notes.push(...lines.flat().map((n) => ({ voice: opts.melodi, midi: n.midi, start: n.start, dur: n.dur })));
+  notes.push(...[...lines.flat(), ...unsung].map((n) => ({ voice: opts.melodi, midi: n.midi, start: n.start, dur: n.dur })));
   if (passes.length > opts.vers.length) phrases.unshift(abc.length - abc.introFrom);
   return { notes, lines, phrases, length: at };
 }

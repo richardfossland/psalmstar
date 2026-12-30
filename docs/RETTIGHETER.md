@@ -72,6 +72,32 @@ Den norske formen er Ingemanns danske tekst, lett modernisert. Hillestads «Stil
 
 Vers 1–4. Rettskrivingen er den vanlige i dag.
 
+### Deilig er jorden (`songs/deilig-er-jorden`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | B.S. Ingemann (d. 1862), Dansk Kirketidende 1850 | snl.no | Fri |
+| Melodi | Folketone, trykt i Schlesische Volkslieder 1842 | snl.no | Fri |
+| Sats | Richard S. Willis (d. 1900), 1850 | Kreditering i Open Hymnal | Fri |
+
+Vers 1–3 i vanlig norsk form. Satsen er tilpasset norsk rytme av oss (`noter/tilpasset/`): frasen «går vi til paradis med sang» er en takt kortere enn i den amerikanske utgaven. P. Steenbergs sats i Melodiboken er ikke brukt.
+
+### Engelske salmer
+
+Tekst og noter er hentet fra Open Hymnal, og krediteringene er derfra. Alle navngitte opphavere døde i 1933 eller før, så vernetiden på 70 år er ute. Satser fra salmebøker uten navngitt arrangør er over 70 år gamle.
+
+| Sang | Tekst | Melodi | Sats |
+| --- | --- | --- | --- |
+| Abide with Me (`songs/abide-with-me`) | Henry F. Lyte (d. 1847), vers 1, 2 og 8 | William H. Monk (d. 1889) | William H. Monk |
+| Amazing Grace (`songs/amazing-grace`) | John Newton (d. 1807), vers 1–4 | New Britain 1831 | Edwin O. Excell (d. 1921) |
+| Holy, Holy, Holy (`songs/holy-holy-holy`) | Reginald Heber (d. 1826), vers 1–4 | John B. Dykes (d. 1876) | Hymns Ancient and Modern 1869 |
+| Joy to the World (`songs/joy-to-the-world`) | Isaac Watts (d. 1748), vers 1–4 | Etter G.F. Händel (d. 1759) | Lowell Mason (d. 1872) |
+| Joyful, Joyful, We Adore Thee (`songs/joyful-joyful`) | Henry van Dyke (d. 1933), vers 1–3 | L. van Beethoven (d. 1827), ved Edward Hodges (d. 1867) | The Methodist Hymnal 1905 |
+| O Come, All Ye Faithful (`songs/o-come-all-ye-faithful`) | Frederick Oakeley (d. 1880), vers 1–3 | John F. Wade (d. 1786) | A Hymnal 1916 |
+| What a Friend We Have in Jesus (`songs/what-a-friend`) | Joseph M. Scriven (d. 1886), vers 1–3 | Charles C. Converse (d. 1918) | Book of Hymns and Tunes 1874 |
+
+W.T. Brookes vers i «O Come, All Ye Faithful» og de anonyme versene i «Amazing Grace» er ikke med.
+
 ## Åpne noter vi har hentet
 
 Fra Open Hymnal Project, lagt i `noter/open-hymnal/`. Prosjektet følger amerikansk rett og ber brukere i andre land kontrollere selv. Derfor står opphavet her, og dødsår for alle opphavere skal bekreftes før en sang tas med. For satser der boka oppgis i stedet for en person, må vi også sjekke om noen er kreditert i boka.

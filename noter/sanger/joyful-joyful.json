@@ -1,0 +1,55 @@
+{
+  "tittel": "Joyful, Joyful, We Adore Thee",
+  "artist": "Henry van Dyke / Ludwig van Beethoven",
+  "noter": "open-hymnal/joyful-joyful.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 112,
+  "vers": [
+    [
+      "Joy-ful, joy-ful, we a-dore Thee,",
+      "God of glor-y, Lord of love;",
+      "Hearts un-fold like flowers be-fore Thee,",
+      "o-pening to the sun a-*bove.",
+      "Melt the clouds of sin and sad-ness;",
+      "drive the dark of doubt a-way;",
+      "Giv-er of im-mor-tal glad-ness,",
+      "fill us with the light of *day!"
+    ],
+    [
+      "All Thy works with joy sur-round Thee,",
+      "earth and heaven re-flect Thy rays,",
+      "Stars and an-gels sing a-round Thee,",
+      "cen-ter of un-bro-ken *praise.",
+      "Field and for-est, vale and moun-tain,",
+      "flow-ery mea-dow, flash-ing sea,",
+      "Sing-ing bird and flow-ing foun-tain",
+      "call us to re-joice in *Thee."
+    ],
+    [
+      "Thou art giv-ing and for-giv-ing,",
+      "ev-er bless-ing, ev-er blessed,",
+      "Well-spring of the joy of liv-ing,",
+      "o-cean depth of hap-py *rest!",
+      "Thou our Fa-ther, Christ our Bro-ther,",
+      "all who live in love are Thine;",
+      "Teach us how to love each o-ther,",
+      "lift us to the joy div-*ine."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Henry van Dyke (d. 1933), 1907",
+      "melody": "Ludwig van Beethoven (d. 1827), tilrettelagt av Edward Hodges (d. 1867). Sats: The Methodist Hymnal 1905",
+      "recording": "Laget av SalmeStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "lovsang"
+    ]
+  }
+}

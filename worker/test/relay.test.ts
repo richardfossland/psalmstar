@@ -278,7 +278,7 @@ describe("vert borte", () => {
     await phone.next(); // hostStatus false
 
     const stub = env.ROOM.get(env.ROOM.idFromName(room.code));
-    await runDurableObjectAlarm(stub); // fristen (50 ms) er ikke ute
+    await runDurableObjectAlarm(stub); // fristen (1 s) er ikke ute
     expect(await phone.quiet(20)).toBe(0);
     expect(phone.closed).toBeNull();
 
@@ -298,7 +298,7 @@ describe("vert borte", () => {
     await phone.next();
     const host2 = await openHost(room);
     await host2.next();
-    await new Promise((r) => setTimeout(r, 80));
+    await new Promise((r) => setTimeout(r, 1200));
     const stub = env.ROOM.get(env.ROOM.idFromName(room.code));
     await runDurableObjectAlarm(stub);
     const late = await openPlayer(room.code);
@@ -307,9 +307,9 @@ describe("vert borte", () => {
 
   it("rom der verten aldri kom stenges også", async () => {
     const room = await createRoom();
-    // Vent til fristen (50 ms) og alarmen er gått.
+    // Vent til fristen (1 s) og alarmen er gått.
     let phone = await openPlayer(room.code);
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 120; i++) {
       const m = (await phone.next()) as ServerMessage;
       if (m.type === "rejected") break;
       await new Promise((r) => setTimeout(r, 25));

@@ -1,0 +1,49 @@
+{
+  "tittel": "Deilig er jorden",
+  "artist": "B.S. Ingemann / schlesisk folketone",
+  "noter": "tilpasset/deilig-er-jorden.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 100,
+  "vers": [
+    [
+      "Dei-lig er jor-den,",
+      "prek-+tig er Guds him-mel,",
+      "skjønn er sje-le-+nes pil-grims-*gang!",
+      "Gjen-nom de fag-re",
+      "ri-ker på jor-den",
+      "går vi til pa-ra-dis med *sang."
+    ],
+    [
+      "Ti-der skal kom-me,",
+      "ti-+der skal hen-rul-le,",
+      "slekt skal føl-ge slek-ters *gang;",
+      "ald-ri for-stum-mer",
+      "to-nen fra him-len",
+      "i sje-lens gla-de pil-grims-*sang."
+    ],
+    [
+      "Eng-le-ne sang den",
+      "først +for mar-kens hyr-der;",
+      "skjønt fra sjel til sjel det *lød:",
+      "Fred o-ver jor-den,",
+      "men-nes-ke, fryd deg!",
+      "Oss er en e-vig frel-ser *født!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "B.S. Ingemann (d. 1862), 1850, i alminnelig norsk språkform",
+      "melody": "Schlesisk folketone, trykt 1842. Sats: Richard S. Willis (d. 1900), 1850, tilpasset norsk rytme av SalmeStar",
+      "recording": "Laget av SalmeStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "jul"
+    ]
+  }
+}

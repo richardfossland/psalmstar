@@ -1,0 +1,57 @@
+{
+  "tittel": "Joy to the World",
+  "artist": "Isaac Watts / etter G.F. Händel",
+  "noter": "open-hymnal/joy-to-the-world.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 84,
+  "vers": [
+    [
+      "Joy to +the world, the Lord is come!",
+      "Let earth re-ceive her *King;",
+      "Let ev-'ry heart pre-pare Him room,",
+      "And Heav'n +and na-+ture sing,",
+      "And Heav'n +and na-+ture sing,",
+      "And Heav'n, and Heav'n, and na-ture *sing."
+    ],
+    [
+      "Joy to +the earth, the Sa-vior reigns!",
+      "Let men their songs em-*ploy;",
+      "While fields and floods, rocks, hills and plains",
+      "Re-peat +the sound-+ing joy,",
+      "Re-peat +the sound-+ing joy,",
+      "Re-peat, re-peat, the sound-ing *joy."
+    ],
+    [
+      "No more +let sins and sor-rows grow,",
+      "Nor thorns in-fest the *ground;",
+      "He comes to make His bless-ings flow",
+      "Far as +the curse +is found,",
+      "Far as +the curse +is found,",
+      "Far as, far as, the curse is *found."
+    ],
+    [
+      "He rules +the world with truth and grace,",
+      "And makes the na-tions *prove",
+      "The glo-ries of His right-eous-ness,",
+      "And won-+ders of +His love,",
+      "And won-+ders of +His love,",
+      "And won-ders, won-ders, of His *love."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 3,
+    "rights": {
+      "text": "Isaac Watts (d. 1748), 1719",
+      "melody": "Antioch, etter G.F. Händel (d. 1759). Sats: Lowell Mason (d. 1872), 1836",
+      "recording": "Laget av SalmeStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "jul"
+    ]
+  }
+}

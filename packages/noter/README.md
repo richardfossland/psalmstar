@@ -11,7 +11,7 @@ Trenger `ffmpeg`. Sangen kommer med i spillet av seg selv ved neste bygg.
 
 ## Slik skrives teksten
 
-Én linje per linje på skjermen. Bindestrek deler ord i stavelser (`sto-re`), og `*` foran en stavelse gir gylden tone. Hver stavelse får én tone, eller flere når notene er bundet sammen med bue eller bjelke. Har teksten flere stavelser enn notene, setter du `+` foran stavelsen som skal dele tone med den før (`hel-+li-ge`). Skriptet stopper hvis antallet stavelser ikke passer til notene.
+Én linje per linje på skjermen. Bindestrek deler ord i stavelser (`sto-re`), og `*` foran en stavelse gir gylden tone. Hver stavelse får én tone, eller flere når notene er bundet sammen med bue eller bjelke. Har teksten flere stavelser enn notene, setter du `+` foran stavelsen som skal dele tone med den før (`hel-+li-ge`). En enslig `=` er en tone orgelet spiller alene. Skriptet stopper hvis antallet stavelser ikke passer til notene.
 
 Slutter satsen med et merket forspill (`!sintro!` i ABC-fila), brukes det som forspill. Slå det av med `"forspill": false`.
 
