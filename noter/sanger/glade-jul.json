@@ -1,0 +1,57 @@
+{
+  "tittel": "Glade jul, hellige jul",
+  "artist": "B.S. Ingemann / F.X. Gruber",
+  "noter": "open-hymnal/silent-night.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 60,
+  "vers": [
+    [
+      "Gla-de jul, hel-+li-ge jul!",
+      "Eng-ler da-+ler ned i skjul.",
+      "Hit de fly-+ver med pa-+ra-dis-grønt,",
+      "hvor de ser +hva for Gud er skjønt.",
+      "Lønn-+lig i-blant +oss de *går,",
+      "lønn-+lig i-blant +oss de går."
+    ],
+    [
+      "Ju-le-fryd, e-+vi-ge fryd,",
+      "hel-lig sang +med him-melsk lyd!",
+      "Det er eng-+ler som hyr-+de-ne så,",
+      "den gang Her-+ren i kryb-ben lå.",
+      "E-+vig er eng-+le-nes *sang,",
+      "e-+vig er eng-+le-nes sang."
+    ],
+    [
+      "Fred på jord, fryd på jord,",
+      "Je-sus-bar-+net blant oss bor!",
+      "Eng-ler syn-+ger om bar-+net så smukt,",
+      "han har him-+me-riks dør opp-lukt.",
+      "Sa-+lig er eng-+le-nes *sang,",
+      "sa-+lig er eng-+le-nes sang."
+    ],
+    [
+      "Sa-lig fred, him-melsk fred,",
+      "to-ner ju-+le-natt her ned.",
+      "Eng-ler brin-+ger til sto-+re og små",
+      "bud om ham +som i kryb-ben lå.",
+      "Fryd +deg, hver sjel +han har *frelst!",
+      "Fryd +deg, hver sjel +han har frelst!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "B.S. Ingemann (d. 1862), 1850, i alminnelig norsk språkform",
+      "melody": "F.X. Gruber (d. 1863), 1818. Sats: Concordia Kinderchöre 1908, uten navngitt arrangør",
+      "recording": "Laget av SalmeStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "jul"
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 import { WINDOWS, windowOf } from "@salmestar/glass";
 import type { Difficulty } from "@salmestar/protocol";
+import { useEffect, useRef } from "preact/hooks";
 import type { HostRoom } from "../../room/hostRoom";
 import { Icon, Lancet } from "../../ui";
 import { uiText } from "../../uiText";
@@ -38,6 +39,11 @@ export function SongSelect(p: Props) {
   const players = p.room.players.value.filter((q) => q.player.connected).map((q) => q.player);
   const singers = pickSingers(players.map((q) => q.id), p.chosen);
   const toggle = (id: string) => p.onChosen(singers.includes(id) ? singers.filter((x) => x !== id) : [...singers, id]);
+  // Den valgte sangen skal alltid være synlig, også når raden er lengre enn skjermen.
+  const row = useRef<HTMLElement>(null);
+  useEffect(() => {
+    row.current?.querySelector(".song-window.on")?.scrollIntoView({ inline: "center", block: "nearest" });
+  }, [p.songId]);
   return (
     <div class="screen">
       <div class="stage songs-stage">
@@ -51,7 +57,7 @@ export function SongSelect(p: Props) {
             ))}
           </div>
         </header>
-        <main>
+        <main ref={row}>
           {webSongs().map(({ summary: s }, i) => (
             <button key={s.id} class={s.id === p.songId ? "song-window on" : "song-window"} aria-pressed={s.id === p.songId} onClick={() => p.onSong(s.id)}>
               <Lancet w={WINDOWS[i % WINDOWS.length]!} seed={20 + i} level={s.id === p.songId ? 1 : 0} size={[158, 276]} />

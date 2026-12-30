@@ -1,0 +1,52 @@
+{
+  "tittel": "Kirken den er et gammelt hus",
+  "artist": "N.F.S. Grundtvig / L.M. Lindeman",
+  "noter": "open-hymnal/kirken-den-er-et-gammelt-hus.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 126,
+  "vers": [
+    [
+      "Kir-ken den er et gam-melt hus,",
+      "står, om enn tår-ne-ne fal-le,",
+      "tår-ne full-man-ge sank i grus,",
+      "klok-ker enn ki-me og *kal-le,",
+      "kal-le på gam-mel og på ung,",
+      "mest dog på sje-len, trett og tung,",
+      "syk for den e-vi-ge *hvi-le."
+    ],
+    [
+      "Her-ren, vår Gud, visst ei be-bor",
+      "hu-se som hen-der mon byg-ge,",
+      "Ar-ke-pau-lu-net var på jord",
+      "kun av hans tem-pel en *skyg-ge,",
+      "dog seg en bo-lig un-der-full",
+      "byg-de han selv av støv og muld,",
+      "reis-te av gru-set i *nå-de!"
+    ],
+    [
+      "Vi er hans hus og kir-ke nu,",
+      "byg-get av le-ven-de ste-ne,",
+      "som un-der kors med ær-lig hu",
+      "tro-en og då-pen for-*e-ne.",
+      "Var vi på jord ei mer enn to,",
+      "byg-ge dog vil-le han og bo",
+      "hos oss i he-le sin *vel-de!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "N.F.S. Grundtvig (d. 1872), Sang-Værk til den danske Kirke 1837. Rettskrivingen er fornyet av SalmeStar",
+      "melody": "L.M. Lindeman (d. 1887), 1840. Sats: The Lutheran Hymnary 1913, uten navngitt arrangør",
+      "recording": "Laget av SalmeStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "kirke"
+    ]
+  }
+}

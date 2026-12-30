@@ -64,11 +64,12 @@ button:disabled { cursor: default; }
 }
 .chip.on { border-color: var(--glass-gold); background: #3a2c0c; color: #ffd873; }
 .chip:disabled { opacity: 0.4; }
-.songs-stage main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: calc(48 * var(--u)); }
-.song-window { width: calc(230 * var(--u)); padding: 0; border: 0; background: none; color: var(--text-dim); display: flex; flex-direction: column; align-items: center; gap: calc(4 * var(--u)); font-size: calc(20 * var(--u)); }
-.song-window .lancet { height: calc(276 * var(--u)); margin-bottom: calc(12 * var(--u)); transition: height 0.2s; }
-.song-window.on .lancet { height: calc(340 * var(--u)); }
-.song-window strong { font: 600 calc(34 * var(--u))/1 var(--font-heading); }
+/* Raden ruller sidelengs når sangene ikke får plass, og tones ut i kantene. */
+.songs-stage main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: safe center; gap: calc(40 * var(--u)); margin: 0 calc(-40 * var(--u)); padding: 0 calc(40 * var(--u)); overflow: auto hidden; scrollbar-width: none; mask-image: linear-gradient(to right, transparent, #000 calc(40 * var(--u)), #000 calc(100% - 40 * var(--u)), transparent); }
+.song-window { flex: none; width: calc(230 * var(--u)); height: calc(520 * var(--u)); padding: 0; border: 0; background: none; color: var(--text-dim); display: flex; flex-direction: column; align-items: center; gap: calc(4 * var(--u)); font-size: calc(20 * var(--u)); }
+.song-window .lancet { flex: none; height: calc(276 * var(--u)); margin: calc(64 * var(--u)) 0 calc(12 * var(--u)); transition: height 0.2s, margin 0.2s; }
+.song-window.on .lancet { height: calc(340 * var(--u)); margin-top: 0; }
+.song-window strong { font: 600 calc(32 * var(--u))/1 var(--font-heading); text-wrap: balance; }
 .song-window.on strong { color: var(--text); }
 .songs-stage footer { display: flex; align-items: flex-end; gap: calc(16 * var(--u)); }
 .singers { flex: 1; min-width: 0; font-size: calc(20 * var(--u)); display: grid; gap: calc(8 * var(--u)); }

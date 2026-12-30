@@ -1,0 +1,16 @@
+{
+  "id": "kirken-den-er-et-gammelt-hus",
+  "category": "salme",
+  "theme": "kirkeglass",
+  "difficulty": 2,
+  "rights": {
+    "text": "N.F.S. Grundtvig (d. 1872), Sang-Værk til den danske Kirke 1837. Rettskrivingen er fornyet av SalmeStar",
+    "melody": "L.M. Lindeman (d. 1887), 1840. Sats: The Lutheran Hymnary 1913, uten navngitt arrangør",
+    "recording": "Laget av SalmeStar fra notene, med eget syntetisk orgel",
+    "license": "free"
+  },
+  "tags": [
+    "norsk",
+    "kirke"
+  ]
+}

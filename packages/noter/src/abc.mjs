@@ -49,12 +49,12 @@ export function parseAbc(abc) {
     let slur = 0;
     let beam = false; // forrige tegn var en kort tone uten mellomrom etter
     let tie = false;
-    const re = /\[[A-Z]:[^\]]*\]|!(\w+)!|([_=^]*)([A-Ga-gz])([,']*)(\d*\/*\d*)|\|\]|\|\||\||\(|\)|-|\s+|./g;
+    const re = /\[[A-Z]:[^\]]*\]|!(\w+)!|([_=^]*)([A-Ga-gxz])([,']*)(\d*\/*\d*)|\|\]|\|\||\||\(|\)|-|\s+|./g;
     for (const m of src.matchAll(re)) {
       const tok = m[0];
       if (m[3]) {
         const dur = parseLength(m[5]) * unit;
-        if (m[3] !== "z") {
+        if (m[3] !== "z" && m[3] !== "x") {
           const letter = m[3].toUpperCase();
           const oct = (m[3] === letter ? 0 : 1) + [...m[4]].reduce((o, c) => o + (c === "'" ? 1 : -1), 0);
           const id = `${letter}${oct}`;

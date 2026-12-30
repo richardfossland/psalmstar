@@ -42,6 +42,36 @@ Reserve: Alltid freidig når du går (414), tekst C. Richardt 1867, melodi C.E. 
 
 Vi bruker vers 1 og 2 av originalen. Bare rettskrivingen er fornyet («hvide Flok vi see» er blitt «hvite flokk vi se»), ordene er Brorsons. Derfor avviker teksten litt fra Norsk salmebok, som har «å se» og «som fra verdens store trengsel kom». Den nyere teksten og satsen til Eyvind Alnæs i Melodiboken er ikke brukt.
 
+### Kirken den er et gammelt hus (`songs/kirken-den-er-et-gammelt-hus`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | N.F.S. Grundtvig (d. 1872), Sang-Værk til den danske Kirke 1837 | Det Kgl. Biblioteks tekstportal, sang nr. 22 | Fri |
+| Melodi | L.M. Lindeman (d. 1887), 1840 | Kreditering i Melodiboken og Open Hymnal | Fri |
+| Sats | The Lutheran Hymnary 1913, uten navngitt arrangør | Kreditering i Open Hymnal | Fri: over 70 år siden utgivelsen |
+
+Vers 1–3 av originalen med ny rettskriving. Første linje har «den er», som i norsk bruk, der 1837-utgaven har «det er». Ellers er ordene Grundtvigs. Teksten avviker derfor fra Norsk salmebok flere steder, blant annet «Herren, vår Gud, visst ei bebor» i vers 2.
+
+### Glade jul, hellige jul (`songs/glade-jul`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | B.S. Ingemann (d. 1862), Dansk Kirketidende 8. desember 1850 | snl.no, som gjengir den norske formen med Ingemann som forfatter | Fri |
+| Melodi | F.X. Gruber (d. 1863), 1818 | snl.no | Fri |
+| Sats | Concordia Kinderchöre 1908, uten navngitt arrangør | Kreditering i Open Hymnal | Fri: over 70 år siden utgivelsen |
+
+Den norske formen er Ingemanns danske tekst, lett modernisert. Hillestads «Stille natt» fra 1991 er beskyttet og brukes ikke. Noen toner er delt fordi norsk har flere stavelser enn engelsk.
+
+### Nærmere deg, min Gud (`songs/naermere-deg-min-gud`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Sarah F. Adams (d. 1848), 1841 | Kreditering i Open Hymnal | Fri |
+| Oversettelse | Gustav Jensen (d. 1922), 1915 | ressursbanken.kyrkja.no og no.wikipedia.org. Ordlyd fra teksten finnes i «Skolens sangbok» 1917 (nb.no) | Fri |
+| Melodi og sats | Lowell Mason (d. 1872), 1856 og 1859 | Kreditering i Open Hymnal | Fri |
+
+Vers 1–4. Rettskrivingen er den vanlige i dag.
+
 ## Åpne noter vi har hentet
 
 Fra Open Hymnal Project, lagt i `noter/open-hymnal/`. Prosjektet følger amerikansk rett og ber brukere i andre land kontrollere selv. Derfor står opphavet her, og dødsår for alle opphavere skal bekreftes før en sang tas med. For satser der boka oppgis i stedet for en person, må vi også sjekke om noen er kreditert i boka.

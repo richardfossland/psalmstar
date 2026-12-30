@@ -1,14 +1,35 @@
 // Setter sammen noter og tekst til en sang: forspill, vers, linjer med stavelser, og UltraStar-fila.
 
-/** «Den sto-re, *flokk» → stavelser. `*` foran en stavelse gjør den gyllen. */
+/**
+ * «Den sto-re, *flokk» → stavelser. `*` foran en stavelse gjør den gyllen. `+` foran en stavelse lar den dele
+ * tone med stavelsen før, for norsk tekst med flere stavelser enn notene har: «hel-+li-ge».
+ */
 export function syllables(line) {
   return line
     .trim()
     .split(/\s+/)
     .flatMap((word) => {
       const parts = word.split("-");
-      return parts.map((p, i) => ({ text: p.replace(/^\*/, ""), golden: p.startsWith("*"), endsWord: i === parts.length - 1 }));
+      return parts.map((p, i) => {
+        const [, marks, text] = /^([*+]*)(.*)$/.exec(p);
+        return { text, golden: marks.includes("*"), shares: marks.includes("+"), endsWord: i === parts.length - 1 };
+      });
     });
+}
+
+/** Første del når én tone deles på to stavelser: punktert, eller 2 + 1 i tredelt takt. */
+const firstPart = (dur) => (dur === 1.5 ? 1 : dur === 1 ? 0.75 : dur / 2);
+
+/** Fordeler tonene i en gruppe på stavelsene som deler den. */
+function shareOut(group, count) {
+  if (count === 1) return [group];
+  if (group.length >= count) return [...group.slice(0, count - 1).map((n) => [n]), group.slice(count - 1)];
+  if (group.length === 1 && count === 2) {
+    const [n] = group;
+    const d = firstPart(n.dur);
+    return [[{ ...n, dur: d }], [{ ...n, start: n.start + d, dur: n.dur - d }]];
+  }
+  throw new Error(`Kan ikke dele ${group.length} toner på ${count} stavelser`);
 }
 
 /**
@@ -33,9 +54,12 @@ export function buildSong(abc, opts) {
     let i = 0;
     for (const text of verse) {
       const syl = syllables(text);
-      const mine = groups.slice(i, i + syl.length);
-      i += syl.length;
-      if (mine.length !== syl.length) throw new Error(`Vers ${v + 1}: for få toner til «${text}»`);
+      if (syl[0].shares) throw new Error(`Vers ${v + 1}: «${text}» kan ikke starte med +`);
+      const heads = syl.flatMap((x, k) => (x.shares ? [] : [k]));
+      const own = groups.slice(i, i + heads.length);
+      i += heads.length;
+      if (own.length !== heads.length) throw new Error(`Vers ${v + 1}: for få toner til «${text}»`);
+      const mine = own.flatMap((g, h) => shareOut(g, (heads[h + 1] ?? syl.length) - heads[h]));
       lines.push(
         mine.flatMap((g, k) =>
           g.map((n, j) => ({
@@ -54,11 +78,16 @@ export function buildSong(abc, opts) {
     passes.push({ from: 0, at });
     at += abc.length;
   }
+  const sungFrom = lines.length > 0 ? passes.find((p) => p.from === 0).at : Infinity;
   const notes = Object.entries(abc.voices).flatMap(([voice, ns]) =>
-    passes.flatMap((p) =>
-      ns.filter((n) => n.start >= p.from - 1e-6).map((n) => ({ voice, midi: n.midi, start: p.at + n.start - p.from, dur: n.dur })),
-    ),
+    passes
+      // Melodien i versene hentes fra linjene, så orgelet spiller akkurat det som skal synges.
+      .filter((p) => voice !== opts.melodi || p.at < sungFrom)
+      .flatMap((p) =>
+        ns.filter((n) => n.start >= p.from - 1e-6).map((n) => ({ voice, midi: n.midi, start: p.at + n.start - p.from, dur: n.dur })),
+      ),
   );
+  notes.push(...lines.flat().map((n) => ({ voice: opts.melodi, midi: n.midi, start: n.start, dur: n.dur })));
   if (passes.length > opts.vers.length) phrases.unshift(abc.length - abc.introFrom);
   return { notes, lines, phrases, length: at };
 }

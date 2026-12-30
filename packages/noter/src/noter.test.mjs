@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseAbc } from "./abc.mjs";
 import { renderOrgan, toWav } from "./orgel.mjs";
@@ -33,8 +33,9 @@ describe("sang", () => {
   const song = buildSong(parseAbc(read(`noter/${spec.noter}`)), spec);
   it("deler teksten i stavelser", () => {
     expect(syllables("Hvem er *de? sto-re")).toEqual([
-      { text: "Hvem", golden: false, endsWord: true }, { text: "er", golden: false, endsWord: true },
-      { text: "de?", golden: true, endsWord: true }, { text: "sto", golden: false, endsWord: false }, { text: "re", golden: false, endsWord: true },
+      { text: "Hvem", golden: false, shares: false, endsWord: true }, { text: "er", golden: false, shares: false, endsWord: true },
+      { text: "de?", golden: true, shares: false, endsWord: true }, { text: "sto", golden: false, shares: false, endsWord: false },
+      { text: "re", golden: false, shares: false, endsWord: true },
     ]);
   });
   it("legger forspillet først, og versene etter hverandre", () => {
@@ -46,10 +47,25 @@ describe("sang", () => {
   it("stopper når teksten ikke passer til notene", () => {
     expect(() => buildSong(parseAbc(read(`noter/${spec.noter}`)), { ...spec, vers: [["for kort"]] })).toThrow(/stavelser/);
   });
-  it("sangfila i songs/ er laget av disse notene", () => {
-    const txt = toUltraStar(song, { tittel: spec.tittel, artist: spec.artist, lyd: "audio.mp3", tempo: spec.tempo, startMs: 1000 });
-    expect(read("songs/den-store-hvite-flokk/song.txt")).toBe(txt);
-    expect(JSON.parse(read("songs/den-store-hvite-flokk/salmestar.json"))).toEqual({ id: "den-store-hvite-flokk", ...spec.meta });
+  it("+ lar to stavelser dele tone", () => {
+    const abc = parseAbc("L: 1/4\nK: C\n[V: A] C3/4D// E A3/2 C");
+    const out = buildSong(abc, { melodi: "A", vers: [["hel-+li-ge da-+ler ned"]] }).lines[0];
+    expect(out.map((n) => [n.text, n.midi, n.start, n.dur])).toEqual([
+      ["hel", 60, 0, 0.75], ["li", 62, 0.75, 0.25], ["ge ", 64, 1, 1], ["da", 69, 2, 1], ["ler ", 69, 3, 0.5], ["ned ", 60, 3.5, 1],
+    ]);
+  });
+  it("orgelet spiller hver melodinote én gang", () => {
+    const sung = song.lines.flat();
+    const played = song.notes.filter((n) => n.voice === spec.melodi && n.start >= 12);
+    expect(played.map((n) => [n.start, n.dur, n.midi])).toEqual(sung.map((n) => [n.start, n.dur, n.midi]));
+  });
+  const ids = readdirSync(new URL("../../../noter/sanger", import.meta.url)).map((f) => f.replace(".json", ""));
+  it.each(ids)("songs/%s er laget av notene, og er oppdatert", (id) => {
+    const sp = JSON.parse(read(`noter/sanger/${id}.json`));
+    const built = buildSong(parseAbc(read(`noter/${sp.noter}`)), sp);
+    const txt = toUltraStar(built, { tittel: sp.tittel, artist: sp.artist, lyd: "audio.mp3", tempo: sp.tempo, startMs: 1000 });
+    expect(read(`songs/${id}/song.txt`)).toBe(txt);
+    expect(JSON.parse(read(`songs/${id}/salmestar.json`))).toEqual({ id, ...sp.meta });
   });
 });
 

@@ -1,0 +1,53 @@
+{
+  "tittel": "Nærmere deg, min Gud",
+  "artist": "S.F. Adams / L. Mason",
+  "noter": "open-hymnal/nearer-my-god-to-thee.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 132,
+  "vers": [
+    [
+      "Nær-me-re deg, min Gud, nær-me-re deg,",
+      "om det et kors enn er som løf-ter *meg!",
+      "Sy-nes meg vei-en trang,",
+      "er det dog all min sang:",
+      "Nær-me-re deg, min Gud, nær-me-re *deg!"
+    ],
+    [
+      "Van-drer jeg vi-den om, so-len går ned,",
+      "mørkt blir det, kun en sten å hvi-le *ved.",
+      "I nat-tens drøm til meg",
+      "fin-ner du, Gud, din vei,",
+      "nær-me-re deg, min Gud, nær-me-re *deg!"
+    ],
+    [
+      "Sti-gen jeg sku-er reist mot him-len opp.",
+      "Eng-le-ne fer-des der til høy-est *topp.",
+      "Nå-de er all din vei,",
+      "opp-ad den fø-rer meg,",
+      "nær-me-re deg, min Gud, nær-me-re *deg!"
+    ],
+    [
+      "Der-for med vå-kent sinn, fullt av din pris,",
+      "byg-ger et Be-tel jeg på Ja-kobs *vis.",
+      "Al-ter blir ste-nen meg,",
+      "pil-gri-men tak-ker deg:",
+      "Nær-me-re deg, min Gud, nær-me-re *deg!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Sarah F. Adams (d. 1848), 1841. Norsk ved Gustav Jensen (d. 1922), 1915",
+      "melody": "Lowell Mason (d. 1872), 1856. Sats: Lowell Mason 1859",
+      "recording": "Laget av SalmeStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "trøst"
+    ]
+  }
+}
