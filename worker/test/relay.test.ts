@@ -307,15 +307,10 @@ describe("vert borte", () => {
 
   it("rom der verten aldri kom stenges også", async () => {
     const room = await createRoom();
-    // Vent til fristen (1 s) og alarmen er gått.
-    let phone = await openPlayer(room.code);
-    for (let i = 0; i < 120; i++) {
-      const m = (await phone.next()) as ServerMessage;
-      if (m.type === "rejected") break;
-      await new Promise((r) => setTimeout(r, 25));
-      phone = await openPlayer(room.code);
-    }
-    expect(phone.msgs).toContainEqual({ type: "rejected", code: "roomClosed" });
+    const phone = await openPlayer(room.code);
+    expect(await phone.next()).toEqual({ type: "hostStatus", connected: false });
+    // Alarmen går av av seg selv når fristen (1 s) er ute.
+    expect(await phone.next()).toEqual({ type: "rejected", code: "roomClosed" });
   });
 
   it("Close fra vert stenger rommet for mobilene", async () => {

@@ -118,7 +118,7 @@ describe("keepalive og døde tilkoblinger", () => {
     const full = await openPlayer(r.code);
     await full.until(() => full.has((m) => m.code === "roomFull"), "roomFull");
 
-    await sleep(450); // lenger enn 300 ms uten et ord
+    await sleep(1300); // lenger enn 1000 ms uten et ord
     const fresh = await openPlayer(r.code);
     await fresh.until(() => fresh.has((m) => m.type === "hostStatus"), "ny mobil slapp inn");
     expect(fresh.has((m) => m.type === "rejected")).toBe(false);
@@ -133,7 +133,7 @@ describe("keepalive og døde tilkoblinger", () => {
     const alive = await openPlayer(r.code);
     for (let i = 0; i < 8; i++) {
       alive.ws.send("ping");
-      await sleep(100);
+      await sleep(200);
     }
     await openPlayer(r.code); // utløser opprydding
     expect(alive.closed).toBeNull();
@@ -146,9 +146,9 @@ describe("keepalive og døde tilkoblinger", () => {
     const phone = await openPlayer(r.code);
     await phone.until(() => phone.has((m) => m.type === "hostStatus" && m.connected), "host til stede");
     // Mobilen holder seg i live med «ping»; verten sier ingenting.
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 7; i++) {
       phone.ws.send("ping");
-      await sleep(100);
+      await sleep(200);
     }
     await openPlayer(r.code);
     await phone.until(() => phone.has((m) => m.type === "hostStatus" && !m.connected), "hostStatus false");

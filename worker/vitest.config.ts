@@ -9,7 +9,7 @@ export default defineConfig({
       miniflare: {
         // Kort frist (1 s), så stenging kan testes uten å vente i ti minutter. Ikke kortere: på en treg
         // CI-maskin rakk ikke verten å koble til før rommet ble stengt.
-        bindings: { HOST_GRACE_MS_OVERRIDE: "1000", DEAD_AFTER_MS_OVERRIDE: "300" },
+        bindings: { HOST_GRACE_MS_OVERRIDE: "1000", DEAD_AFTER_MS_OVERRIDE: "1000" },
         // De ekte grensene fra wrangler.jsonc ville stoppet testene (alle kommer fra samme «IP»).
         // Ratebegrensningen testes i hardening.test.ts med falske bindinger.
         ratelimits: {
