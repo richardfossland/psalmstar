@@ -1,0 +1,65 @@
+{
+  "tittel": "Jeg går i fare hvor jeg går",
+  "artist": "Hans Adolph Brorson",
+  "noter": "open-hymnal/i-walk-in-danger.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 100,
+  "vers": [
+    [
+      "Jeg går i fa-re hvor jeg går,",
+      "min sjel skal all-tid *ten-ke",
+      "at Sa-tan al-le-veg-ne står",
+      "i vei-en med sin *len-ke;",
+      "hans skjul-te hel-ved-brann",
+      "meg lett for-vil-le kan",
+      "når jeg ei på min skan-se står;",
+      "jeg går i fa-re hvor jeg *går."
+    ],
+    [
+      "Jeg går i treng-sel hvor jeg går;",
+      "mot syn-den skal jeg *stri-de,",
+      "om Gud med kor-sets ris meg slår,",
+      "det skal jeg tål-ig *li-de;",
+      "tidt in-gen vei jeg ser",
+      "hvor jeg kan van-dre mer",
+      "når mot-gangs tå-ke om meg står;",
+      "jeg går i treng-sel hvor jeg *går."
+    ],
+    [
+      "Jeg går med Je-sus hvor jeg går,",
+      "han har meg ved sin *si-de,",
+      "han skju-ler meg med si-ne sår",
+      "og hjel-per meg å *stri-de;",
+      "hvor han sitt fot-spor lot,",
+      "der set-ter jeg min fot;",
+      "tross all den del meg il-de spår,",
+      "jeg går med Je-sus hvor jeg *går."
+    ],
+    [
+      "Jeg går til him-len hvor jeg går;",
+      "fri-mo-dig da, mitt *hjer-te!",
+      "Kun dit hvor du en en-de får",
+      "på all din synd og *smer-te!",
+      "Bort, ver-dens lyst og prakt,",
+      "til him-len står min akt!",
+      "All ver-dens ei-e jeg for-smår,",
+      "jeg går til him-len hvor jeg *går."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Hans Adolph Brorson (d. 1764), 1734, etter Landstads kirkesalmebog 1893. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "Fra Freylinghausens Geistreiches Gesangbuch, Halle 1704. Sats: The Lutheran Hymnary 1913",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "tro"
+    ]
+  }
+}

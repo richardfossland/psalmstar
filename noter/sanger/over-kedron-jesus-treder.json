@@ -1,0 +1,55 @@
+{
+  "tittel": "Over Kedron Jesus treder",
+  "artist": "Thomas Kingo / Ludvig M. Lindeman",
+  "noter": "open-hymnal/over-kidron.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 92,
+  "vers": [
+    [
+      "O-ver Ke-dron Je-sus *tre-der",
+      "med fri-vil-lig ånd og mot.",
+      "Græ-der, al-le øy-ne, *græ-der,",
+      "græ-der, om I kun-ne, blod!",
+      "Se, hvor bla-det er nå vendt,",
+      "al-le bu-er nå er spent,",
+      "som på Je-sus sik-te *ta-ge",
+      "for å brin-ge ham av *da-ge."
+    ],
+    [
+      "Da-vid en-gang tung om *hjer-te",
+      "gikk hen-o-ver Ke-drons vann,",
+      "full av harm, av gråt og *smer-te,",
+      "flyk-tig i sitt e-get land;",
+      "men, o Je-sus, måt-te du",
+      "ik-ke engs-tes me-re nu!",
+      "Du som deg til dø-den *skyn-der,",
+      "bær all ver-dens sorg og *syn-der."
+    ],
+    [
+      "En-de-lig, når hjer-tet *bris-ter,",
+      "mi-ne øy-nes lys går bort,",
+      "når min tun-ge mæ-let *mis-ter",
+      "og min sis-te pust blir gjort,",
+      "stryk min sjel da med ditt blod,",
+      "salv der-med min hjer-te-rot!",
+      "Så skal jeg i død-sens *vå-de",
+      "fin-ne sa-lig-het og *nå-de."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 3,
+    "rights": {
+      "text": "Thomas Kingo (d. 1703), 1689, etter Landstads kirkesalmebog 1893. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "Ludvig M. Lindeman (d. 1887). Sats: The Lutheran Hymnary 1913",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "påske"
+    ]
+  }
+}

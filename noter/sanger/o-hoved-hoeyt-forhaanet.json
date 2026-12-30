@@ -1,0 +1,55 @@
+{
+  "tittel": "O hoved, høyt forhånet",
+  "artist": "Paul Gerhardt / Hans Leo Hassler",
+  "noter": "open-hymnal/o-sacred-head.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 84,
+  "vers": [
+    [
+      "O ho-ved, høyt for-*hå-net",
+      "med blo-dig sår og ve!",
+      "O ho-ved, tor-ne-*kro-net",
+      "til smer-te, spott og spe!",
+      "O ho-ved, som har *væ-ret",
+      "til-be-det i-de-lig,",
+      "men nå så høyt van-*æ-ret,",
+      "vær hil-set hjer-te-*lig!"
+    ],
+    [
+      "Hvem tor-de så be-*spyt-te",
+      "det ed-le å-syns prakt",
+      "for hvil-ket seg må *flyt-te",
+      "med frykt all ver-dens makt?",
+      "Hvem har de ble-ke *kin-ner,",
+      "de øy-nes dei-lig-het,",
+      "hvis li-ke man ei *fin-ner,",
+      "så skam-me-lig til-*redt?"
+    ],
+    [
+      "Jeg tak-ker deg av *hjer-te,",
+      "av gan-ske sinn og sjel,",
+      "min Frel-ser, for din *smer-te,",
+      "du men-te det så vel!",
+      "La meg, o Je-su *Kris-te,",
+      "ved tro-en hol-de meg,",
+      "når øy-ne-ne vil *bris-te,",
+      "da la meg dø i *deg!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 3,
+    "rights": {
+      "text": "Bernhard av Clairvaux og Paul Gerhardt (d. 1676). Oversatt av Fr. Rostgaard (d. 1745), etter Landstads kirkesalmebog 1893. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "Hans Leo Hassler (d. 1612), 1601. Sats: Johann Sebastian Bach (d. 1750), 1729",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "påske"
+    ]
+  }
+}

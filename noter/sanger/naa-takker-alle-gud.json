@@ -1,0 +1,55 @@
+{
+  "tittel": "Nå takker alle Gud",
+  "artist": "Martin Rinkart / Johann Crüger",
+  "noter": "tilpasset/naa-takker-alle-gud.abc",
+  "melodi": "S1",
+  "bass": "S2b",
+  "tempo": 112,
+  "vers": [
+    [
+      "Nå tak-ker al-le Gud",
+      "med hjer-te, munn og *hen-der,",
+      "som o-ver-flø-dig godt",
+      "oss u-for-skyldt til-*sen-der,",
+      "som alt fra mo-ders liv",
+      "på oss har nå-dig tenkt,",
+      "og all nød-tørf-tig-het",
+      "så ri-ke-li-gen *skjenkt!"
+    ],
+    [
+      "Den e-vig ri-ke Gud",
+      "han oss frem-de-les *un-ne",
+      "sjels gle-de, ro og fred,",
+      "han gi-ve at vi *kun-ne",
+      "i nå-de all tid stå",
+      "hos ham, og ved vår bønn",
+      "få hjelp i nød og død,",
+      "til sist en nå-de-*lønn!"
+    ],
+    [
+      "Gud Fa-der og Guds Sønn",
+      "skje e-vig pris og *æ-re,",
+      "den ver-dig Hel-lig-ånd",
+      "der-hos høy-lo-vet *væ-re!",
+      "Vel-sig-net gud-dom, som",
+      "for-bli-ver, var og er,",
+      "vi deg i yd-myk-het",
+      "vårt tak-ke-of-fer *bær!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Martin Rinkart (d. 1649), 1636. Norsk tekst uten navngitt oversetter, etter Landstads kirkesalmebog 1893. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "Johann Crüger (d. 1662), 1647. Sats: Evangelical Lutheran Hymn-Book 1931",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "takk"
+    ]
+  }
+}

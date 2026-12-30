@@ -1,0 +1,64 @@
+{
+  "tittel": "Sions vekter hever røsten",
+  "artist": "Philipp Nicolai / M.B. Landstad",
+  "noter": "open-hymnal/wake-awake.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 152,
+  "vers": [
+    [
+      "Si-ons vek-ter he-ver *røs-ten:",
+      "Våkn opp! Der blin-ker lyn i *øs-ten,",
+      "våkn opp, Guds stad, Je-ru-sa-*lem!",
+      "Mid-natts mulm deg ru-ger *o-ver,",
+      "men Her-rens ti-me slår, hvem *so-ver?",
+      "I klo-ke jom-fru-er, her-*frem!",
+      "Se, Her-ren kom-mer ned,",
+      "stå opp, ta lam-pen med!",
+      "La den *bren-ne!",
+      "På Je-su bud stå opp, gakk ut!",
+      "Han fø-rer deg hjem til din *Gud."
+    ],
+    [
+      "Si-on vek-ter-ro-pet *hø-rer,",
+      "en him-melsk gle-de hjer-tet *rø-rer,",
+      "hun våk-ner og står frei-dig *opp.",
+      "Her-ren kom-mer, stor og *prek-tig,",
+      "av nå-de sterk, av sann-het *mek-tig;",
+      "nå rin-ner hen-nes stjer-ne *opp!",
+      "Akk, kom, du kro-ne skjønn,",
+      "min Je-sus, du Guds Sønn!",
+      "Ho-si-*an-na!",
+      "Vi føl-ge med! Du har be-redt",
+      "en bo-lig oss i e-vig-*het!"
+    ],
+    [
+      "Æ-re væ-re deg, du *Høy-e!",
+      "Akk, Gud, hva ser, hva ser mitt *øy-e!",
+      "Rundt om din tro-ne eng-le-*rad!",
+      "Ly-set er så klart der-*in-ne,",
+      "og hver din venn vi der gjen-*fin-ne",
+      "så eng-le-ren og eng-le-*glad!",
+      "Hva in-tet øy-e så,",
+      "hva al-dri tan-ker nå,",
+      "der vi *sku-e!",
+      "Nå, jord, far-vel! Stig høyt, min sjel,",
+      "følg Je-sus inn til gle-dens *vell!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 3,
+    "rights": {
+      "text": "Philipp Nicolai (d. 1608), 1599. Norsk ved M.B. Landstad (d. 1880), etter Landstads kirkesalmebog 1893. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "Philipp Nicolai (d. 1608), 1599. Sats: Common Service Book 1917",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "advent"
+    ]
+  }
+}

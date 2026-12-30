@@ -1,0 +1,43 @@
+{
+  "tittel": "Enhver som tror og bliver døpt",
+  "artist": "Thomas Kingo",
+  "noter": "open-hymnal/all-who-believe.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 96,
+  "vers": [
+    [
+      "En-hver som tror og bli-ver døpt,",
+      "han skal visst sa-lig *bli-ve,",
+      "ti han ved Je-su blod er kjøpt",
+      "som vil seg ham inn-*li-ve,",
+      "og blant Guds barns det hel-lig tall",
+      "til him-me-ri-kes æ-res val",
+      "med kor-sets blod inn-*skri-ve."
+    ],
+    [
+      "Vi suk-ke al-le hjer-te-lig",
+      "og ut-i tro-en *si-ge",
+      "med hjer-tens bønn en-hver for seg:",
+      "O Je-sus, la oss *sti-ge",
+      "ved då-pens kraft i dy-der frem,",
+      "og før oss så ved tro-en hjem",
+      "til æ-rens e-vig *ri-ge!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Thomas Kingo (d. 1703), 1689, etter Landstads kirkesalmebog 1893. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "Tysk melodi trykt i Etlich Christlich Lider, Wittenberg 1524. Sats: Mehrstimmiges Choralbuch 1906",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "dåp"
+    ]
+  }
+}

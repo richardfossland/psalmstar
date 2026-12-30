@@ -110,6 +110,116 @@ Vers 1–3 av ni. Bare rettskrivingen er fornyet.
 | Oversettelse | Peter Hognestad (d. 1931), 1919 og 1921 | Samme sted | Fri |
 | Melodi og sats | Tysk melodi 1599, sats av Michael Praetorius (d. 1621) | Kreditering i Open Hymnal | Fri |
 
+### Ti salmer fra Landstads kirkesalmebog
+
+Tekstene under er lest på de skannede sidene av 1893-boka. Ordene er bokas, og bare rettskrivingen er fornyet (for eksempel «hvo» til «hvem» og «thi» til «ti»). De avviker derfor fra Norsk salmebok, som ikke er brukt. Der boka skriver «Ukj. Overs.», er oversetteren ukjent.
+
+### Nå takker alle Gud (`songs/naa-takker-alle-gud`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Martin Rinkart (d. 1649), 1636 | «M.B. Landstads Kirkesalmebog» 1893, nr. 76 (archive.org) | Fri |
+| Oversettelse | Ukjent («Ukj. Overs.»), trykt 1893 eller før | «M.B. Landstads Kirkesalmebog» 1893, nr. 76 (archive.org) | Fri: navnet er ukjent i boka, og den er over 70 år gammel |
+| Melodi | Johann Crüger (d. 1662), 1647 | Kreditering i Open Hymnal | Fri |
+| Sats | Evangelical Lutheran Hymn-Book 1931, uten navngitt arrangør | Kreditering i Open Hymnal | Fri: over 70 år siden utgivelsen |
+
+Vers 1–3, hele salmen. Notefila ligger i `noter/tilpasset/`: ett sted der tenor og bass synger samme tone, er skrevet på en annen måte. Tonene er de samme.
+
+### Lover den Herre, den mektige konge (`songs/lover-den-herre`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Joachim Neander (d. 1680) | «M.B. Landstads Kirkesalmebog» 1893, nr. 175 (archive.org) | Fri |
+| Oversettelse | Ukjent («Ukj. Overs.»), trykt 1893 eller før | «M.B. Landstads Kirkesalmebog» 1893, nr. 175 (archive.org) | Fri: navnet er ukjent i boka, og den er over 70 år gammel |
+| Melodi | Ander Theil des Erneuerten Gesangbuch 1665 | Kreditering i Open Hymnal | Fri |
+| Sats | William Sterndale Bennett (d. 1875), 1863 | Kreditering i Open Hymnal | Fri |
+
+Vers 1, 2, 4 og 5 av fem.
+
+### Fra himlen høyt jeg kommer her (`songs/fra-himlen-hoeyt-jeg-kommer-her`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Martin Luther (d. 1546), 1535 | «M.B. Landstads Kirkesalmebog» 1893, nr. 129 (archive.org) | Fri |
+| Oversettelse | M.B. Landstad (d. 1880) | «M.B. Landstads Kirkesalmebog» 1893, nr. 129 (archive.org) | Fri |
+| Melodi | Tysk, Geistliche Lieder, Leipzig 1539 | Kreditering i Open Hymnal | Fri |
+| Sats | Common Service Book 1917, uten navngitt arrangør | Kreditering i Open Hymnal | Fri: over 70 år siden utgivelsen |
+
+Vers 1, 2, 3, 5, 14 og 15 av femten.
+
+### Av høyheden opprunnen er (`songs/av-hoeyheden-opprunnen-er`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Philipp Nicolai (d. 1608), 1599 | «M.B. Landstads Kirkesalmebog» 1893, nr. 140 (archive.org) | Fri |
+| Oversettelse | H.C. Sthen (d. 1610) og M.B. Landstad (d. 1880) | «M.B. Landstads Kirkesalmebog» 1893, nr. 140 (archive.org) | Fri |
+| Melodi | Philipp Nicolai (d. 1608), 1599 | Kreditering i Open Hymnal | Fri |
+| Sats | Mehrstimmiges Choralbuch 1906, uten navngitt arrangør | Kreditering i Open Hymnal | Fri: over 70 år siden utgivelsen |
+
+Vers 1, 2 og 4 av sju.
+
+### O hoved, høyt forhånet (`songs/o-hoved-hoeyt-forhaanet`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Bernhard av Clairvaux (d. 1153) og Paul Gerhardt (d. 1676) | «M.B. Landstads Kirkesalmebog» 1893, nr. 333 (archive.org) | Fri |
+| Oversettelse | Fr. Rostgaard (d. 1745) | «M.B. Landstads Kirkesalmebog» 1893, nr. 333 (archive.org) | Fri |
+| Melodi | Hans Leo Hassler (d. 1612), 1601 | Kreditering i Open Hymnal | Fri |
+| Sats | Johann Sebastian Bach (d. 1750), 1729 | Kreditering i Open Hymnal | Fri |
+
+Vers 1, 2 og 6 av åtte.
+
+### Jeg går i fare hvor jeg går (`songs/jeg-gaar-i-fare-hvor-jeg-gaar`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Hans Adolph Brorson (d. 1764), 1734 | «M.B. Landstads Kirkesalmebog» 1893, nr. 283 (archive.org) | Fri |
+| Melodi | Freylinghausens Geistreiches Gesangbuch, Halle 1704 | Kreditering i Open Hymnal | Fri |
+| Sats | The Lutheran Hymnary 1913, uten navngitt arrangør | Kreditering i Open Hymnal | Fri: over 70 år siden utgivelsen |
+
+Vers 1, 2, 5 og 6 av seks.
+
+### Over Kedron Jesus treder (`songs/over-kedron-jesus-treder`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Thomas Kingo (d. 1703), 1689 | «M.B. Landstads Kirkesalmebog» 1893, nr. 317 (archive.org) | Fri |
+| Melodi | Ludvig M. Lindeman (d. 1887) | Kreditering i Open Hymnal | Fri |
+| Sats | The Lutheran Hymnary 1913, uten navngitt arrangør | Kreditering i Open Hymnal | Fri: over 70 år siden utgivelsen |
+
+Vers 1, 2 og 10 av ti. «Græder» (gråter) er beholdt fordi det rimer på «treder».
+
+### Skriv deg, Jesus, på mitt hjerte (`songs/skriv-deg-jesus-paa-mitt-hjerte`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Thomas Kingo (d. 1703), 1689 | «M.B. Landstads Kirkesalmebog» 1893, nr. 330 (archive.org) | Fri |
+| Melodi | Johann Balthasar König (d. 1758), 1738 | Kreditering i Open Hymnal | Fri |
+| Sats | Evangelical Lutheran Hymn-Book 1931, uten navngitt arrangør | Kreditering i Open Hymnal | Fri: over 70 år siden utgivelsen |
+
+Begge versene i boka.
+
+### Sions vekter hever røsten (`songs/sions-vekter-hever-roesten`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Philipp Nicolai (d. 1608), 1599 | «M.B. Landstads Kirkesalmebog» 1893, nr. 571 (archive.org) | Fri |
+| Oversettelse | M.B. Landstad (d. 1880) | «M.B. Landstads Kirkesalmebog» 1893, nr. 571 (archive.org) | Fri |
+| Melodi | Philipp Nicolai (d. 1608), 1599 | Kreditering i Open Hymnal | Fri |
+| Sats | Common Service Book 1917, uten navngitt arrangør | Kreditering i Open Hymnal | Fri: over 70 år siden utgivelsen |
+
+Vers 1–3, hele salmen.
+
+### Enhver som tror og bliver døpt (`songs/enhver-som-tror-og-blir-doept`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Thomas Kingo (d. 1703), 1689 | «M.B. Landstads Kirkesalmebog» 1893, nr. 34 (archive.org) | Fri |
+| Melodi | Tysk, Etlich Christlich Lider, Wittenberg 1524 | Kreditering i Open Hymnal | Fri |
+| Sats | Mehrstimmiges Choralbuch 1906, uten navngitt arrangør | Kreditering i Open Hymnal | Fri: over 70 år siden utgivelsen |
+
+Begge versene i boka.
+
 ### Engelske salmer
 
 Tekst og noter er hentet fra Open Hymnal, og krediteringene er derfra. Alle navngitte opphavere døde i 1933 eller før, så vernetiden på 70 år er ute. Satser fra salmebøker uten navngitt arrangør er over 70 år gamle.

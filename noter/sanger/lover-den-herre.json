@@ -1,0 +1,61 @@
+{
+  "tittel": "Lover den Herre, den mektige konge",
+  "artist": "Joachim Neander",
+  "noter": "open-hymnal/praise-to-the-lord.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 126,
+  "vers": [
+    [
+      "Lo-ver den Her-re,",
+      "den mek-ti-ge kon-ge med *æ-re!",
+      "Lov ham, min sjel,",
+      "og la det din for-lys-tel-se *væ-re!",
+      "Stem opp en sang,",
+      "sal-ter og har-pe, gi klang,",
+      "syng for Gud Her-ren den *kjæ-re!"
+    ],
+    [
+      "Lo-ver den Her-re,",
+      "som all ting så her-lig re-*gje-rer,",
+      "han som deg løf-ter",
+      "som ør-nen på vin-ger og *bæ-rer,",
+      "la-ter deg få",
+      "mer enn du kun-ne for-stå,",
+      "bed-re enn hjer-tet be-*gjæ-rer!"
+    ],
+    [
+      "Lo-ver den Her-re,",
+      "som deg i din stand gi-ver *lyk-ke,",
+      "han som med tu-sen",
+      "vel-sig-nel-ser vet deg å *smyk-ke!",
+      "Tenk dog der-på,",
+      "alt hva hans makt kan for-må!",
+      "Tan-ken ditt hjer-te hen-*ryk-ke!"
+    ],
+    [
+      "Lov da den Her-re,",
+      "min sjel, og hva i meg mon *væ-re,",
+      "alt som har ån-de,",
+      "opp-høy-e hans sto-re navns *æ-re!",
+      "Han er deg god,",
+      "akk, gjør ham al-dri i-mot!",
+      "A-men. Han selv deg det *læ-re!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Joachim Neander (d. 1680). Norsk tekst uten navngitt oversetter, etter Landstads kirkesalmebog 1893. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "Fra Ander Theil des Erneuerten Gesangbuch, 1665. Sats: William Sterndale Bennett (d. 1875), 1863",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "lovsang"
+    ]
+  }
+}

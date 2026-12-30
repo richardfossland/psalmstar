@@ -1,0 +1,61 @@
+{
+  "tittel": "Fra himlen høyt jeg kommer her",
+  "artist": "Martin Luther / M.B. Landstad",
+  "noter": "open-hymnal/from-heaven-above.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 96,
+  "vers": [
+    [
+      "Fra him-len høyt jeg kom-mer her,",
+      "ny ti-dend bå-de god og *kjær,",
+      "godt bud-skap bær jeg e-der til,",
+      "der-om det er jeg syn-ge *vil."
+    ],
+    [
+      "Et li-det barn av jom-fru skjær",
+      "er e-der født til ver-den *her,",
+      "en li-ten fa-ger sønn og fin,",
+      "skal væ-re lyst og gle-den *din."
+    ],
+    [
+      "Det er den Her-re Krist, vår Gud,",
+      "som e-der frir av vån-den *ut,",
+      "og væ-re vil en frel-ser-mann,",
+      "å lø-se al-le syn-dens *bånd."
+    ],
+    [
+      "O det-te tegn I mer-ke på:",
+      "I klu-der svøpt, i stall, på *strå,",
+      "der skal I fin-ne bar-net lagt",
+      "som hol-der ver-den med sin *makt."
+    ],
+    [
+      "Og har jeg deg, da er jeg glad",
+      "og syn-ger deg hver stund og *stad",
+      "den ret-te, sø-te vug-ge-sang",
+      "med hjer-tens lyst og lif-lig *klang."
+    ],
+    [
+      "Nå Gud skje lov for nytt er hendt!",
+      "Nå Gud skje lov, sin Sønn har *sendt!",
+      "Nå gle-den gjen-nom him-len går,",
+      "Guds eng-ler syn-ge oss godt *år."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Martin Luther (d. 1546), 1535. Norsk ved M.B. Landstad (d. 1880), etter Landstads kirkesalmebog 1893. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "Tysk melodi fra Geistliche Lieder, Leipzig 1539. Sats: Common Service Book 1917",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "jul"
+    ]
+  }
+}

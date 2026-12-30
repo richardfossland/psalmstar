@@ -1,0 +1,61 @@
+{
+  "tittel": "Av høyheden opprunnen er",
+  "artist": "Philipp Nicolai / H.C. Sthen",
+  "noter": "open-hymnal/o-holy-spirit-enter-in.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 144,
+  "vers": [
+    [
+      "Av høy-he-den opp-run-nen er",
+      "en mor-gen-stjer-ne klar og skjær",
+      "av sann-het og av *nå-de;",
+      "du Jes-se rot og Da-vids kvist,",
+      "min hjer-tens brud-gom, Je-sus Krist,",
+      "meg fry-der o-ver-*må-de!",
+      "Lif-lig, venn-lig,",
+      "mild og kjær-lig, stor og her-lig,",
+      "rik på *ga-ver,",
+      "lys og liv i deg jeg *ha-ver."
+    ],
+    [
+      "Ei-a, min skatt og kro-ne skjønn,",
+      "Guds og jom-fru Ma-ri-as sønn,",
+      "o du høy-bår-ne *kon-ning!",
+      "Du lil-je i mitt hjer-te-skrin,",
+      "ditt hel-lig ord og hil-sen din",
+      "er søt som melk og *hon-ning.",
+      "Guds blomst, din komst,",
+      "ho-si-an-na! Him-lens man-na",
+      "vi for-*nem-me,",
+      "al-dri kan jeg deg for-*glem-me."
+    ],
+    [
+      "Min sjel i Gud da fry-der seg",
+      "når du til meg ser mil-de-lig",
+      "med ditt mis-kunn-hets *øy-e.",
+      "O Her-re Krist, hvor du er god,",
+      "ditt ord, din Ånd, ditt le-gem, blod",
+      "meg sa-lig-het til-*føy-e!",
+      "Drag meg, tag meg,",
+      "gi meg ar-me nå-dens var-me!",
+      "Jeg er *bru-den,",
+      "på ditt ord jeg kom-mer *bu-den."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 3,
+    "rights": {
+      "text": "Philipp Nicolai (d. 1608), 1599. Norsk ved H.C. Sthen (d. 1610) og M.B. Landstad (d. 1880), etter Landstads kirkesalmebog 1893. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "Philipp Nicolai (d. 1608), 1599. Sats: Mehrstimmiges Choralbuch 1906",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "jul"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "lover-den-herre",
+  "category": "salme",
+  "theme": "kirkeglass",
+  "difficulty": 2,
+  "rights": {
+    "text": "Joachim Neander (d. 1680). Norsk tekst uten navngitt oversetter, etter Landstads kirkesalmebog 1893. Rettskrivingen er fornyet av PsalmStar",
+    "melody": "Fra Ander Theil des Erneuerten Gesangbuch, 1665. Sats: William Sterndale Bennett (d. 1875), 1863",
+    "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+    "license": "free"
+  },
+  "tags": [
+    "norsk",
+    "lovsang"
+  ]
+}

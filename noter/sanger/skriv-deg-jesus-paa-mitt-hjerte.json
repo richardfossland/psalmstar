@@ -1,0 +1,45 @@
+{
+  "tittel": "Skriv deg, Jesus, på mitt hjerte",
+  "artist": "Thomas Kingo / Johann B. König",
+  "noter": "open-hymnal/on-my-heart.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 80,
+  "vers": [
+    [
+      "På hans kors Pi-la-tus *skri-ver",
+      "«Je-sus, jø-de-kon-ge» klart.",
+      "Det-te ord til an-ke *bli-ver,",
+      "som til den-ne dag har vart.",
+      "Deg i hu hvem gav det så?",
+      "Hva du skre-vet har, skal stå.",
+      "Je-sus skal, kors-fes-tet, *bæ-re",
+      "kon-ge-navn, og det med *æ-re."
+    ],
+    [
+      "Skriv deg, Je-sus, på mitt *hjer-te,",
+      "o min Kon-ge og min Gud,",
+      "at ei vel-lyst el-ler *smer-te",
+      "deg for-mår å slet-te ut!",
+      "Den-ne opp-skrift på meg sett:",
+      "Je-sus ut av Na-sa-ret,",
+      "den kors-fes-te-de, min *æ-re",
+      "og min sa-lig-het skal *væ-re!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Thomas Kingo (d. 1703), 1689, etter Landstads kirkesalmebog 1893. Rettskrivingen er fornyet av PsalmStar",
+      "melody": "Johann Balthasar König (d. 1758), 1738. Sats: Evangelical Lutheran Hymn-Book 1931",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "påske"
+    ]
+  }
+}
