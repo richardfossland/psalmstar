@@ -107,13 +107,15 @@ Fasene under erstatter fase 0–6 i «Faser og milepæler». Hver fase har et kr
 
 **Status W2 (29. des.):** Rom med QR og romkode, lobby, mobilapp, klokkesynk, ny tilkobling, Wake Lock, duell for 1–4 mobiler, kirkeglass-utseende og prøvelinja er bygget. Resultatet av testene står i `docs/TEST-W2.md`. Riggtest med ekte mobiler gjenstår.
 
-**Status W3 (29. des.):** Første salme, «Den store, hvite flokk» i Griegs sats, er gått hele løypa fra noter til orgellyd og sang i spillet (`packages/noter`, `songs/`). 30. des. kom «Kirken den er et gammelt hus», «Glade jul» og «Nærmere deg, min Gud» til. Samme dag kom «Deilig er jorden» og sju engelske salmer, så det er tolv i alt. Piano og band ble prøvd og tatt ut igjen samme dag: sangene har bare orgel. Samme dag kom ti sanger til (tre norske, sju engelske), så det er 22 i alt, og «Hør utdrag» i sangvalget. Deretter kom ti norske salmer fra Landstads kirkesalmebog 1893, så det er 32 i alt. Så kom tolv av de mest kjente norske salmene, blant dem «Påskemorgen slukker sorgen», «Jeg er så glad hver julekveld» og «Gud signe vårt dyre fedreland», så det er 44 i alt. Samme dag kom nytt sangvalg: liste med grupper (merkene `kjent`, `jul`, `påske`, `barn` og `engelsk` i psalmstar.json), søk, «Trekk en salme» og farge etter årstid, enklere lobby, og «Neste tur», der de som har sunget minst, står først. Gjenstår: «Ønsk en salme» fra mobilen (krever ny melding i protokollen), bryter for melodistemmen, og egne sanger i nettleseren.
+**Status W3 (29. des.):** Første salme, «Den store, hvite flokk» i Griegs sats, er gått hele løypa fra noter til orgellyd og sang i spillet (`packages/noter`, `songs/`). 30. des. kom «Kirken den er et gammelt hus», «Glade jul» og «Nærmere deg, min Gud» til. Samme dag kom «Deilig er jorden» og sju engelske salmer, så det er tolv i alt. Piano og band ble prøvd og tatt ut igjen samme dag: sangene har bare orgel. Samme dag kom ti sanger til (tre norske, sju engelske), så det er 22 i alt, og «Hør utdrag» i sangvalget. Deretter kom ti norske salmer fra Landstads kirkesalmebog 1893, så det er 32 i alt. Så kom tolv av de mest kjente norske salmene, blant dem «Påskemorgen slukker sorgen», «Jeg er så glad hver julekveld» og «Gud signe vårt dyre fedreland», så det er 44 i alt. Samme dag kom nytt sangvalg: liste med grupper (merkene `kjent`, `jul`, `påske`, `barn` og `engelsk` i psalmstar.json), søk, «Trekk en salme» og farge etter årstid, enklere lobby, og «Neste tur», der de som har sunget minst, står først. Gjenstår: egne sanger i nettleseren.
 
 **Spillemåter og kveldens toppliste (30. des., Richards valg):**
-- **Hver for seg** (opptil 4), **Fyll rosevinduet** (alle, opptil 12, felles poeng, én rute per linje som er minst «Bra»), **Lag mot lag** (Orgelpipene og Kirkeklokkene synger annenhver salme) og **Stafett** (opptil 12 bytter på linjene).
+- **Hver for seg** (opptil 4), **Fyll rosevinduet** (alle, opptil 30, felles poeng, én rute per linje som er minst «Bra»), **Lag mot lag** (Orgelpipene og Kirkeklokkene synger annenhver salme) og **Stafett** (opptil 12 bytter på linjene).
 - I lagspill får laget **snittet** av dem som sang, så et stort lag ikke vinner på antallet. Snittene legges sammen gjennom kvelden. I stafett er sangerens egne linjer verdt 10 000 til sammen. Begge regnes i Rust.
 - Topplista legger alle poeng sammen. Den lever bare i fanen på storskjermen (`sessionStorage`) og sendes ikke noe sted.
 - **Ønsk en salme:** hver mobil har ett ønske om gangen (`Wish`, protokoll 5). Verten ser dem i gruppa «Ønsker» og bestemmer selv. Ønsket fjernes når salmen er sunget.
+
+**Stabilitet (30. des.):** Plassen og poengene følger mobilen hele kvelden, også når den har vært låst lenge eller storskjermen må lage nytt rom. Stopper lyden, står sangklokka og skjermen sier fra. Feil i tegningen gir en vei tilbake, og en utdatert side ber om å bli lastet på nytt.
 
 **Klokke i W2:** Mellom mobil og vert er `PitchFrame.t` og `Pong.hostTime` vertens løpende klokke (`performance.now()`), ikke sangtid. Da holder synken fra sang til sang. Verten gjør tiden om til sangtid med `SongClock.songMsAtPerf`. Dette gjelder foran eldre tekst om klokker lenger ned.
 
@@ -121,9 +123,9 @@ Fasene under erstatter fase 0–6 i «Faser og milepæler». Hver fase har et kr
 
 Gjelder foran eldre tekst i planen.
 
-- **Sangere:** 2–4 i duell med hver sin notebane. Allsang med opptil 30 mobiler som fyller ett felles vindu. `MAX_PLAYERS_PER_ROOM` er 12 i dag og heves først når en belastningstest med 30 simulerte mobiler er bestått (forsinkelse, tap og bilder per sekund på storskjermen).
+- **Sangere:** 2–4 i duell med hver sin notebane. Allsang med opptil 30 mobiler som fyller ett felles vindu. `MAX_PLAYERS_PER_ROOM` er 30 siden 30. des., etter bestått belastningstest med 30 simulerte mobiler (se `docs/TEST-W2.md`). Er de flere enn fire, må minst en fjerdedel av dem som høres, treffe tonen.
 - **Lyd lages fra noter:** Richard leverer firstemte noter (MusicXML eller MIDI) av frie salmer. Et skript i repoet lager både lydspor og UltraStar-fil fra samme kilde, så de passer sammen uten manuell timing. Stavelsene hentes fra teksten i MusicXML; MIDI uten tekst krever at teksten legges til. Instrumentlydene må ha en lisens som tillater dette i et offentlig repo (føres i THIRD_PARTY_NOTICES).
-- **Lydbilde:** bare orgel (Richards valg 30. des.). En svak melodistemme som kan slås av og på, er fortsatt aktuell.
+- **Lydbilde:** bare orgel (Richards valg 30. des.). En svak melodistemme kan slås på i sangvalget. Den lages i nettleseren av notene og er av som standard.
 - **Startpakke:** 10 frie, prøvesungne salmer. Forslagslista står under «Sangbibliotek og rettigheter». Tekst, melodi, oversettelse og selve noteutgaven må være fri.
 - **Rekkefølge:** én sang gjennom hele løypa først (noter → lyd → spill), før de ni andre lages.
 

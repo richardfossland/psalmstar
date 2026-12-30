@@ -174,7 +174,7 @@ function Together({ song, players, r }: { song: SongView; players: readonly Play
         <Rose song={song} track={players[0]?.trackIndex ?? 0} />
       </div>
       <div class="lit-count" aria-live="off" />
-      <ul class="crew">
+      <ul class={players.length > 14 ? "crew crowd" : "crew"}>
         {players.map((p) => (
           <li key={p.player.id} class={p.player.connected ? "" : "gone"} style={{ color: windowOf(p.player).text }}>
             {p.player.name}

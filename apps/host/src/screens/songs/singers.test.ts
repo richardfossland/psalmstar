@@ -26,7 +26,7 @@ describe("hvem som synger", () => {
 
 describe("spillemåter", () => {
   it("alle i rommet får være med når de deler vindu eller linjer", () => {
-    expect(MODES.map(maxSingers)).toEqual([4, 12, 4, 12]);
+    expect(MODES.map(maxSingers)).toEqual([4, 30, 4, 12]);
     expect(pickSingers(here, null, new Map(), maxSingers("passTheMic"))).toEqual(here);
   });
 });

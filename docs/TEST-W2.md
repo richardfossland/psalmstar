@@ -11,6 +11,18 @@
 | Storskjermen lastet på nytt åtte ganger | Samme romkode, og alle tilbake på under ett sekund hver gang |
 | «Syng igjen», avbryt, fjern spiller, duett, prøvelinja | Virker |
 
+## Belastningstest 30. des. (lokalt, 30 simulerte mobiler i «Fyll rosevinduet»)
+
+| Måling | 30 mobiler | 4 mobiler |
+| --- | --- | --- |
+| Tonemålinger sendt / mottatt | 28 891 / 28 891 | 3 859 / 3 859 |
+| Brudd | 0 | 0 |
+| Lengste svartid | 12 ms | 6 ms |
+| Bilder per sekund på storskjermen (to runder à 14 s) | 60, ingen hakk | 60, ingen hakk |
+| Arbeid i nettleseren | 19 % | 10 % |
+
+Alt gikk på samme maskin, så ekte Wi-Fi med 30 mobiler er ikke prøvd.
+
 Dette er ikke testet: ekte iPhone og Android, ekte stemmer, ekte Wi-Fi, Safari på storskjermen, og ekko fra høyttalerne.
 
 ## Riggtest med ekte mobiler
@@ -28,10 +40,12 @@ Trengs: PC med storskjerm og høyttaler, fire mobiler (minst én iPhone og én A
 ## Spillemåter, ønsker og toppliste
 
 1. Ønsk hver deres salme på mobilen. Alle skal stå i «Ønsker» på storskjermen, og forsvinne når de er sunget.
-2. Fyll rosevinduet med alle. Er det for lett når mange synger? Noter hvor mange ruter som ble tent.
+2. Fyll rosevinduet med alle (opptil 30). Er det for lett eller for vanskelig når mange synger? Noter hvor mange dere var, og hvor mange ruter som ble tent.
 3. Stafett med minst fire. Rekker dere å ta over når skjermen teller ned? Se om mobilen sier «Din tur» i tide.
 4. Lag mot lag, to salmer. Lagene skal bytte på av seg selv.
-5. Trykk «Avslutt kvelden». Poengene skal være summen av alt dere har sunget.
+5. Slå på «Melodistemme» i sangvalget og syng en ukjent salme. Hjelper den? Hører mobilene den, så tause mobiler får poeng?
+6. Lås en mobil i fem minutter mellom to salmer. Den skal få plassen og poengene sine tilbake.
+7. Trykk «Avslutt kvelden». Poengene skal være summen av alt dere har sunget.
 
 ## Lydsjekken med ekte utstyr
 

@@ -37,7 +37,9 @@ mikrofon, hver mikrofon leverer i rekkefølge). Det tåler ulik `latency_ms` og 
 mobil. En mikrofon som ligger mer enn 300 ms sangtid bak den fremste, eller aldri har levert, regnes
 som falt ut (`SING_ALONG_STALL_MS`), og bøttene venter ikke lenger på den. Rammer den leverer for
 sent etterpå, kastes. I bøtta velges beste ramme (treff, så stemme, så aktiv note, så høyest volum),
-slik at en dårlig mikrofon aldri trekker ned en god. Resten flushes ved `finish`. Poeng kommer
+slik at en dårlig mikrofon aldri trekker ned en god. Med **mer enn fire sangere**
+(`SING_ALONG_SMALL_GROUP`) teller et treff bare når minst en fjerdedel av dem som høres i bøtta, treffer
+(`SING_ALONG_HIT_SHARE`). Tause mobiler teller ikke med. Uten dette ville én av 30 nesten alltid truffet. Resten flushes ved `finish`. Poeng kommer
 derfor opptil ca. 300 ms forsinket når en mikrofon henger.
 
 `Pitch`-hendelser går ut per mikrofon (hver spiller ser sin egen kurve), mens `Score` og `LineRated`

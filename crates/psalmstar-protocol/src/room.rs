@@ -24,7 +24,7 @@ pub const ROOM_CODE_LEN: usize = 4;
 /// Tegnene en romkode lages av: store bokstaver uten I og O (forveksles med 1 og 0).
 pub const ROOM_CODE_ALPHABET: &str = "ABCDEFGHJKLMNPQRSTUVWXYZ";
 /// Høyst så mange mobiler i ett rom.
-pub const MAX_PLAYERS_PER_ROOM: usize = 12;
+pub const MAX_PLAYERS_PER_ROOM: usize = 30;
 /// Største tillatte melding (byte) over WebSocket.
 pub const MAX_MESSAGE_BYTES: usize = 16 * 1024;
 /// Rommet stenges når verten har vært borte så lenge (ms).

@@ -19,7 +19,8 @@ use serde::{Deserialize, Serialize};
 use super::rng::SeededRng;
 use super::{check_unique, competition_places, ModeError};
 
-pub const MAX_PLAYERS: usize = psalmstar_protocol::room::MAX_PLAYERS_PER_ROOM;
+/// Flere enn dette får så korte strekk at det ikke er gøy. Rommet kan ha flere (allsang).
+pub const MAX_PLAYERS: usize = 12;
 
 /// Når en linje synges: første notestart til siste noteslutt, i sangtid (ms).
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]

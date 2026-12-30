@@ -108,6 +108,7 @@ export function Finale({ evening, onMore, onNew }: { evening: Evening; onMore: (
   const best = top[0]?.points || 1;
   const n = evening.sung.length;
   const verdict = teamVerdict(evening);
+  const columns = Math.ceil(rows.length / (rows.length > 14 ? 3 : rows.length > 6 ? 2 : 1));
   return (
     <div class="screen">
       <div class="stage finale">
@@ -118,7 +119,7 @@ export function Finale({ evening, onMore, onNew }: { evening: Evening; onMore: (
         <main>
           {equal && (
             <section class="equal">
-              <ul class={rows.length > 6 ? "many" : ""} style={{ gridTemplateColumns: `repeat(${rows.length > 6 ? Math.ceil(rows.length / 2) : rows.length}, auto)` }}>
+              <ul class={rows.length > 14 ? "many crowd" : rows.length > 6 ? "many" : ""} style={{ gridTemplateColumns: `repeat(${columns}, auto)` }}>
                 {rows.map((s) => (
                   <li key={s.id} style={{ color: windowOf(s).text }}>
                     <Lancet w={windowOf(s)} level={1} size={[168, 300]} />
@@ -145,7 +146,7 @@ export function Finale({ evening, onMore, onNew }: { evening: Evening; onMore: (
             ))}
           </ol>}
           {(rest.length > 0 || verdict) && (
-            <aside class={rest.length > 6 ? "evening many" : "evening"}>
+            <aside class={rest.length > 12 ? "evening many crowd" : rest.length > 6 ? "evening many" : "evening"}>
               {verdict && (
                 <>
                   <h2>{verdict}</h2>

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { BG, GOLD, iconSvg, lancetSvg, LEAD, mixHex, PETAL_ORDER, roseSvg, WINDOWS, windowOf } from "./index";
+import { BG, GOLD, iconSvg, lancetSvg, LEAD, mixHex, petalAt, roseSvg, WINDOWS, windowOf } from "./index";
 
 describe("vinduene", () => {
   it("har fire ulike farger og symboler", () => {
@@ -33,7 +33,10 @@ describe("SVG", () => {
     expect(roseSvg(600, { petals: [WINDOWS[0]!, ...Array(11).fill(null)] })).not.toMatch(/NaN|undefined/);
   });
   it("kronbladrekkefølgen bruker hver plass én gang", () => {
-    expect([...PETAL_ORDER].sort((a, b) => a - b)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    for (const n of [12, 30]) {
+      const all = Array.from({ length: n }, (_, i) => i);
+      expect(all.map((i) => petalAt(i, n)).sort((a, b) => a - b)).toEqual(all);
+    }
   });
   it("mixHex blander", () => {
     expect(mixHex("#000000", "#ffffff", 0.5)).toBe("#808080");

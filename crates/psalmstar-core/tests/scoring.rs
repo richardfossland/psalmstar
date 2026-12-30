@@ -305,6 +305,59 @@ fn sing_along_takes_the_best_mic_per_frame_even_when_the_good_one_is_not_always_
     );
 }
 
+/// `good` treffer alt, og resten synger noe annet. Gir den felles poengsummen.
+fn crowd_score(good: usize, singers: usize) -> u32 {
+    let song = song("skala-test");
+    let ids: Vec<String> = (0..singers).map(|i| format!("s{i}")).collect();
+    let lanes: Vec<Lane> = ids.iter().map(|id| lane(id, 0)).collect();
+    let mut frames = Vec::new();
+    for (i, id) in ids.iter().enumerate() {
+        let singer = FakeSinger {
+            accuracy: if i < good { 1.0 } else { 0.0 },
+            seed: i as u64 + 1,
+            ..Default::default()
+        };
+        frames.extend(singer.frames(&song, 0, id));
+    }
+    let mut s = session(&song, &lanes, Difficulty::Medium, GameMode::SingAlong);
+    final_score(&run(&mut s, frames), "s0")
+}
+
+#[test]
+fn sing_along_in_a_big_group_needs_a_quarter_of_the_voices() {
+    // Opptil fire: det holder at én treffer.
+    assert!(crowd_score(1, 4) >= 9500);
+    // Flere: én av åtte er for lite, to av åtte er nok.
+    let (few, enough) = (crowd_score(1, 8), crowd_score(2, 8));
+    assert!(few < 3000, "{few}");
+    assert!(enough >= 9000, "{enough}");
+    let (few, enough) = (crowd_score(3, 30), crowd_score(8, 30));
+    assert!(few < 3000, "{few}");
+    assert!(enough >= 9000, "{enough}");
+}
+
+#[test]
+fn silent_phones_do_not_count_against_a_big_group() {
+    let song = song("skala-test");
+    let ids: Vec<String> = (0..30).map(|i| format!("s{i}")).collect();
+    let lanes: Vec<Lane> = ids.iter().map(|id| lane(id, 0)).collect();
+    let mut frames = Vec::new();
+    for (i, id) in ids.iter().enumerate() {
+        let mut f = perfect().frames(&song, 0, id);
+        if i >= 2 {
+            for x in &mut f {
+                x.midi = None;
+                x.clarity = 0.1;
+                x.rms = 0.001;
+            }
+        }
+        frames.extend(f);
+    }
+    let mut s = session(&song, &lanes, Difficulty::Medium, GameMode::SingAlong);
+    let score = final_score(&run(&mut s, frames), "s0");
+    assert!(score >= 9500, "{score}");
+}
+
 #[test]
 fn sing_along_with_different_input_latencies_still_scores_well() {
     let song = song("skala-test");

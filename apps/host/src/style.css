@@ -362,3 +362,21 @@ button:disabled { cursor: default; }
 @keyframes glo { from { filter: brightness(2); } }
 @keyframes fyll { from { clip-path: inset(100% 0 0 0); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Når rommet er stort (opptil 30). */
+.who.crowd { flex: 0 1 auto; min-height: 0; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; font-size: calc(15.5 * var(--u)); line-height: 1.15; gap: 0 calc(8 * var(--u)); }
+.lobby main:has(.crowd) h2 { margin-top: calc(8 * var(--u)); }
+.lobby h2 + .who.crowd { margin: calc(4 * var(--u)) 0 calc(10 * var(--u)); }
+.sync-stage .crowd { gap: calc(4 * var(--u)) calc(10 * var(--u)); padding: calc(8 * var(--u)) 0; }
+.sync-stage .crowd li { width: calc(104 * var(--u)); font-size: calc(15 * var(--u)); }
+.sync-stage .crowd li .lancet { height: calc(76 * var(--u)); margin-bottom: 0; }
+.crew.crowd { font-size: calc(14 * var(--u)); gap: 0 calc(8 * var(--u)); line-height: 1.2; }
+.equal .crowd { gap: calc(4 * var(--u)) calc(8 * var(--u)); }
+.equal .crowd li { width: calc(106 * var(--u)); font-size: calc(17 * var(--u)); }
+.equal .crowd li span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.equal .crowd li .lancet { height: calc(92 * var(--u)); }
+.finale main:has(.evening.crowd) { gap: calc(28 * var(--u)); }
+.finale main:has(.evening.crowd) .steps { gap: calc(12 * var(--u)); }
+.finale .evening.crowd { width: calc(480 * var(--u)); padding: calc(12 * var(--u)); }
+.finale .evening.crowd ol { columns: 2; column-gap: calc(16 * var(--u)); margin: 0; }
+.finale .evening.crowd li { font-size: calc(17 * var(--u)); break-inside: avoid; }

@@ -1,5 +1,6 @@
-import { petalSvg, roseSvg, windowOf, type GlassWindow } from "@psalmstar/glass";
+import { petalAt, petalSvg, roseSvg, windowOf, type GlassWindow } from "@psalmstar/glass";
 import qrcode from "qrcode-generator";
+import { MAX_PLAYERS_PER_ROOM } from "@psalmstar/protocol";
 import { useMemo } from "preact/hooks";
 import guide from "../../../../../content/guide.nb.json";
 import type { HostRoom } from "../../room/hostRoom";
@@ -19,10 +20,10 @@ export function qrSvg(data: string): string {
   return `<svg viewBox="0 0 ${n + 8} ${n + 8}" shape-rendering="crispEdges" style="display:block;width:100%;height:100%"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
 }
 
-const DARK_ROSE = roseSvg(656, { petals: Array(12).fill(null) });
+const DARK_ROSE = new Map([12, MAX_PLAYERS_PER_ROOM].map((n) => [n, roseSvg(656, { petals: Array(n).fill(null) })]));
 
 /** Et tent felt. Det toner inn når noen blir med, uten at hjulet stopper. */
-const Petal = ({ i, w }: { i: number; w: GlassWindow }) => <Svg class="petal" html={useMemo(() => petalSvg(656, i, 12, w), [i, w])} />;
+const Petal = ({ i, n, w }: { i: number; n: number; w: GlassWindow }) => <Svg class="petal" html={useMemo(() => petalSvg(656, i, n, w), [i, n, w])} />;
 
 interface Props {
   room: HostRoom;
@@ -39,7 +40,10 @@ export function Lobby({ room, onSongs, onPractice, onSync, onLocal, busy, error 
   const code = room.code.value;
   const players = room.players.value;
   const status = room.status.value;
-  const here = players.some((p) => p.player.connected);
+  const lit = players.filter((p) => p.player.connected);
+  const here = lit.length > 0;
+  // Tolv felt til vanlig. Blir de flere, får vinduet plass til alle.
+  const petals = lit.some((p) => p.petal >= 12) ? MAX_PLAYERS_PER_ROOM : 12;
 
   const qr = useMemo(() => (code ? qrSvg(room.joinUrl) : null), [code]);
 
@@ -48,12 +52,10 @@ export function Lobby({ room, onSongs, onPractice, onSync, onLocal, busy, error 
       <div class="stage lobby">
         <div class="rose">
           <div class="wheel">
-            <Svg html={DARK_ROSE} />
-            {players
-              .filter((p) => p.player.connected)
-              .map((p) => (
-                <Petal key={`${p.player.id}${p.petal}${p.player.avatar}`} i={p.petal} w={windowOf(p.player)} />
-              ))}
+            <Svg html={DARK_ROSE.get(petals)!} />
+            {lit.map((p) => (
+              <Petal key={`${p.player.id}${petals}-${p.petal}${p.player.avatar}`} i={petalAt(p.petal, petals)} n={petals} w={windowOf(p.player)} />
+            ))}
           </div>
           {qr && status !== "replaced" && <Svg class="qr" html={qr} />}
         </div>
@@ -93,8 +95,8 @@ export function Lobby({ room, onSongs, onPractice, onSync, onLocal, busy, error 
                 </>
               ) : (
                 <>
-                  <h2>{t.erMed.replace("{n}", String(players.filter((p) => p.player.connected).length))}</h2>
-                  <ul class={players.length > 8 ? "who many" : "who"}>
+                  <h2>{t.erMed.replace("{n}", String(lit.length))}</h2>
+                  <ul class={players.length > 21 ? "who many crowd" : players.length > 8 ? "who many" : "who"}>
                     {players.map(({ player: p }) => (
                       <li key={p.id} class={p.connected ? "" : "gone"} style={{ color: windowOf(p).text }}>
                         <Icon w={windowOf(p)} />

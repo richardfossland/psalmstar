@@ -37,6 +37,10 @@ pub const SING_ALONG_SLOT_MS: f64 = 20.0;
 /// Allsang: en mikrofon som ikke har levert noe på så lenge (sangtid, ms) i forhold til den
 /// fremste, regnes som falt ut, og bøttene slutter å vente på den.
 pub const SING_ALONG_STALL_MS: f64 = 300.0;
+/// Allsang: med flere sangere enn dette holder det ikke at én treffer.
+pub const SING_ALONG_SMALL_GROUP: usize = 4;
+/// Allsang i en større gruppe: minst én av så mange av dem som høres, må treffe tonen.
+pub const SING_ALONG_HIT_SHARE: usize = 4;
 /// Stafett: så lenge før og etter strekket sitt (ms) vises tonen til sangeren.
 pub const RELAY_EDGE_MS: f64 = 400.0;
 
@@ -233,7 +237,7 @@ impl Track {
         let due: Vec<i64> = self.pending.range(..before).map(|(k, _)| *k).collect();
         for slot in due {
             let frames = self.pending.remove(&slot).unwrap_or_default();
-            if let Some(mut best) = best_frame(frames) {
+            if let Some(mut best) = best_frame(frames, self.players.len()) {
                 // Felles tid for bøtta, slik at Encore ser jevne steg.
                 best.mic_local_ms = (slot + 1) as f64 * SING_ALONG_SLOT_MS;
                 self.feed(&best, events);
@@ -265,7 +269,17 @@ fn rate_line(ratio: f32, silent: bool) -> LineRating {
 
 /// Beste ramme blant mikrofonene i én bøtte: treff først, så stemme, så ramme i en aktiv note,
 /// så høyest volum (volumet teller for Encores bro over hull).
-fn best_frame(frames: Vec<ProcessedPitchFrame>) -> Option<ProcessedPitchFrame> {
+///
+/// Er de flere enn [`SING_ALONG_SMALL_GROUP`], teller treffet bare når minst en fjerdedel av dem
+/// som høres, treffer. Ellers ville én av 30 nesten alltid truffet, og vinduet fylt seg selv.
+fn best_frame(mut frames: Vec<ProcessedPitchFrame>, singers: usize) -> Option<ProcessedPitchFrame> {
+    if singers > SING_ALONG_SMALL_GROUP {
+        let hits = frames.iter().filter(|f| f.is_hit).count();
+        let heard = frames.iter().filter(|f| f.is_voicing).count();
+        if hits * SING_ALONG_HIT_SHARE < heard {
+            frames.retain(|f| !f.is_hit);
+        }
+    }
     frames.into_iter().max_by(|a, b| {
         let key = |f: &ProcessedPitchFrame| (f.is_hit, f.is_voicing, f.active_note.is_some());
         key(a).cmp(&key(b)).then(

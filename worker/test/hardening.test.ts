@@ -122,7 +122,7 @@ describe("keepalive og døde tilkoblinger", () => {
     const fresh = await openPlayer(r.code);
     await fresh.until(() => fresh.has((m) => m.type === "hostStatus"), "ny mobil slapp inn");
     expect(fresh.has((m) => m.type === "rejected")).toBe(false);
-    await host.until(() => host.msgs.filter((m: any) => m.type === "playerDisconnected").length === MAX_PLAYERS_PER_ROOM, "12 disconnect");
+    await host.until(() => host.msgs.filter((m: any) => m.type === "playerDisconnected").length === MAX_PLAYERS_PER_ROOM, "alle borte");
     await dead[0]!.until(() => dead[0]!.closed !== null, "død mobil lukket");
     expect(dead[0]!.closed!.code).toBe(1001);
   });

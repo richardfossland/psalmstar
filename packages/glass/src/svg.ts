@@ -135,8 +135,11 @@ function sector(c: number, r0: number, r1: number, a0: number, a1: number): stri
 /** Rekkefølgen kronbladene tennes i, så de første fire havner spredt rundt vinduet. */
 export const PETAL_ORDER = [0, 3, 5, 8, 10, 2, 6, 11, 4, 9, 1, 7] as const;
 
+/** Feltet nummer `seat` tenner i et vindu med `n` felt. Også med mange felt spres de første rundt. */
+export const petalAt = (seat: number, n: number): number => (n === 12 ? PETAL_ORDER[seat % 12]! : (seat * 11) % n);
+
 export interface RoseOptions {
-  /** Ett felt per plass (12). `null` er mørkt. */
+  /** Ett felt per plass (12, eller 30 i en stor gruppe). `null` er mørkt. */
   petals: readonly (GlassWindow | null)[];
   /** Radius på navet som andel av radien. */
   inner?: number;

@@ -38,7 +38,7 @@ export function SyncCheck({ room, state, error, next, onRun, onNext }: Props) {
           <h1>{title}</h1>
           <p>{text}</p>
         </div>
-        <ul class={here.length > 6 ? "many" : ""}>
+        <ul class={here.length > 16 ? "many crowd" : here.length > 6 ? "many" : ""}>
           {here.map(({ player: p }) => {
             const w = windowOf(p);
             const lit = ms(p.id) !== null;

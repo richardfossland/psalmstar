@@ -1,6 +1,6 @@
 // Vertens rom (W2): hvem som er med, hvilken mobil de sitter på, og hva mobilene skal vise.
 // Ren logikk uten nett og DOM: meldinger inn, meldinger ut via `send`.
-import { PETAL_ORDER, WINDOWS, windowOf, type GlassWindow } from "@psalmstar/glass";
+import { WINDOWS, windowOf, type GlassWindow } from "@psalmstar/glass";
 import {
   MAX_PLAYERS_PER_ROOM,
   PROTOCOL_VERSION,
@@ -33,7 +33,7 @@ export interface RoomPlayer {
   screen: PhoneScreen;
   /** Når mobilen forsvant (vertens klokke). */
   goneAt: number | null;
-  /** Plassen i rosevinduet (0–11). */
+  /** Nummeret i rosevinduet, fra 0. Lobbyen gjør det om til et felt (`petalAt`). */
   petal: number;
   /** Sangen mobilen ønsker seg. */
   wish: string | null;
@@ -159,7 +159,7 @@ export class Roster {
     const name = cleanName(msg.name);
     const others = this.players.filter((q) => q !== p && q.conn !== null);
     const used = new Set(others.map((q) => q.petal));
-    const freePetal = () => PETAL_ORDER.find((i) => !used.has(i)) ?? 0;
+    const freePetal = () => Array.from({ length: MAX_PLAYERS_PER_ROOM }, (_, i) => i).find((i) => !used.has(i)) ?? 0;
     if (p) {
       p.goneAt = null;
       if (used.has(p.petal)) p.petal = freePetal(); // noen tok feltet imens

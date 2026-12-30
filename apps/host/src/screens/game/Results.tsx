@@ -8,6 +8,9 @@ import type { Evening } from "../../web/evening";
 import { EveningCard } from "../finale/Finale";
 import { Rose } from "./Rose";
 
+/** Så mange av dem som står for tur, får plass på bunnlinja. */
+const NEXT_SHOWN = 4;
+
 /** Full pott. Da er vinduet helt tent. */
 export const MAX_SCORE = 10_000;
 
@@ -101,12 +104,13 @@ export function Results({
             <>
               <h2>{uiText.resultatknapper.nesteTur}</h2>
               <ul>
-                {next.map((p) => (
+                {next.slice(0, NEXT_SHOWN).map((p) => (
                   <li key={p.id} style={{ color: windowOf(p).text }}>
                     <Icon w={windowOf(p)} />
                     <span>{p.name}</span>
                   </li>
                 ))}
+                {next.length > NEXT_SHOWN && <li>+{next.length - NEXT_SHOWN}</li>}
               </ul>
             </>
           )}

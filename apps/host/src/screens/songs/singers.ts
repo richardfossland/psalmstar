@@ -6,8 +6,11 @@ import { MAX_PLAYERS } from "../start/setup";
 export const MODES = ["duel", "singAlong", "teams", "passTheMic"] as const satisfies readonly GameMode[];
 export type PlayMode = (typeof MODES)[number];
 
-/** Fire får hver sin bane. Deler de vinduet eller linjene, får alle i rommet være med. */
-export const maxSingers = (mode: GameMode): number => (mode === "singAlong" || mode === "passTheMic" ? MAX_PLAYERS_PER_ROOM : MAX_PLAYERS);
+/** Flere enn dette får for korte strekk i stafetten. Samme grense som i `pass_mic.rs`. */
+const MAX_RELAY = 12;
+
+/** Fire får hver sin bane. Deler de linjene, får tolv være med, og deler de vinduet, får alle i rommet. */
+export const maxSingers = (mode: GameMode): number => (mode === "singAlong" ? MAX_PLAYERS_PER_ROOM : mode === "passTheMic" ? MAX_RELAY : MAX_PLAYERS);
 
 /** Så mange må være med for at spillemåten skal gi mening. */
 export const minPlayers = (mode: GameMode): number => (mode === "teams" || mode === "passTheMic" ? 2 : 1);
