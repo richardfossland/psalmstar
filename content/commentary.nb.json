@@ -1,45 +1,210 @@
 {
-  "_kommentar": "Kommentatoren i spillet. Høyst 58 tegn per replikk, så den står på én linje. Ingen replikk skal peke ut én sanger. Når noe skjer, avgjøres i crates/psalmstar-core/src/commentary.rs.",
+  "_kommentar": "Kommentatoren i spillet. Høyst 58 tegn per replikk, så den står på én linje. Frekk tone: alle kirketradisjoner kan ertes, men ingen replikk peker ut én sanger. `vers` er ekte bibelvers som kommer på skift med replikkene. De er ordrette utdrag fra 1930-oversettelsen (bare første bokstav er gjort stor), og skal aldri feilsiteres. Når noe skjer, avgjøres i crates/psalmstar-core/src/commentary.rs.",
   "replikker": {
     "combo10": [
       "Nå hørte de dere helt ned på kirkekaffen.",
-      "«Rop med fryd for Herren, all jorden!» Salme 100,1",
       "Noen på bakerste benk har begynt å nynne.",
-      "Klokkeren har sluttet å se på klokka."
+      "Klokkeren har sluttet å se på klokka.",
+      "Gospelkoret har reist seg. Det satte seg aldri.",
+      "Lovsangsteamet noterer. Fire akkorder, nå fem.",
+      "Bedehuset tramper takten. Med én fot, forsiktig.",
+      "Dette fortjener kappe. Og kanskje litt koreografi.",
+      "Biskopen har lagt fra seg telefonen."
     ],
     "combo20": [
       "Organisten vurderer et ekstra vers.",
       "Det klirrer i kaffekoppene. Bare fortsett!",
-      "Selv kirkerottene har kommet fram for å høre."
+      "Selv kirkerottene har kommet fram for å høre.",
+      "Røykmaskinen starter av seg selv.",
+      "Tre tonearter opp, og ingen finner veien ned.",
+      "Hillsong ringer. De vil ha rettighetene.",
+      "Domkoret er grønne av misunnelse. Det kler kappene.",
+      "Så bra at noen løftet begge hendene. I Statskirken!"
     ],
     "threeMisses": [
       "Organisten har lagt seg ned på gulvet.",
       "En modig variant. Den står ikke i koralboka.",
-      "Melodien venter tålmodig på dere.",
-      "Ingen fare. Halve benken bommer på den linja."
+      "Organisten har søkt nytt embete.",
+      "Lovsangslederen kaller dette «et spontant øyeblikk».",
+      "Gospelkoret kaller det blue notes. Vi kaller det bom.",
+      "Røykelsen er tent. Den hjelper ikke på lyden.",
+      "Selv Melodi Grand Prix hadde sagt nei.",
+      "Orgelpipene prøver å bøye seg unna.",
+      "Noen har skrudd av høreapparatet. Så gikk de.",
+      "Bedehuset har innkalt til ekstraordinært årsmøte.",
+      "Kirketjeneren leter etter hovedsikringen."
     ],
     "goldenHit": [
       "Der satt den! Organisten smiler i speilet.",
       "Den tonen fortjener en ekstra vaffel.",
       "Gyllen tone! Kaffen er herved nytraktet.",
-      "Så fint at noen glemte å hoste."
+      "Så fint at noen glemte å hoste.",
+      "Den var så høykirkelig at den fikk egen lue.",
+      "Gospeldirigenten peker på dere. Det er bra.",
+      "Lovsangslederen vil ha den på repeat. I tolv minutter."
     ],
     "perfectLine": [
       "Den linja kan henge i våpenhuset.",
       "Rett i koralboka!",
       "Vakkert. Noen la fra seg mobilen.",
-      "Kirketjeneren nikker fra døra."
+      "Kirketjeneren nikker fra døra.",
+      "Biskopen gråt. Av glede, denne gangen.",
+      "Så rent at sopranene ble mistenksomme.",
+      "Det svingte et øyeblikk. Styret er varslet.",
+      "Den linja får egen lyskaster og litt røyk.",
+      "Kantoren har klippet den ut og rammet den inn."
     ],
     "silence": [
-      "«Å tie har sin tid.» Men ikke akkurat nå! Forkynneren 3,7",
       "Vi savner stemmene deres. Syng ut!",
       "Orgelet føler seg litt alene.",
-      "Så stille at vi hører kaffetrakteren."
+      "Så stille at vi hører kaffetrakteren.",
+      "Pinsevennene har aldri opplevd noe lignende.",
+      "Er dette høymessen, eller har alle sovnet?",
+      "Lovsangslederen sier «bare dere nå». Ingen svarer.",
+      "Dette er en salme, ikke et styremøte.",
+      "Fint kor. Synd at det er usynlig."
     ],
     "leadChange": [
       "Nå bytter dere plass på benken.",
       "Ny på førsteplass! Kaffen er lik for alle.",
-      "Her går det unna som på julebasaren."
+      "Her går det unna som på julebasaren.",
+      "Maktskifte! Kirkemøtet krever omtelling.",
+      "Forbi i yttersvingen, som sopranene i siste vers.",
+      "Ny forsanger! Den forrige får bære stoler."
     ]
-  }
+  },
+  "vers": [
+    {
+      "tekst": "Syng for Herren en ny sang, syng for Herren, all jorden!",
+      "sted": "Salme 96,1"
+    },
+    {
+      "tekst": "Rop med fryd for Herren, all jorden!",
+      "sted": "Salme 100,1"
+    },
+    {
+      "tekst": "Bryt ut i jubel og lovsang!",
+      "sted": "Salme 98,4"
+    },
+    {
+      "tekst": "Kom, la oss juble for Herren",
+      "sted": "Salme 95,1"
+    },
+    {
+      "tekst": "Syng en ny sang for ham, spill liflig med frydesang!",
+      "sted": "Salme 33,3"
+    },
+    {
+      "tekst": "Klapp i hender, alle folk, juble for Gud med fryderop.",
+      "sted": "Salme 47,2"
+    },
+    {
+      "tekst": "Lovsyng Gud, lovsyng! Lovsyng vår konge, lovsyng!",
+      "sted": "Salme 47,7"
+    },
+    {
+      "tekst": "Jeg vil lovsynge Herren så lenge jeg lever",
+      "sted": "Salme 104,33"
+    },
+    {
+      "tekst": "Det er godt å lovsynge vår Gud",
+      "sted": "Salme 147,1"
+    },
+    {
+      "tekst": "Alt som har ånde, love Herren! Halleluja!",
+      "sted": "Salme 150,6"
+    },
+    {
+      "tekst": "Lov ham med basunklang, lov ham med harpe og citar!",
+      "sted": "Salme 150,3"
+    },
+    {
+      "tekst": "Lov ham med pauke og dans",
+      "sted": "Salme 150,4"
+    },
+    {
+      "tekst": "Jeg vil synge og lovprise",
+      "sted": "Salme 57,8"
+    },
+    {
+      "tekst": "Jeg vil vekke morgenrøden.",
+      "sted": "Salme 57,9"
+    },
+    {
+      "tekst": "Det er godt å prise Herren og å lovsynge ditt navn",
+      "sted": "Salme 92,2"
+    },
+    {
+      "tekst": "Syng for ham, lovsyng ham",
+      "sted": "Salme 105,2"
+    },
+    {
+      "tekst": "Dette er dagen som Herren har gjort",
+      "sted": "Salme 118,24"
+    },
+    {
+      "tekst": "Mine leber skal juble, for jeg vil lovsynge dig",
+      "sted": "Salme 71,23"
+    },
+    {
+      "tekst": "Hans pris skal alltid være i min munn.",
+      "sted": "Salme 34,2"
+    },
+    {
+      "tekst": "Jeg vil lovsynge Herren, for han har gjort vel imot mig.",
+      "sted": "Salme 13,6"
+    },
+    {
+      "tekst": "Og han la i min munn en ny sang",
+      "sted": "Salme 40,4"
+    },
+    {
+      "tekst": "Syng ut hans navns ære",
+      "sted": "Salme 66,2"
+    },
+    {
+      "tekst": "Rop med glede for Jakobs Gud!",
+      "sted": "Salme 81,2"
+    },
+    {
+      "tekst": "Syng Herrens pris, for herlige ting har han gjort!",
+      "sted": "Jesaja 12,5"
+    },
+    {
+      "tekst": "Syng Herren en ny sang, hans pris fra jordens ende",
+      "sted": "Jesaja 42,10"
+    },
+    {
+      "tekst": "I fjell, bryt ut i frydesang!",
+      "sted": "Jesaja 49,13"
+    },
+    {
+      "tekst": "Jeg vil lovsynge med ånden",
+      "sted": "1. Korinterbrev 14,15"
+    },
+    {
+      "tekst": "Er nogen vel til mote, han synge lovsanger.",
+      "sted": "Jakob 5,13"
+    },
+    {
+      "tekst": "Herren er min styrke og lovsang",
+      "sted": "2. Mosebok 15,2"
+    },
+    {
+      "tekst": "Jeg vil synge om Herren",
+      "sted": "Dommerne 5,3"
+    },
+    {
+      "tekst": "Glede i Herren er eders styrke!",
+      "sted": "Nehemja 8,10"
+    },
+    {
+      "tekst": "Min sjel ophøier Herren",
+      "sted": "Lukas 1,46"
+    },
+    {
+      "tekst": "Gled eder i Herren alltid!",
+      "sted": "Filipperne 4,4"
+    }
+  ]
 }

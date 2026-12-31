@@ -64,6 +64,13 @@ Trykk «Syng solo» i lobbyen. Prøv med og uten hodetelefoner, i Chrome og Safa
 4. Syng en kamp om igjen med «Syng igjen». Bare det siste resultatet skal gjelde.
 5. Legger dere merke til kommentatoren øverst til venstre? Kommer replikkene for ofte eller for sjelden (høyst hvert tolvte sekund)?
 
+## Replikker, quiz og priser
+
+1. Går tøys og bibelvers på skift øverst til venstre? Rekker dere å lese dem mens dere synger?
+2. Er tonen passe frekk for gruppa? Tekstene ligger i `content/commentary.nb.json`, `dom.nb.json` og `kunngjoringer.nb.json`.
+3. Trykk «Quiz» i lobbyen. Rekker alle å svare på 20 sekunder? Er noen sitater for lette?
+4. Trykk «Avslutt kvelden» og «Del ut prisene». Ler dere, også den som får «Mest høykirkelige bom»?
+
 ## Lydsjekken med ekte utstyr
 
 Ta lydsjekken og syng én salme med hvert oppsett: PC-høyttaler, TV eller projektor, Bluetooth og bil (ikke under kjøring for føreren).

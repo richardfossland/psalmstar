@@ -85,3 +85,12 @@ button { font: 800 22px var(--font-text); cursor: pointer; touch-action: manipul
 @keyframes lys { from { opacity: 0; } }
 @keyframes fyll { from { clip-path: inset(100% 0 0 0); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Quizen */
+.answers { flex: 1; width: 100%; margin: 20px 0; display: grid; gap: 16px; }
+.answer { border: 3px solid var(--edge); border-radius: 12px; background: none; color: var(--text); font-size: 32px; font-weight: 800; }
+.answer.on { background: var(--glass-gold); border-color: var(--glass-gold); color: var(--on-gold); }
+.answer:disabled:not(.on) { opacity: 0.35; }
+.quiz .truth { margin: auto 0; }
+.quiz .truth .heading { font-size: 64px; }
+.quiz .truth .right { color: var(--glass-gold); }

@@ -1,0 +1,137 @@
+{
+  "_kommentar": "Panelet som gir sin dom etter sangen. Tre av dem får ordet, etter snittet av poengene: stum (0), svak (under 2000), ok (under 5000), god (under 8000), topp. Høyst 64 tegn.",
+  "dommere": [
+    {
+      "navn": "Organisten",
+      "stum": [
+        "Jeg spilte alene. Det var egentlig ganske fint."
+      ],
+      "svak": [
+        "Jeg spilte riktig. Bare så det er sagt.",
+        "Jeg trakk ut alle registrene. Jeg hørte dere likevel."
+      ],
+      "ok": [
+        "Dere var innom melodien. Hyggelig besøk.",
+        "Jeg har hørt verre. Jeg har spilt i mange bryllup."
+      ],
+      "god": [
+        "Jeg måtte sjekke at det ikke var domkoret.",
+        "Neste gang spiller jeg mellomspillet litt lenger. Mye lenger."
+      ],
+      "topp": [
+        "Jeg tar av meg orgelskoene for dere.",
+        "Endelig noen som fortjener Bach."
+      ]
+    },
+    {
+      "navn": "Lovsangslederen",
+      "stum": [
+        "Wow. Så sterkt. Bare vær i stillheten. I tjue minutter."
+      ],
+      "svak": [
+        "Det viktige er hjertet. Det må være det.",
+        "Vi tar broen en gang til. Og en til. Til det sitter."
+      ],
+      "ok": [
+        "Kjente dere det? Jeg tror det var røykmaskinen.",
+        "Nydelig. Neste gang med capo og lukkede øyne."
+      ],
+      "god": [
+        "Dette må på album. Livealbum. Fjorten minutter per låt.",
+        "Jeg fikk gåsehud under hatten."
+      ],
+      "topp": [
+        "Jeg har ingen ord. Så jeg synger refrenget ni ganger til.",
+        "Leie av arena er i gang. Ta med hatt."
+      ]
+    },
+    {
+      "navn": "Gospeldirigenten",
+      "stum": [
+        "Jeg telte opp fire ganger. Hallo?"
+      ],
+      "svak": [
+        "Dere klappet på én og tre. Vi må snakke sammen.",
+        "Gyngingen var fin. Resten tar vi på øvelsen."
+      ],
+      "ok": [
+        "Jeg hører en solist et sted. Langt der inne.",
+        "Opp en halv tone, så merker ingen noe."
+      ],
+      "god": [
+        "Oh yes! Nå trenger dere bare kapper.",
+        "Altene, dere levde! Hvem enn dere var."
+      ],
+      "topp": [
+        "Vi går opp tre tonearter og kommer aldri hjem.",
+        "Taket må repareres. Send regningen til meg."
+      ]
+    },
+    {
+      "navn": "Biskopen",
+      "stum": [
+        "Jeg setter pris på korte innslag."
+      ],
+      "svak": [
+        "Jeg har velsignet mye rart. Nå må jeg tenke meg om.",
+        "Saken er sendt til et utvalg. Svar kommer om fire år."
+      ],
+      "ok": [
+        "Verken varmt eller kaldt. Vi er i Den norske kirke.",
+        "Pent. Jeg nikket på de riktige stedene."
+      ],
+      "god": [
+        "Jeg vurderer visitas bare for å høre det igjen.",
+        "Lua mi lettet et par centimeter."
+      ],
+      "topp": [
+        "Lag plass i domkirken. Kast ut turistene.",
+        "Jeg ville gitt dere staven, men jeg støtter meg på den."
+      ]
+    },
+    {
+      "navn": "Høykirkepresten",
+      "stum": [
+        "Endelig noen som forstår verdien av taushet."
+      ],
+      "svak": [
+        "Mer røkelse. Mye mer. Til vi ikke ser dem.",
+        "På latin hadde ingen merket noe."
+      ],
+      "ok": [
+        "Korrekt nok, men hvor var prosesjonen?",
+        "Akseptabelt. Det manglet sju lys og en bjelle."
+      ],
+      "god": [
+        "Jeg bøyde meg. Det gjør jeg ofte, men nå mente jeg det.",
+        "Dette fortjener en egen farge på messehagelen."
+      ],
+      "topp": [
+        "Slik lød det før reformasjonen. Tror jeg.",
+        "Hent det gode røkelseskaret!"
+      ]
+    },
+    {
+      "navn": "Bedehusformannen",
+      "stum": [
+        "Ingen danset. Det er alltids noe."
+      ],
+      "svak": [
+        "Vi synger alle versene, så alle får lide likt.",
+        "Vi tar det opp på årsmøtet. Under eventuelt."
+      ],
+      "ok": [
+        "Det var levende. Kanskje litt for levende.",
+        "Greit. Kaffen er klar, og basaren trenger lodd."
+      ],
+      "god": [
+        "Foten min beveget seg. Jeg ber om diskresjon.",
+        "Dette blir det snakk om på misjonsforeningen."
+      ],
+      "topp": [
+        "Jeg klappet. Ikke si det til noen.",
+        "Dere får synge på basaren. Høyere kommer man ikke."
+      ]
+    }
+  ]
+}

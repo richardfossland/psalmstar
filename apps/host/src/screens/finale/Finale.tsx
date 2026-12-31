@@ -3,7 +3,7 @@ import { windowOf } from "@psalmstar/glass";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { BUILD_MS, calm, Icon, Lancet, spaced } from "../../ui";
 import { uiText } from "../../uiText";
-import { standings, type Evening, type Standing } from "../../web/evening";
+import { awards, standings, type Award, type Evening, type Standing } from "../../web/evening";
 
 const t = uiText.kvelden;
 const CARD_ROWS = 5;
@@ -99,6 +99,33 @@ function teamVerdict({ teams: [a, b] }: Evening): string | null {
   return t.lagForan.replace("{lag}", uiText.lag[a.points > b.points ? 0 : 1]);
 }
 
+const pr = uiText.priser;
+
+/** Tulleprisene, én etter én. */
+function Prizes({ prizes }: { prizes: readonly Award[] }) {
+  return (
+    <main>
+      <ol class="prizes">
+        {prizes.map(({ id, winners, n }, i) => (
+          <li key={id} style={{ animationDelay: `${0.3 + i * 1.5}s` }}>
+            <h2>{pr[id].navn}</h2>
+            <Lancet w={windowOf(winners[0]!)} level={1} size={[168, 300]} />
+            <div class="name">
+              {winners.map((w, k) => (
+                <span key={w.id} style={{ color: windowOf(w).text }}>
+                  {k > 0 && ` ${pr.og} `}
+                  {w.name}
+                </span>
+              ))}
+            </div>
+            <p>{pr[id].tekst.replace("{n}", spaced(n))}</p>
+          </li>
+        ))}
+      </ol>
+    </main>
+  );
+}
+
 export function Finale({ evening, onMore, onNew }: { evening: Evening; onMore: () => void; onNew: () => void }) {
   const rows = standings(evening);
   // Har alle sunget sammen hele kvelden, er det ingen plasser å dele ut.
@@ -108,15 +135,17 @@ export function Finale({ evening, onMore, onNew }: { evening: Evening; onMore: (
   const best = top[0]?.points || 1;
   const n = evening.sung.length;
   const verdict = teamVerdict(evening);
+  const prizes = awards(evening);
+  const [party, setParty] = useState(false);
   const columns = Math.ceil(rows.length / (rows.length > 14 ? 3 : rows.length > 6 ? 2 : 1));
   return (
     <div class="screen">
       <div class="stage finale">
         <header>
-          <h1>{t.tittel}</h1>
-          <p>{n === 1 ? t.enUndertittel : t.undertittel.replace("{n}", String(n))}</p>
+          <h1>{party ? pr.tittel : t.tittel}</h1>
+          <p>{party ? pr.undertittel : n === 1 ? t.enUndertittel : t.undertittel.replace("{n}", String(n))}</p>
         </header>
-        <main>
+        {party ? <Prizes prizes={prizes} /> : <main>
           {equal && (
             <section class="equal">
               <ul class={rows.length > 14 ? "many crowd" : rows.length > 6 ? "many" : ""} style={{ gridTemplateColumns: `repeat(${columns}, auto)` }}>
@@ -160,11 +189,16 @@ export function Finale({ evening, onMore, onNew }: { evening: Evening; onMore: (
               </ol>
             </aside>
           )}
-        </main>
+        </main>}
         <footer>
           <p>
             {t.sitat} <span>{t.sted}</span>
           </p>
+          {prizes.length > 0 && (
+            <button class="secondary" onClick={() => setParty(!party)}>
+              {party ? pr.tilbake : pr.vis}
+            </button>
+          )}
           <button class="secondary" onClick={onNew}>
             {t.ny}
           </button>

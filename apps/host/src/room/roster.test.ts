@@ -229,3 +229,19 @@ describe("data fra nettet", () => {
     expect(cleanFrames("nei", "p")).toEqual([]);
   });
 });
+
+it("quiz: bare første svar på sitatet som vises, teller", () => {
+  const sent: HostToRelay[] = [];
+  const r = new Roster({ send: (m) => sent.push(m), now: () => 0 });
+  r.handle({ type: "fromPlayer", conn: "c1", msg: { type: "join", protocolVersion: PROTOCOL_VERSION, name: "Ada", color: "", avatar: "fisk", rejoin: null } });
+  const answer = (round: number, bible: boolean) => r.handle({ type: "fromPlayer", conn: "c1", msg: { type: "answer", round, bible } });
+  const chosen = () => (r.players[0]!.screen as { chosen?: boolean | null }).chosen;
+  answer(1, true);
+  expect(r.players[0]!.screen.screen).toBe("lobby");
+  r.setScreen(r.players[0]!.player.id, { screen: "quiz", round: 2, chosen: null, bible: null });
+  answer(1, true); // for sent ute, gjelder forrige sitat
+  expect(chosen()).toBeNull();
+  answer(2, false);
+  answer(2, true);
+  expect(chosen()).toBe(false);
+});

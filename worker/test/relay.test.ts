@@ -210,11 +210,14 @@ describe("ruting", () => {
     phone.send(join());
     phone.send({ type: "ping", id: 7, clientSent: 12 });
     phone.send(frames);
+    phone.send({ type: "answer", round: 1, bible: "ja" } as never); // feil form droppes
     phone.send({ type: "wish", songId: "deilig-er-jorden" });
     expect(await host.next()).toEqual({ type: "fromPlayer", conn, msg: join() });
     expect(await host.next()).toEqual({ type: "fromPlayer", conn, msg: { type: "ping", id: 7, clientSent: 12 } });
     expect(await host.next()).toEqual({ type: "fromPlayer", conn, msg: frames });
     expect(await host.next()).toEqual({ type: "fromPlayer", conn, msg: { type: "wish", songId: "deilig-er-jorden" } });
+    phone.send({ type: "answer", round: 1, bible: true });
+    expect(await host.next()).toEqual({ type: "fromPlayer", conn, msg: { type: "answer", round: 1, bible: true } });
     expect(await phone2.quiet()).toBe(0); // andre mobiler ser ingenting
     expect(await phone.quiet()).toBe(0);
   });

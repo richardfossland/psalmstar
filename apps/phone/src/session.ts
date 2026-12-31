@@ -128,6 +128,12 @@ export class PhoneSession {
     if (this.joined) this.socket?.send({ type: "wish", songId: this.wish.value === songId ? null : songId });
   }
 
+  /** Svaret låses når storskjermen har notert det. */
+  answer(bible: boolean): void {
+    const s = this.screen.value;
+    if (this.joined && s.screen === "quiz") this.socket?.send({ type: "answer", round: s.round, bible });
+  }
+
   soundcheckDone(): void {
     if (this.step.value === "soundcheck") this.step.value = "in";
   }
@@ -208,8 +214,8 @@ export class PhoneSession {
         if (SENDS.has(was) && !SENDS.has(m.screen.screen)) this.flush();
         if (!SENDS.has(was)) this.frames.clear();
         this.screen.value = m.screen;
-        // Runden og lydsjekken venter ikke på lydprøven.
-        if (SENDS.has(m.screen.screen)) {
+        // Runden, lydsjekken og quizen venter ikke på lydprøven.
+        if (SENDS.has(m.screen.screen) || m.screen.screen === "quiz") {
           this.soundcheckDone();
           this.wishing.value = false;
         }

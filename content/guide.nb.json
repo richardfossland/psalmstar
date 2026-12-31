@@ -127,6 +127,27 @@
     "feil": {
       "tittel": "Her gikk noe galt",
       "tekst": "Last siden på nytt, så får du plassen din tilbake."
+    },
+    "quiz": {
+      "tittel": "Bibel eller kjøleskapsmagnet?",
+      "tekst": "Les sitatet på storskjermen.",
+      "bibel": "Bibel",
+      "magnet": "Kjøleskapsmagnet",
+      "vent": "Vent på de andre.",
+      "riktig": "Riktig!",
+      "feil": "Feil!",
+      "riktigTekst": [
+        "Du har visst lest i boka.",
+        "Presten nikker imponert.",
+        "Rett i skriften!"
+      ],
+      "feilTekst": [
+        "Dette må vi ta opp med presten.",
+        "Søndagsskolen har ledige plasser.",
+        "Selv kirkerottene kunne denne."
+      ],
+      "ikkeSvart": "For sent!",
+      "fasit": "Riktig svar: {svar}"
     }
   },
   "arrangor": {
@@ -149,7 +170,8 @@
       "teams": "To lag synger annenhver salme.",
       "passTheMic": "To til tolv deler salmen mellom seg.",
       "turnering": "Tre til seksten synger seg fram til en finale.",
-      "solo": "Én synger alene, uten mobil."
+      "solo": "Én synger alene, uten mobil.",
+      "quiz": "Gjett om sitatet er fra Bibelen eller en kjøleskapsmagnet."
     },
     "hjelp": {
       "tittel": "Når noe ikke virker",

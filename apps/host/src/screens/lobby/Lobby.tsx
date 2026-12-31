@@ -1,13 +1,15 @@
 import { petalAt, petalSvg, roseSvg, windowOf, type GlassWindow } from "@psalmstar/glass";
 import qrcode from "qrcode-generator";
 import { MAX_PLAYERS_PER_ROOM } from "@psalmstar/protocol";
-import { useMemo } from "preact/hooks";
+import { useEffect, useMemo, useState } from "preact/hooks";
+import kunngjoringer from "../../../../../content/kunngjoringer.nb.json";
 import guide from "../../../../../content/guide.nb.json";
 import type { HostRoom } from "../../room/hostRoom";
 import { Icon, Svg } from "../../ui";
 import { uiText } from "../../uiText";
 
 const t = uiText.lobby;
+const notices = kunngjoringer.kunngjoringer;
 
 /** QR-koden som SVG, med den hvite kanten på fire ruter som kameraene trenger. */
 export function qrSvg(data: string): string {
@@ -33,12 +35,29 @@ interface Props {
   onSolo: () => void;
   onCup: () => void;
   onArrange: () => void;
+  onQuiz: () => void;
   busy: boolean;
   error: string | null;
 }
 
+const NOTICE_MS = 9000;
+
+/** Falske kunngjøringer mens dere venter. */
+function Announcement() {
+  const [i, setI] = useState(() => Math.floor(Math.random() * notices.length));
+  useEffect(() => {
+    const id = setInterval(() => setI((n) => (n + 1) % notices.length), NOTICE_MS);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <p class="announce" key={i}>
+      <b>{t.kunngjoring}:</b> {notices[i]}
+    </p>
+  );
+}
+
 /** Rosevinduet med QR-koden i midten. Hver som blir med, tenner et felt. */
-export function Lobby({ room, onSongs, onPractice, onSync, onSolo, onCup, onArrange, busy, error }: Props) {
+export function Lobby({ room, onSongs, onPractice, onSync, onSolo, onCup, onArrange, onQuiz, busy, error }: Props) {
   const code = room.code.value;
   const players = room.players.value;
   const status = room.status.value;
@@ -116,6 +135,8 @@ export function Lobby({ room, onSongs, onPractice, onSync, onSolo, onCup, onArra
                   </ul>
                 </>
               )}
+              {/* Med mange navn er det ikke plass, men mobilene viser dem også. */}
+              {players.length > 0 && players.length <= 12 && status !== "lost" && !error && <Announcement />}
               {status === "lost" && (
                 <p class="warn" role="status">
                   {t.brutt}
@@ -144,6 +165,9 @@ export function Lobby({ room, onSongs, onPractice, onSync, onSolo, onCup, onArra
                   </button>
                   <button class="link" disabled={!here || busy} onClick={onSync}>
                     {t.lydsjekk}
+                  </button>
+                  <button class="link" disabled={!here} onClick={onQuiz}>
+                    {t.quiz}
                   </button>
                   <button class="link" onClick={onArrange}>
                     {t.arrangor}

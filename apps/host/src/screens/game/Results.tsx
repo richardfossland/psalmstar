@@ -25,6 +25,7 @@ export function Results({
   evening,
   before,
   onFinale,
+  onQuiz,
   onNewSong,
   onAgain,
   next,
@@ -39,6 +40,7 @@ export function Results({
   evening?: Evening;
   before?: Evening;
   onFinale?: () => void;
+  onQuiz?: () => void;
   onNewSong?: () => void;
   onAgain?: () => void;
   next: readonly Player[];
@@ -123,6 +125,11 @@ export function Results({
             </>
           )}
         </div>
+        {onQuiz && (
+          <button class="secondary" onClick={onQuiz}>
+            {uiText.quiz.knapp}
+          </button>
+        )}
         {onAgain && (
           <button class="secondary" onClick={onAgain}>
             {uiText.resultatknapper.igjen}

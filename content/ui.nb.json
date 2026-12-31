@@ -63,7 +63,9 @@
     "nyttRom": "Lag nytt rom",
     "turnering": "Turnering",
     "soloKort": "Solo",
-    "arrangor": "Slik gjør dere"
+    "arrangor": "Slik gjør dere",
+    "quiz": "Quiz",
+    "kunngjoring": "Kunngjøring"
   },
   "fullskjerm": {
     "paa": "Fullskjerm",
@@ -290,5 +292,50 @@
       }
     },
     "beggeMaa": "Begge må være koblet til."
+  },
+  "quiz": {
+    "tittel": "Bibel eller kjøleskapsmagnet?",
+    "runde": "Sitat {n} av {av}",
+    "svar": "Svar på mobilen",
+    "harSvart": "{n} av {av} har svart",
+    "bibel": "Bibel",
+    "magnet": "Kjøleskapsmagnet",
+    "visFasit": "Vis svaret",
+    "neste": "Neste sitat",
+    "resultat": "Se resultatet",
+    "riktige": "Riktig svar fra",
+    "ingen": "Ingen fikk den. Kjøleskapet vinner.",
+    "ferdig": "Hvem kan skriften?",
+    "ferdigTekst": "Riktige svar av {av}",
+    "alleNull": "Null riktige. Magnetene ler av dere.",
+    "fem": "Fem til",
+    "knapp": "Quiz"
+  },
+  "priser": {
+    "tittel": "Kveldens priser",
+    "undertittel": "Juryen er korrupt, og avgjørelsen er endelig.",
+    "vis": "Del ut prisene",
+    "tilbake": "Til topplista",
+    "og": "og",
+    "skriftlaerd": {
+      "navn": "Kveldens skriftlærde",
+      "tekst": "Kan skille Bibelen fra kjøleskapet. {n} riktige."
+    },
+    "roykmaskin": {
+      "navn": "Kveldens røykmaskin",
+      "tekst": "Mest på scenen. {n} salmer, og fortsatt trykk."
+    },
+    "halleluja": {
+      "navn": "Høyest under taket",
+      "tekst": "Kveldens beste enkeltsalme: {n} poeng."
+    },
+    "bom": {
+      "navn": "Mest høykirkelige bom",
+      "tekst": "{n} poeng, framført med stor verdighet."
+    },
+    "berg": {
+      "navn": "Kveldens berg-og-dal-bane",
+      "tekst": "{n} poeng mellom beste og verste salme. Vi ble bilsyke."
+    }
   }
 }

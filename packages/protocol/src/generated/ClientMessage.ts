@@ -15,4 +15,4 @@ export type ClientMessage = { "type": "join", protocolVersion: number, name: str
  * Satt ved ny tilkobling, så spilleren beholder plassen sin. Verten godtar
  * det bare når `key` er lik `rejoin_key` den delte ut i `Welcome`.
  */
-rejoin: Rejoin | null, } | { "type": "ping", id: number, clientSent: number, } | { "type": "frames", frames: Array<PitchFrame>, } | { "type": "wish", songId: string | null, };
+rejoin: Rejoin | null, } | { "type": "ping", id: number, clientSent: number, } | { "type": "frames", frames: Array<PitchFrame>, } | { "type": "wish", songId: string | null, } | { "type": "answer", round: number, bible: boolean, };

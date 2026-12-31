@@ -23,7 +23,7 @@ pub mod room;
 pub use room::RejectCode;
 
 /// Protokollversjon. Økes ved brytende endringer; mobilen viser «oppdater siden» ved avvik.
-pub const PROTOCOL_VERSION: u32 = 5;
+pub const PROTOCOL_VERSION: u32 = 6;
 
 /// Én tonehøydemåling fra én mikrofon, ca. hvert 20. ms.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -106,6 +106,9 @@ pub enum PhoneScreen {
     /// Mobilen skal sende frames. `sing_along` = alle synger sammen. `cue` er satt i stafett.
     Singing { song_title: String, sing_along: bool, cue: Option<SingCue> },
     Result { score: u32, title: String, place: Option<u32> },
+    /// «Bibel eller kjøleskapsmagnet?». Sitatet står på storskjermen. `chosen` er svaret verten har
+    /// notert, og `bible` er fasiten når den er vist (sant = Bibelen).
+    Quiz { round: u32, chosen: Option<bool>, bible: Option<bool> },
 }
 
 /// Stafett: hvor nær sin tur sangeren er.
@@ -166,6 +169,8 @@ pub enum ClientMessage {
     Frames { frames: Vec<PitchFrame> },
     /// Ønsker en sang, eller tar ønsket tilbake (`None`). Hver mobil har ett ønske om gangen.
     Wish { song_id: Option<String> },
+    /// Svar i quizen: står sitatet i Bibelen? Bare det første svaret i hver runde teller.
+    Answer { round: u32, bible: bool },
 }
 
 /// Vert → mobil.

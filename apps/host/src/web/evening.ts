@@ -11,9 +11,16 @@ export interface EveningSinger {
   color: string;
   points: number;
   songs: number;
+  /** Beste og dårligste enkeltsalme. */
+  best?: number;
+  worst?: number;
 }
 
+export type QuizPlayer = Pick<EveningSinger, "id" | "name" | "avatar" | "color">;
+
 export interface Evening {
+  /** Riktige svar i «Bibel eller kjøleskapsmagnet?». Egen pris, aldri sangpoeng. */
+  quiz?: readonly (QuizPlayer & { right: number })[];
   /** Alle som har sunget, også de som er gått hjem. */
   singers: readonly EveningSinger[];
   /** Sangene som er sunget. */
@@ -55,6 +62,8 @@ export function addRound(e: Evening, r: FinishedRound): Evening {
       color: p.color,
       points: (was?.points ?? 0) + score,
       songs: (was?.songs ?? 0) + 1,
+      best: Math.max(was?.best ?? score, score),
+      worst: Math.min(was?.worst ?? score, score),
     };
     if (was) singers[i] = now;
     else singers.push(now);
@@ -67,6 +76,53 @@ export function addRound(e: Evening, r: FinishedRound): Evening {
     sung: e.sung.includes(r.songId) ? e.sung : [...e.sung, r.songId],
     teams: [add(e.teams[0], 0), add(e.teams[1], 1)],
   };
+}
+
+/** Ett poeng til hver som svarte riktig i quizen. */
+export function addQuiz(e: Evening, right: readonly QuizPlayer[]): Evening {
+  const quiz = [...(e.quiz ?? [])];
+  for (const { id, name, avatar, color } of right) {
+    const i = quiz.findIndex((q) => q.id === id);
+    const now = { id, name, avatar, color, right: (quiz[i]?.right ?? 0) + 1 };
+    if (i < 0) quiz.push(now);
+    else quiz[i] = now;
+  }
+  return { ...e, quiz };
+}
+
+export type AwardId = "skriftlaerd" | "roykmaskin" | "halleluja" | "bom" | "berg";
+export interface Award {
+  id: AwardId;
+  winners: readonly QuizPlayer[];
+  n: number;
+}
+/** Er flere enn dette like gode, er det ingen pris å gi. */
+const MAX_SHARED = 2;
+const MAX_AWARDS = 4;
+
+/** Tulleprisene på slutten av kvelden. */
+export function awards(e: Evening): Award[] {
+  const out: Award[] = [];
+  const give = <T extends QuizPlayer>(id: AwardId, from: readonly T[], value: (x: T) => number, least: number, sign = 1) => {
+    const top = Math.max(...from.map((x) => sign * value(x)));
+    const winners = from.filter((x) => sign * value(x) === top);
+    if (!winners.length || winners.length > MAX_SHARED || sign * top < least) return;
+    // Alle som var med, vant ikke noe.
+    if (id !== "skriftlaerd" && winners.length === from.length) return;
+    out.push({ id, winners, n: sign * top });
+  };
+  const many = e.singers.filter((s) => s.songs > 1);
+  give("skriftlaerd", e.quiz ?? [], (q) => q.right, 1);
+  give("halleluja", e.singers, (s) => s.best ?? 0, 1);
+  give("roykmaskin", e.singers, (s) => s.songs, 2);
+  if (many.length) {
+    const jump = (s: EveningSinger) => (s.best ?? 0) - (s.worst ?? 0);
+    const top = Math.max(...many.map(jump));
+    const winners = many.filter((s) => jump(s) === top);
+    if (top >= 500 && winners.length === 1) out.push({ id: "berg", winners, n: top });
+  }
+  give("bom", e.singers, (s) => s.worst ?? 0, 0, -1);
+  return out.slice(0, MAX_AWARDS);
 }
 
 export type Standing = EveningSinger & { place: number };

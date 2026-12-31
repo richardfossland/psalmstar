@@ -2,14 +2,15 @@
 // Vinduene fylles med poengene (10 000 = helt tent). Alt leses av GameStore; ingenting regnes ut her.
 import { windowOf } from "@psalmstar/glass";
 import type { Player, SongView } from "@psalmstar/protocol";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import guide from "../../../../../content/guide.nb.json";
 import { computeLayout, type Rect } from "../../game/layout";
-import { pickLine, SAY_MS } from "../../game/commentator";
+import { remarkOn, SAY_MS, type Remark } from "../../game/commentator";
 import { legIndexAt, lightsPane, paneLines, type PlayerState } from "../../game/state";
 import type { GameStore } from "../../game/store";
 import { Lancet, litClip, spaced } from "../../ui";
 import { uiText } from "../../uiText";
+import { verdicts } from "../../web/dom";
 import type { Evening } from "../../web/evening";
 import type { SoloRun } from "../../web/solo";
 import { SoloResults } from "../solo/SoloResults";
@@ -53,17 +54,18 @@ export interface HudProps {
   /** Laget som synger. */
   team?: string;
   onFinale?: () => void;
+  onQuiz?: () => void;
 }
 
 const at = (r: Rect) => ({ left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px` });
 
-export function Hud({ match, solo, store, practice = false, isConnected, onNewSong, onAgain, next = [], evening, before, team, onFinale }: HudProps) {
+export function Hud({ match, solo, store, practice = false, isConnected, onNewSong, onAgain, next = [], evening, before, team, onFinale, onQuiz }: HudProps) {
   const root = useRef<HTMLDivElement>(null);
   // Det som gjør at laget må bygges på nytt. Resten (poeng, lys, framdrift) skrives rett i DOM hver frame.
   const [key, setKey] = useState("");
   const shown = useRef(new Map<string, number>());
   /** Replikken fra kommentatoren. Den låner plassen til tittelen, så den aldri dekker noter eller tekst. */
-  const [says, setSays] = useState<string | null>(null);
+  const [says, setSays] = useState<Remark | null>(null);
   const heard = useRef(store.state.commentary);
   useEffect(() => {
     if (!says) return;
@@ -84,7 +86,7 @@ export function Hud({ match, solo, store, practice = false, isConnected, onNewSo
       const songMs = store.now(now);
       if (st.commentary !== heard.current) {
         heard.current = st.commentary;
-        if (st.commentary && !practice) setSays(pickLine(st.commentary.event));
+        if (st.commentary && !practice) setSays(remarkOn(st.commentary.event));
       }
       if (isConnected) for (const p of st.players) store.setConnected(p.player.id, isConnected(p.player.id));
       const tip = practice ? tipAt(songMs) : 0;
@@ -135,9 +137,12 @@ export function Hud({ match, solo, store, practice = false, isConnected, onNewSo
             {guide.prove.tips[tipAt(st.songMs)]!.tekst}
           </h1>
         ) : says && !done ? (
-          <p key={says} class="says">
-            {says}
+          <p key={says.text} class={says.source ? "says verse" : "says"}>
+            {says.source ? `«${says.text}»` : says.text}
+            {says.source && <small>{says.source}</small>}
           </p>
+        ) : done ? (
+          <Panel key={st.songSerial} title={st.song.title} scores={st.results!.map((r) => r.score)} />
         ) : (
           <>
             <h1>{st.song.title}</h1>
@@ -193,12 +198,34 @@ export function Hud({ match, solo, store, practice = false, isConnected, onNewSo
           evening={evening}
           before={before}
           onFinale={onFinale}
+          onQuiz={onQuiz}
           onNewSong={onNewSong}
           onAgain={onAgain}
           next={next}
         />
       )}
     </div>
+  );
+}
+
+const TITLE_MS = 2500;
+const VERDICT_MS = 6500;
+
+/** Etter sangen: først tittelen, så dommene fra panelet på omgang. */
+function Panel({ title, scores }: { title: string; scores: readonly number[] }) {
+  const said = useMemo(() => verdicts(scores), []);
+  const [i, setI] = useState(-1);
+  useEffect(() => {
+    const id = setTimeout(() => setI((i + 1) % said.length), i < 0 ? TITLE_MS : VERDICT_MS);
+    return () => clearTimeout(id);
+  }, [i]);
+  const v = said[i];
+  return v ? (
+    <p key={i} class="says judge">
+      <b>{v.judge}:</b> «{v.text}»
+    </p>
+  ) : (
+    <h1>{title}</h1>
   );
 }
 

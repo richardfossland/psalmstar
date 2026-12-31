@@ -13,6 +13,7 @@ import { GameScreen } from "./screens/game/GameScreen";
 import type { MatchHud, SoloHud } from "./screens/game/Hud";
 import { ScreenTiming } from "./screens/game/ScreenTiming";
 import { Lobby } from "./screens/lobby/Lobby";
+import { Quiz } from "./screens/quiz/Quiz";
 import { maxSingers, minPlayers, nextSingers, type PlayMode } from "./screens/songs/singers";
 import { SongSelect } from "./screens/songs/SongSelect";
 import { SoloSelect } from "./screens/solo/SoloSelect";
@@ -20,7 +21,7 @@ import { SoloSetup } from "./screens/solo/SoloSetup";
 import { SyncCheck, type SyncState } from "./screens/sync/SyncCheck";
 import { useWakeLock } from "./ui";
 import { uiText } from "./uiText";
-import { addRound, assignTeams, moveToOtherTeam, NEW_EVENING, readEvening, saveEvening, shuffleTeams, standings, teamTurn, turnsOf, type TeamId } from "./web/evening";
+import { addQuiz, addRound, assignTeams, moveToOtherTeam, NEW_EVENING, readEvening, saveEvening, shuffleTeams, standings, teamTurn, turnsOf, type TeamId } from "./web/evening";
 import { drawCup, matchOf, nextMatch, readCup, reportOf, saveCup, stepCup, type Cup, type Match } from "./web/cup";
 import type { GroupId } from "./web/groups";
 import { startRoomRound } from "./web/roomRound";
@@ -40,6 +41,7 @@ type View =
   | { v: "songs"; match?: boolean }
   | { v: "cup" }
   | { v: "arrange" }
+  | { v: "quiz" }
   /** Vinduet og mikrofonen, eller sangvalget. */
   | { v: "solo"; step: "mic" | "songs" }
   | { v: "finale" }
@@ -291,6 +293,7 @@ export function WebApp() {
               go({ v: "cup" });
             }}
             onArrange={() => go({ v: "arrange" })}
+            onQuiz={() => go({ v: "quiz" })}
             onPractice={() => void startRoom(practiceSong(), nextSingers(here(), turns), true)}
             onSync={() => openSync("lobby")}
             onSolo={() => {
@@ -351,6 +354,8 @@ export function WebApp() {
         );
       case "arrange":
         return <Arrange onBack={() => go({ v: "lobby" })} />;
+      case "quiz":
+        return <Quiz room={room} onRight={(right) => setEvening((e) => addQuiz(e, right))} onSongs={() => go({ v: cup ? "cup" : "songs" })} onBack={() => go({ v: "lobby" })} />;
       case "cup":
         return (
           <CupScreen
@@ -470,6 +475,7 @@ export function WebApp() {
           before={before.current}
           team={singingTeam === null ? undefined : uiText.lag[singingTeam]}
           onFinale={alone || g.match ? undefined : openFinale}
+          onQuiz={alone || g.match ? undefined : () => go({ v: "quiz" })}
           feed={g.feed}
           practice={g.practice}
           isConnected={alone ? undefined : isConnected}

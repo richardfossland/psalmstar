@@ -28,6 +28,8 @@ export const uiText = {
   kvelden: ui.kvelden,
   solo: ui.solo,
   turnering: ui.turnering,
+  quiz: ui.quiz,
+  priser: ui.priser,
   sangerNavn: (n: number): string => ui.lobby.sangerNavn.replace("{n}", String(n)),
   mikrofonNavn: (n: number): string => ui.start.mikrofonNavn.replace("{n}", String(n)),
 };

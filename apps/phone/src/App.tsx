@@ -4,7 +4,7 @@ import type { PhoneScreen, WishSong } from "@psalmstar/protocol";
 import { Component, type ComponentChildren } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { PhoneSession } from "./session";
-import { fill, platform, text, windowName } from "./text";
+import { fill, notices, platform, text, windowName } from "./text";
 
 const Svg = ({ html, class: c }: { html: string; class?: string }) => (
   <div class={c} dangerouslySetInnerHTML={{ __html: html }} />
@@ -215,6 +215,8 @@ function InRoom({ s }: { s: PhoneSession }) {
       return <Listening s={s} />;
     case "result":
       return <Result s={s} r={screen} />;
+    case "quiz":
+      return <Quiz key={screen.round} s={s} q={screen} />;
     default:
       return <Waiting s={s} message={screen.screen === "waiting" ? screen.message : null} />;
   }
@@ -227,11 +229,57 @@ function Waiting({ s, message }: { s: PhoneSession; message: string | null }) {
       <LiveWindow s={s} w={myWindow(s)} />
       <h1 class="heading">{p ? fill(text.vent.tittel, { navn: p.name }) : text.status.kobler}</h1>
       {s.swapped.value && <p>{text.vent.byttet}</p>}
-      <p class="dim">{message || text.vent.tekst}</p>
+      <p class="dim">{message || <Notice />}</p>
       <StatusBar s={s} />
       <div class="bottom">
         <WishButton s={s} />
       </div>
+    </main>
+  );
+}
+
+const NOTICE_MS = 9000;
+
+/** Først hva du skal gjøre, så falske kunngjøringer mens du venter. */
+function Notice() {
+  const [n, setN] = useState(-1);
+  useEffect(() => {
+    const id = setTimeout(() => setN(Math.floor(Math.random() * notices.length)), NOTICE_MS);
+    return () => clearTimeout(id);
+  }, [n]);
+  return <>{notices[n] ?? text.vent.tekst}</>;
+}
+
+function Quiz({ s, q }: { s: PhoneSession; q: Extract<PhoneScreen, { screen: "quiz" }> }) {
+  const t = text.quiz;
+  const [pick] = useState(Math.random);
+  const right = q.chosen === q.bible;
+  const lines = right ? t.riktigTekst : t.feilTekst;
+  return (
+    <main class="page center quiz">
+      {q.bible === null ? (
+        <>
+          <h1 class="heading gap">{t.tittel}</h1>
+          <p class="dim" aria-live="polite">
+            {q.chosen === null ? t.tekst : t.vent}
+          </p>
+          <StatusBar s={s} />
+          <div class="answers">
+            {[true, false].map((b) => (
+              <button key={String(b)} class={q.chosen === b ? "answer on" : "answer"} aria-pressed={q.chosen === b} disabled={q.chosen !== null} onClick={() => s.answer(b)}>
+                {b ? t.bibel : t.magnet}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : (
+        <div class="truth" role="status">
+          <h1 class={right ? "heading right" : "heading"}>{q.chosen === null ? t.ikkeSvart : right ? t.riktig : t.feil}</h1>
+          {q.chosen !== null && <p class="big">{lines[Math.floor(pick * lines.length)]}</p>}
+          <p class="dim">{fill(t.fasit, { svar: q.bible ? t.bibel : t.magnet })}</p>
+          <StatusBar s={s} />
+        </div>
+      )}
     </main>
   );
 }

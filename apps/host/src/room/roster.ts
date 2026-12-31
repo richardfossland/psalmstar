@@ -140,6 +140,15 @@ export class Roster {
         this.changed();
         return;
       }
+      case "answer": {
+        const p = this.byConn(conn);
+        const s = p?.screen;
+        // Bare det første svaret på sitatet som vises nå.
+        if (!p || s?.screen !== "quiz" || s.round !== msg.round || s.chosen !== null || s.bible !== null) return;
+        this.setScreen(p.player.id, { ...s, chosen: msg.bible === true });
+        this.changed();
+        return;
+      }
       case "frames": {
         const p = this.byConn(conn);
         if (!p) return;

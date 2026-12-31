@@ -6,9 +6,13 @@ use std::collections::HashMap;
 use psalmstar_protocol::{GameMode, HostEvent, Lane, LineRating, NoteKind, SongView};
 
 /// Minste tid (ms) mellom to replikker, så de ikke tar oppmerksomheten fra sangen.
-pub const GAP_MS: f64 = 12_000.0;
+pub const GAP_MS: f64 = 9_000.0;
 /// Minste tid (ms) før samme hendelse kommenteres igjen.
-pub const REPEAT_MS: f64 = 40_000.0;
+pub const REPEAT_MS: f64 = 25_000.0;
+/// Har det vært stille så lenge (ms), kommer et bibelvers uansett.
+pub const VERSE_MS: f64 = 14_000.0;
+/// Hendelsen som ber skjermen vise et bibelvers.
+pub const VERSE: &str = "verse";
 /// Så mye (poeng) må den nye lederen ligge foran.
 pub const LEAD_MARGIN: u32 = 150;
 /// Andelen av en gyllen note som må treffes.
@@ -59,6 +63,8 @@ pub struct Commentator {
     quiet_lines: u32,
     line: Option<u32>,
     last_ms: f64,
+    /// Forrige replikk var tøys, så nå er det bibelverset sin tur.
+    verse_next: bool,
     last_of: HashMap<&'static str, f64>,
 }
 
@@ -91,6 +97,7 @@ impl Commentator {
             quiet_lines: 0,
             line: None,
             last_ms: f64::NEG_INFINITY,
+            verse_next: false,
             last_of: HashMap::new(),
         }
     }
@@ -164,13 +171,18 @@ impl Commentator {
         if song_ms < self.last_ms + GAP_MS {
             return None;
         }
-        let event = wanted.into_iter().find_map(|(on, name)| {
+        // Tøys og bibelvers går på skift. Bare stillhet og bytte av ledelse går foran verset.
+        let due = rated && (self.verse_next || song_ms >= self.last_ms.max(0.0) + VERSE_MS);
+        let urgent = if self.verse_next { 2 } else { wanted.len() };
+        let joke = wanted.into_iter().take(urgent).find_map(|(on, name)| {
             let ready = self
                 .last_of
                 .get(name)
                 .is_none_or(|t| song_ms >= t + REPEAT_MS);
             (on && ready).then_some(name)
-        })?;
+        });
+        let event = joke.or(due.then_some(VERSE))?;
+        self.verse_next = event != VERSE;
         self.last_ms = song_ms;
         self.last_of.insert(event, song_ms);
         Some(HostEvent::Commentary {
@@ -327,6 +339,22 @@ mod tests {
     }
 
     #[test]
+    fn jokes_and_verses_take_turns() {
+        let mut c = talker(&["a"]);
+        let mut at = |t: f64, i| {
+            let ev = [pitch("a", t, Some(60.0), true), line("a", i, LineRating::Perfect)];
+            said(c.react(&ev, t))
+        };
+        assert_eq!(at(1e3, 0).as_deref(), Some("perfectLine"));
+        assert_eq!(at(5e3, 1), None);
+        assert_eq!(at(11e3, 2).as_deref(), Some("verse"));
+        // Verset er lest, men «perfekt» ble nettopp sagt. Da kommer et nytt vers når det har vært stille lenge.
+        assert_eq!(at(21e3, 3), None);
+        assert_eq!(at(25.5e3, 4).as_deref(), Some("verse"));
+        assert_eq!(at(35e3, 5).as_deref(), Some("perfectLine"));
+    }
+
+    #[test]
     fn keeps_quiet_between_remarks() {
         let mut c = talker(&["a"]);
         let combo = |n| [score("a", 0, n)];
@@ -335,7 +363,9 @@ mod tests {
         c.react(&combo(0), 6e3);
         // Samme hendelse må vente lenger enn en ny.
         assert_eq!(c.react(&combo(10), 1e3 + GAP_MS), None);
-        c.react(&combo(0), 2e4);
-        assert!(c.react(&combo(10), 1e3 + REPEAT_MS).is_some());
+        // Så er det bibelverset sin tur, og etter det kan hendelsen kommenteres igjen.
+        let verse = [score("a", 0, 0), line("a", 0, LineRating::Ok)];
+        assert_eq!(said(c.react(&verse, 1.8e4)).as_deref(), Some(VERSE));
+        assert!(c.react(&combo(10), 1.8e4 + GAP_MS).is_some());
     }
 }

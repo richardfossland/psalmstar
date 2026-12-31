@@ -4,4 +4,4 @@ import type { SingCue } from "./SingCue";
 /**
  * Hva mobilen skal vise.
  */
-export type PhoneScreen = { "screen": "lobby" } | { "screen": "waiting", message: string, } | { "screen": "listening" } | { "screen": "singing", songTitle: string, singAlong: boolean, cue: SingCue | null, } | { "screen": "result", score: number, title: string, place: number | null, };
+export type PhoneScreen = { "screen": "lobby" } | { "screen": "waiting", message: string, } | { "screen": "listening" } | { "screen": "singing", songTitle: string, singAlong: boolean, cue: SingCue | null, } | { "screen": "result", score: number, title: string, place: number | null, } | { "screen": "quiz", round: number, chosen: boolean | null, bible: boolean | null, };

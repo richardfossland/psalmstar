@@ -487,3 +487,58 @@ button:disabled { cursor: default; }
 .arrange dl > div { margin-bottom: calc(14 * var(--u)); }
 .arrange dt { font-weight: 800; color: #ffd873; }
 .arrange dd { margin: 0; }
+
+/* Bibelvers underveis, og dommen etterpå */
+.hud header .says.verse { font-size: calc(25 * var(--u)); line-height: 1.05; color: var(--text); }
+.hud header .says small { display: block; margin-top: calc(3 * var(--u)); font-size: calc(17 * var(--u)); font-weight: 700; color: #ffd873; }
+.hud header .judge { font-size: calc(24 * var(--u)); color: var(--text); }
+.hud header .judge b { color: #ffd873; }
+
+/* Falske kunngjøringer i lobbyen */
+.announce { margin: auto 0 calc(16 * var(--u)); padding: calc(8 * var(--u)) calc(14 * var(--u)); border-left: calc(4 * var(--u)) solid var(--glass-gold); background: var(--panel); font-size: calc(18 * var(--u)); line-height: 1.25; animation: sier 0.35s ease-out; }
+.announce b { color: #ffd873; }
+.announce + .actions { margin-top: 0; }
+
+/* Bibel eller kjøleskapsmagnet? */
+.quiz { display: flex; flex-direction: column; padding: calc(28 * var(--u)) calc(48 * var(--u)) 0; }
+.quiz header { display: flex; align-items: baseline; gap: calc(24 * var(--u)); }
+.quiz h1 { font: 700 calc(50 * var(--u))/1 var(--font-heading); color: var(--glass-gold); }
+.quiz header p { font-size: calc(22 * var(--u)); color: var(--text-dim); }
+.quiz header .link { margin-left: auto; font-size: calc(20 * var(--u)); font-weight: 700; }
+.quiz .quote { flex: 1; min-height: 0; margin: calc(26 * var(--u)) calc(40 * var(--u)); padding: calc(28 * var(--u)) calc(56 * var(--u)); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(30 * var(--u)); border: calc(4 * var(--u)) solid var(--edge); border-radius: calc(16 * var(--u)); background: var(--panel); text-align: center; animation: sier 0.35s ease-out; }
+.quote blockquote { margin: 0; font-size: calc(62 * var(--u)); font-weight: 800; line-height: 1.12; text-wrap: balance; }
+.quote blockquote.long { font-size: calc(50 * var(--u)); }
+.quote.is-bible { border-color: var(--glass-gold); }
+.quote.is-magnet { border-color: #d42a48; }
+.quote .truth { animation: stempel 0.35s ease-out; }
+.quote .truth strong { display: block; font: 700 calc(64 * var(--u))/1 var(--font-heading); color: var(--glass-gold); }
+.quote.is-magnet .truth strong { color: #ff9aa9; }
+.quote .truth span { display: block; margin-top: calc(10 * var(--u)); font-size: calc(24 * var(--u)); font-weight: 700; color: var(--text-dim); }
+@keyframes stempel { from { opacity: 0; transform: scale(1.5) rotate(-4deg); } }
+.quote .time { position: absolute; left: 0; right: 0; bottom: 0; height: calc(10 * var(--u)); overflow: hidden; border-radius: 0 0 calc(11 * var(--u)) calc(11 * var(--u)); }
+.quote .time i { display: block; height: 100%; background: var(--glass-gold); transform-origin: left; animation: tid linear forwards; }
+@keyframes tid { to { transform: scaleX(0); } }
+.quiz footer { margin: 0 calc(-48 * var(--u)); min-height: calc(120 * var(--u)); padding: calc(16 * var(--u)) calc(48 * var(--u)); background: var(--panel); display: flex; align-items: center; gap: calc(16 * var(--u)); }
+.quiz footer button { flex: none; }
+.quiz .right { flex: 1; min-width: 0; }
+.quiz .right h2 { font-size: calc(24 * var(--u)); font-weight: 800; }
+.quiz .right p { font-size: calc(22 * var(--u)); color: var(--text-dim); }
+.quiz ul { margin: calc(4 * var(--u)) 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: calc(4 * var(--u)) calc(18 * var(--u)); font-size: calc(23 * var(--u)); font-weight: 700; }
+.quiz ul.crowd { gap: 0 calc(12 * var(--u)); font-size: calc(16 * var(--u)); line-height: 1.25; }
+.quiz li { display: flex; align-items: center; gap: 0.3em; }
+.quiz-score { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.quiz-score h2 { font: 700 calc(64 * var(--u))/1 var(--font-heading); text-align: center; }
+.quiz-score > p { margin-top: calc(8 * var(--u)); text-align: center; font-size: calc(24 * var(--u)); color: var(--text-dim); }
+.quiz-score ol { margin: calc(28 * var(--u)) auto 0; padding: 0; list-style: none; width: calc(900 * var(--u)); }
+.quiz-score ol > li { padding: calc(12 * var(--u)) 0; gap: calc(28 * var(--u)); border-top: 2px solid var(--line); }
+.quiz-score ol > li > b { flex: none; width: calc(70 * var(--u)); font: 700 calc(64 * var(--u))/1 var(--font-heading); color: var(--glass-gold); text-align: center; }
+
+/* Kveldens priser */
+.prizes { margin: 0; padding: 0; list-style: none; width: 100%; display: flex; justify-content: center; align-items: stretch; gap: calc(22 * var(--u)); }
+.prizes li { flex: 0 1 calc(280 * var(--u)); min-width: 0; padding: calc(22 * var(--u)) calc(18 * var(--u)); display: flex; flex-direction: column; align-items: center; text-align: center; border-radius: calc(12 * var(--u)); background: var(--panel); animation: pris 0.6s ease-out backwards; }
+@keyframes pris { from { opacity: 0; transform: translateY(calc(40 * var(--u))) scale(0.9); } }
+.prizes h2 { min-height: 2em; font: 600 calc(31 * var(--u))/1 var(--font-heading); color: var(--glass-gold); text-wrap: balance; }
+.prizes .lancet { height: calc(200 * var(--u)); margin: calc(14 * var(--u)) 0; }
+.prizes .name { max-width: 100%; font-size: calc(27 * var(--u)); font-weight: 800; line-height: 1.1; }
+.prizes p { margin-top: calc(8 * var(--u)); font-size: calc(19 * var(--u)); line-height: 1.25; color: var(--text-dim); text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) { .prizes li, .quote .truth, .announce { animation: none; } }

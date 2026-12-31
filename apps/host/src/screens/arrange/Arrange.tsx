@@ -6,7 +6,7 @@ const t = guide.arrangor;
 
 /** For den som arrangerer: utstyr, spillemåter og hjelp, på én skjerm. */
 export function Arrange({ onBack }: { onBack: () => void }) {
-  const ways: [string, string][] = [...MODES.map((m): [string, string] => [uiText.spillemaate[m].navn, t.maater[m]]), [uiText.turnering.tittel, t.maater.turnering], [uiText.solo.tittel, t.maater.solo]];
+  const ways: [string, string][] = [...MODES.map((m): [string, string] => [uiText.spillemaate[m].navn, t.maater[m]]), [uiText.turnering.tittel, t.maater.turnering], [uiText.quiz.knapp, t.maater.quiz], [uiText.solo.tittel, t.maater.solo]];
   return (
     <div class="screen">
       <div class="stage arrange">
