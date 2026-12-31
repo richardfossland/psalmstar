@@ -83,11 +83,26 @@ export function WebApp() {
   const round = useRound(room.roster, sound.displayDelayMs, sound.melody);
   const syncAbort = useRef<AbortController | null>(null);
   const preview = usePreview();
-  useEffect(() => preview.stop, [view.v]);
+  const step = view.v === "solo" ? view.step : "";
+  useEffect(() => preview.stop, [view.v, step]); // også før mikrofonen prøves i solo
   const togglePreview = (id: string) => {
     const song = songOf(id);
     if (preview.id === id || !song) preview.stop();
     else preview.play(song);
+  };
+
+  /** Kalles rett fra klikket (Safari). Nettopp valgt sang spilles, om det ikke er slått av. */
+  const browse = (id: string) => {
+    setSongId(id);
+    const song = songOf(id);
+    if (!song || round.busy || preview.id === id) return;
+    if (sound.setup.autoPreview || preview.id) preview.play(song);
+  };
+  const setAutoPreview = (autoPreview: boolean) => {
+    sound.change({ autoPreview });
+    const song = songOf(songId);
+    if (!autoPreview) preview.stop();
+    else if (song && !preview.id) preview.play(song);
   };
 
   useWakeLock();
@@ -312,13 +327,11 @@ export function WebApp() {
             onShuffle={() => setEvening((e) => shuffleTeams(e, here()))}
             onFinale={openFinale}
             turns={turns}
-            onSong={(id) => {
-              setSongId(id);
-              // Den som hører på et utdrag og velger en ny sang, vil høre den nye.
-              if (preview.id && preview.id !== id) togglePreview(id);
-            }}
+            onSong={browse}
             previewing={preview.id === songId}
             onPreview={() => togglePreview(songId)}
+            autoPreview={sound.setup.autoPreview}
+            onAutoPreview={setAutoPreview}
             melody={sound.setup.melody}
             onMelody={(melody) => sound.change({ melody })}
             difficulty={difficulty}
@@ -391,13 +404,15 @@ export function WebApp() {
           <SoloSelect
             solo={solo}
             songId={songId}
-            onSong={setSongId}
+            onSong={browse}
             group={group}
             onGroup={setGroup}
             difficulty={difficulty}
             onDifficulty={setDifficulty}
             previewing={preview.id === songId}
             onPreview={() => togglePreview(songId)}
+            autoPreview={sound.setup.autoPreview}
+            onAutoPreview={setAutoPreview}
             melody={sound.setup.melody}
             onMelody={(melody) => sound.change({ melody })}
             onMic={() => go({ v: "solo", step: "mic" })}

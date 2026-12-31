@@ -148,7 +148,7 @@ export function SongTitle({ song, level = 1 }: { song: WebSong; level?: number }
         <h2>{song.summary.title}</h2>
         <p>
           {song.summary.artist}
-          <br />
+          {" · "}
           {t.varighet.replace("{n}", String(songMinutes(song.txt)))}
           {song.summary.parts.length > 1 && ` · ${t.duett}`}
         </p>
@@ -157,8 +157,19 @@ export function SongTitle({ song, level = 1 }: { song: WebSong; level?: number }
   );
 }
 
-/** «Hør utdrag» og melodistemmen. */
-export function Listen({ busy, previewing, onPreview, melody, onMelody }: { busy: boolean; previewing: boolean; onPreview: () => void; melody: boolean; onMelody: (on: boolean) => void }) {
+interface ListenProps {
+  busy: boolean;
+  previewing: boolean;
+  onPreview: () => void;
+  /** Utdraget spilles av seg selv når en sang velges. */
+  autoPreview: boolean;
+  onAutoPreview: (on: boolean) => void;
+  melody: boolean;
+  onMelody: (on: boolean) => void;
+}
+
+/** «Hør utdrag», melodistemmen, og om utdraget spilles av seg selv. */
+export function Listen({ busy, previewing, onPreview, autoPreview, onAutoPreview, melody, onMelody }: ListenProps) {
   return (
     <div class="listen">
       <button class="secondary" disabled={busy} onClick={onPreview}>
@@ -166,6 +177,10 @@ export function Listen({ busy, previewing, onPreview, melody, onMelody }: { busy
       </button>
       <button class={melody ? "chip on" : "chip"} aria-pressed={melody} title={t.melodiHjelp} disabled={busy} onClick={() => onMelody(!melody)}>
         {t.melodi}
+      </button>
+      <button class="auto" role="switch" aria-checked={autoPreview} disabled={busy} onClick={() => onAutoPreview(!autoPreview)}>
+        <span>{t.autoUtdrag}</span>
+        <i aria-hidden="true" />
       </button>
     </div>
   );

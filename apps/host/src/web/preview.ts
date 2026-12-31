@@ -8,6 +8,8 @@ const MAX_SEC = 18;
 const LEAD_SEC = 0.4;
 const FADE_IN_SEC = 0.15;
 const FADE_OUT_SEC = 1.2;
+/** Når en ny sang velges midt i, tones den gamle fort ut, så det ikke smeller. */
+const CUT_SEC = 0.12;
 
 /** Når første tone starter og hver linje slutter, i sekunder. */
 function lineTimes(txt: string): { start: number; ends: number[] } {
@@ -64,9 +66,13 @@ export function usePreview(): Preview {
     current.current?.();
     const ctx = new AudioContext();
     const abort = new AbortController();
+    const out = new GainNode(ctx);
+    out.connect(ctx.destination);
     const end = () => {
+      if (abort.signal.aborted) return;
       abort.abort();
-      if (ctx.state !== "closed") void ctx.close();
+      out.gain.setTargetAtTime(0, ctx.currentTime, CUT_SEC / 4);
+      setTimeout(() => void ctx.close(), CUT_SEC * 1000);
     };
     current.current = end;
     setId(song.summary.id);
@@ -76,7 +82,7 @@ export function usePreview(): Preview {
       const { fromSec, toSec } = excerpt(song.txt);
       const source = new AudioBufferSourceNode(ctx, { buffer: audio });
       const gain = new GainNode(ctx, { gain: 0 });
-      source.connect(gain).connect(ctx.destination);
+      source.connect(gain).connect(out);
       const at = ctx.currentTime + 0.05;
       const over = at + toSec - fromSec;
       gain.gain.setValueAtTime(0, at);

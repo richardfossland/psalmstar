@@ -37,6 +37,8 @@ interface Props {
   /** Utdraget av den valgte sangen spilles. */
   previewing: boolean;
   onPreview: () => void;
+  autoPreview: boolean;
+  onAutoPreview: (on: boolean) => void;
   /** Svak melodistemme oppå orgelet. */
   melody: boolean;
   onMelody: (on: boolean) => void;
@@ -103,7 +105,7 @@ export function SongSelect(p: Props) {
         ) : (
           <section class="chosen" aria-label={t.valgt}>
             {song && <SongTitle song={song} />}
-            <Listen busy={p.busy} previewing={p.previewing} onPreview={p.onPreview} melody={p.melody} onMelody={p.onMelody} />
+            <Listen busy={p.busy} previewing={p.previewing} onPreview={p.onPreview} autoPreview={p.autoPreview} onAutoPreview={p.onAutoPreview} melody={p.melody} onMelody={p.onMelody} />
             {!p.match && (
               <button class="mode-row" onClick={() => setPanel("mode")}>
                 <span>{uiText.spillemaate.tittel}</span>

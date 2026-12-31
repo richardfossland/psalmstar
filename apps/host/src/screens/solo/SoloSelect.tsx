@@ -19,6 +19,8 @@ interface Props {
   onDifficulty: (d: Difficulty) => void;
   previewing: boolean;
   onPreview: () => void;
+  autoPreview: boolean;
+  onAutoPreview: (on: boolean) => void;
   melody: boolean;
   onMelody: (on: boolean) => void;
   onMic: () => void;
@@ -58,7 +60,7 @@ export function SoloSelect({ solo, difficulty, ...p }: Props) {
         />
         <section class="chosen" aria-label={uiText.sangvalg.valgt}>
           {song && <SongTitle song={song} level={record / MAX_SCORE} />}
-          <Listen busy={p.busy} previewing={p.previewing} onPreview={p.onPreview} melody={p.melody} onMelody={p.onMelody} />
+          <Listen busy={p.busy} previewing={p.previewing} onPreview={p.onPreview} autoPreview={p.autoPreview} onAutoPreview={p.onAutoPreview} melody={p.melody} onMelody={p.onMelody} />
           <Levels difficulty={difficulty} onDifficulty={p.onDifficulty} />
           <div class="best">
             {record > 0 ? (
