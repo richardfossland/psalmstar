@@ -16,11 +16,11 @@ function shuffled<T>(l: readonly T[], random: () => number): T[] {
   return l.map((x) => [random(), x] as const).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
 }
 
-/** To eller tre av hvert slag, i tilfeldig rekkefølge. */
-export function drawQuotes(random = Math.random): Quote[] {
-  const bibles = random() < 0.5 ? 2 : 3;
+/** Omtrent like mange av hvert slag, i tilfeldig rekkefølge. */
+export function drawQuotes(count = QUOTES, random = Math.random): Quote[] {
+  const bibles = random() < 0.5 ? Math.floor(count / 2) : Math.ceil(count / 2);
   const picked = POOLS.flatMap((pool, i) => {
-    const n = i === 0 ? bibles : QUOTES - bibles;
+    const n = i === 0 ? bibles : count - bibles;
     if (pool.filter((q) => !seen.has(q.text)).length < n) for (const q of pool) seen.delete(q.text);
     return shuffled(pool.filter((q) => !seen.has(q.text)), random).slice(0, n);
   });

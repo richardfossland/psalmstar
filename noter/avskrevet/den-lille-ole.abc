@@ -1,0 +1,13 @@
+X: 1
+T: Den lille Ole med paraplyen
+% Skrevet av for hånd av PsalmStar etter «Lege og sange for børn, med melodier, 1899», nr. 40
+% (Nasjonalbiblioteket, fri for alle: digibok_2010101412006). Boka har bare melodien.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Peter Lemche (d. 1901), 1873
+C: Melodi: Ole Jacobsen (d. 1921), 1873
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 6/8
+L: 1/8
+K: F
+[V: S1V1] "F"C F A "Bb"d2 c | "F"F E F "Dm"A2 G | "Gm"D G B "C7"e2 d | "C7"c B G "F"A2 F |
+[V: S1V1] "C7"c d e "C7"g2 f | "F"A B c "Bb"d2 z | !sintro!"Bb"f e d "F"c2 F | "C7"G A2 G "F"F2 |]

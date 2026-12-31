@@ -2,7 +2,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseAbc } from "./abc.mjs";
 import { renderOrgan, toWav } from "./orgel.mjs";
-import { buildSong, syllables, toUltraStar } from "./sang.mjs";
+import { bridge } from "./overgang.mjs";
+import { buildSong, organInfo, syllables, toUltraStar } from "./sang.mjs";
+import { harmonise, parseChord } from "./stemmer.mjs";
 
 const read = (p) => readFileSync(new URL(`../../../${p}`, import.meta.url), "utf8");
 const abcOf = (music, head = "L: 1/4\nK: Eb") => parseAbc(`${head}\n[V: A] ${music}`).voices.A;
@@ -24,6 +26,10 @@ describe("ABC", () => {
     const one = parseAbc("L: 1/4\nK: C\n[V: S2V1] C [CE]").voices;
     expect(one.S2V1b.map((n) => n.start)).toEqual([1]);
     expect(() => abcOf("[C2E]")).toThrow(/Ulike lengder/);
+    const tied = parseAbc("L: 1/4\nK: C\n[V: S1] ([CE] [DF]) [C2-E2-] | [CE]").voices;
+    expect(tied.S1.map((n) => [n.midi, n.dur])).toEqual([[64, 1], [65, 1], [64, 3]]);
+    expect(tied.S1[1].group).toBe(tied.S1[0].group);
+    expect(tied.S1b.map((n) => n.dur)).toEqual([1, 1, 3]);
   });
   it("sier fra om tegn den ikke kan", () => {
     expect(() => abcOf("E {F}")).toThrow(/Ukjent tegn/);
@@ -116,5 +122,52 @@ describe("orgel", () => {
     for (let i = 44; i < wav.length; i += 2) max = Math.max(max, Math.abs(wav.readInt16LE(i)));
     expect(max).toBeGreaterThan(22900);
     expect(max).toBeLessThan(22950);
+  });
+});
+
+describe("stemmeføring", () => {
+  it("leser besifring", () => {
+    expect(parseChord("D").pcs).toEqual([2, 6, 9]);
+    expect(parseChord("Bbm7").pcs).toEqual([10, 1, 5, 8]);
+    expect(parseChord("Asus4").pcs).toEqual([9, 2, 4]);
+    expect(parseChord("C/G").bass).toBe(7);
+    expect(() => parseChord("H7")).toThrow(/Ukjent akkord/);
+  });
+  it("legger tre stemmer under en melodi, i orden og med rett grunntone", () => {
+    const abc = harmonise(parseAbc('L: 1/4\nK: D\n[V: S1V1] "D"A2 A B | !sintro!"A7"G2 E2 | "D"D4'), "S1V1");
+    const at = (v) => abc.voices[v].map((n) => n.midi);
+    expect(at("S2V2").map((m) => m % 12)).toEqual([2, 9, 2]);
+    at("S2V2").forEach((b, i) => {
+      expect(b).toBeLessThan(at("S2V1")[i]);
+      expect(at("S2V1")[i]).toBeLessThan(at("S1V2")[i]);
+      expect(at("S1V2")[i]).toBeLessThan([69, 64, 62][i]); // alltid under melodien, også når den går ned
+    });
+    expect(abc.voices.S1V2.map((n) => n.dur)).toEqual([4, 4, 4]);
+  });
+});
+
+describe("overgang", () => {
+  it("lander i den nye tonearten etter dominanten, fra alle steder til alle steder", () => {
+    for (const root of [48, 51, 54, 57])
+      for (let key = 0; key < 12; key++)
+        for (const minor of [false, true]) {
+          const { chords, notes, seconds } = bridge({ last: [root, root + 7, root + 12, root + 16], tempo: 100 }, { key, minor, tempo: 80 });
+          const pcs = chords.map((c) => new Set(c.map((m) => m % 12)));
+          expect(chords.at(-1)[0] % 12).toBe(key);
+          expect(pcs.at(-1).has((key + (minor ? 3 : 4)) % 12)).toBe(true);
+          expect(pcs.at(-2).has((key + 11) % 12)).toBe(true); // ledetonen
+          expect(chords.at(-2)[0] % 12).toBe((key + 7) % 12);
+          expect(seconds).toBeGreaterThan(4);
+          expect(seconds).toBeLessThan(9);
+          expect(notes.every((n) => n.endSec > n.startSec && n.endSec <= seconds + 1e-9)).toBe(true);
+        }
+  });
+  it("tåler samklanger med tre og fem toner", () => {
+    for (const last of [[48, 55, 64], [41, 53, 57, 60, 65], [51, 55, 63, 63]]) expect(bridge({ last, tempo: 60 }, { key: 2, minor: false, tempo: 60 }).chords[0]).toHaveLength(4);
+  });
+  it("orgel.json forteller hvor versene slutter og hvilken toneart satsen har", () => {
+    const abc = parseAbc("L: 1/4\nK: C\n[V: S1] A2 E2\n[V: S2] A,,2 A,,2");
+    const song = buildSong(abc, { melodi: "S1", vers: [["la la"], ["la la"]] });
+    expect(organInfo(abc, song, (q) => q * 1000)).toEqual({ key: 9, minor: true, last: [45, 64], startMs: 0, verses: [{ lines: 1, endMs: 4000 }, { lines: 1, endMs: 8000 }] });
   });
 });

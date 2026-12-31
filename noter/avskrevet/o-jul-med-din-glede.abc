@@ -1,0 +1,18 @@
+X: 1
+T: O jul med din glede
+% Skrevet av for hånd av PsalmStar etter «Lege og sange for børn, med melodier, 1899», nr. 91
+% (Nasjonalbiblioteket, fri for alle: digibok_2010101412006). Boka har bare melodien.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Gustava Kielland (d. 1889)
+C: Melodi: Ukjent, trykt 1899
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 2/4
+L: 1/8
+K: C
+[V: S1V1] "C"C | "C"G2 G G | "C"E2 C C | "F"A2 A A | "C"G2 z "C"G |
+[V: S1V1] "C"c2 G E | "C"E2 "Dm"F D | "G7"D4 | "C"C2 z
+[V: S1V1] "C"C | "C"G2 G G | "C"E2 C C | "F"A2 A A | "C"G2 z "C"G |
+[V: S1V1] "C"c2 G E | "C"E2 "Dm"F D | "G7"D4 | "C"C2 z "C"c |
+[V: S1V1] "G"B B/ c/ d B | "C"G2 "C"c2 | "G"B c d B | "C"G2 "C"c2 | "G"B2 "Am"A2 |
+[V: S1V1] "C"G2 "G7"F2 | "C"E2 "G7"D2 | "C"C2 z !sintro!"C"E |
+[V: S1V1] "Dm"D E F A | "C/G"G2 "G7"F B, | "G7"D4 | "C"C2 z |]

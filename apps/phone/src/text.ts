@@ -3,6 +3,7 @@ import guide from "../../../content/guide.nb.json";
 import kunngjoringer from "../../../content/kunngjoringer.nb.json";
 
 export const text = guide.mobil;
+export const noticeLabel = kunngjoringer.merke;
 export const notices = kunngjoringer.kunngjoringer;
 export const windowName = guide.vinduer;
 export const fill = (s: string, v: Record<string, string | number>): string =>

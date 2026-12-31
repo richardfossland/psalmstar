@@ -1,0 +1,16 @@
+X: 1
+T: Reven og haren
+% Skrevet av for hånd av PsalmStar etter «Lege og sange for børn, med melodier, 1899», nr. 71
+% (Nasjonalbiblioteket, fri for alle: digibok_2010101412006). Boka har bare melodien.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Bjørnstjerne Bjørnson (d. 1910)
+C: Melodi: Halfdan Kjerulf (d. 1868)
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 3/4
+L: 1/8
+K: F
+[V: S1V1] "C"C2 | "F"A B c2 B A | "C7"G A B2 A G | "F"F2 F2 G A |
+[V: S1V1] "C"G2 c2 "C7"C2 | "F"A B "Bb"d c B A | "C7"G A (c B) A G | "F"F2 F2 "C7"G A |
+[V: S1V1] "F"F2 F2 "F"A2 | "C"G4 G2 | "F"A3 G A2 | "G7"=B4 d2 | "C"c4 "F"f2 |
+[V: S1V1] "C"e4 "G7"d2 | "C"c2 c2 "Dm"d2 | "G7"(G3 A) =B2 | "C"c4 "C7"_B c |
+[V: S1V1] !sintro!"F"A2 A2 "C7"G A | "F"F2 F2 "C7"G2 | "C7"C3 D E2 | "F"F4 |]

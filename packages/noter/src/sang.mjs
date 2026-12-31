@@ -61,6 +61,7 @@ export function buildSong(abc, opts) {
   const lines = [];
   const phrases = [];
   const unsung = []; // melodinoter uten tekst
+  const verses = []; // antall linjer, og hvor verset slutter
   for (const [v, verse] of opts.vers.entries()) {
     let i = 0;
     for (const text of verse) {
@@ -91,6 +92,7 @@ export function buildSong(abc, opts) {
     if (i !== groups.length) throw new Error(`Vers ${v + 1}: ${groups.length} stavelser i notene, ${i} i teksten`);
     passes.push({ from: 0, at });
     at += abc.length;
+    verses.push({ lines: verse.length, end: at });
   }
   const sungFrom = lines.length > 0 ? passes.find((p) => p.from === 0).at : Infinity;
   const notes = Object.entries(abc.voices).flatMap(([voice, ns]) =>
@@ -103,7 +105,22 @@ export function buildSong(abc, opts) {
   );
   notes.push(...[...lines.flat(), ...unsung].map((n) => ({ voice: opts.melodi, midi: n.midi, start: n.start, dur: n.dur })));
   if (passes.length > opts.vers.length) phrases.unshift(abc.length - abc.introFrom);
-  return { notes, lines, phrases, length: at };
+  return { notes, lines, phrases, verses, length: at };
+}
+
+/** Det nettleseren trenger for å korte ned sangen og lage overganger til den neste. `ms` gjør fjerdedeler om til tid. */
+export function organInfo(abc, song, ms) {
+  // Den siste tonen i hver stemme. Melodien kan slutte litt før de andre.
+  const last = Object.values(abc.voices).map((v) => v.at(-1).midi).sort((a, b) => a - b);
+  const major = (((abc.fifths * 7) % 12) + 12) % 12;
+  const minor = last[0] % 12 === (major + 9) % 12;
+  return {
+    key: minor ? (major + 9) % 12 : major,
+    minor,
+    last,
+    startMs: ms(0),
+    verses: song.verses.map((v) => ({ lines: v.lines, endMs: ms(v.end) })),
+  };
 }
 
 /** UltraStar-tekst. Ett slag er en firedel av en fjerdedel, så `#BPM` er tempoet i fjerdedeler. */

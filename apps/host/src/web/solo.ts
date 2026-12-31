@@ -2,6 +2,7 @@
 import { WINDOWS } from "@psalmstar/glass";
 import type { Difficulty, HostEvent } from "@psalmstar/protocol";
 import { DEFAULT_MIC } from "./roundSetup";
+import type { WebSong } from "./songs";
 
 export interface SoloRun {
   score: number;
@@ -24,6 +25,9 @@ export const NEW_SOLO: SoloState = { avatar: WINDOWS[0]!.id, mic: DEFAULT_MIC, l
 
 const recordKey = (songId: string, d: Difficulty): string => `${songId}/${d}`;
 export const bestOf = (s: SoloState, songId: string, d: Difficulty): SoloRun | null => s.best[recordKey(songId, d)] ?? null;
+
+/** Kort versjon har sine egne rekorder. */
+export const recordId = (s: WebSong): string => (s.short ? `${s.summary.id}~kort` : s.summary.id);
 
 /** Beholder det beste forsøket. Null poeng er ingen rekord. */
 export function withRun(s: SoloState, songId: string, d: Difficulty, run: SoloRun): SoloState {

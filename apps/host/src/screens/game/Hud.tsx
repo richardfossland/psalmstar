@@ -12,6 +12,7 @@ import { Lancet, litClip, spaced } from "../../ui";
 import { uiText } from "../../uiText";
 import { verdicts } from "../../web/dom";
 import type { Evening } from "../../web/evening";
+import { partAt, type MedleyPart } from "../../web/medley";
 import type { SoloRun } from "../../web/solo";
 import { SoloResults } from "../solo/SoloResults";
 import { MAX_SCORE, Results } from "./Results";
@@ -36,6 +37,8 @@ export interface MatchHud {
 }
 
 export interface HudProps {
+  /** Sangene i et potpurri. */
+  medley?: readonly MedleyPart[];
   match?: MatchHud;
   solo?: SoloHud;
   store: GameStore;
@@ -59,7 +62,7 @@ export interface HudProps {
 
 const at = (r: Rect) => ({ left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px` });
 
-export function Hud({ match, solo, store, practice = false, isConnected, onNewSong, onAgain, next = [], evening, before, team, onFinale, onQuiz }: HudProps) {
+export function Hud({ medley, match, solo, store, practice = false, isConnected, onNewSong, onAgain, next = [], evening, before, team, onFinale, onQuiz }: HudProps) {
   const root = useRef<HTMLDivElement>(null);
   // Det som gjør at laget må bygges på nytt. Resten (poeng, lys, framdrift) skrives rett i DOM hver frame.
   const [key, setKey] = useState("");
@@ -91,7 +94,8 @@ export function Hud({ match, solo, store, practice = false, isConnected, onNewSo
       if (isConnected) for (const p of st.players) store.setConnected(p.player.id, isConnected(p.player.id));
       const tip = practice ? tipAt(songMs) : 0;
       const leg = legIndexAt(st.legs, songMs);
-      setKey(`${leg}|${st.songSerial}|${st.phase}|${el.clientWidth}x${el.clientHeight}|${tip}|${st.players.map((p) => +p.player.connected).join("")}`);
+      const part = medley ? partAt(medley, songMs) : null;
+      setKey(`${part?.index}${part?.coming}|${leg}|${st.songSerial}|${st.phase}|${el.clientWidth}x${el.clientHeight}|${tip}|${st.players.map((p) => +p.player.connected).join("")}`);
 
       const frac = st.song ? songMs / Math.max(1, st.song.durationMs) : 0;
       el.querySelectorAll(".progress i").forEach((n, i) => n.classList.toggle("on", i < frac * PROGRESS_PANES));
@@ -117,7 +121,7 @@ export function Hud({ match, solo, store, practice = false, isConnected, onNewSo
     };
     id = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(id);
-  }, [store, practice, isConnected, solo]);
+  }, [store, practice, isConnected, solo, medley]);
 
   const st = store.state;
   const el = root.current;
@@ -145,8 +149,8 @@ export function Hud({ match, solo, store, practice = false, isConnected, onNewSo
           <Panel key={st.songSerial} title={st.song.title} scores={st.results!.map((r) => r.score)} />
         ) : (
           <>
-            <h1>{st.song.title}</h1>
-            <p>{match ? match.label : team && !done ? uiText.sangvalg.lagSynger.replace("{lag}", team) : st.song.artist}</p>
+            <h1>{medley && !done ? partTitle(medley, store.now(performance.now())) : st.song.title}</h1>
+            <p>{medley ? partCount(medley, store.now(performance.now())) : match ? match.label : team && !done ? uiText.sangvalg.lagSynger.replace("{lag}", team) : st.song.artist}</p>
           </>
         )}
         <div class="progress" aria-hidden="true">
@@ -207,6 +211,14 @@ export function Hud({ match, solo, store, practice = false, isConnected, onNewSo
     </div>
   );
 }
+
+function partTitle(parts: readonly MedleyPart[], songMs: number): string {
+  const { index, coming } = partAt(parts, songMs);
+  const title = parts[index]!.title;
+  return coming ? uiText.potpurri.nestemann.replace("{sang}", () => title) : title;
+}
+const partCount = (parts: readonly MedleyPart[], songMs: number): string =>
+  uiText.potpurri.av.replace("{n}", String(partAt(parts, songMs).index + 1)).replace("{av}", String(parts.length));
 
 const TITLE_MS = 2500;
 const VERDICT_MS = 6500;

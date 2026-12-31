@@ -28,13 +28,15 @@ interface Props {
   /** Sangene «Trekk en salme» helst hopper over. */
   sung: ReadonlySet<string>;
   wishes?: ReadonlyMap<string, number>;
+  /** Sangene som er valgt, når det kan være flere enn én. */
+  picked?: readonly string[];
   /** Merket foran tittelen. Ellers brukes symbolet til årstiden. */
   mark?: (s: WebSong) => ComponentChildren;
   /** Det som står bak tittelen. */
   trail?: (s: WebSong) => ComponentChildren;
 }
 
-export function SongBrowser({ title, links, wishes = NO_WISHES, sung, mark, trail, ...p }: Props) {
+export function SongBrowser({ title, links, wishes = NO_WISHES, sung, mark, trail, picked, ...p }: Props) {
   const [query, setQuery] = useState("");
   // Når det siste ønsket er sunget, er gruppa borte.
   const group: GroupId = p.group === "onsker" && wishes.size === 0 ? "kjent" : p.group;
@@ -56,8 +58,9 @@ export function SongBrowser({ title, links, wishes = NO_WISHES, sung, mark, trai
     return () => stop.abort();
   }, [p.songId]);
 
+  const isOn = (id: string) => (picked ? picked.includes(id) : id === p.songId);
   const draw = () => {
-    const id = drawSong(songs, sung, p.songId);
+    const id = drawSong(songs.filter((s) => !picked?.includes(s.summary.id)), sung, p.songId);
     if (id) p.onSong(id);
   };
   return (
@@ -120,7 +123,7 @@ export function SongBrowser({ title, links, wishes = NO_WISHES, sung, mark, trai
               const { id, title } = s.summary;
               return (
                 <li key={id}>
-                  <button class={id === p.songId ? "song on" : "song"} aria-pressed={id === p.songId} title={title} onClick={() => p.onSong(id)}>
+                  <button class={isOn(id) ? "song on" : "song"} aria-pressed={isOn(id)} title={title} onClick={() => p.onSong(id)}>
                     {mark ? mark(s) : <Icon w={songWindow(s)} />}
                     <span>{title}</span>
                     {wishes.has(id) && (
@@ -166,6 +169,19 @@ interface ListenProps {
   onAutoPreview: (on: boolean) => void;
   melody: boolean;
   onMelody: (on: boolean) => void;
+}
+
+/** Hele salmen, eller bare de første versene. */
+export function Length({ short, onShort, disabled = false, names = [t.lang, t.kort] }: { short: boolean; onShort: (on: boolean) => void; disabled?: boolean; names?: readonly [string, string] }) {
+  return (
+    <div class="length" role="group" aria-label={t.lengde}>
+      {[false, true].map((s) => (
+        <button key={String(s)} class={s === short ? "chip on" : "chip"} aria-pressed={s === short} disabled={disabled} onClick={() => onShort(s)}>
+          {names[s ? 1 : 0]}
+        </button>
+      ))}
+    </div>
+  );
 }
 
 /** «Hør utdrag», melodistemmen, og om utdraget spilles av seg selv. */

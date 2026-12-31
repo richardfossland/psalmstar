@@ -1,0 +1,54 @@
+{
+  "tittel": "Nå titter til hinannen",
+  "artist": "B.S. Ingemann / C.E.F. Weyse",
+  "noter": "avskrevet/nu-titter-til-hinanden.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 88,
+  "vers": [
+    [
+      "Nå tit-ter til hin-an-nen de fag-re blom-ster små,",
+      "de mun-tre fug-ler kal-ler på hver-*an-dre;",
+      "nå al-le jor-dens barn si-ne øy-ne opp slå,",
+      "nå sneg-len med hus på rygg vil *van-dre."
+    ],
+    [
+      "Den kjæ-re Gud og Fa-der den min-ste orm er nær;",
+      "han fø-der fugl og mar-kens lil-je *kle-der;",
+      "dog men-nes-ke-nes barn har han al-ler-mest kjær,",
+      "Gud ån-der på øy-et når det *gre-der."
+    ],
+    [
+      "Guds sønn var selv et barn, og på kryb-be-strå han lå;",
+      "hans vug-ge stod på jord for-u-ten *gjen-ge;",
+      "Guds him-me-ri-kes fryd har han lo-vet de små",
+      "og blom-ster fra pa-ra-di-sets *en-ge."
+    ],
+    [
+      "Guds sønn har oss så kjær, han er bar-ne-ven-nen stor,",
+      "han bæ-rer bar-net opp til Gud på *ar-men;",
+      "han storm og hav be-tvang da han van-dret på jord,",
+      "men bar-ne-ne le-ket ham ved *bar-men."
+    ],
+    [
+      "O du som oss vel-sig-net og tok i favn de små,",
+      "en mor-gen ser vi deg i pa-ra-*di-set!",
+      "Du lær-te oss til Gud vå-re øy-ne opp slå,",
+      "e-vin-de-lig væ-re du lov-*pri-set!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "B.S. Ingemann (d. 1862), 1837",
+      "melody": "C.E.F. Weyse (d. 1842), 1837. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "barn"
+    ]
+  }
+}

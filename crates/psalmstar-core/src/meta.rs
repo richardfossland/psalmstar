@@ -91,6 +91,21 @@ impl PsalmStarMeta {
 mod tests {
     use super::*;
 
+    /// Én fil med et ukjent felt er nok til at sangen ikke lar seg starte.
+    #[test]
+    fn all_songs_in_the_repo_can_be_read() {
+        let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../songs");
+        let mut n = 0;
+        for entry in std::fs::read_dir(dir).unwrap() {
+            let file = entry.unwrap().path().join("psalmstar.json");
+            let Ok(json) = std::fs::read_to_string(&file) else { continue };
+            let meta = PsalmStarMeta::from_json(&json);
+            assert!(meta.is_ok(), "{}: {:?}", file.display(), meta.err());
+            n += 1;
+        }
+        assert!(n > 50, "fant bare {n} sanger");
+    }
+
     const OK: &str = r#"{
       "id": "deilig-er-jorden",
       "category": "salme",

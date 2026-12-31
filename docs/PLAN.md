@@ -27,7 +27,9 @@ Richard har bestemt at PsalmStar i første omgang skal være en **web-app** på 
 | Poengberegning | Rust i Tauri | **Fortsatt Rust**, kompilert til WebAssembly og kjørt i nettleseren |
 | Vertens mikrofon | cpal, valgfri kanal | `getUserMedia`. Én mikrofon per enhet, uten kanalvalg |
 | Turnering | 4, 8 eller 16 | Tre til seksten. Går det ikke opp, står noen over i første runde. Reglene ligger i `modes/tournament.rs`, og turneringen bare i nettleseren (`sessionStorage`) |
-| «Bibel eller kjøleskapsmagnet?» | Alle, opptil 30 | Fem sitater på rad, startes fra lobbyen eller resultatet. Svar på mobilen innen 20 sekunder. Gir ingen sangpoeng, men prisen «Kveldens skriftlærde». Tekst i `content/quiz.nb.json` |
+| «Bibel eller kjøleskapsmagnet?» | Alle, opptil 30 | Fem sitater på rad fra lobbyen eller resultatet, og ett sitat av seg selv mellom salmene (kan slås av). Svar på mobilen innen 20 sekunder. Hvert riktig svar gir 250 poeng på topplista (`QUIZ_BONUS`), men ikke til laget. Flest riktige får prisen «Kveldens skriftlærde». Tekst i `content/quiz.nb.json` |
+| Kort versjon | Fantes ikke | Bryter i sangvalget. De første versene, minst 40 sekunder sang, og alltid minst ett vers kortere enn hele. Lyden klippes i pusten mellom versene (`web/medley.ts`). Solo har egne rekorder for kort versjon |
+| Potpurri | Fantes ikke | To til seks sanger etter hverandre, med ett eller to vers av hver. Orgelet spiller en overgang til den nye tonearten (`packages/noter/src/overgang.mjs`), laget i nettleseren. Ikke i turnering eller solo |
 | Alene, uten mobil | Sangvalg med mikrofon per spiller | **Solo:** én sanger med mikrofonen på PC-en, mot sin egen rekord. Rekordene ligger bare i nettleseren (`localStorage`) |
 | Lydkort med flere kanaler | Kanal 1–8 per spiller | **Ikke i web-versjonen.** Venter til en lokal app |
 | Sanger | Mappe på PC-en | Frie salmer ligger på serveren. Egne sanger lastes inn i nettleseren og lagres der, uten opplasting |

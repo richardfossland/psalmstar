@@ -146,6 +146,7 @@
         "Søndagsskolen har ledige plasser.",
         "Selv kirkerottene kunne denne."
       ],
+      "bonus": "Litt bonus til deg på topplista.",
       "ikkeSvart": "For sent!",
       "fasit": "Riktig svar: {svar}"
     }
@@ -171,7 +172,7 @@
       "passTheMic": "To til tolv deler salmen mellom seg.",
       "turnering": "Tre til seksten synger seg fram til en finale.",
       "solo": "Én synger alene, uten mobil.",
-      "quiz": "Gjett om sitatet er fra Bibelen eller en kjøleskapsmagnet."
+      "quiz": "Gjett om sitatet er fra Bibelen eller en kjøleskapsmagnet. Kommer mellom salmene, og riktig svar gir litt bonus."
     },
     "hjelp": {
       "tittel": "Når noe ikke virker",

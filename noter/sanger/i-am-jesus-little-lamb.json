@@ -1,0 +1,49 @@
+{
+  "tittel": "I Am Jesus' Little Lamb",
+  "artist": "Henrietta L. von Hayn",
+  "noter": "open-hymnal/i-am-jesus-little-lamb.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 112,
+  "vers": [
+    [
+      "I am Je-sus' lit-tle lamb,",
+      "Ev-er glad at heart I am;",
+      "For my Shep-herd gen-tly guides me,",
+      "Knows my need, and well pro-vides me,",
+      "Loves me ev-'ry day the same,",
+      "Ev-en calls me by my *name."
+    ],
+    [
+      "Day by day, at home, a-way,",
+      "Je-sus is my Staff and Stay.",
+      "When I hun-ger, Je-sus feeds me,",
+      "In-to pleas-ant pas-tures leads me;",
+      "When I thirst, He bids me go",
+      "Where the qui-et wa-ters *flow."
+    ],
+    [
+      "Who so hap-py as I am,",
+      "Ev-en now the Shep-herd's lamb?",
+      "And when my short life is end-ed,",
+      "By His an-gel host at-tend-ed,",
+      "He shall fold me to His breast,",
+      "There with-in His arms to *rest."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Henrietta L. von Hayn (d. 1782), 1778. Engelsk tekst: sammensatt, fri ifølge Open Hymnal og Hymnary",
+      "melody": "Brüder Choral-Buch, 1784. Sats: Harriet R. Krauth (d. 1925), 1893",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "barn"
+    ]
+  }
+}

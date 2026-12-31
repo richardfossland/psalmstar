@@ -347,6 +347,29 @@ Alle tre vers. Satsen i boka er merket «arr. af B.», og vi vet ikke hvem det e
 
 Vers 1, 2, 6 og 7. Nynorsken er Blix sin, med fornyet rettskriving («Norig» er blitt «Noreg»).
 
+### Barnesanger fra 1899
+
+Seks sanger er skrevet av for hånd fra «Lege og sange for børn, med melodier» (Hilda Olsen, 1899, Nasjonalbiblioteket digibok_2010101412006, fri for alle). Boka har bare melodien. Satsen er vår egen. Teksten har fått dagens rettskriving.
+
+| Sang | Nr. | Tekst | Melodi | Status |
+| --- | --- | --- | --- | --- |
+| Så går vi rundt om en enebærbusk (`songs/saa-gaar-vi-rundt-om-en-enebaerbusk`) | 10 | Tradisjonell | Tradisjonell | Fri: ukjent opphav og over 70 år gammel |
+| Jeg gikk meg over sjø og land (`songs/jeg-gikk-meg-over-sjoe-og-land`) | 7 | Tradisjonell | Tradisjonell | Fri: ukjent opphav og over 70 år gammel |
+| Og reven lå under bjerkerot (`songs/og-reven-laa-under-bjerkerot`) | 71 | Bjørnstjerne Bjørnson (d. 1910) | Halfdan Kjerulf (d. 1868) | Fri |
+| Nå titter til hinannen (`songs/naa-titter-til-hinannen`) | 51 | B.S. Ingemann (d. 1862), 1837 | C.E.F. Weyse (d. 1842), 1837 | Fri |
+| O jul med din glede (`songs/o-jul-med-din-glede`) | 91 | Gustava Kielland (d. 1889) | Ukjent, trykt 1899 | Fri |
+| Den lille Ole med paraplyen (`songs/den-lille-ole-med-paraplyen`) | 40 | Peter Lemche (d. 1901), 1873 | Ole Jacobsen (d. 1921), 1873 | Fri |
+
+### Jesus elsker meg (`songs/jesus-elsker-meg`)
+
+| Del | Opphav | Kilde | Status |
+| --- | --- | --- | --- |
+| Tekst | Anna B. Warner (d. 1915), 1860 | Open Hymnal | Fri |
+| Oversettelse | Ikke navngitt, etter «Den lille Sanger» | «Evangeliske toner», New York 1922, nr. 572 (archive.org) | Fri: ukjent opphav og over 70 år gammel |
+| Melodi og sats | William B. Bradbury (d. 1868) | Open Hymnal | Fri |
+
+Notefila er den samme som for «Jesus Loves Me».
+
 ### Engelske salmer
 
 Tekst og noter er hentet fra Open Hymnal, og krediteringene er derfra. Alle navngitte opphavere døde i 1933 eller før, så vernetiden på 70 år er ute. Satser fra salmebøker uten navngitt arrangør er over 70 år gamle.
@@ -366,6 +389,9 @@ Tekst og noter er hentet fra Open Hymnal, og krediteringene er derfra. Alle navn
 | Joy to the World (`songs/joy-to-the-world`) | Isaac Watts (d. 1748), vers 1–4 | Etter G.F. Händel (d. 1759) | Lowell Mason (d. 1872) |
 | Joyful, Joyful, We Adore Thee (`songs/joyful-joyful`) | Henry van Dyke (d. 1933), vers 1–3 | L. van Beethoven (d. 1827), ved Edward Hodges (d. 1867) | The Methodist Hymnal 1905 |
 | O Come, All Ye Faithful (`songs/o-come-all-ye-faithful`) | Frederick Oakeley (d. 1880), vers 1–3 | John F. Wade (d. 1786) | A Hymnal 1916 |
+| Away in a Manger (`songs/away-in-a-manger`) | Vers 1–2 ukjent, 1885. Vers 3 John T. MacFarland (d. 1913) | James R. Murray (d. 1905) | Hymnal for American Youth 1919 |
+| I Am Jesus' Little Lamb (`songs/i-am-jesus-little-lamb`) | Henrietta L. von Hayn (d. 1782), oversettelse sammensatt og oppgitt som fri av Open Hymnal | Brüder Choral-Buch 1784 | Harriet R. Krauth (d. 1925) |
+| Savior, Like a Shepherd Lead Us (`songs/savior-like-a-shepherd`) | Tilskrevet Dorothy A. Thrupp (d. 1847) | William B. Bradbury (d. 1868) | William B. Bradbury |
 | What a Friend We Have in Jesus (`songs/what-a-friend`) | Joseph M. Scriven (d. 1886), vers 1–3 | Charles C. Converse (d. 1918) | Book of Hymns and Tunes 1874 |
 
 W.T. Brookes vers i «O Come, All Ye Faithful» og de anonyme versene i «Amazing Grace» er ikke med.
@@ -405,6 +431,7 @@ Filene har engelsk tekst. Norsk tekst må legges inn fra en fri utgave og passes
 
 ## Brukes ikke
 
+- «Killebukken», «Ro, ro til fiskeskjær» og «Kjerringa med staven»: de gamle trykte utgavene er for korte, eller har en annen melodi enn den folk kjenner.
 - «Mitt hjerte alltid vanker»: teksten av Brorson er fri, men vi har ikke funnet melodien folk kjenner i en gammel nok bok. Landstads kirkesalmebog 1893 viser til en annen melodi.
 - «For All the Saints» og «All Creatures of Our God and King»: Ralph Vaughan Williams døde i 1958, så musikken er vernet ut året 2028. «The Old Rugged Cross» (George Bennard, d. 1958) er i samme stilling.
 - «Klippe, du som brast for meg» og «Så ta da mine hender»: vi har ikke fått bekreftet hvem som oversatte. «Rock of Ages» er med på engelsk.

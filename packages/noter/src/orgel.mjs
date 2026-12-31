@@ -2,7 +2,7 @@
 // Hver tone er summen av noen piperekker (8', 4', 2' …) som er litt ustemte mot hverandre, med et lite
 // pust i ansatsen. Til slutt legges rommet på.
 
-const RATE = 44_100;
+const DEFAULT_RATE = 44_100;
 const TABLE = 4096;
 const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
 
@@ -39,9 +39,10 @@ function random(seed) {
 
 /**
  * @param notes `{ voice, midi, startSec, endSec }`
+ * `rate` må være den samme som lyden skal spilles i.
  * @returns {{ left: Float32Array, right: Float32Array, rate: number }}
  */
-export function renderOrgan(notes, { seconds, melody, bass, wet }) {
+export function renderOrgan(notes, { seconds, melody, bass, wet, rate: RATE = DEFAULT_RATE }) {
   const n = Math.ceil(seconds * RATE);
   const dry = [new Float32Array(n), new Float32Array(n)];
   const noise = random(7);
@@ -79,12 +80,12 @@ export function renderOrgan(notes, { seconds, melody, bass, wet }) {
       dry[1][i] += v * pan;
     }
   }
-  return { left: room(dry[0], dry[1], 0, { wet }), right: room(dry[1], dry[0], 23, { wet }), rate: RATE };
+  return { left: room(dry[0], dry[1], 0, { wet, rate: RATE }), right: room(dry[1], dry[0], 23, { wet, rate: RATE }), rate: RATE };
 }
 
 /** Kirkerommet: åtte ekkolinjer som mates inn i hverandre (FDN), med demping av de lyse tonene. */
-function room(near, far, offset, { seconds = 2.2, wet = 0.22 } = {}) {
-  const sizes = [1559, 1801, 2081, 2389, 2713, 3061, 3467, 3911].map((x) => x + offset);
+function room(near, far, offset, { seconds = 2.2, wet = 0.22, rate: RATE }) {
+  const sizes = [1559, 1801, 2081, 2389, 2713, 3061, 3467, 3911].map((x) => Math.round(((x + offset) * RATE) / DEFAULT_RATE));
   const lines = sizes.map((s) => new Float32Array(s));
   const pos = sizes.map(() => 0);
   const low = sizes.map(() => 0);
@@ -107,11 +108,17 @@ function room(near, far, offset, { seconds = 2.2, wet = 0.22 } = {}) {
   return out;
 }
 
-/** 16-bits stereo-WAV, jevnet ut så toppen ligger på `peak`. */
-export function toWav({ left, right, rate }, peak = 0.7) {
+/** Styrken som legger toppen på `peak`. */
+export function gainOf({ left, right }, peak = 0.7) {
   let max = 0;
   for (let i = 0; i < left.length; i++) max = Math.max(max, Math.abs(left[i]), Math.abs(right[i]));
-  const g = max > 0 ? peak / max : 0;
+  return max > 0 ? peak / max : 0;
+}
+
+/** 16-bits stereo-WAV, jevnet ut så toppen ligger på `peak`. */
+export function toWav(sound, peak = 0.7) {
+  const { left, right, rate } = sound;
+  const g = gainOf(sound, peak);
   const buf = Buffer.alloc(44 + left.length * 4);
   buf.write("RIFF", 0);
   buf.writeUInt32LE(36 + left.length * 4, 4);

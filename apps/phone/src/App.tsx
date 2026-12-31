@@ -4,7 +4,7 @@ import type { PhoneScreen, WishSong } from "@psalmstar/protocol";
 import { Component, type ComponentChildren } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { PhoneSession } from "./session";
-import { fill, notices, platform, text, windowName } from "./text";
+import { fill, noticeLabel, notices, platform, text, windowName } from "./text";
 
 const Svg = ({ html, class: c }: { html: string; class?: string }) => (
   <div class={c} dangerouslySetInnerHTML={{ __html: html }} />
@@ -229,25 +229,38 @@ function Waiting({ s, message }: { s: PhoneSession; message: string | null }) {
       <LiveWindow s={s} w={myWindow(s)} />
       <h1 class="heading">{p ? fill(text.vent.tittel, { navn: p.name }) : text.status.kobler}</h1>
       {s.swapped.value && <p>{text.vent.byttet}</p>}
-      <p class="dim">{message || <Notice />}</p>
+      <p class="dim">{message || text.vent.tekst}</p>
       <StatusBar s={s} />
       <div class="bottom">
+        {!message && <Ticker />}
         <WishButton s={s} />
       </div>
     </main>
   );
 }
 
-const NOTICE_MS = 9000;
-
-/** Først hva du skal gjøre, så falske kunngjøringer mens du venter. */
-function Notice() {
-  const [n, setN] = useState(-1);
-  useEffect(() => {
-    const id = setTimeout(() => setN(Math.floor(Math.random() * notices.length)), NOTICE_MS);
-    return () => clearTimeout(id);
-  }, [n]);
-  return <>{notices[n] ?? text.vent.tekst}</>;
+/** Falske kunngjøringer som ruller forbi mens du venter. Rekken står to ganger, så den går i ring uten hopp. */
+function Ticker() {
+  const [row] = useState(() => {
+    const from = Math.floor(Math.random() * notices.length);
+    return [...notices.slice(from), ...notices.slice(0, from)].slice(0, 6);
+  });
+  return (
+    <aside class="ticker" aria-label={noticeLabel}>
+      <b>{noticeLabel}</b>
+      <div>
+        <div class="track" style={{ animationDuration: `${row.join("").length * 0.12}s` }}>
+          {[false, true].map((copy) => (
+            <p key={String(copy)} aria-hidden={copy}>
+              {row.map((l) => (
+                <span key={l}>{l}</span>
+              ))}
+            </p>
+          ))}
+        </div>
+      </div>
+    </aside>
+  );
 }
 
 function Quiz({ s, q }: { s: PhoneSession; q: Extract<PhoneScreen, { screen: "quiz" }> }) {
@@ -276,6 +289,7 @@ function Quiz({ s, q }: { s: PhoneSession; q: Extract<PhoneScreen, { screen: "qu
         <div class="truth" role="status">
           <h1 class={right ? "heading right" : "heading"}>{q.chosen === null ? t.ikkeSvart : right ? t.riktig : t.feil}</h1>
           {q.chosen !== null && <p class="big">{lines[Math.floor(pick * lines.length)]}</p>}
+          {right && <p>{t.bonus}</p>}
           <p class="dim">{fill(t.fasit, { svar: q.bible ? t.bibel : t.magnet })}</p>
           <StatusBar s={s} />
         </div>

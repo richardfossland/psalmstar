@@ -1,0 +1,56 @@
+{
+  "tittel": "O jul med din glede",
+  "artist": "Gustava Kielland",
+  "noter": "avskrevet/o-jul-med-din-glede.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 112,
+  "vers": [
+    [
+      "O jul med din gle-de og barn-li-ge lyst,",
+      "vi øn-sker deg al-le vel-*kom-men;",
+      "vi hil-ser deg al-le med jub-len-de røst",
+      "ti tu-sen-de gan-ger vel-*kom-men!",
+      "Vi klap-per i hen-de-ne,",
+      "vi syn-ger og vi ler,",
+      "så *gla-de-lig, så *gla-de-lig;",
+      "vi svin-ger oss i kret-sen og *nei-er."
+    ],
+    [
+      "I Øs-ter-lands vi-se, I tre stjer-ne-menn,",
+      "vi vet jo hvor-hen I skal *dra-ge;",
+      "vi vil-le jo og-så så gjer-ne der-hen",
+      "og e-der på rei-sen led-*sa-ge.",
+      "Vi klap-per i hen-de-ne,",
+      "vi syn-ger og vi ler,",
+      "så *gla-de-lig, så *gla-de-lig;",
+      "vi svin-ger oss i kret-sen og *nei-er."
+    ],
+    [
+      "Så rek-ker jeg deg nå med gle-de min hånd,",
+      "kom, skynd deg, og gi meg den *an-nen,",
+      "så knyt-ter vi kjær-lig-hets hel-li-ge bånd",
+      "og lo-ver å el-ske hin-*an-nen.",
+      "Vi klap-per i hen-de-ne,",
+      "vi syn-ger og vi ler,",
+      "så *gla-de-lig, så *gla-de-lig;",
+      "vi svin-ger oss i kret-sen og *nei-er."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Gustava Kielland (d. 1889)",
+      "melody": "Ukjent opphav, trykt 1899. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "barn",
+      "jul",
+      "kjent"
+    ]
+  }
+}

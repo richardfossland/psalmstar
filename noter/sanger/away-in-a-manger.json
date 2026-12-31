@@ -1,0 +1,44 @@
+{
+  "tittel": "Away in a Manger",
+  "artist": "Anonymous / James R. Murray",
+  "noter": "open-hymnal/away-in-a-manger.abc",
+  "melodi": "S1",
+  "bass": "S2b",
+  "tempo": 96,
+  "vers": [
+    [
+      "A-way in a man-ger, no crib for a bed,",
+      "The lit-tle Lord Je-sus laid down His sweet *head.",
+      "The stars in the sky looked down where He lay,",
+      "The lit-tle Lord Je-sus, a-sleep on the *hay."
+    ],
+    [
+      "The cat-tle are low-ing, the Ba-by a-wakes,",
+      "But lit-tle Lord Je-sus, no cry-ing He *makes;",
+      "I love Thee, Lord Je-+sus, look down from the sky",
+      "And stay by my cra-dle til morn-ing is *nigh."
+    ],
+    [
+      "Be near me, Lord Je-sus, I ask Thee to stay",
+      "Close by me for-ev-er, and love me, I *pray;",
+      "Bless all the dear chil-+dren in Thy ten-der care,",
+      "And fit us for Hea-ven to live with Thee *there."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Vers 1–2: ukjent, 1885. Vers 3: John T. MacFarland (d. 1913)",
+      "melody": "James R. Murray (d. 1905), 1887. Sats: Hymnal for American Youth, 1919 (anonym)",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "barn",
+      "jul"
+    ]
+  }
+}

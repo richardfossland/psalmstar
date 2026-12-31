@@ -1,6 +1,7 @@
 // Sangene i web-versjonen: de frie salmene i songs/ og testsangene i songs-dev/, pakket med i bygget av Vite.
 // Egne sanger i nettleseren kommer senere (se «Web-app først» i docs/PLAN.md).
 import type { SongSummary } from "../api";
+import type { MedleyPart, OrganInfo, SoundPlan } from "./medley";
 
 const txts = import.meta.glob<string>(["../../../../songs/*/song.txt", "../../../../songs-dev/*/song.txt"], {
   query: "?raw",
@@ -17,6 +18,7 @@ const audios = import.meta.glob<string>(["../../../../songs/*/*.{wav,mp3,m4a,ogg
   import: "default",
   eager: true,
 });
+const organs = import.meta.glob<string>("../../../../songs/*/orgel.json", { query: "?raw", import: "default", eager: true });
 
 /** En sang med alt runden trenger. */
 export interface WebSong {
@@ -28,6 +30,14 @@ export interface WebSong {
   tags: readonly string[];
   /** Testsang uten rettigheter å passe på, men heller ikke noe å synge på en kveld. */
   test: boolean;
+  /** Vers og toneart, for sanger vi har laget lyden til selv. */
+  organ?: OrganInfo;
+  /** Lyden når den må settes sammen (kort versjon og potpurri). Ellers er den i `audioUrl`. */
+  sound?: SoundPlan;
+  /** Bare de første versene. */
+  short?: boolean;
+  /** Sangene i et potpurri. */
+  medley?: MedleyPart[];
 }
 
 /** Leser UltraStar-hodet (`#NØKKEL:verdi`) uten å parse notene. Parseren i Rust gjør resten. */
@@ -45,6 +55,7 @@ export function buildSongs(
   txtFiles: Record<string, string>,
   metaFiles: Record<string, string>,
   audioFiles: Record<string, string>,
+  organFiles: Record<string, string> = {},
 ): WebSong[] {
   const songs: WebSong[] = [];
   for (const [path, txt] of Object.entries(txtFiles)) {
@@ -67,6 +78,7 @@ export function buildSongs(
       audioUrl,
       tags: meta.tags ?? [],
       test: meta.category === "test",
+      organ: organFiles[`${dir}/orgel.json`] ? (JSON.parse(organFiles[`${dir}/orgel.json`]!) as OrganInfo) : undefined,
     });
   }
   // Norske salmer først, så engelske, og testsangene til slutt.
@@ -78,7 +90,7 @@ export function buildSongs(
 export const PRACTICE_ID = "prove-linje";
 
 let cached: WebSong[] | null = null;
-const allSongs = (): WebSong[] => (cached ??= buildSongs(txts, metas, audios));
+const allSongs = (): WebSong[] => (cached ??= buildSongs(txts, metas, audios, organs));
 
 export const webSongs = (): WebSong[] => allSongs().filter((s) => s.summary.id !== PRACTICE_ID);
 export const practiceSong = (): WebSong | undefined => allSongs().find((s) => s.summary.id === PRACTICE_ID);

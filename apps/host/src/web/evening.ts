@@ -19,7 +19,7 @@ export interface EveningSinger {
 export type QuizPlayer = Pick<EveningSinger, "id" | "name" | "avatar" | "color">;
 
 export interface Evening {
-  /** Riktige svar i «Bibel eller kjøleskapsmagnet?». Egen pris, aldri sangpoeng. */
+  /** Riktige svar i «Bibel eller kjøleskapsmagnet?». Gir egen pris og litt bonus på topplista. */
   quiz?: readonly (QuizPlayer & { right: number })[];
   /** Alle som har sunget, også de som er gått hjem. */
   singers: readonly EveningSinger[];
@@ -38,7 +38,8 @@ const NO_POINTS: TeamTotal = { points: 0, songs: 0 };
 export const NEW_EVENING: Evening = { singers: [], sung: [], teams: [NO_POINTS, NO_POINTS], teamOf: {} };
 
 export interface FinishedRound {
-  songId: string;
+  /** Flere enn én i et potpurri. */
+  songIds: readonly string[];
   mode: GameMode;
   players: readonly Player[];
   results: readonly PlayerResult[];
@@ -73,12 +74,15 @@ export function addRound(e: Evening, r: FinishedRound): Evening {
   return {
     ...e,
     singers,
-    sung: e.sung.includes(r.songId) ? e.sung : [...e.sung, r.songId],
+    sung: [...new Set([...e.sung, ...r.songIds])],
     teams: [add(e.teams[0], 0), add(e.teams[1], 1)],
   };
 }
 
-/** Ett poeng til hver som svarte riktig i quizen. */
+/** Så mye gir et riktig svar på topplista. Litt, for en god salme gir flere tusen. */
+export const QUIZ_BONUS = 250;
+
+/** Teller riktige svar i quizen. Sangpoengene røres ikke; bonusen legges til i `standings`. */
 export function addQuiz(e: Evening, right: readonly QuizPlayer[]): Evening {
   const quiz = [...(e.quiz ?? [])];
   for (const { id, name, avatar, color } of right) {
@@ -127,11 +131,15 @@ export function awards(e: Evening): Award[] {
 
 export type Standing = EveningSinger & { place: number };
 
-/** Toppliste. Like poeng gir samme plass. */
+/** Toppliste: sangpoeng og bonus fra quizen. Like poeng gir samme plass. */
 export function standings(e: Evening): Standing[] {
-  return [...e.singers]
-    .sort((a, b) => b.points - a.points)
-    .map((s) => ({ ...s, place: 1 + e.singers.filter((o) => o.points > s.points).length }));
+  const quiz = e.quiz ?? [];
+  const bonus = (id: string) => (quiz.find((q) => q.id === id)?.right ?? 0) * QUIZ_BONUS;
+  const all: EveningSinger[] = [
+    ...e.singers.map((s) => ({ ...s, points: s.points + bonus(s.id) })),
+    ...quiz.filter((q) => !e.singers.some((s) => s.id === q.id)).map(({ id, name, avatar, color }) => ({ id, name, avatar, color, points: bonus(id), songs: 0 })),
+  ];
+  return all.sort((a, b) => b.points - a.points).map((s) => ({ ...s, place: 1 + all.filter((o) => o.points > s.points).length }));
 }
 
 /** Hvor mange sanger hver har sunget, så turen går på omgang. */

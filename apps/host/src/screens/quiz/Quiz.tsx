@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import type { HostRoom } from "../../room/hostRoom";
 import { Icon } from "../../ui";
 import { uiText } from "../../uiText";
-import type { QuizPlayer } from "../../web/evening";
+import { QUIZ_BONUS, type QuizPlayer } from "../../web/evening";
 import { drawQuotes, QUOTES } from "../../web/quiz";
 
 const t = uiText.quiz;
@@ -14,14 +14,19 @@ let rounds = 0;
 
 interface Props {
   room: HostRoom;
+  /** Ett sitat mellom to salmer, i stedet for fem på rad. */
+  pause: boolean;
+  /** Quizen kommer av seg selv mellom salmene. */
+  auto: boolean;
+  onAuto: (on: boolean) => void;
   onRight: (players: readonly QuizPlayer[]) => void;
   onSongs: () => void;
   onBack: () => void;
 }
 
-/** Fem sitater. Alle svarer på mobilen, og fasiten kommer når alle har svart eller tida er ute. */
-export function Quiz({ room, onRight, onSongs, onBack }: Props) {
-  const [quotes, setQuotes] = useState(() => drawQuotes());
+/** Fem sitater, eller ett i pausen mellom to salmer. Alle svarer på mobilen, og fasiten kommer når alle har svart eller tida er ute. */
+export function Quiz({ room, pause, auto, onAuto, onRight, onSongs, onBack }: Props) {
+  const [quotes, setQuotes] = useState(() => drawQuotes(pause ? 1 : QUOTES));
   const [i, setI] = useState(0);
   const [round, setRound] = useState(() => ++rounds);
   const [shown, setShown] = useState(false);
@@ -68,6 +73,7 @@ export function Quiz({ room, onRight, onSongs, onBack }: Props) {
   }, [all]);
 
   const next = () => {
+    if (pause) return onSongs();
     setShown(false);
     setI(i + 1);
     if (i + 1 < quotes.length) setRound(++rounds);
@@ -86,9 +92,13 @@ export function Quiz({ room, onRight, onSongs, onBack }: Props) {
       <div class="stage quiz">
         <header>
           <h1>{t.tittel}</h1>
-          {quote && <p>{t.runde.replace("{n}", String(i + 1)).replace("{av}", String(quotes.length))}</p>}
-          <button class="link" onClick={onBack}>
-            {uiText.sangvalg.tilbake}
+          {quote && !pause && <p>{t.runde.replace("{n}", String(i + 1)).replace("{av}", String(quotes.length))}</p>}
+          <button class="auto" role="switch" aria-checked={auto} onClick={() => onAuto(!auto)}>
+            <span>{t.auto}</span>
+            <i aria-hidden="true" />
+          </button>
+          <button class="link" onClick={pause ? onSongs : onBack}>
+            {pause ? t.hoppOver : uiText.sangvalg.tilbake}
           </button>
         </header>
         {quote ? (
@@ -109,7 +119,7 @@ export function Quiz({ room, onRight, onSongs, onBack }: Props) {
             <footer>
               {shown ? (
                 <div class="right">
-                  <h2>{right.length ? t.riktige : t.ingen}</h2>
+                  <h2>{right.length ? t.riktige.replace("{n}", String(QUIZ_BONUS)) : t.ingen}</h2>
                   <Names players={right.map((p) => p.player)} />
                 </div>
               ) : (
@@ -119,7 +129,7 @@ export function Quiz({ room, onRight, onSongs, onBack }: Props) {
                 </div>
               )}
               <button class={shown ? "primary" : "secondary"} onClick={shown ? next : reveal}>
-                {!shown ? t.visFasit : i + 1 < quotes.length ? t.neste : t.resultat}
+                {!shown ? t.visFasit : pause ? uiText.lobby.velgSang : i + 1 < quotes.length ? t.neste : t.resultat}
               </button>
             </footer>
           </>
@@ -150,7 +160,7 @@ function Score({ score, onMore, onSongs }: { score: (QuizPlayer & { right: numbe
     <>
       <main class="quiz-score">
         <h2>{levels.length ? t.ferdig : t.alleNull}</h2>
-        {levels.length > 0 && <p>{t.ferdigTekst.replace("{av}", String(QUOTES))}</p>}
+        {levels.length > 0 && <p>{t.ferdigTekst.replace("{av}", String(QUOTES)).replace("{n}", String(QUIZ_BONUS))}</p>}
         <ol>
           {levels.map((n) => (
             <li key={n}>

@@ -1,0 +1,64 @@
+{
+  "tittel": "Jesus elsker meg",
+  "artist": "Anna B. Warner / William B. Bradbury",
+  "noter": "open-hymnal/jesus-loves-me.abc",
+  "melodi": "S1",
+  "bass": "S2b",
+  "tempo": 112,
+  "vers": [
+    [
+      "Je-sus el-sker meg, jeg vet,",
+      "med en e-vig kjær-lig-het;",
+      "han har lo-vet at de små",
+      "skul-le og hans bi-stand få.",
+      "Je-sus meg *el-sker!",
+      "Je-sus meg *el-sker!",
+      "Je-sus meg *el-sker",
+      "med bunn-løs kjær-lig-*het!"
+    ],
+    [
+      "Je-sus el-sker meg, jeg vet,",
+      "ti han dø-de i mitt sted.",
+      "Han for-lik-te meg med Gud",
+      "som min synd vil slet-te ut.",
+      "Je-sus meg *el-sker!",
+      "Je-sus meg *el-sker!",
+      "Je-sus meg *el-sker",
+      "med bunn-løs kjær-lig-*het!"
+    ],
+    [
+      "Je-sus el-sker meg en-nu,",
+      "det jeg kom-me vil i-hu,",
+      "og til ham, min be-ste venn,",
+      "gi-ver jeg meg gan-ske hen.",
+      "Je-sus meg *el-sker!",
+      "Je-sus meg *el-sker!",
+      "Je-sus meg *el-sker",
+      "med bunn-løs kjær-lig-*het!"
+    ],
+    [
+      "Je-sus el-sker fa-der-lig,",
+      "han vil ta-ge meg til seg.",
+      "O, hvor glad jeg e-vig skal",
+      "pri-se ham i him-lens sal!",
+      "Je-sus meg *el-sker!",
+      "Je-sus meg *el-sker!",
+      "Je-sus meg *el-sker",
+      "med bunn-løs kjær-lig-*het!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Anna B. Warner (d. 1915), 1860. Norsk tekst: ukjent, etter «Den lille Sanger», trykt i Evangeliske toner 1922 (nr. 572)",
+      "melody": "William B. Bradbury (d. 1868), 1862. Sats: William B. Bradbury (d. 1868), 1866",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "barn"
+    ]
+  }
+}

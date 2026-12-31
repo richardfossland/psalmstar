@@ -5,11 +5,13 @@ import type { HostRoom } from "../../room/hostRoom";
 import { Icon } from "../../ui";
 import { uiText } from "../../uiText";
 import type { GroupId } from "../../web/groups";
-import { webSongs } from "../../web/songs";
+import { MAX_MEDLEY, MIN_MEDLEY, shorten } from "../../web/medley";
+import { songMinutes } from "../../web/preview";
+import { webSongs, type WebSong } from "../../web/songs";
 import { countWishes } from "../../web/wishes";
-import { teamTurn, type Evening } from "../../web/evening";
+import { teamTurn, type Evening, standings } from "../../web/evening";
 import { MAX_PLAYERS } from "../start/setup";
-import { Levels, Listen, SongBrowser, SongTitle } from "./SongBrowser";
+import { Length, Levels, Listen, SongBrowser, SongTitle } from "./SongBrowser";
 import { drawSingers, maxSingers, minPlayers, MODES, pickSingers, type PlayMode } from "./singers";
 
 const t = uiText.sangvalg;
@@ -46,6 +48,13 @@ interface Props {
   onStart: (singers: string[]) => void;
   /** Salmen gjelder en kamp i turneringen, så det er bestemt hvem som synger. */
   match?: { label: string; ids: readonly string[] };
+  short: boolean;
+  onShort: (on: boolean) => void;
+  /** Sangene i potpurriet, i rekkefølge. `null` når det er én vanlig salme. */
+  picks: readonly string[] | null;
+  onPicks: (ids: readonly string[] | null) => void;
+  /** Potpurriet ferdig satt sammen, når det er nok sanger. */
+  medley: WebSong | undefined;
   busy: boolean;
   error: string | null;
 }
@@ -63,7 +72,9 @@ export function SongSelect(p: Props) {
   const singers = p.match ? here.filter((id) => p.match!.ids.includes(id)) : teams ? pickSingers(here.filter((id) => teamOf[id] === team), null, p.turns) : pickSingers(here, p.chosen, p.turns, maxSingers(p.mode));
   const enough = p.match ? singers.length === 2 : here.length === 0 || (teams ? here.length : singers.length) >= minPlayers(p.mode);
   const wishes = countWishes(p.room.players.value);
-  const song = webSongs().find((s) => s.summary.id === p.songId);
+  const whole = webSongs().find((s) => s.summary.id === p.songId);
+  const song = whole && p.short ? shorten(whole) : whole;
+  const picks = p.match ? null : p.picks;
 
   return (
     <div class="screen">
@@ -75,21 +86,29 @@ export function SongSelect(p: Props) {
           <button class="link" onClick={p.onBack}>
             {p.match ? uiText.turnering.tilTurnering : t.tilbake}
           </button>
-          {!p.match && p.evening.singers.length > 0 && (
+          {!p.match && standings(p.evening).length > 0 && (
             <button class="link" onClick={p.onFinale}>
               {t.avslutt}
+            </button>
+          )}
+          {!p.match && (
+            <button class="secondary" aria-pressed={!!picks} onClick={() => p.onPicks(picks ? null : [])}>
+              {picks ? uiText.potpurri.enSang : uiText.potpurri.lag}
             </button>
           )}
             </>
           }
           songId={p.songId}
+          picked={picks ?? undefined}
           onSong={p.onSong}
           group={p.group}
           onGroup={p.onGroup}
           sung={sung}
           wishes={wishes}
           trail={({ summary: { id } }) =>
-            sung.has(id) && (
+            picks?.includes(id) ? (
+              <b class="wishes">{picks.indexOf(id) + 1}</b>
+            ) : sung.has(id) && (
               <svg class="sung" viewBox="0 0 20 20" role="img" aria-label={t.sunget}>
                 <path d="M3 10.5L8 15.5L17 5" />
               </svg>
@@ -103,9 +122,16 @@ export function SongSelect(p: Props) {
         ) : panel === "people" ? (
           <People players={players} singers={singers} max={maxSingers(p.mode)} onChosen={p.onChosen} onDone={() => setPanel("song")} />
         ) : (
-          <section class="chosen" aria-label={t.valgt}>
-            {song && <SongTitle song={song} />}
-            <Listen busy={p.busy} previewing={p.previewing} onPreview={p.onPreview} autoPreview={p.autoPreview} onAutoPreview={p.onAutoPreview} melody={p.melody} onMelody={p.onMelody} />
+          <section class={(picks ? picks.length > 3 : singers.length > 2) ? "chosen tight" : "chosen"} aria-label={t.valgt}>
+            {picks ? (
+              <Picks picks={picks} onPicks={p.onPicks} medley={p.medley} short={p.short} onShort={p.onShort} busy={p.busy} />
+            ) : (
+              <>
+                {song && <SongTitle song={song} />}
+                <Listen busy={p.busy} previewing={p.previewing} onPreview={p.onPreview} autoPreview={p.autoPreview} onAutoPreview={p.onAutoPreview} melody={p.melody} onMelody={p.onMelody} />
+                <Length short={p.short} onShort={p.onShort} disabled={p.busy} />
+              </>
+            )}
             {!p.match && (
               <button class="mode-row" onClick={() => setPanel("mode")}>
                 <span>{uiText.spillemaate.tittel}</span>
@@ -144,13 +170,44 @@ export function SongSelect(p: Props) {
                 {p.error}
               </p>
             )}
-            <button class="primary" disabled={p.busy || singers.length === 0 || !enough} onClick={() => p.onStart(singers)}>
+            <button class="primary" disabled={p.busy || singers.length === 0 || !enough || (!!picks && picks.length < MIN_MEDLEY)} onClick={() => p.onStart(singers)}>
               {p.busy ? t.starter : t.syng}
             </button>
           </section>
         )}
       </div>
     </div>
+  );
+}
+
+/** Sangene i potpurriet, i den rekkefølgen de spilles. */
+function Picks({ picks, onPicks, medley, short, onShort, busy }: { picks: readonly string[]; onPicks: Props["onPicks"]; medley: WebSong | undefined; short: boolean; onShort: Props["onShort"]; busy: boolean }) {
+  const m = uiText.potpurri;
+  const title = (id: string) => webSongs().find((s) => s.summary.id === id)?.summary.title ?? id;
+  const up = (i: number) => onPicks([...picks.slice(0, i - 1), picks[i]!, picks[i - 1]!, ...picks.slice(i + 1)]);
+  return (
+    <>
+      <div class="heading picks-title">
+        <h2>{m.tittel}</h2>
+        {medley && <span class="dim">{m.antall.replace("{n}", String(picks.length)).replace("{av}", String(MAX_MEDLEY))} · {t.varighet.replace("{n}", String(songMinutes(medley.txt)))}</span>}
+      </div>
+      {picks.length < MIN_MEDLEY && <p class="dim">{m.hjelp.replace("{min}", String(MIN_MEDLEY)).replace("{max}", String(MAX_MEDLEY))}</p>}
+      <ol class="picks">
+        {picks.map((id, i) => (
+          <li key={id}>
+            <b>{i + 1}</b>
+            <span title={title(id)}>{title(id)}</span>
+            <button disabled={busy || i === 0} aria-label={m.flyttOpp.replace("{sang}", () => title(id))} onClick={() => up(i)}>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 12L10 6L16 12" /></svg>
+            </button>
+            <button disabled={busy} aria-label={m.fjern.replace("{sang}", () => title(id))} onClick={() => onPicks(picks.filter((x) => x !== id))}>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5L15 15M15 5L5 15" /></svg>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <Length short={short} onShort={onShort} disabled={busy} names={[m.lang, m.kort]} />
+    </>
   );
 }
 

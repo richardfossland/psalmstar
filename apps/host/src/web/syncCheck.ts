@@ -101,18 +101,24 @@ export interface SoundSetup {
   melody: boolean;
   /** Utdraget spilles av seg selv når en sang velges i lista. */
   autoPreview: boolean;
+  /** Kort versjon av salmene. */
+  short: boolean;
+  /** Ett quizspørsmål mellom salmene. */
+  autoQuiz: boolean;
   /** Lydsjekken er tatt eller hoppet over, så den foreslås ikke igjen. */
   asked: boolean;
 }
 
 export function readSetup(): SoundSetup {
-  const s: SoundSetup = { speakerMs: 0, adjustMs: 0, melody: false, autoPreview: true, asked: false };
+  const s: SoundSetup = { speakerMs: 0, adjustMs: 0, melody: false, autoPreview: true, short: false, autoQuiz: true, asked: false };
   try {
     const o = JSON.parse(sessionStorage.getItem(STORE) ?? "{}") as Partial<SoundSetup>;
     if (Number.isFinite(o.speakerMs)) s.speakerMs = o.speakerMs!;
     if (Number.isFinite(o.adjustMs)) s.adjustMs = o.adjustMs!;
     s.asked = o.asked === true;
     s.melody = o.melody === true;
+    s.autoQuiz = o.autoQuiz !== false;
+    s.short = o.short === true;
     s.autoPreview = o.autoPreview !== false;
   } catch {
     /* ødelagt lagring: begynn på nytt */

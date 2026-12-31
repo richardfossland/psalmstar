@@ -1,0 +1,55 @@
+{
+  "tittel": "Savior, Like a Shepherd Lead Us",
+  "artist": "Dorothy A. Thrupp / William B. Bradbury",
+  "noter": "open-hymnal/savior-like-a-shepherd.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 96,
+  "vers": [
+    [
+      "Sa-vior, like a shep-herd lead us,",
+      "Much we need Thy ten-der care;",
+      "In Thy plea-sant pas-tures feed us,",
+      "For our use Thy folds pre-pare.",
+      "Bless-èd Je-sus, bless-èd Je-sus!",
+      "Thou hast bought us, Thine we are.",
+      "Bless-èd Je-sus, bless-èd Je-sus!",
+      "Thou hast bought us, Thine we *are."
+    ],
+    [
+      "We are Thine, Thou dost be-friend us,",
+      "Be the guard-ian of our way;",
+      "Keep Thy flock, from sin de-fend us,",
+      "Seek us when we go a-stray.",
+      "Bless-èd Je-sus, bless-èd Je-sus!",
+      "Hear, O hear us when we pray.",
+      "Bless-èd Je-sus, bless-èd Je-sus!",
+      "Hear, O hear us when we *pray."
+    ],
+    [
+      "Ear-ly let us seek Thy fa-vor,",
+      "Ear-ly let us do Thy will;",
+      "Bless-èd Lord and on-ly Sa-vior,",
+      "With Thy love our bo-soms fill.",
+      "Bless-èd Je-sus, bless-èd Je-sus!",
+      "Thou hast loved us, love us still.",
+      "Bless-èd Je-sus, bless-èd Je-sus!",
+      "Thou hast loved us, love us *still."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Tilskrevet Dorothy A. Thrupp (d. 1847), 1836",
+      "melody": "William B. Bradbury (d. 1868), 1859. Sats: William B. Bradbury (d. 1868), 1859",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "barn"
+    ]
+  }
+}

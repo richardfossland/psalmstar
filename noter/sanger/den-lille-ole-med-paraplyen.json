@@ -1,0 +1,55 @@
+{
+  "tittel": "Den lille Ole med paraplyen",
+  "artist": "Peter Lemche / Ole Jacobsen",
+  "noter": "avskrevet/den-lille-ole.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 96,
+  "vers": [
+    [
+      "Den lil-le O-le med pa-ra-ply-en,",
+      "han kjen-ner al-le små-folk i *by-en,",
+      "hver li-ten pi-ke, hver li-ten dreng;",
+      "dem al-le ja-ger han skjelmsk i *seng."
+    ],
+    [
+      "Dog vil han først pa-ra-ply-en bre-de",
+      "og u-skylds hyg-ge om lei-et *spre-de;",
+      "så vil i drøm-me den lil-le fyr",
+      "for-tel-le dei-li-ge e-ven-*tyr."
+    ],
+    [
+      "Han kan for-tel-le om stjer-ner kla-re,",
+      "om him-lens hel-li-ge eng-le-*ska-re",
+      "og om den yn-di-ge, mil-de fe",
+      "som al-le barn vil så gjer-ne *se."
+    ],
+    [
+      "Og har om da-gen de ar-tig væ-ret",
+      "og kjær-lig fa-der og mo-der *æ-ret,",
+      "da kan så gla-de til sengs de gå",
+      "og drøm-me søtt om Guds eng-ler *små."
+    ],
+    [
+      "Og når om mor-ge-nen so-len skin-ner,",
+      "da våk-ner de med små rø-de *kin-ner",
+      "og ten-ker glad på hva de har drømt,",
+      "og kys-ser fa-der og mo-der *ømt."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Peter Lemche (d. 1901), 1873",
+      "melody": "Ole Jacobsen (d. 1921), 1873. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "barn",
+      "kjent"
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "tittel": "Så går vi rundt om en enebærbusk",
+  "artist": "Tradisjonell",
+  "noter": "avskrevet/saa-gaar-vi-rundt.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 116,
+  "vers": [
+    [
+      "Så går vi rundt om en e-+ne-bær-busk,",
+      "e-+ne-bær-busk, e-+ne-bær-busk.",
+      "Så går vi rundt om en e-+ne-bær-busk",
+      "tid-lig man-dags *mor-gen."
+    ],
+    [
+      "Så gjør vi så når vi va-sker +vårt tøy,",
+      "va-sker +vårt tøy, va-sker +vårt tøy.",
+      "Så gjør vi så når vi va-sker +vårt tøy",
+      "tid-lig man-dags *mor-gen."
+    ],
+    [
+      "Så gjør vi så når vi skyl-ler +vårt tøy,",
+      "skyl-ler +vårt tøy, skyl-ler +vårt tøy.",
+      "Så gjør vi så når vi skyl-ler +vårt tøy",
+      "tid-lig tirs-dags *mor-gen."
+    ],
+    [
+      "Så gjør vi så når vi hen-+ger opp +vårt tøy,",
+      "hen-+ger opp +vårt tøy, hen-+ger opp +vårt tøy.",
+      "Så gjør vi så når vi hen-+ger opp +vårt tøy",
+      "tid-lig ons-dags *mor-gen."
+    ],
+    [
+      "Så gjør vi så når vi rul-ler +vårt tøy,",
+      "rul-ler +vårt tøy, rul-ler +vårt tøy.",
+      "Så gjør vi så når vi rul-ler +vårt tøy",
+      "tid-lig tors-dags *mor-gen."
+    ],
+    [
+      "Så gjør vi så når vi stry-ker +vårt tøy,",
+      "stry-ker +vårt tøy, stry-ker +vårt tøy.",
+      "Så gjør vi så når vi stry-ker +vårt tøy",
+      "tid-lig fre-dags *mor-gen."
+    ],
+    [
+      "Så gjør vi så når vi va-sker +vårt gulv,",
+      "va-sker +vårt gulv, va-sker +vårt gulv.",
+      "Så gjør vi så når vi va-sker +vårt gulv",
+      "tid-lig lør-dags *mor-gen."
+    ],
+    [
+      "Så gjør vi så når til kir-+ken vi går,",
+      "kir-ken +vi går, kir-ken +vi går.",
+      "Så gjør vi så når til kir-+ken vi går",
+      "tid-lig søn-dags *mor-gen."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Tradisjonell, trykt 1899",
+      "melody": "Tradisjonell, trykt 1899. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "barn",
+      "jul",
+      "kjent"
+    ]
+  }
+}

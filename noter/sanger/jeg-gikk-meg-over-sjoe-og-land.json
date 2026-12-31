@@ -1,0 +1,85 @@
+{
+  "tittel": "Jeg gikk meg over sjø og land",
+  "artist": "Tradisjonell",
+  "noter": "avskrevet/jeg-gikk-meg-over-sjoe.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 104,
+  "vers": [
+    [
+      "Jeg gikk meg o-ver sjø og land,",
+      "da møt-te meg en gam-mel mann;",
+      "han sa-de så, han spur-te så:",
+      "«Og hvor har du vel hjem-me?»",
+      "«Jeg har hjem-me",
+      "i +Tram-pe-land, Tram-pe-land, Tram-pe-land.",
+      "Al-le de som tram-pe kan,",
+      "de har hjem-me i +Tram-pe-*land.»"
+    ],
+    [
+      "Jeg gikk meg o-ver sjø og land,",
+      "da møt-te meg en gam-mel mann;",
+      "han sa-de så, han spur-te så:",
+      "«Og hvor har du vel hjem-me?»",
+      "«Jeg har hjem-me",
+      "i +Pe-ke-land, Pe-ke-land, Pe-ke-land.",
+      "Al-le de som pe-ke kan,",
+      "de har hjem-me i +Pe-ke-*land.»"
+    ],
+    [
+      "Jeg gikk meg o-ver sjø og land,",
+      "da møt-te meg en gam-mel mann;",
+      "han sa-de så, han spur-te så:",
+      "«Og hvor har du vel hjem-me?»",
+      "«Jeg har hjem-me",
+      "i +Hin-ke-land, Hin-ke-land, Hin-ke-land.",
+      "Al-le de som hin-ke kan,",
+      "de har hjem-me i +Hin-ke-*land.»"
+    ],
+    [
+      "Jeg gikk meg o-ver sjø og land,",
+      "da møt-te meg en gam-mel mann;",
+      "han sa-de så, han spur-te så:",
+      "«Og hvor har du vel hjem-me?»",
+      "«Jeg har hjem-me",
+      "i +Klap-pe-land, Klap-pe-land, Klap-pe-land.",
+      "Al-le de som klap-pe kan,",
+      "de har hjem-me i +Klap-pe-*land.»"
+    ],
+    [
+      "Jeg gikk meg o-ver sjø og land,",
+      "da møt-te meg en gam-mel mann;",
+      "han sa-de så, han spur-te så:",
+      "«Og hvor har du vel hjem-me?»",
+      "«Jeg har hjem-me",
+      "i +Hop-pe-land, Hop-pe-land, Hop-pe-land.",
+      "Al-le de som hop-pe kan,",
+      "de har hjem-me i +Hop-pe-*land.»"
+    ],
+    [
+      "Jeg gikk meg o-ver sjø og land,",
+      "da møt-te meg en gam-mel mann;",
+      "han sa-de så, han spur-te så:",
+      "«Og hvor har du vel hjem-me?»",
+      "«Jeg har hjem-me",
+      "i +Nik-ke-land, Nik-ke-land, Nik-ke-land.",
+      "Al-le de som nik-ke kan,",
+      "de har hjem-me i +Nik-ke-*land.»"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Tradisjonell, trykt 1899",
+      "melody": "Tradisjonell, trykt 1899. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "barn",
+      "kjent"
+    ]
+  }
+}

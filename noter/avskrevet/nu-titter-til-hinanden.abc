@@ -1,0 +1,15 @@
+X: 1
+T: Nu titter til hinanden
+% Skrevet av for hånd av PsalmStar etter «Lege og sange for børn, med melodier, 1899», nr. 51
+% (Nasjonalbiblioteket, fri for alle: digibok_2010101412006). Boka har bare melodien.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: B.S. Ingemann (d. 1862)
+C: Melodi: C.E.F. Weyse (d. 1842)
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 2/4
+L: 1/8
+K: D
+[V: S1V1] "D"A | "D"F3/2 E/ F G | "D"A2 D F | "G"B3/2 B/ B B | "D"A2 z "D"F |
+[V: S1V1] "A7"E3 G | "D"F3 D | "D"A3/2 G/ "Bm"F F | "D"F2 "A"E A |
+[V: S1V1] "D"d3/2 d/ "A7"c B | "D"A2 "Em"G F | "G"B2 B B | "D"A2 z !sintro!"D"D |
+[V: S1V1] "Em"G2 E G | "D"F A "A7"G E | "Asus4"(D2 "A7"C2) | "D"D2 z |]

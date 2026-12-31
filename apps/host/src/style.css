@@ -237,17 +237,39 @@ button:disabled { cursor: default; }
 .fullscreen:hover, .fullscreen:focus-visible { color: var(--text); }
 .fullscreen svg { width: calc(24 * var(--u)); height: calc(24 * var(--u)); fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .fullscreen span { display: none; }
-.screen:has(.lobby) ~ .fullscreen { left: calc(12 * var(--u)); bottom: calc(10 * var(--u)); }
+.screen:has(.lobby) ~ .fullscreen { left: calc(12 * var(--u)); bottom: calc(48 * var(--u)); }
 .screen:has(.lobby) ~ .fullscreen span { display: inline; }
 
 /* Spillemåte og ønsker i sangvalget */
 .listen { margin-top: calc(8 * var(--u)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(8 * var(--u)); }
 .chosen .listen .secondary { margin: 0; }
-.listen .auto { grid-column: 1 / -1; min-height: calc(28 * var(--u)); padding: 0 calc(4 * var(--u)); display: flex; align-items: center; justify-content: space-between; border: 0; background: none; color: var(--text-dim); font-size: calc(19 * var(--u)); font-weight: 700; cursor: pointer; }
-.listen .auto i { position: relative; width: calc(44 * var(--u)); height: calc(24 * var(--u)); border-radius: calc(12 * var(--u)); background: var(--edge); transition: background 0.15s; }
-.listen .auto i::after { content: ""; position: absolute; inset: calc(3 * var(--u)) auto auto calc(3 * var(--u)); width: calc(18 * var(--u)); height: calc(18 * var(--u)); border-radius: 50%; background: var(--text); transition: transform 0.15s; }
-.listen .auto[aria-checked="true"] i { background: var(--glass-gold); }
-.listen .auto[aria-checked="true"] i::after { transform: translateX(calc(20 * var(--u))); background: var(--bg); }
+.length { margin-top: calc(6 * var(--u)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(8 * var(--u)); }
+.chosen .picks-title { margin: 0; }
+.chosen .picks-title h2 { font: 600 calc(35 * var(--u))/1 var(--font-heading); }
+.picks { margin: calc(8 * var(--u)) 0; padding: 0; list-style: none; display: grid; gap: calc(2 * var(--u)); }
+.picks li { display: flex; align-items: center; gap: calc(6 * var(--u)); height: calc(32 * var(--u)); font-size: calc(19 * var(--u)); font-weight: 700; }
+.picks li > b { flex: none; width: 1.1em; color: #ffd873; }
+.picks li > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picks li button { flex: none; width: calc(32 * var(--u)); height: calc(32 * var(--u)); padding: 0; border: 0; border-radius: calc(6 * var(--u)); background: none; color: var(--text-dim); cursor: pointer; }
+.picks li button:hover { background: var(--bg); color: var(--text); }
+.picks li button:disabled { opacity: 0.25; cursor: default; }
+.picks li svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+/* Mange sanger i potpurriet eller mange sangere: resten av panelet rykker sammen. */
+.tight .listen .secondary { min-height: calc(42 * var(--u)); }
+.chosen:has(.warn) .listen .auto { display: none; }
+.tight .picks { margin: calc(4 * var(--u)) 0; gap: 0; }
+.tight .picks li { height: calc(26 * var(--u)); font-size: calc(18 * var(--u)); }
+.tight .picks li button { height: calc(26 * var(--u)); }
+.tight .chip { min-height: calc(38 * var(--u)); }
+.tight .mode-row { min-height: calc(40 * var(--u)); margin-top: calc(8 * var(--u)); }
+.tight .levels { margin-bottom: calc(8 * var(--u)); }
+.tight .length { margin-top: 0; }
+.listen .auto { grid-column: 1 / -1; }
+.auto { min-height: calc(28 * var(--u)); padding: 0 calc(4 * var(--u)); display: flex; align-items: center; justify-content: space-between; gap: calc(12 * var(--u)); border: 0; background: none; color: var(--text-dim); font-size: calc(19 * var(--u)); font-weight: 700; cursor: pointer; }
+.auto i { position: relative; width: calc(44 * var(--u)); height: calc(24 * var(--u)); border-radius: calc(12 * var(--u)); background: var(--edge); transition: background 0.15s; }
+.auto i::after { content: ""; position: absolute; inset: calc(3 * var(--u)) auto auto calc(3 * var(--u)); width: calc(18 * var(--u)); height: calc(18 * var(--u)); border-radius: 50%; background: var(--text); transition: transform 0.15s; }
+.auto[aria-checked="true"] i { background: var(--glass-gold); }
+.auto[aria-checked="true"] i::after { transform: translateX(calc(20 * var(--u))); background: var(--bg); }
 .mode-row { margin-top: calc(12 * var(--u)); min-height: calc(48 * var(--u)); padding: 0 calc(14 * var(--u)); display: flex; align-items: center; justify-content: space-between; border: 2px solid var(--edge); border-radius: calc(8 * var(--u)); background: none; color: var(--text); font-size: calc(20 * var(--u)); font-weight: 700; cursor: pointer; }
 .mode-row span { color: var(--text-dim); }
 .mode-row b { color: #ffd873; }
@@ -495,16 +517,25 @@ button:disabled { cursor: default; }
 .hud header .judge b { color: #ffd873; }
 
 /* Falske kunngjøringer i lobbyen */
-.announce { margin: auto 0 calc(16 * var(--u)); padding: calc(8 * var(--u)) calc(14 * var(--u)); border-left: calc(4 * var(--u)) solid var(--glass-gold); background: var(--panel); font-size: calc(18 * var(--u)); line-height: 1.25; animation: sier 0.35s ease-out; }
-.announce b { color: #ffd873; }
-.announce + .actions { margin-top: 0; }
+/* Kunngjøringene ruller nederst over hele skjermen, som på en nyhetskanal. */
+.ticker { position: fixed; left: 0; right: 0; bottom: 0; height: calc(40 * var(--u)); display: flex; align-items: center; background: var(--panel); border-top: calc(2 * var(--u)) solid var(--glass-gold); font-size: calc(20 * var(--u)); line-height: 1; }
+.ticker > b { flex: none; height: 100%; padding: 0 calc(16 * var(--u)); display: grid; place-content: center; background: var(--glass-gold); color: var(--on-gold); font-weight: 800; }
+.ticker > div { flex: 1; min-width: 0; overflow: hidden; }
+.ticker span::after { content: "◆"; margin: 0 calc(22 * var(--u)); color: var(--glass-gold); font-size: 0.7em; }
+.ticker .track { display: flex; width: max-content; animation: rull linear infinite; }
+.ticker p { flex: none; margin: 0; white-space: nowrap; }
+@keyframes rull { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker .track { animation: none; } }
+.lobby .rose { top: calc(12 * var(--u)); }
+.lobby main { top: calc(12 * var(--u)); }
 
 /* Bibel eller kjøleskapsmagnet? */
 .quiz { display: flex; flex-direction: column; padding: calc(28 * var(--u)) calc(48 * var(--u)) 0; }
 .quiz header { display: flex; align-items: baseline; gap: calc(24 * var(--u)); }
 .quiz h1 { font: 700 calc(50 * var(--u))/1 var(--font-heading); color: var(--glass-gold); }
+.quiz header .auto { margin-left: auto; }
 .quiz header p { font-size: calc(22 * var(--u)); color: var(--text-dim); }
-.quiz header .link { margin-left: auto; font-size: calc(20 * var(--u)); font-weight: 700; }
+.quiz header .link { font-size: calc(20 * var(--u)); font-weight: 700; }
 .quiz .quote { flex: 1; min-height: 0; margin: calc(26 * var(--u)) calc(40 * var(--u)); padding: calc(28 * var(--u)) calc(56 * var(--u)); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(30 * var(--u)); border: calc(4 * var(--u)) solid var(--edge); border-radius: calc(16 * var(--u)); background: var(--panel); text-align: center; animation: sier 0.35s ease-out; }
 .quote blockquote { margin: 0; font-size: calc(62 * var(--u)); font-weight: 800; line-height: 1.12; text-wrap: balance; }
 .quote blockquote.long { font-size: calc(50 * var(--u)); }
@@ -541,4 +572,4 @@ button:disabled { cursor: default; }
 .prizes .lancet { height: calc(200 * var(--u)); margin: calc(14 * var(--u)) 0; }
 .prizes .name { max-width: 100%; font-size: calc(27 * var(--u)); font-weight: 800; line-height: 1.1; }
 .prizes p { margin-top: calc(8 * var(--u)); font-size: calc(19 * var(--u)); line-height: 1.25; color: var(--text-dim); text-wrap: balance; }
-@media (prefers-reduced-motion: reduce) { .prizes li, .quote .truth, .announce { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .prizes li, .quote .truth { animation: none; } }

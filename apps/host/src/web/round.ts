@@ -18,6 +18,7 @@ import scoringWasmUrl from "../../../../crates/psalmstar-wasm/pkg/psalmstar_wasm
 import pitchWasmUrl from "../../../../crates/pitch-wasm/pkg/pitch_wasm_bg.wasm?url";
 import workletUrl from "../../../../crates/pitch-wasm/pkg/pitch-worklet.js?url";
 import { createWebFeed, type GameFeed } from "../feed";
+import { buildSound } from "./planSound";
 import { createFramePump, DEFAULT_MIC, micDevices, roundConfigJson, toSongTime, type WebRequest } from "./roundSetup";
 import type { WebSong } from "./songs";
 
@@ -90,7 +91,7 @@ export async function startWebRound(
 
   cleanups.push(() => void ctx.close());
   try {
-    const [buffer] = await Promise.all([loadAudio(ctx, song.audioUrl, opts.signal), loadScoring()]);
+    const [buffer] = await Promise.all([song.sound ? buildSound(ctx, song.sound, opts.signal) : loadAudio(ctx, song.audioUrl, opts.signal), loadScoring()]);
 
     // Mikrofoner først: klokka trenger inngangsforsinkelsen de oppgir.
     const mics = new Map<string, Mic>();

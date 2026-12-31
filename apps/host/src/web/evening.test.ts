@@ -3,9 +3,9 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { addQuiz, addRound, assignTeams, awards, moveToOtherTeam, NEW_EVENING, readEvening, saveEvening, shuffleTeams, standings, teamTurn, turnsOf, type Evening, type TeamId } from "./evening";
 
 const player = (id: string): Player => ({ id, name: id.toUpperCase(), color: "#fff", avatar: "fisk", source: { kind: "phone" }, latencyMs: 0, connected: true });
-const sing = (e: Evening, scores: Record<string, number>, o: { mode?: GameMode; team?: TeamId; together?: number; songId?: string } = {}) =>
+const sing = (e: Evening, scores: Record<string, number>, o: { mode?: GameMode; team?: TeamId; together?: number; songIds?: string[] } = {}) =>
   addRound(e, {
-    songId: o.songId ?? "s",
+    songIds: o.songIds ?? ["s"],
     mode: o.mode ?? "duel",
     team: o.team ?? 0,
     together: o.together ?? null,
@@ -16,7 +16,7 @@ const sing = (e: Evening, scores: Record<string, number>, o: { mode?: GameMode; 
 describe("toppliste", () => {
   it("legger alle poeng sammen, og like poeng gir samme plass", () => {
     let e = sing(NEW_EVENING, { a: 5000, b: 7000 });
-    e = sing(e, { a: 4000, c: 9000 }, { songId: "t" });
+    e = sing(e, { a: 4000, c: 9000 }, { songIds: ["t"] });
     expect(standings(e).map((s) => [s.id, s.points, s.songs, s.place])).toEqual([
       ["a", 9000, 2, 1],
       ["c", 9000, 1, 1],
@@ -78,11 +78,11 @@ describe("lagring", () => {
 });
 
 describe("tullepriser", () => {
-  it("går til den det gjelder, og quizen rører ikke sangpoengene", () => {
+  it("går til den det gjelder, og quizen gir litt bonus på topplista", () => {
     let e = sing(NEW_EVENING, { a: 9000, b: 300, c: 4000 });
-    e = sing(e, { a: 2000 }, { songId: "t" });
+    e = sing(e, { a: 2000 }, { songIds: ["t"] });
     e = addQuiz(addQuiz(e, [player("c")]), [player("c"), player("b")]);
-    expect(standings(e).map((s) => s.points)).toEqual([11000, 4000, 300]);
+    expect(standings(e).map((s) => s.points)).toEqual([11000, 4500, 550]);
     expect(awards(e).map((x) => [x.id, x.winners.map((w) => w.id).join(), x.n])).toEqual([
       ["skriftlaerd", "c", 2],
       ["halleluja", "a", 9000],
@@ -91,6 +91,11 @@ describe("tullepriser", () => {
     ]);
     const short = awards(sing(NEW_EVENING, { a: 9000, b: 300 }));
     expect(short.at(-1)).toMatchObject({ id: "bom", n: 300 });
+  });
+  it("har med dem som bare har svart på quizen, uten at de har sunget", () => {
+    const e = addQuiz(sing(NEW_EVENING, { a: 100 }), [player("b")]);
+    expect(standings(e).map((s) => [s.id, s.points, s.songs, s.place])).toEqual([["b", 250, 0, 1], ["a", 100, 1, 2]]);
+    expect(turnsOf(e).has("b")).toBe(false);
   });
   it("deler ikke ut noe når alle er like gode, eller ingen har sunget", () => {
     expect(awards(NEW_EVENING)).toEqual([]);

@@ -64,8 +64,7 @@
     "turnering": "Turnering",
     "soloKort": "Solo",
     "arrangor": "Slik gjør dere",
-    "quiz": "Quiz",
-    "kunngjoring": "Kunngjøring"
+    "quiz": "Quiz"
   },
   "fullskjerm": {
     "paa": "Fullskjerm",
@@ -139,7 +138,10 @@
     "lagSynger": "{lag} synger",
     "avslutt": "Avslutt kvelden",
     "melodi": "Melodistemme",
-    "melodiHjelp": "Spiller melodien svakt sammen med orgelet, til hjelp for dem som ikke kan salmen."
+    "melodiHjelp": "Spiller melodien svakt sammen med orgelet, til hjelp for dem som ikke kan salmen.",
+    "lengde": "Lengde",
+    "lang": "Hele salmen",
+    "kort": "Kort versjon"
   },
   "resultatknapper": {
     "nySang": "Velg neste sang",
@@ -303,13 +305,15 @@
     "visFasit": "Vis svaret",
     "neste": "Neste sitat",
     "resultat": "Se resultatet",
-    "riktige": "Riktig svar fra",
+    "riktige": "+{n} poeng til",
     "ingen": "Ingen fikk den. Kjøleskapet vinner.",
     "ferdig": "Hvem kan skriften?",
-    "ferdigTekst": "Riktige svar av {av}",
+    "ferdigTekst": "Riktige svar av {av}. Hvert av dem ga {n} poeng på topplista.",
     "alleNull": "Null riktige. Magnetene ler av dere.",
     "fem": "Fem til",
-    "knapp": "Quiz"
+    "knapp": "Quiz",
+    "auto": "Quiz mellom salmene",
+    "hoppOver": "Hopp over"
   },
   "priser": {
     "tittel": "Kveldens priser",
@@ -337,5 +341,19 @@
       "navn": "Kveldens berg-og-dal-bane",
       "tekst": "{n} poeng mellom beste og verste salme. Vi ble bilsyke."
     }
+  },
+  "potpurri": {
+    "navn": "Potpurri",
+    "lag": "Lag potpurri",
+    "enSang": "Velg én sang",
+    "tittel": "Potpurri",
+    "hjelp": "Trykk på {min} til {max} sanger i lista. Orgelet spiller seg fra den ene til den neste.",
+    "lang": "To vers av hver",
+    "kort": "Ett vers av hver",
+    "flyttOpp": "Flytt {sang} opp",
+    "fjern": "Fjern {sang}",
+    "nestemann": "Nå kommer: {sang}",
+    "av": "{n} av {av} i potpurriet",
+    "antall": "{n} av {av} sanger"
   }
 }

@@ -1,6 +1,7 @@
 // Lager en ferdig sang av noter og tekst: `pnpm lag:sang den-store-hvite-flokk`
 //   inn: noter/sanger/<id>.json (tekst, tempo, rettigheter) og ABC-fila den peker på
-//   ut:  songs/<id>/song.txt, audio.mp3 og psalmstar.json
+//   ut:  songs/<id>/song.txt, audio.mp3 og psalmstar.json,
+//        og orgel.json med det nettleseren trenger for å korte ned sangen og lage overganger
 // Trenger ffmpeg. Samme noter gir både lyd og sangfil, så de går alltid i takt.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -8,8 +9,9 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseAbc } from "./abc.mjs";
-import { renderOrgan, toWav } from "./orgel.mjs";
-import { buildSong, toUltraStar } from "./sang.mjs";
+import { gainOf, renderOrgan, toWav } from "./orgel.mjs";
+import { buildSong, organInfo, toUltraStar } from "./sang.mjs";
+import { harmonise } from "./stemmer.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
 /** Stillhet før første tone. */
@@ -26,7 +28,9 @@ if (!id || !/^[a-z0-9-]+$/.test(id)) {
   process.exit(1);
 }
 const spec = JSON.parse(readFileSync(join(root, "noter/sanger", `${id}.json`), "utf8"));
-const abc = parseAbc(readFileSync(join(root, "noter", spec.noter), "utf8"));
+let abc = parseAbc(readFileSync(join(root, "noter", spec.noter), "utf8"));
+// Bare melodi og besifring: da setter vi de andre stemmene selv.
+if (Object.keys(abc.voices).length === 1) abc = harmonise(abc, spec.melodi);
 const song = buildSong(abc, spec);
 
 const sec = (q) => LEAD_SEC + (q * 60) / spec.tempo;
@@ -37,7 +41,8 @@ const notes = song.notes.map((n) => {
   const cut = isBreath(end) ? BREATH_SEC : repeats ? REPEAT_SEC : 0;
   return { voice: n.voice, midi: n.midi, startSec: sec(n.start), endSec: sec(end) - cut };
 });
-const wav = toWav(renderOrgan(notes, { seconds: sec(song.length) + TAIL_SEC, melody: spec.melodi, bass: spec.bass }));
+const sound = renderOrgan(notes, { seconds: sec(song.length) + TAIL_SEC, melody: spec.melodi, bass: spec.bass });
+const wav = toWav(sound);
 
 const out = join(root, "songs", id);
 mkdirSync(out, { recursive: true });
@@ -53,4 +58,6 @@ writeFileSync(
   toUltraStar(song, { tittel: spec.tittel, artist: spec.artist, lyd: "audio.mp3", tempo: spec.tempo, startMs: LEAD_SEC * 1000 }),
 );
 writeFileSync(join(out, "psalmstar.json"), `${JSON.stringify({ id, ...spec.meta }, null, 2)}\n`);
+const info = { tempo: spec.tempo, gain: Number(gainOf(sound).toFixed(4)), ...organInfo(abc, song, (q) => Math.round(sec(q) * 1000)) };
+writeFileSync(join(out, "orgel.json"), `${JSON.stringify(info)}\n`);
 console.log(`${id}: ${sec(song.length).toFixed(0)} s, ${song.lines.length} linjer, ${song.lines.flat().length} toner`);

@@ -42,6 +42,31 @@ export const spaced = (n: number): string => Math.round(n).toString().replace(/\
 /** Brukeren har bedt maskinen om mindre bevegelse. */
 export const calm = (): boolean => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** Så lenge bruker hver bokstav på å rulle forbi. */
+const TICK_SEC = 0.1;
+const TICKED = 8;
+
+/** Falske kunngjøringer som ruller over skjermen, som på en nyhetskanal. Rekken står to ganger, så den går i ring uten hopp. */
+export function Ticker({ label, lines }: { label: string; lines: readonly string[] }) {
+  const row = useMemo(() => lines.map((l) => [Math.random(), l] as const).sort((a, b) => a[0] - b[0]).slice(0, TICKED).map(([, l]) => l), [lines]);
+  return (
+    <aside class="ticker" aria-label={label}>
+      <b>{label}</b>
+      <div>
+        <div class="track" style={{ animationDuration: `${row.join("").length * TICK_SEC}s` }}>
+          {[false, true].map((copy) => (
+            <p key={String(copy)} aria-hidden={copy}>
+              {row.map((l) => (
+                <span key={l}>{l}</span>
+              ))}
+            </p>
+          ))}
+        </div>
+      </div>
+    </aside>
+  );
+}
+
 /** Så lenge bygges resultatet opp. Samme tid og kurve som `fyll` i style.css. */
 export const BUILD_MS = 1800;
 

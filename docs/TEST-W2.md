@@ -47,6 +47,12 @@ Trengs: PC med storskjerm og høyttaler, fire mobiler (minst én iPhone og én A
 6. Lås en mobil i fem minutter mellom to salmer. Den skal få plassen og poengene sine tilbake.
 7. Trykk «Avslutt kvelden». Poengene skal være summen av alt dere har sunget.
 
+## Kort versjon og potpurri
+
+1. Velg «Kort versjon» og syng en salme. Hører dere hvor det er klippet, like før siste tone?
+2. Lag et potpurri med tre barnesanger. Er pausen mellom sangene passe lang? Skjønner alle når de skal begynne å synge igjen?
+3. Prøv sanger i svært ulikt tempo etter hverandre. Låter overgangen naturlig?
+
 ## Solo
 
 Trykk «Syng solo» i lobbyen. Prøv med og uten hodetelefoner, i Chrome og Safari.
@@ -68,7 +74,9 @@ Trykk «Syng solo» i lobbyen. Prøv med og uten hodetelefoner, i Chrome og Safa
 
 1. Går tøys og bibelvers på skift øverst til venstre? Rekker dere å lese dem mens dere synger?
 2. Er tonen passe frekk for gruppa? Tekstene ligger i `content/commentary.nb.json`, `dom.nb.json` og `kunngjoringer.nb.json`.
-3. Trykk «Quiz» i lobbyen. Rekker alle å svare på 20 sekunder? Er noen sitater for lette?
+3. Syng to salmer. Quizen skal komme av seg selv når dere trykker «Ny sang». Er ett sitat passe, og er 250 poeng passe bonus?
+   Trykk også «Quiz» i lobbyen. Rekker alle å svare på 20 sekunder? Er noen sitater for lette?
+   Kunngjøringene ruller nederst i lobbyen. Går de passe fort?
 4. Trykk «Avslutt kvelden» og «Del ut prisene». Ler dere, også den som får «Mest høykirkelige bom»?
 
 ## Lydsjekken med ekte utstyr

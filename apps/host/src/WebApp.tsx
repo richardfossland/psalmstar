@@ -25,8 +25,9 @@ import { addQuiz, addRound, assignTeams, moveToOtherTeam, NEW_EVENING, readEveni
 import { drawCup, matchOf, nextMatch, readCup, reportOf, saveCup, stepCup, type Cup, type Match } from "./web/cup";
 import type { GroupId } from "./web/groups";
 import { startRoomRound } from "./web/roomRound";
-import { bestOf, readSolo, saveSolo, withRun, type SoloState } from "./web/solo";
+import { bestOf, readSolo, recordId, saveSolo, withRun, type SoloState } from "./web/solo";
 import { startSoloRound } from "./web/soloRound";
+import { MAX_MEDLEY, medley, MIN_MEDLEY, shorten, type MedleyPart } from "./web/medley";
 import { usePreview } from "./web/preview";
 import { practiceSong, webSongs, type WebSong } from "./web/songs";
 import { applySync, runSyncCheck } from "./web/syncCheck";
@@ -41,11 +42,12 @@ type View =
   | { v: "songs"; match?: boolean }
   | { v: "cup" }
   | { v: "arrange" }
-  | { v: "quiz" }
+  /** `pause`: ett sitat mellom to salmer. */
+  | { v: "quiz"; pause?: boolean }
   /** Vinduet og mikrofonen, eller sangvalget. */
   | { v: "solo"; step: "mic" | "songs" }
   | { v: "finale" }
-  | { v: "game"; n: number; feed: GameFeed; practice: boolean; solo?: SoloHud; match?: Match };
+  | { v: "game"; n: number; feed: GameFeed; practice: boolean; solo?: SoloHud; match?: Match; medley?: readonly MedleyPart[] };
 
 const songOf = (id: string) => webSongs().find((s) => s.summary.id === id);
 
@@ -53,6 +55,8 @@ export function WebApp() {
   const room = useMemo(() => new HostRoom(), []);
   const [view, setView] = useState<View>({ v: "lobby" });
   const [songId, setSongId] = useState(() => webSongs()[0]?.summary.id ?? "");
+  /** Sangene i potpurriet, eller `null` når det er én vanlig salme. */
+  const [picks, setPicks] = useState<readonly string[] | null>(null);
   const [difficulty, setDifficulty] = useState<Difficulty>("medium");
   const [chosen, setChosen] = useState<readonly string[] | null>(null);
   const [group, setGroup] = useState<GroupId>("kjent");
@@ -68,6 +72,7 @@ export function WebApp() {
   /** Laget som synger i runden som vises. `null` når det ikke er lagspill. */
   const [singingTeam, setSingingTeam] = useState<TeamId | null>(null);
   const lastSingers = useRef<string[]>([]);
+  const lastSong = useRef<WebSong | undefined>(undefined);
   const games = useRef(0);
   const [solo, setSolo] = useState(readSolo);
   useEffect(() => saveSolo(solo), [solo]);
@@ -100,6 +105,28 @@ export function WebApp() {
     if (!song || round.busy || preview.id === id) return;
     if (sound.setup.autoPreview || preview.id) preview.play(song);
   };
+  /** Salmen slik den er valgt nå: hel eller kort. */
+  const chosenSong = () => {
+    const song = songOf(songId);
+    return song && sound.setup.short ? shorten(song) : song;
+  };
+  const potpourri = useMemo(() => {
+    const songs = (picks ?? []).flatMap((id) => songOf(id) ?? []);
+    return songs.length >= MIN_MEDLEY ? medley(songs, sound.setup.short, uiText.potpurri.navn) : undefined;
+  }, [picks, sound.setup.short]);
+  const changePicks = (next: readonly string[] | null) => {
+    if (round.busy) return;
+    preview.stop();
+    setPicks(next);
+  };
+  /** Trykk på en sang i lista. I et potpurri legges den til, eller tas bort. */
+  const pick = (id: string) => {
+    if (!picks) return browse(id);
+    if (picks.includes(id)) return changePicks(picks.filter((x) => x !== id));
+    if (round.busy || picks.length >= MAX_MEDLEY || !songOf(id)?.organ) return;
+    setPicks([...picks, id]);
+    browse(id);
+  };
   const setAutoPreview = (autoPreview: boolean) => {
     sound.change({ autoPreview });
     const song = songOf(songId);
@@ -118,7 +145,7 @@ export function WebApp() {
 
   // Lukkes fanen, er poengene borte. Nettleseren spør først.
   const reloading = useRef(false);
-  const hasPoints = evening.singers.length > 0;
+  const hasPoints = standings(evening).length > 0;
   useEffect(() => {
     if (!hasPoints) return;
     const ask = (e: BeforeUnloadEvent) => {
@@ -137,7 +164,7 @@ export function WebApp() {
     round.stop();
     setView(to);
   };
-  const showRound = (feed: GameFeed, practice: boolean, more: { solo?: SoloHud; match?: Match } = {}) => setView({ v: "game", n: ++games.current, feed, practice, ...more });
+  const showRound = (feed: GameFeed, practice: boolean, more: { solo?: SoloHud; match?: Match; medley?: readonly MedleyPart[] } = {}) => setView({ v: "game", n: ++games.current, feed, practice, ...more });
 
   const here = () => room.roster.players.filter((p) => p.player.connected).map((p) => p.player.id);
 
@@ -147,6 +174,7 @@ export function WebApp() {
     preview.stop();
     const ctx = new AudioContext({ latencyHint: "interactive" });
     const how = practice || match ? "duel" : mode;
+    const ids = song.medley?.map((m) => m.id) ?? [song.summary.id];
     if (match) cupBefore.current = cupNow.current;
     const r = await round.start(ctx, (base) =>
       startRoomRound(ctx, room.roster, {
@@ -161,8 +189,8 @@ export function WebApp() {
             () => setTimeout(() => round.round.current === r && go({ v: "lobby" }), 1500)
           : ({ results, together }, players) => {
               before.current = latest.current;
-              setEvening((k) => addRound(k, { songId: song.summary.id, mode: how, players, results, together, team }));
-              room.roster.fulfil(song.summary.id);
+              setEvening((k) => addRound(k, { songIds: ids, mode: how, players, results, together, team }));
+              for (const id of ids) room.roster.fulfil(id);
               if (match && cupBefore.current) void stepCup(cupBefore.current, reportOf(match, results)).then(setCup, round.report);
               // Får ikke alle plass samtidig, er det noen andre sin tur.
               if (!match && here().length > maxSingers(mode)) setChosen(null);
@@ -174,18 +202,21 @@ export function WebApp() {
       setView((v) => (v.v === "game" ? (practice ? { v: "lobby" } : { v: "songs", match: !!match }) : v));
       return;
     }
-    if (!practice) lastSingers.current = singers;
+    if (!practice) {
+      lastSingers.current = singers;
+      lastSong.current = song;
+    }
     setSingingTeam(how === "teams" ? team : null);
-    showRound(r.feed, practice, { match });
+    showRound(r.feed, practice, { match, medley: song.medley });
   };
 
   /** Kalles rett fra klikket, som `startRoom`. */
   const startSolo = async () => {
-    const song = songOf(songId);
+    const song = chosenSong();
     if (!song || round.busy) return;
     preview.stop();
     const ctx = new AudioContext({ latencyHint: "interactive" });
-    const best = bestOf(solo, songId, difficulty);
+    const best = bestOf(solo, recordId(song), difficulty);
     const pace: SoloHud["pace"] = { current: null };
     const r = await round.start(ctx, (base) =>
       startSoloRound(ctx, {
@@ -196,7 +227,7 @@ export function WebApp() {
         best,
         onPace: (diff) => (pace.current = diff),
         onLatency: (latencyMs) => changeSolo({ latencyMs }),
-        onFinished: (run) => setSolo((s) => withRun(s, song.summary.id, difficulty, run)),
+        onFinished: (run) => setSolo((s) => withRun(s, recordId(song), difficulty, run)),
       }),
     );
     if (r) showRound(r.feed, false, { solo: { best, pace, onMic: () => go({ v: "solo", step: "mic" }) } });
@@ -330,7 +361,12 @@ export function WebApp() {
             onShuffle={() => setEvening((e) => shuffleTeams(e, here()))}
             onFinale={openFinale}
             turns={turns}
-            onSong={browse}
+            onSong={match ? browse : pick}
+            short={sound.setup.short}
+            onShort={(short) => sound.change({ short })}
+            picks={picks}
+            onPicks={changePicks}
+            medley={potpourri}
             previewing={preview.id === songId}
             onPreview={() => togglePreview(songId)}
             autoPreview={sound.setup.autoPreview}
@@ -347,15 +383,15 @@ export function WebApp() {
             onBack={() => go({ v: match ? "cup" : "lobby" })}
             onStart={(singers) => {
               // Rekkefølgen fra oppsettet: den øverste står til venstre.
-              if (match) void startRoom(songOf(songId), match.ids, false, 0, match.match);
-              else void startRoom(songOf(songId), singers, false, teamTurn(evening, here()));
+              if (match) void startRoom(chosenSong(), match.ids, false, 0, match.match);
+              else void startRoom(picks ? potpourri : chosenSong(), singers, false, teamTurn(evening, here()));
             }}
           />
         );
       case "arrange":
         return <Arrange onBack={() => go({ v: "lobby" })} />;
       case "quiz":
-        return <Quiz room={room} onRight={(right) => setEvening((e) => addQuiz(e, right))} onSongs={() => go({ v: cup ? "cup" : "songs" })} onBack={() => go({ v: "lobby" })} />;
+        return <Quiz room={room} pause={!!view.pause} auto={sound.setup.autoQuiz} onAuto={(autoQuiz) => sound.change({ autoQuiz })} onRight={(right) => setEvening((e) => addQuiz(e, right))} onSongs={() => go({ v: cup ? "cup" : "songs" })} onBack={() => go({ v: "lobby" })} />;
       case "cup":
         return (
           <CupScreen
@@ -410,6 +446,8 @@ export function WebApp() {
             solo={solo}
             songId={songId}
             onSong={browse}
+            short={sound.setup.short}
+            onShort={(short) => sound.change({ short })}
             group={group}
             onGroup={setGroup}
             difficulty={difficulty}
@@ -447,6 +485,7 @@ export function WebApp() {
   const game = (g: Extract<View, { v: "game" }>) => {
     const alone = g.solo !== undefined;
     const back = () => go(g.match ? { v: "cup" } : alone ? { v: "solo", step: "songs" } : { v: g.practice ? "lobby" : "songs" });
+    const quizNext = sound.setup.autoQuiz && !alone && !g.match && !g.practice && ids.length > 0;
     // «Syng igjen» gjelder dem som fortsatt er her.
     const again = () => {
       if (g.match) {
@@ -454,11 +493,11 @@ export function WebApp() {
         if (lastSingers.current.some((id) => !ids.includes(id)) || !cupBefore.current) return back();
         setCup(cupBefore.current);
         cupNow.current = cupBefore.current;
-        void startRoom(songOf(songId), lastSingers.current, false, 0, g.match);
+        void startRoom(lastSong.current, lastSingers.current, false, 0, g.match);
         return;
       }
       const left = lastSingers.current.filter((id) => ids.includes(id));
-      if (left.length >= minPlayers(mode)) void startRoom(songOf(songId), left, false);
+      if (left.length >= minPlayers(mode)) void startRoom(lastSong.current, left, false);
       else back();
     };
     const nextTeam = teamTurn(evening, ids);
@@ -470,6 +509,7 @@ export function WebApp() {
           key={g.n}
           next={next}
           solo={g.solo}
+          medley={g.medley}
           match={g.match && matchHud(g.match)}
           evening={alone || g.match ? undefined : evening}
           before={before.current}
@@ -479,7 +519,7 @@ export function WebApp() {
           feed={g.feed}
           practice={g.practice}
           isConnected={alone ? undefined : isConnected}
-          onNewSong={back}
+          onNewSong={quizNext ? () => go({ v: "quiz", pause: true }) : back}
           // Lagene synger annenhver gang, så da er det ingen omkamp på samme lag.
           onAgain={alone ? () => void startSolo() : singingTeam !== null ? undefined : again}
         />
