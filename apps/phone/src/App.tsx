@@ -249,7 +249,7 @@ function Ticker() {
     <aside class="ticker" aria-label={noticeLabel}>
       <b>{noticeLabel}</b>
       <div>
-        <div class="track" style={{ animationDuration: `${row.join("").length * 0.12}s` }}>
+        <div class="track" style={{ animationDuration: `${row.join("").length * 0.22}s` }}>
           {[false, true].map((copy) => (
             <p key={String(copy)} aria-hidden={copy}>
               {row.map((l) => (

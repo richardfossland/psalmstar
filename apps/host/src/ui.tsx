@@ -43,7 +43,7 @@ export const spaced = (n: number): string => Math.round(n).toString().replace(/\
 export const calm = (): boolean => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Så lenge bruker hver bokstav på å rulle forbi. */
-const TICK_SEC = 0.1;
+const TICK_SEC = 0.18;
 const TICKED = 8;
 
 /** Falske kunngjøringer som ruller over skjermen, som på en nyhetskanal. Rekken står to ganger, så den går i ring uten hopp. */
