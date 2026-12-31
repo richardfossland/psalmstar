@@ -5,7 +5,7 @@ import type { HostRoom } from "../../room/hostRoom";
 import { Icon } from "../../ui";
 import { uiText } from "../../uiText";
 import type { GroupId } from "../../web/groups";
-import { MAX_MEDLEY, MIN_MEDLEY, shorten } from "../../web/medley";
+import { MAX_MEDLEY, MIN_MEDLEY, shorten, surprise } from "../../web/medley";
 import { songMinutes } from "../../web/preview";
 import { webSongs, type WebSong } from "../../web/songs";
 import { countWishes } from "../../web/wishes";
@@ -61,7 +61,7 @@ interface Props {
 
 /** Alle sangene i en liste til venstre, og den valgte med sangere og nivå til høyre. */
 export function SongSelect(p: Props) {
-  const [panel, setPanel] = useState<"song" | "people" | "mode">("song");
+  const [panel, setPanel] = useState<"song" | "people">("song");
   const players = p.room.players.value.filter((q) => q.player.connected).map((q) => q.player);
   const here = players.map((q) => q.id);
   const { teamOf } = p.evening;
@@ -75,6 +75,7 @@ export function SongSelect(p: Props) {
   const whole = webSongs().find((s) => s.summary.id === p.songId);
   const song = whole && p.short ? shorten(whole) : whole;
   const picks = p.match ? null : p.picks;
+  const tight = picks ? picks.length > 2 : !p.match;
 
   return (
     <div class="screen">
@@ -100,6 +101,7 @@ export function SongSelect(p: Props) {
           }
           songId={p.songId}
           picked={picks ?? undefined}
+          onDraw={picks ? (songs) => p.onPicks(surprise(songs.length < MAX_MEDLEY ? webSongs() : songs, sung)) : undefined}
           onSong={p.onSong}
           group={p.group}
           onGroup={p.onGroup}
@@ -115,14 +117,12 @@ export function SongSelect(p: Props) {
             )
           }
         />
-        {panel === "mode" ? (
-          <Modes mode={p.mode} onMode={p.onMode} onDone={() => setPanel("song")} />
-        ) : panel === "people" && teams ? (
+        {panel === "people" && teams ? (
           <Teams players={players} evening={p.evening} onMove={p.onMove} onShuffle={p.onShuffle} onDone={() => setPanel("song")} />
         ) : panel === "people" ? (
           <People players={players} singers={singers} max={maxSingers(p.mode)} onChosen={p.onChosen} onDone={() => setPanel("song")} />
         ) : (
-          <section class={(picks ? picks.length > 3 : singers.length > 2) ? "chosen tight" : "chosen"} aria-label={t.valgt}>
+          <section class={tight ? "chosen tight" : "chosen"} aria-label={t.valgt}>
             {picks ? (
               <Picks picks={picks} onPicks={p.onPicks} medley={p.medley} short={p.short} onShort={p.onShort} busy={p.busy} />
             ) : (
@@ -133,10 +133,7 @@ export function SongSelect(p: Props) {
               </>
             )}
             {!p.match && (
-              <button class="mode-row" onClick={() => setPanel("mode")}>
-                <span>{uiText.spillemaate.tittel}</span>
-                <b>{uiText.spillemaate[p.mode].navn}</b>
-              </button>
+              <Modes mode={p.mode} onMode={p.onMode} />
             )}
             <div class="heading">
               <h3>{p.match ? p.match.label : teams && singers.length ? t.lagSynger.replace("{lag}", uiText.lag[team]) : t.hvemSynger}</h3>
@@ -164,7 +161,7 @@ export function SongSelect(p: Props) {
                   ))}
               </ul>
             )}
-            <Levels difficulty={p.difficulty} onDifficulty={p.onDifficulty} />
+            <Levels heading={!!p.match} difficulty={p.difficulty} onDifficulty={p.onDifficulty} />
             {p.error && (
               <p class="warn" role="alert">
                 {p.error}
@@ -256,23 +253,17 @@ function People({
   );
 }
 
-function Modes({ mode, onMode, onDone }: { mode: PlayMode; onMode: (m: PlayMode) => void; onDone: () => void }) {
+/** Spillemåtene står alltid framme. Forklaringen er i verktøytipset og på «Slik gjør dere». */
+function Modes({ mode, onMode }: { mode: PlayMode; onMode: (m: PlayMode) => void }) {
   const m = uiText.spillemaate;
   return (
-    <section class="chosen" aria-label={m.tittel}>
-      <h2>{m.tittel}</h2>
-      <div class="modes" role="group" aria-label={m.tittel}>
-        {MODES.map((id) => (
-          <button key={id} class={id === mode ? "mode on" : "mode"} aria-pressed={id === mode} onClick={() => onMode(id)}>
-            <b>{m[id].navn}</b>
-            <span>{m[id].tekst}</span>
-          </button>
-        ))}
-      </div>
-      <button class="primary" onClick={onDone}>
-        {m.ferdig}
-      </button>
-    </section>
+    <div class="modes" role="group" aria-label={m.tittel}>
+      {MODES.map((id) => (
+        <button key={id} class={id === mode ? "chip on" : "chip"} aria-pressed={id === mode} title={m[id].tekst} onClick={() => onMode(id)}>
+          {m[id].navn}
+        </button>
+      ))}
+    </div>
   );
 }
 

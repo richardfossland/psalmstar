@@ -98,9 +98,5 @@ button { font: 800 22px var(--font-text); cursor: pointer; touch-action: manipul
 /* Kunngjøringene ruller over hele bredden. */
 .ticker { position: relative; margin: 0 -24px; text-align: left; border-block: 2px solid var(--edge); background: var(--panel); overflow: hidden; }
 .ticker > b { display: block; padding: 6px 24px 0; color: #ffd873; font-size: 15px; }
-.ticker span { padding: 2px 44px 8px 0; font-size: 18px; display: inline-block; }
-.ticker p { padding-left: 24px; }
-.ticker .track { display: flex; width: max-content; animation: rull linear infinite; }
-.ticker p { flex: none; box-sizing: border-box; margin: 0; white-space: nowrap; }
-@keyframes rull { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .ticker .track { animation: none; } }
+.ticker span { padding: 2px 44px 8px 0; font-size: 18px; flex: none; }
+.ticker .track { display: flex; width: max-content; white-space: nowrap; padding-left: 24px; }

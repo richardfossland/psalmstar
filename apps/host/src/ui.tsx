@@ -1,5 +1,5 @@
 // Små byggeklosser for skjermene rundt spillet.
-import { iconSvg, lancetSvg, type GlassWindow } from "@psalmstar/glass";
+import { iconSvg, lancetSvg, rollTicker, type GlassWindow } from "@psalmstar/glass";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 
 export const Svg = ({ html, class: c }: { html: string; class?: string }) => (
@@ -42,26 +42,18 @@ export const spaced = (n: number): string => Math.round(n).toString().replace(/\
 /** Brukeren har bedt maskinen om mindre bevegelse. */
 export const calm = (): boolean => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Så lenge bruker hver bokstav på å rulle forbi. */
-const TICK_SEC = 0.18;
-const TICKED = 8;
+/** Så lenge bruker en kunngjøring på å rulle over hele skjermen. */
+const TICK_ACROSS_SEC = 26;
 
-/** Falske kunngjøringer som ruller over skjermen, som på en nyhetskanal. Rekken står to ganger, så den går i ring uten hopp. */
+/** Falske kunngjøringer som ruller over skjermen, som på en nyhetskanal. */
 export function Ticker({ label, lines }: { label: string; lines: readonly string[] }) {
-  const row = useMemo(() => lines.map((l) => [Math.random(), l] as const).sort((a, b) => a[0] - b[0]).slice(0, TICKED).map(([, l]) => l), [lines]);
+  const track = useRef<HTMLDivElement>(null);
+  useEffect(() => rollTicker(track.current!, lines, () => innerWidth / TICK_ACROSS_SEC), [lines]);
   return (
     <aside class="ticker" aria-label={label}>
       <b>{label}</b>
       <div>
-        <div class="track" style={{ animationDuration: `${row.join("").length * TICK_SEC}s` }}>
-          {[false, true].map((copy) => (
-            <p key={String(copy)} aria-hidden={copy}>
-              {row.map((l) => (
-                <span key={l}>{l}</span>
-              ))}
-            </p>
-          ))}
-        </div>
+        <div class="track" ref={track} />
       </div>
     </aside>
   );

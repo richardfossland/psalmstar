@@ -192,6 +192,21 @@ export function legIndexAt(legs: readonly RelayLeg[], songMs: number): number {
   return i;
 }
 
+/** Kommer det så mye stillhet før en linje, trenger sangerne en nedtelling. */
+const LONG_REST_MS = 3500;
+
+/** Når noen skal begynne å synge etter forspillet eller et mellomspill. */
+export function entries(lines: readonly LineView[]): number[] {
+  let end = -Infinity;
+  return lines.flatMap(({ notes }) => {
+    if (!notes.length) return [];
+    const start = notes[0]!.startMs;
+    const rest = start - end;
+    end = Math.max(...notes.map((n) => n.endMs));
+    return rest >= LONG_REST_MS ? [start] : [];
+  });
+}
+
 /** Linjene som har hver sin rute i fellesvinduet: de det går an å få poeng for. */
 export const paneLines = (lines: readonly LineView[]): number[] =>
   lines.flatMap((l, i) => (l.notes.some((n) => n.kind !== "freestyle") ? [i] : []));

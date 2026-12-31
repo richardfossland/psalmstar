@@ -254,14 +254,15 @@ button:disabled { cursor: default; }
 .picks li button:hover { background: var(--bg); color: var(--text); }
 .picks li button:disabled { opacity: 0.25; cursor: default; }
 .picks li svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-/* Mange sanger i potpurriet eller mange sangere: resten av panelet rykker sammen. */
+/* Med spillemåtene framme må resten av panelet rykke sammen. */
 .tight .listen .secondary { min-height: calc(42 * var(--u)); }
 .chosen:has(.warn) .listen .auto { display: none; }
 .tight .picks { margin: calc(4 * var(--u)) 0; gap: 0; }
 .tight .picks li { height: calc(26 * var(--u)); font-size: calc(18 * var(--u)); }
 .tight .picks li button { height: calc(26 * var(--u)); }
 .tight .chip { min-height: calc(38 * var(--u)); }
-.tight .mode-row { min-height: calc(40 * var(--u)); margin-top: calc(8 * var(--u)); }
+.tight .modes { margin-top: calc(8 * var(--u)); gap: calc(6 * var(--u)) calc(8 * var(--u)); }
+.tight .modes ~ .levels { margin-top: calc(8 * var(--u)); }
 .tight .levels { margin-bottom: calc(8 * var(--u)); }
 .tight .length { margin-top: 0; }
 .listen .auto { grid-column: 1 / -1; }
@@ -270,16 +271,9 @@ button:disabled { cursor: default; }
 .auto i::after { content: ""; position: absolute; inset: calc(3 * var(--u)) auto auto calc(3 * var(--u)); width: calc(18 * var(--u)); height: calc(18 * var(--u)); border-radius: 50%; background: var(--text); transition: transform 0.15s; }
 .auto[aria-checked="true"] i { background: var(--glass-gold); }
 .auto[aria-checked="true"] i::after { transform: translateX(calc(20 * var(--u))); background: var(--bg); }
-.mode-row { margin-top: calc(12 * var(--u)); min-height: calc(48 * var(--u)); padding: 0 calc(14 * var(--u)); display: flex; align-items: center; justify-content: space-between; border: 2px solid var(--edge); border-radius: calc(8 * var(--u)); background: none; color: var(--text); font-size: calc(20 * var(--u)); font-weight: 700; cursor: pointer; }
-.mode-row span { color: var(--text-dim); }
-.mode-row b { color: #ffd873; }
-.modes { flex: 1; margin-top: calc(14 * var(--u)); display: grid; align-content: start; gap: calc(10 * var(--u)); }
-.mode { padding: calc(10 * var(--u)) calc(14 * var(--u)); text-align: left; border: 2px solid var(--edge); border-radius: calc(8 * var(--u)); background: var(--bg); color: var(--text); font-size: calc(18 * var(--u)); line-height: 1.25; cursor: pointer; }
-.mode b { display: block; font-size: calc(23 * var(--u)); }
-.mode span { color: var(--text-dim); }
-.mode.on { border-color: var(--glass-gold); background: #3a2c0c; }
-.mode.on b { color: #ffd873; }
-.mode.on span { color: var(--text); }
+.modes { margin-top: calc(12 * var(--u)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(8 * var(--u)); }
+.modes .chip { padding: 0; }
+.modes ~ .levels { margin-top: calc(12 * var(--u)); }
 .teams { flex: 1; min-height: 0; margin: calc(10 * var(--u)) 0; overflow: hidden auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(12 * var(--u)); }
 .teams > div { display: flex; flex-direction: column; gap: calc(6 * var(--u)); }
 .teams .chip { justify-content: flex-start; flex: none; }
@@ -304,6 +298,8 @@ button:disabled { cursor: default; }
 
 /* Stafett */
 .singer .frame { position: relative; }
+/* Nedtellingen før første ord, midt over notene. */
+.enter { position: absolute; display: grid; place-content: center; pointer-events: none; font-size: calc(130 * var(--u)); font-weight: 800; line-height: 1; color: #ffd873; -webkit-text-stroke: calc(10 * var(--u)) var(--lead); paint-order: stroke fill; }
 .count { position: absolute; inset: 0; display: grid; place-content: center; font-size: calc(140 * var(--u)); font-weight: 800; line-height: 1; color: #fff; -webkit-text-stroke: calc(10 * var(--u)) var(--lead); paint-order: stroke fill; }
 .singer .label { font-size: calc(18 * var(--u)); font-weight: 700; line-height: 1.1; color: var(--text-dim); }
 .hud.done .current, .hud.done .upcoming { display: none; }
@@ -522,10 +518,8 @@ button:disabled { cursor: default; }
 .ticker > b { flex: none; height: 100%; padding: 0 calc(16 * var(--u)); display: grid; place-content: center; background: var(--glass-gold); color: var(--on-gold); font-weight: 800; }
 .ticker > div { flex: 1; min-width: 0; overflow: hidden; }
 .ticker span::after { content: "◆"; margin: 0 calc(22 * var(--u)); color: var(--glass-gold); font-size: 0.7em; }
-.ticker .track { display: flex; width: max-content; animation: rull linear infinite; }
-.ticker p { flex: none; margin: 0; white-space: nowrap; }
-@keyframes rull { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .ticker .track { animation: none; } }
+.ticker .track { display: flex; width: max-content; white-space: nowrap; }
+.ticker span { flex: none; }
 .lobby .rose { top: calc(12 * var(--u)); }
 .lobby main { top: calc(12 * var(--u)); }
 

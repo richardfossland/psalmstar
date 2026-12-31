@@ -42,7 +42,7 @@ export interface MedleyPart {
   title: string;
   /** Orgelet er på vei til denne sangen. */
   fromMs: number;
-  /** Forspillet til sangen starter. */
+  /** Det første ordet i sangen. */
   startMs: number;
 }
 
@@ -57,9 +57,11 @@ const CUT_SEC = 0.05;
 export const FADE_SEC = 0.03;
 /** Etterklang i lydfilene etter siste tone. */
 const TAIL_SEC = 3.5;
-/** Stillheten før orgelet går videre, og før forspillet til den neste sangen. */
-const REST_SEC = 0.9;
-const BREATH_SEC = 0.6;
+/** Stillheten før orgelet går videre, og pusten før det første ordet i neste sang. Forspillet dens er ikke med. */
+const REST_SEC = 0.4;
+const BREATH_SEC = 0.25;
+/** Klippet før den første sungne tonen. */
+const PICKUP_SEC = 0.04;
 /** Rutenettet i potpurriet, fint nok til at sangene kan ha hvert sitt tempo. `#BPM:3000` gir 5 ms per slag. */
 const GRID_MS = 5;
 
@@ -118,7 +120,13 @@ export function shorten(song: WebSong): WebSong {
   return { ...song, txt: `${rows.join("\n")}\n`, sound: { seconds: endSec + TAIL_SEC, pieces, bridges: [] }, short: true };
 }
 
-/** Setter sammen sangene til ett stykke. `short` gir ett vers av hver, ellers to. */
+/** Tida (ms) i lydfilen da første ord synges. */
+export function firstWordMs(txt: string): number {
+  const num = (key: string) => Number(new RegExp(`^#${key}:(.*)$`, "m").exec(txt)![1]);
+  return num("GAP") + (Number(/^[:*] (-?\d+)/m.exec(txt)![1]) * 15_000) / num("BPM");
+}
+
+/** Setter sammen sangene til ett stykke. `short` gir ett vers av hver, ellers to. Overgangene improviseres på nytt hver gang. */
 export function medley(songs: readonly WebSong[], short: boolean, title: string): WebSong {
   if (songs.length < MIN_MEDLEY) throw new Error("Et potpurri trenger minst to sanger");
   const plan: SoundPlan = { seconds: 0, pieces: [], bridges: [] };
@@ -131,17 +139,18 @@ export function medley(songs: readonly WebSong[], short: boolean, title: string)
     if (!o) throw new Error(`${song.summary.id} mangler orgel.json`);
     let atSec = 0;
     let fromSec = 0;
+    const firstMs = firstWordMs(song.txt);
     const cameSec = endSec;
     if (prev) {
       const b = bridge(prev, o);
       plan.bridges.push({ atSec: endSec + REST_SEC, seconds: b.seconds + TAIL_SEC, gain: (prev.gain + o.gain) / 2, notes: b.notes });
-      fromSec = o.startMs / 1000 - CUT_SEC;
-      atSec = endSec + REST_SEC + b.seconds + BREATH_SEC - CUT_SEC;
+      fromSec = firstMs / 1000 - PICKUP_SEC;
+      atSec = endSec + REST_SEC + b.seconds + BREATH_SEC - PICKUP_SEC;
     }
     const n = Math.min(short ? 1 : 2, o.verses.length);
     const cut = cutSound(song.audioUrl, o, n, atSec, fromSec);
     plan.pieces.push(...cut.pieces);
-    parts.push({ id: song.summary.id, title: song.summary.title, fromMs: cameSec * 1000, startMs: (atSec - fromSec) * 1000 + o.startMs });
+    parts.push({ id: song.summary.id, title: song.summary.title, fromMs: cameSec * 1000, startMs: (atSec - fromSec) * 1000 + firstMs });
 
     const { head, lines } = songLines(song.txt);
     const num = (key: string) => Number(head.find((h) => h.startsWith(`#${key}:`))!.slice(key.length + 2));
@@ -171,8 +180,22 @@ export function medley(songs: readonly WebSong[], short: boolean, title: string)
     tags: [],
     test: false,
     sound: plan,
+    short,
     medley: parts,
   };
+}
+
+/** Trekker tre til seks sanger i tilfeldig rekkefølge. De som ikke er sunget i kveld, går foran. */
+export function surprise(songs: readonly WebSong[], sung: ReadonlySet<string>, random = Math.random): string[] {
+  const n = 3 + Math.floor(random() * (MAX_MEDLEY - 2));
+  return songs
+    .filter((s) => s.organ)
+    .map((s) => ({ id: s.summary.id, order: (sung.has(s.summary.id) ? 1 : 0) + random() }))
+    .sort((a, b) => a.order - b.order)
+    .slice(0, n)
+    .map((s, _, all) => ({ ...s, order: all.length * random() }))
+    .sort((a, b) => a.order - b.order)
+    .map((s) => s.id);
 }
 
 /** Den som synges nå, og om orgelet fortsatt er på vei dit. */

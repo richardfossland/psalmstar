@@ -50,7 +50,7 @@ Trengs: PC med storskjerm og høyttaler, fire mobiler (minst én iPhone og én A
 ## Kort versjon og potpurri
 
 1. Velg «Kort versjon» og syng en salme. Hører dere hvor det er klippet, like før siste tone?
-2. Lag et potpurri med tre barnesanger. Er pausen mellom sangene passe lang? Skjønner alle når de skal begynne å synge igjen?
+2. Lag et potpurri med tre barnesanger. Er seks sekunder mellom sangene passe? Hjelper nedtellingen (3–2–1)? Skjønner alle når de skal begynne å synge igjen?
 3. Prøv sanger i svært ulikt tempo etter hverandre. Låter overgangen naturlig?
 
 ## Solo

@@ -6,6 +6,7 @@ export interface OrganNote {
 }
 export function fourVoices(chord: readonly number[]): number[];
 export function bridge(
-  from: { last: readonly number[]; tempo: number },
+  from: { last: readonly number[] },
   to: { key: number; minor: boolean; tempo: number },
+  random?: () => number,
 ): { chords: number[][]; notes: OrganNote[]; seconds: number };

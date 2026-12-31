@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { medley, partAt, shorten, shortVerses, type OrganInfo } from "./medley";
+import { firstWordMs, medley, partAt, surprise, shorten, shortVerses, type OrganInfo } from "./medley";
 import { mixPiece } from "./planSound";
 import { recordId } from "./solo";
 import { webSongs } from "./songs";
@@ -47,6 +47,11 @@ describe("potpurri", () => {
     expect(first!.atSec * 1000).toBeGreaterThan(second!.fromMs);
     expect(second!.startMs).toBeGreaterThan((first!.atSec + 4) * 1000);
     expect(third!.startMs).toBeGreaterThan((last!.atSec + 4) * 1000);
+    // Rundt seks sekunder fra siste tone til neste ord.
+    for (const p of m.medley!.slice(1)) {
+      expect(p.startMs - p.fromMs).toBeGreaterThan(5400);
+      expect(p.startMs - p.fromMs).toBeLessThan(6300);
+    }
     const all = notes(m.txt);
     expect(all.every((n, i) => n.len > 0 && (i === 0 || n.start >= all[i - 1]!.start + all[i - 1]!.len))).toBe(true);
   });
@@ -57,8 +62,8 @@ describe("potpurri", () => {
     for (const [k, s] of three.entries()) {
       const own = notes(s.txt);
       const at = (beat: number) => num(s.txt, "GAP") + (beat * 15_000) / num(s.txt, "BPM");
-      const offset = m.medley![k]!.startMs - s.organ!.startMs;
-      const count = all.findIndex((n, j) => j > i && n.start * 5 > (m.medley![k + 1]?.startMs ?? Infinity));
+      const offset = m.medley![k]!.startMs - firstWordMs(s.txt);
+      const count = all.findIndex((n, j) => j > i && n.start * 5 >= (m.medley![k + 1]?.startMs ?? Infinity) - 3);
       const mine = all.slice(i, count < 0 ? undefined : count);
       expect(mine.length).toBeGreaterThan(10);
       mine.forEach((n, j) => {
@@ -72,6 +77,17 @@ describe("potpurri", () => {
   it("to vers av hver er lengre, og én sang er ikke nok", () => {
     expect(medley(three, false, "P").sound!.seconds).toBeGreaterThan(medley(three, true, "P").sound!.seconds + 40);
     expect(() => medley(three.slice(0, 1), true, "P")).toThrow();
+  });
+  it("«Overrask oss» trekker tre til seks ulike sanger, helst nye", () => {
+    const sizes = new Set<number>();
+    for (let i = 0; i < 200; i++) {
+      const sung = new Set(songs.slice(6).map((s) => s.summary.id));
+      const ids = surprise(songs, sung);
+      sizes.add(ids.length);
+      expect(new Set(ids).size).toBe(ids.length);
+      expect(ids.some((id) => sung.has(id))).toBe(false);
+    }
+    expect([...sizes].sort()).toEqual([3, 4, 5, 6]);
   });
   it("vet hva som synges nå, og hva som kommer", () => {
     const parts = [{ id: "a", title: "A", fromMs: 0, startMs: 1000 }, { id: "b", title: "B", fromMs: 9000, startMs: 15_000 }];

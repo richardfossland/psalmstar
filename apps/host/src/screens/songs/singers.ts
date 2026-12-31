@@ -3,7 +3,7 @@ import { MAX_PLAYERS_PER_ROOM, type GameMode } from "@psalmstar/protocol";
 import { MAX_PLAYERS } from "../start/setup";
 
 /** Spillemåtene man kan velge, i rekkefølgen de vises. */
-export const MODES = ["duel", "singAlong", "teams", "passTheMic"] as const satisfies readonly GameMode[];
+export const MODES = ["duel", "passTheMic", "singAlong", "teams"] as const satisfies readonly GameMode[];
 export type PlayMode = (typeof MODES)[number];
 
 /** Flere enn dette får for korte strekk i stafetten. Samme grense som i `pass_mic.rs`. */

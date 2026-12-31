@@ -1,5 +1,5 @@
 import { useSignalEffect } from "@preact/signals";
-import { iconSvg, lancetSvg, paneSvg, WINDOWS, windowOf, type GlassWindow, type SymbolId } from "@psalmstar/glass";
+import { iconSvg, lancetSvg, paneSvg, rollTicker, WINDOWS, windowOf, type GlassWindow, type SymbolId } from "@psalmstar/glass";
 import type { PhoneScreen, WishSong } from "@psalmstar/protocol";
 import { Component, type ComponentChildren } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
@@ -239,26 +239,14 @@ function Waiting({ s, message }: { s: PhoneSession; message: string | null }) {
   );
 }
 
-/** Falske kunngjøringer som ruller forbi mens du venter. Rekken står to ganger, så den går i ring uten hopp. */
+/** Falske kunngjøringer som ruller forbi mens du venter. */
 function Ticker() {
-  const [row] = useState(() => {
-    const from = Math.floor(Math.random() * notices.length);
-    return [...notices.slice(from), ...notices.slice(0, from)].slice(0, 6);
-  });
+  const track = useRef<HTMLDivElement>(null);
+  useEffect(() => rollTicker(track.current!, notices, () => 40), []);
   return (
     <aside class="ticker" aria-label={noticeLabel}>
       <b>{noticeLabel}</b>
-      <div>
-        <div class="track" style={{ animationDuration: `${row.join("").length * 0.22}s` }}>
-          {[false, true].map((copy) => (
-            <p key={String(copy)} aria-hidden={copy}>
-              {row.map((l) => (
-                <span key={l}>{l}</span>
-              ))}
-            </p>
-          ))}
-        </div>
-      </div>
+      <div class="track" ref={track} />
     </aside>
   );
 }

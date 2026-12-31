@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { HostEvent, SongView } from "@psalmstar/protocol";
 import { line, note, player } from "./fixtures";
-import { addHit, applyEvent, createGameState, KEEP_MS } from "./state";
+import { addHit, applyEvent, createGameState, KEEP_MS, entries } from "./state";
 
 const song: SongView = {
   id: "t",
@@ -125,5 +125,12 @@ describe("applyEvent", () => {
     expect(s.players).toHaveLength(1);
     expect(s.players[0]!.score).toBe(0);
     expect(s.songSerial).toBe(2);
+  });
+});
+
+describe("entries", () => {
+  it("gir nedtelling etter forspillet og lange mellomspill, ikke mellom vanlige linjer", () => {
+    const line = (startMs: number, endMs: number) => ({ startMs, endMs, notes: [{ startMs, endMs }] }) as never;
+    expect(entries([line(5000, 8000), line(8500, 11_000), line(17_000, 20_000)])).toEqual([5000, 17_000]);
   });
 });

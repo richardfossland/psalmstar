@@ -30,13 +30,15 @@ interface Props {
   wishes?: ReadonlyMap<string, number>;
   /** Sangene som er valgt, når det kan være flere enn én. */
   picked?: readonly string[];
+  /** «Overrask oss» i stedet for «Trekk en salme». Får sangene som vises i lista. */
+  onDraw?: (songs: readonly WebSong[]) => void;
   /** Merket foran tittelen. Ellers brukes symbolet til årstiden. */
   mark?: (s: WebSong) => ComponentChildren;
   /** Det som står bak tittelen. */
   trail?: (s: WebSong) => ComponentChildren;
 }
 
-export function SongBrowser({ title, links, wishes = NO_WISHES, sung, mark, trail, picked, ...p }: Props) {
+export function SongBrowser({ title, links, wishes = NO_WISHES, sung, mark, trail, picked, onDraw, ...p }: Props) {
   const [query, setQuery] = useState("");
   // Når det siste ønsket er sunget, er gruppa borte.
   const group: GroupId = p.group === "onsker" && wishes.size === 0 ? "kjent" : p.group;
@@ -60,7 +62,8 @@ export function SongBrowser({ title, links, wishes = NO_WISHES, sung, mark, trai
 
   const isOn = (id: string) => (picked ? picked.includes(id) : id === p.songId);
   const draw = () => {
-    const id = drawSong(songs.filter((s) => !picked?.includes(s.summary.id)), sung, p.songId);
+    if (onDraw) return onDraw(songs);
+    const id = drawSong(songs, sung, p.songId);
     if (id) p.onSong(id);
   };
   return (
@@ -69,7 +72,7 @@ export function SongBrowser({ title, links, wishes = NO_WISHES, sung, mark, trai
         <h1>{title}</h1>
         {links}
         <button class="secondary" disabled={songs.length === 0} onClick={draw}>
-          {t.trekkSang}
+          {onDraw ? uiText.potpurri.overrask : t.trekkSang}
         </button>
         <div class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -202,12 +205,14 @@ export function Listen({ busy, previewing, onPreview, autoPreview, onAutoPreview
   );
 }
 
-export function Levels({ difficulty, onDifficulty }: { difficulty: Difficulty; onDifficulty: (d: Difficulty) => void }) {
+export function Levels({ difficulty, onDifficulty, heading = true }: { heading?: boolean; difficulty: Difficulty; onDifficulty: (d: Difficulty) => void }) {
   return (
     <>
-      <div class="heading">
-        <h3>{t.nivaa}</h3>
-      </div>
+      {heading && (
+        <div class="heading">
+          <h3>{t.nivaa}</h3>
+        </div>
+      )}
       <div class="levels" role="group" aria-label={uiText.start.vanskelighet}>
         {LEVELS.map(([d, name]) => (
           <button key={d} class={d === difficulty ? "chip on" : "chip"} aria-pressed={d === difficulty} onClick={() => onDifficulty(d)}>

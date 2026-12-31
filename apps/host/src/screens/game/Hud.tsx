@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import guide from "../../../../../content/guide.nb.json";
 import { computeLayout, type Rect } from "../../game/layout";
 import { remarkOn, SAY_MS, type Remark } from "../../game/commentator";
-import { legIndexAt, lightsPane, paneLines, type PlayerState } from "../../game/state";
+import { entries, legIndexAt, lightsPane, paneLines, type PlayerState } from "../../game/state";
 import type { GameStore } from "../../game/store";
 import { Lancet, litClip, spaced } from "../../ui";
 import { uiText } from "../../uiText";
@@ -106,6 +106,10 @@ export function Hud({ medley, match, solo, store, practice = false, isConnected,
         setText(el.querySelector(".current .count"), countdown(now0.noticeMs, now0.startMs, songMs));
         setText(el.querySelector(".upcoming .count"), next0 ? countdown(next0.noticeMs, next0.startMs, songMs) : "");
       }
+      // I stafetten teller vinduet til den som skal inn, så da trengs ikke denne.
+      const relayCounts = [...el.querySelectorAll(".count")].some((n) => n.textContent);
+      const soon = st.phase === "finished" || relayCounts || !st.song ? undefined : startsOf(st.song, st.players).find((ms) => ms > songMs);
+      setText(el.querySelector(".enter"), soon === undefined ? "" : countdown(0, soon, songMs));
       for (const p of st.players) {
         const box = el.querySelector<HTMLElement>(`[data-player="${CSS.escape(p.player.id)}"]`);
         if (!box) continue;
@@ -133,6 +137,10 @@ export function Hud({ medley, match, solo, store, practice = false, isConnected,
   const singerOf = (i: number) => st.players.find((p) => p.player.id === st.legs[i]?.playerId);
   const [current, upcoming] = [singerOf(leg), singerOf(leg + 1)];
   const done = st.phase === "finished" && st.results && !practice;
+  // I mellomspillet må alle se hva som kommer, så da tier kommentatoren.
+  const coming = !!medley && partAt(medley, store.now(performance.now())).coming;
+  const [top, bottom] = [L.lanes[0]!.highway, L.lanes.at(-1)!.highway];
+  const notes: Rect = { ...top, h: bottom.y + bottom.h - top.y };
   return (
     <div ref={root} class={done ? "hud done" : "hud"}>
       <header style={{ ...at(L.header), height: `${L.header.h}px` }}>
@@ -140,7 +148,7 @@ export function Hud({ medley, match, solo, store, practice = false, isConnected,
           <h1 class="tip" aria-live="polite">
             {guide.prove.tips[tipAt(st.songMs)]!.tekst}
           </h1>
-        ) : says && !done ? (
+        ) : says && !done && !coming ? (
           <p key={says.text} class={says.source ? "says verse" : "says"}>
             {says.source ? `«${says.text}»` : says.text}
             {says.source && <small>{says.source}</small>}
@@ -179,6 +187,7 @@ export function Hud({ medley, match, solo, store, practice = false, isConnected,
             <PlayerWindow key={`${st.songSerial}-${p.player.id}`} p={p} r={L.lanes[i]!.window} small={L.lanes.length > 2} hideScore={practice} />
           ))
       )}
+      {!done && <div class="enter" aria-hidden="true" style={{ ...at(notes), height: `${notes.h}px` }} />}
       {done && solo && (
         <SoloResults
           song={st.song}
@@ -252,6 +261,18 @@ function paceText({ best, pace }: SoloHud): string {
 
 const countdown = (noticeMs: number, startMs: number, now: number): string =>
   now >= Math.max(noticeMs, startMs - 3000) && now < startMs ? String(Math.ceil((startMs - now) / 1000)) : "";
+
+const starts = new WeakMap<SongView, number[]>();
+/** Inngangene i stemmene som synges, i rekkefølge. */
+function startsOf(song: SongView, players: readonly PlayerState[]): number[] {
+  let all = starts.get(song);
+  if (!all) {
+    const used = new Set(players.map((p) => p.trackIndex));
+    all = song.tracks.flatMap((lines, i) => (used.has(i) ? entries(lines) : [])).sort((a, b) => a - b);
+    starts.set(song, all);
+  }
+  return all;
+}
 
 /** Tenner rutene linjene har fortjent. Rangeringen kommer ferdig fra Rust. */
 function updatePanes(el: HTMLElement, song: SongView, p: PlayerState | undefined): void {

@@ -150,7 +150,6 @@
   },
   "spillemaate": {
     "tittel": "Spillemåte",
-    "ferdig": "Ferdig",
     "forFaa": "Her må minst to være med.",
     "duel": {
       "navn": "Hver for seg",
@@ -347,13 +346,14 @@
     "lag": "Lag potpurri",
     "enSang": "Velg én sang",
     "tittel": "Potpurri",
-    "hjelp": "Trykk på {min} til {max} sanger i lista. Orgelet spiller seg fra den ene til den neste.",
+    "hjelp": "Trykk på {min} til {max} sanger i lista, eller la «Overrask oss» velge. Orgelet spiller dere fra den ene til den neste.",
     "lang": "To vers av hver",
     "kort": "Ett vers av hver",
     "flyttOpp": "Flytt {sang} opp",
     "fjern": "Fjern {sang}",
     "nestemann": "Nå kommer: {sang}",
     "av": "{n} av {av} i potpurriet",
-    "antall": "{n} av {av} sanger"
+    "antall": "{n} av {av} sanger",
+    "overrask": "Overrask oss"
   }
 }

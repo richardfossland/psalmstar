@@ -171,6 +171,8 @@ export function WebApp() {
   /** Kalles rett fra klikket: lydkonteksten må lages før første `await` (Safari). */
   const startRoom = async (song: WebSong | undefined, singers: string[], practice: boolean, team: TeamId = 0, match?: Match) => {
     if (!song || round.busy) return;
+    // Orgelet improviserer overgangene på nytt hver gang, også når dere synger om igjen.
+    if (song.medley) song = medley(song.medley.flatMap((m) => songOf(m.id) ?? []), !!song.short, song.summary.title);
     preview.stop();
     const ctx = new AudioContext({ latencyHint: "interactive" });
     const how = practice || match ? "duel" : mode;
