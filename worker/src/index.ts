@@ -63,7 +63,8 @@ export default {
     if (m) {
       if (request.method !== "GET") return json({ error: "methodNotAllowed" }, 405);
       const code = (m[1] ?? "").toUpperCase();
-      if (request.headers.get("Upgrade")?.toLowerCase() !== "websocket") {
+      const asks = m[2] === "host" && request.headers.has("Authorization"); // «er rommet mitt der fortsatt?»
+      if (!asks && request.headers.get("Upgrade")?.toLowerCase() !== "websocket") {
         return json({ error: "websocketRequired" }, 426);
       }
       if (!originAllowed(request)) return json({ error: "forbiddenOrigin" }, 403);

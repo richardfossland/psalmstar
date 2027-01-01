@@ -60,6 +60,7 @@
     "feilet": "Fikk ikke laget et rom. Sjekk nettet på denne maskinen.",
     "provIgjen": "Prøv igjen",
     "overtatt": "Rommet er åpent i en annen fane.",
+    "ingenHer": "Ingen mobiler er koblet til. Romkoden er {kode}.",
     "nyttRom": "Lag nytt rom",
     "turnering": "Turnering",
     "soloKort": "Solo",

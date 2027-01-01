@@ -7,6 +7,7 @@ import {
   compilePitchWasm,
   SongClock,
   SongPlayer,
+  fetchAudio,
   loadAudio,
   openMic,
   playGuide,
@@ -52,12 +53,15 @@ export interface WebRound {
 
 let wasmReady: Promise<unknown> | null = null;
 export { drawTournament, stepTournament, syncDelayMs };
-export const loadScoring = () => (wasmReady ??= init({ module_or_path: scoringWasmUrl }));
+/** Poengmotoren lastes én gang. Svikter nettet, prøver neste kall på nytt. */
+export const loadScoring = () =>
+  (wasmReady ??= fetchAudio(scoringWasmUrl)
+    .then((bytes) => init({ module_or_path: bytes }))
+    .catch((e: unknown) => {
+      wasmReady = null;
+      throw e;
+    }));
 
-/**
- * Gjør alt klart til en runde. `ctx` må være laget i en brukerhandling (klikket på «Syng!»),
- * ellers lar ikke Safari den spille. Lyden starter først når skjermen begynner å lytte på feeden.
- */
 /** Venter på mikrofonen, men ikke lenger enn runden er ønsket: nettleseren kan spørre om lov så lenge den vil. */
 function unlessAborted(mic: Promise<Mic>, signal?: AbortSignal): Promise<Mic> {
   if (!signal) return mic;
@@ -72,6 +76,10 @@ function unlessAborted(mic: Promise<Mic>, signal?: AbortSignal): Promise<Mic> {
   });
 }
 
+/**
+ * Gjør alt klart til en runde. `ctx` må være laget i en brukerhandling (klikket på «Syng!»),
+ * ellers lar ikke Safari den spille. Lyden starter først når skjermen begynner å lytte på feeden.
+ */
 export async function startWebRound(
   ctx: AudioContext,
   req: WebRequest,
@@ -178,10 +186,32 @@ export async function startWebRound(
       for (const lines of melody) cleanups.push(playGuide(ctx, lines.flatMap((l) => l.notes).filter((n) => n.kind === "normal" || n.kind === "golden"), at));
     };
 
+    /** Lyden fikk ikke lov til å starte. Da må «Fortsett» starte den, ikke bare vekke lydkonteksten. */
+    let refused = false;
+    const play = (again = false) =>
+      player.play().then(
+        (at) => {
+          if (again) opts.onStalled?.(false);
+          startMelody(at);
+          opts.onStarted?.(-clock.songMs());
+        },
+        (e) => {
+          console.error(e);
+          refused = true;
+          opts.onStalled?.(true);
+        },
+      );
+    const resume = () => {
+      if (refused) {
+        refused = false; // to raske trykk skal ikke starte sangen to ganger
+        void play(true);
+      } else void ctx.resume().catch(() => {});
+    };
+
     let started = false;
     const feed: GameFeed = {
       kind: "web",
-      subscribe(handler) {
+      subscribe(handler, onError) {
         const first = !started;
         started = true;
         const off = inner.subscribe((e) => {
@@ -189,24 +219,15 @@ export async function startWebRound(
           if (first && opts.melody && e.type === "songLoaded") melody = [...new Set(e.lanes.map((l) => l.trackIndex))].map((i) => e.song.tracks[i] ?? []);
           if (first) opts.onEvent?.(e);
           if (first && e.type === "finished") opts.onFinished?.(e);
-        });
+        }, onError);
         if (first) {
           watchAudio();
-          player.play().then(
-            (at) => {
-              startMelody(at);
-              opts.onStarted?.(-clock.songMs());
-            },
-            (e) => {
-              console.error(e);
-              opts.onStalled?.(true);
-            },
-          );
+          void play();
         }
         return off;
       },
     };
-    return { feed, stop: stopAll, resume: () => void ctx.resume().catch(() => {}) };
+    return { feed, stop: stopAll, resume };
   } catch (e) {
     stopAll();
     throw e;

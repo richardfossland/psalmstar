@@ -29,7 +29,9 @@ export function rollTicker(track: HTMLElement, lines: readonly string[], pxPerSe
     // Alltid nok linjer til å dekke hele bredden når den første er ute.
     while (track.childElementCount < 40 && track.scrollWidth < track.parentElement!.clientWidth + first) if (!add()) break;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    anim = track.animate([{ transform: "none" }, { transform: `translateX(${-first}px)` }], { duration: (first / pxPerSec()) * 1000, fill: "forwards" });
+    // Er linja skjult, har den ingen bredde. Da venter vi litt i stedet for å spinne.
+    const ms = first > 0 ? (first / pxPerSec()) * 1000 : 1000;
+    anim = track.animate([{ transform: "none" }, { transform: `translateX(${-first}px)` }], { duration: ms, fill: "forwards" });
     anim.onfinish = () => {
       if (stopped) return;
       track.firstElementChild?.remove();

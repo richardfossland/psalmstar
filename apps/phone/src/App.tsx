@@ -152,8 +152,9 @@ function MicHelp({ s, retry }: { s: PhoneSession; retry: () => void }) {
         <p>{h[err]}</p>
       )}
       <div class="bottom">
-        <button class="primary" onClick={retry}>
-          {text.provIgjen}
+        {/* «feil» kan være at filene er byttet ut siden siden ble åpnet. */}
+        <button class="primary" onClick={err === "feil" ? () => location.reload() : retry}>
+          {err === "feil" ? text.lastPaaNytt : text.provIgjen}
         </button>
       </div>
     </main>

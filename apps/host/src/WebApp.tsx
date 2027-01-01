@@ -79,6 +79,10 @@ export function WebApp() {
   const changeSolo = (c: Partial<SoloState>) => setSolo((s) => ({ ...s, ...c }));
   const [cup, setCup] = useState(readCup);
   useEffect(() => saveCup(cup), [cup]);
+  /** En turnering som ikke er ferdig, går foran vanlig sangvalg. */
+  const mainView = (): View => (cup && !cup.view.champion ? { v: "cup" } : { v: "songs" });
+  /** Er turneringen avsluttet imens, skal den ikke dukke opp igjen. */
+  const cupStepped = (next: Cup) => setCup((c) => c && next);
   const cupNow = useRef(cup);
   cupNow.current = cup;
   /** Turneringen før kampen som vises, så den kan synges om igjen. */
@@ -193,7 +197,7 @@ export function WebApp() {
               before.current = latest.current;
               setEvening((k) => addRound(k, { songIds: ids, mode: how, players, results, together, team }));
               for (const id of ids) room.roster.fulfil(id);
-              if (match && cupBefore.current) void stepCup(cupBefore.current, reportOf(match, results)).then(setCup, round.report);
+              if (match && cupBefore.current) void stepCup(cupBefore.current, reportOf(match, results)).then(cupStepped, round.report);
               // Får ikke alle plass samtidig, er det noen andre sin tur.
               if (!match && here().length > maxSingers(mode)) setChosen(null);
             },
@@ -315,10 +319,10 @@ export function WebApp() {
             busy={round.busy}
             error={round.error}
             onSongs={() => {
-              const to = cup ? "cup" : "songs"; // en turnering i gang går foran
-              if (!sound.setup.asked) return openSync(to);
+              const to = mainView();
+              if (!sound.setup.asked) return openSync(to.v === "cup" ? "cup" : "songs");
               round.setError(null);
-              go({ v: to });
+              go(to);
             }}
             onCup={() => {
               if (!sound.setup.asked) return openSync("cup");
@@ -393,7 +397,7 @@ export function WebApp() {
       case "arrange":
         return <Arrange onBack={() => go({ v: "lobby" })} />;
       case "quiz":
-        return <Quiz room={room} pause={!!view.pause} auto={sound.setup.autoQuiz} onAuto={(autoQuiz) => sound.change({ autoQuiz })} onRight={(right) => setEvening((e) => addQuiz(e, right))} onSongs={() => go({ v: cup ? "cup" : "songs" })} onBack={() => go({ v: "lobby" })} />;
+        return <Quiz room={room} pause={!!view.pause} auto={sound.setup.autoQuiz} onAuto={(autoQuiz) => sound.change({ autoQuiz })} onRight={(right) => setEvening((e) => addQuiz(e, right))} onSongs={() => go(mainView())} onBack={() => go({ v: "lobby" })} />;
       case "cup":
         return (
           <CupScreen
@@ -404,7 +408,7 @@ export function WebApp() {
               round.setError(null);
               drawCup(players).then(setCup, round.report);
             }}
-            onStep={(s) => cup && void stepCup(cup, s).then(setCup, round.report)}
+            onStep={(s) => cup && void stepCup(cup, s).then(cupStepped, round.report)}
             onSing={() => {
               round.setError(null);
               go({ v: "songs", match: true });
@@ -424,6 +428,7 @@ export function WebApp() {
             }}
             onNew={() => {
               setEvening(NEW_EVENING);
+              setCup(null);
               setChosen(null);
               room.roster.forgetGone();
               room.roster.allToLobby();
@@ -547,6 +552,10 @@ export function WebApp() {
   };
 
   const link = room.status.value;
+  const t = uiText.lobby;
+  // Har alle falt ut (stengt rom, nettet borte), står koden her, så ingen må lete etter lobbyen.
+  const empty = link === "open" && room.players.value.length > 0 && !ids.length;
+  const notice = link === "lost" ? t.brutt : link === "replaced" ? t.overtatt : link === "failed" ? t.feilet : empty ? t.ingenHer.replace("{kode}", room.code.value ?? "") : "";
   return (
     <>
       <ErrorBoundary key={view.v === "game" ? `game${view.n}` : view.v} onReload={reload} onBack={() => go(view.v === "game" ? (view.match ? { v: "cup" } : view.solo ? { v: "solo", step: "songs" } : { v: "songs" }) : { v: "lobby" })}>
@@ -561,9 +570,9 @@ export function WebApp() {
         view.v !== "lobby" &&
         view.v !== "solo" &&
         !(view.v === "game" && view.solo) &&
-        (link === "lost" || link === "replaced") && (
+        notice && (
           <div class="notice-bar" role="status">
-            {link === "lost" ? uiText.lobby.brutt : uiText.lobby.overtatt}
+            {notice}
           </div>
         )
       )}

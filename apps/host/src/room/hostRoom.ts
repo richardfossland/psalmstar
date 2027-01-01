@@ -9,6 +9,10 @@ import { Roster, type RoomPlayer } from "./roster";
 const STORE = "psalmstar.rom";
 /** Reléets kode når en nyere fane har tatt over rommet. */
 const REPLACED = 4000;
+/** Så lenge venter vi på svar fra serveren. */
+const ANSWER_MS = 10_000;
+/** Så lenge venter vi før vi prøver å lage rommet på nytt. */
+const RETRY_MS = 10_000;
 
 type Saved = Pick<RoomCreated, "code" | "hostToken"> & { players: string };
 
@@ -30,6 +34,9 @@ export class HostRoom {
   readonly roster: Roster;
   private token = "";
   private socket: LiveSocket<RelayToHost, HostToRelay> | null = null;
+  /** Øker for hvert forsøk på å lage rom, så et gammelt svar aldri tar over for et nyere. */
+  private attempt = 0;
+  private retry: ReturnType<typeof setTimeout> | null = null;
   private pruner: ReturnType<typeof setInterval> | null = null;
 
   constructor() {
@@ -73,6 +80,8 @@ export class HostRoom {
   /** Nytt rom med ny kode. Mobilene i det gamle får beskjed om at det er stengt, og får
    *  plassen og poengene tilbake når de skanner den nye. */
   async create(): Promise<void> {
+    const attempt = ++this.attempt;
+    if (this.retry) clearTimeout(this.retry);
     this.socket?.send({ type: "close" });
     this.socket?.stop();
     this.socket = null;
@@ -80,17 +89,22 @@ export class HostRoom {
     this.status.value = "connecting";
     this.roster.disconnectAll();
     try {
-      const res = await fetch("/api/rooms", { method: "POST" });
+      const res = await fetch("/api/rooms", { method: "POST", signal: AbortSignal.timeout(ANSWER_MS) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      this.connect((await res.json()) as RoomCreated);
+      const made = (await res.json()) as RoomCreated;
+      if (attempt === this.attempt) this.connect(made);
     } catch {
+      if (attempt !== this.attempt) return;
       this.status.value = "failed";
+      this.retry = setTimeout(() => void this.create(), RETRY_MS);
     }
   }
 
   stop(): void {
     if (this.pruner) clearInterval(this.pruner);
     this.pruner = null;
+    this.attempt++;
+    if (this.retry) clearTimeout(this.retry);
     this.socket?.stop();
     this.socket = null;
   }
@@ -121,12 +135,15 @@ export class HostRoom {
     socket.start();
   }
 
-  /** Avvist flere ganger på rad: er nettet nede, eller er rommet stengt? Bare det siste gir nytt rom. */
+  /** Avvist flere ganger på rad: er det et hikke, eller er rommet stengt? Bare et klart svar fra rommet selv gir
+   *  nytt rom, for da må alle skanne på nytt. */
   private async checkGone(socket: LiveSocket<RelayToHost, HostToRelay>): Promise<void> {
     try {
-      // Uten WebSocket-oppgradering svarer Workeren 426 når den er oppe.
-      const res = await fetch(`/api/rooms/${this.code.value}/host`);
-      if (res.status !== 426) return;
+      const res = await fetch(`/api/rooms/${this.code.value}/host`, {
+        headers: { Authorization: `Bearer ${this.token}` },
+        signal: AbortSignal.timeout(ANSWER_MS),
+      });
+      if (res.status !== 403) return;
     } catch {
       return; // nettet er nede, fortsett å prøve
     }

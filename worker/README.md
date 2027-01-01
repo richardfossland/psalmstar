@@ -20,7 +20,7 @@
 - Lagrer bare vertstoken, `hostGoneAt` og `closed`. Tonehøyde lagres ikke og meldinger logges ikke.
 - Mobil → vert: `RelayToHost::FromPlayer { conn, msg }`. Vert → mobil: `ToPlayer`, `ToAll`, `Kick`, `Close`.
 - Verten kobler til: `Ready { code, conns }`, mobilene får `HostStatus { connected: true }`. Ny vertstilkobling erstatter den gamle (den gamle lukkes med kode 4000).
-- Verten forsvinner: mobilene får `HostStatus { connected: false }`, og en alarm stenger rommet etter `HOST_GRACE_MS`. Også et rom der verten aldri kom stenges etter fristen. Stengt rom svarer `roomClosed` i ti minutter, deretter ryddes det helt bort.
+- Verten forsvinner: mobilene får `HostStatus { connected: false }`, og en alarm stenger rommet etter `HOST_GRACE_MS` (en time, så rommet tåler en pause med PC-en i dvale). Også et rom der verten aldri kom stenges etter fristen. Stengt rom svarer `roomClosed` i ti minutter, deretter ryddes det helt bort.
 - Mobilen avvises med `Rejected { code }` (og lukking med kode 1008): `roomNotFound`, `roomClosed`, `roomFull` (over `MAX_PLAYERS_PER_ROOM`), `wrongVersion` (join med feil `protocolVersion`), `kicked`, `tooMuchTraffic` (over `MAX_MESSAGE_BYTES` eller over 60 meldinger i sekundet).
 - Join mens verten er borte når ikke fram. Mobilen får `HostStatus { connected: false }`, og når den blir `true` skal mobilen sende `Join` (på nytt).
 - **Origin:** `POST /api/rooms`, `/host` og `/play` avviser (403) `Origin` som ikke er samme opprinnelse som forespørselen eller localhost/127.0.0.1. Uten Origin (curl, tester) slipper de gjennom.

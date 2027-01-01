@@ -17,10 +17,11 @@
     "run_worker_first": ["/api/*", "/m/*", "!/m/assets/*"]
   },
   // Ratebegrensning per IP. Valgfri i koden: mangler bindingen (tester, enkelte lokale kjøringer), er den av.
-  // Perioden kan bare være 10 eller 60 sekunder. En klasse bak én NAT-adresse deler grensen.
+  // Perioden kan bare være 10 eller 60 sekunder. En klasse bak én NAT-adresse deler grensen,
+  // og alle mobilene kobler til på nytt samtidig når nettet har vært borte.
   "ratelimits": [
     { "name": "RL_ROOMS", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
-    { "name": "RL_JOIN", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } }
+    { "name": "RL_JOIN", "namespace_id": "1002", "simple": { "limit": 300, "period": 60 } }
   ],
   "durable_objects": {
     "bindings": [{ "name": "ROOM", "class_name": "Room" }]

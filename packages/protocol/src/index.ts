@@ -35,4 +35,4 @@ export const ROOM_CODE_LEN = 4;
 export const ROOM_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ";
 export const MAX_PLAYERS_PER_ROOM = 30;
 export const MAX_MESSAGE_BYTES = 16 * 1024;
-export const HOST_GRACE_MS = 10 * 60 * 1000;
+export const HOST_GRACE_MS = 60 * 60 * 1000;

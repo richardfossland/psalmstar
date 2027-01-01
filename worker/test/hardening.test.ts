@@ -66,6 +66,22 @@ describe("Origin", () => {
   });
 });
 
+describe("er rommet mitt der fortsatt?", () => {
+  const ask = async (code: string, token?: string) =>
+    (await SELF.fetch(`https://t/api/rooms/${code}/host`, token ? { headers: { Authorization: `Bearer ${token}` } } : {})).status;
+  it("svarer ja bare til verten i et åpent rom, og røper ikke om andre rom finnes", async () => {
+    const r = await createRoom();
+    expect(await ask(r.code, r.hostToken)).toBe(204);
+    expect(await ask(r.code, "feil")).toBe(403);
+    expect(await ask(r.code === "ZZZZ" ? "YYYY" : "ZZZZ", "feil")).toBe(403);
+    expect(await ask(r.code)).toBe(426);
+    const host = await openHost(r);
+    host.ws.send(JSON.stringify({ type: "close" }));
+    await host.until(() => host.closed !== null, "stengt");
+    expect(await ask(r.code, r.hostToken)).toBe(403);
+  });
+});
+
 describe("ratebegrensning", () => {
   const fake = (success: boolean, seen: string[] = []): RateLimit => ({
     limit: async ({ key }) => {

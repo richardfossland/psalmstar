@@ -24,8 +24,12 @@ type Attachment =
   | { role: "host"; at: number; gone?: true }
   | { role: "player"; conn: string; at: number; gone?: true };
 
-/** Tilkoblinger som har vært stille så lenge regnes som døde (klienter sender "ping" hvert 25. sekund). */
+/** Tilkoblinger som har vært stille så lenge regnes som døde (klienter sender "ping" hvert fjerde sekund, og tiden noteres hvert femte). */
 const DEAD_AFTER_MS = 75_000;
+
+/** Er rommet fullt, ryddes de som har vært stille så lenge. Dette er
+ *  tilkoblinger fra før et nettbrudd. De skal ikke stenge ute de samme mobilene når de kommer tilbake. */
+const DEAD_WHEN_FULL_MS = 20_000;
 
 const TYPES_FROM_PLAYER = new Set(["join", "ping", "frames", "wish", "answer"]);
 
@@ -63,13 +67,16 @@ export class Room extends DurableObject<Env> {
     const code = (m[1] ?? "").toUpperCase();
     const role = m[2];
 
-    if (request.headers.get("Upgrade")?.toLowerCase() !== "websocket") {
-      return new Response("websocket required", { status: 426 });
-    }
-
     const kv = this.ctx.storage.kv;
     const token = kv.get<string>("token");
     const closed = kv.get<boolean>("closed") === true;
+
+    if (request.headers.get("Upgrade")?.toLowerCase() !== "websocket") {
+      // Verten spør om rommet fortsatt er dens. Feil token og ukjent rom gir samme svar.
+      const given = /^Bearer (.+)$/.exec(request.headers.get("Authorization") ?? "")?.[1];
+      if (role !== "host" || !given) return new Response("websocket required", { status: 426 });
+      return new Response(null, { status: token && !closed && tokensEqual(given, token) ? 204 : 403 });
+    }
 
     if (role === "host") {
       // Tokenet ligger i Sec-WebSocket-Protocol (["psalmstar", "token.<token>"]), aldri i URL-en,
@@ -131,7 +138,11 @@ export class Room extends DurableObject<Env> {
     const [client, server] = [pair[0], pair[1]];
 
     let reject: RejectCode | null = early;
-    if (!reject && this.playerSockets().length >= MAX_PLAYERS_PER_ROOM) reject = "roomFull";
+    const full = () => this.playerSockets().length >= MAX_PLAYERS_PER_ROOM;
+    if (!reject && full()) {
+      await this.sweepDead(Math.min(DEAD_WHEN_FULL_MS, this.deadAfter()));
+      if (full()) reject = "roomFull";
+    }
     if (reject) {
       // Vi må godta oppgraderingen for at mobilen skal få se koden.
       server.accept();
@@ -306,9 +317,8 @@ export class Room extends DurableObject<Env> {
    * Telefoner som mister nettet lukker ofte aldri socketen, og slike spøkelser skal ikke ta plass
    * mot MAX_PLAYERS_PER_ROOM eller holde rommet i live med en «vert» som er borte.
    */
-  private async sweepDead(): Promise<void> {
+  private async sweepDead(limit = this.deadAfter()): Promise<void> {
     const now = Date.now();
-    const limit = this.deadAfter();
     for (const ws of this.ctx.getWebSockets()) {
       const att = ws.deserializeAttachment() as Attachment | null;
       if (!att || att.gone || ws.readyState !== WebSocket.OPEN) continue;

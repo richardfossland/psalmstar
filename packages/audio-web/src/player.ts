@@ -39,7 +39,7 @@ async function fetchBytes(url: string, outer: AbortSignal | undefined, stallMs: 
   }
 }
 
-/** Henter en lydfil, med ett nytt forsøk. */
+/** Henter en lydfil eller WASM, med ett nytt forsøk. */
 export async function fetchAudio(url: string, signal?: AbortSignal, stallMs = STALL_MS): Promise<ArrayBuffer> {
   for (let attempt = 0; ; attempt++) {
     try {
@@ -82,7 +82,10 @@ export class SongPlayer {
    *  Gir lydtiden (s) da sangtid 0 høres. */
   async play(fromMs = 0, leadSec = 0.15): Promise<number> {
     this.stopNode();
-    if (this.ctx.state !== "running") await this.ctx.resume();
+    if (this.ctx.state !== "running") {
+      await this.ctx.resume();
+      this.stopNode(); // et annet trykk kan ha startet den imens
+    }
     const src = this.ctx.createBufferSource();
     src.buffer = this.buffer;
     src.connect(this.out);

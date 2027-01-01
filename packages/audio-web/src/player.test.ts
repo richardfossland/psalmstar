@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { addWorklet } from "./pitch-node";
 import { AudioLoadError, fetchAudio } from "./player";
 
 const body = (n: number) => new Response(new Uint8Array(n));
@@ -28,5 +29,18 @@ describe("fetchAudio", () => {
     stop.abort();
     await expect(p).rejects.toThrow();
     expect(f).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("addWorklet", () => {
+  const ctx = (addModule: () => Promise<void>) => ({ audioWorklet: { addModule } as unknown as AudioWorklet });
+  it("prøver én gang til, og skylder aldri på mikrofonen når nettet svikter", async () => {
+    const once = vi.fn().mockRejectedValueOnce(new DOMException("x", "AbortError")).mockResolvedValue(undefined);
+    await addWorklet(ctx(once), "/w.js");
+    expect(once).toHaveBeenCalledTimes(2);
+    await expect(addWorklet(ctx(() => Promise.reject(new DOMException("x", "AbortError"))), "/w.js")).rejects.toBeInstanceOf(AudioLoadError);
+  });
+  it("venter ikke for alltid", async () => {
+    await expect(addWorklet(ctx(() => new Promise(() => {})), "/w.js", 10)).rejects.toBeInstanceOf(AudioLoadError);
   });
 });

@@ -25,11 +25,11 @@ for (const [from, to] of [
 // Sikkerhetsoverskrifter. Mikrofon er tillatt for oss selv, ingenting annet.
 // CSP: bare egen opprinnelse. 'self' dekker wss:// til samme vert; domenet står med for eldre Safari.
 // 'wasm-unsafe-eval' trengs for WebAssembly (poeng og tonehøyde).
-// 'unsafe-eval' trengs bare fordi PixiJS lager shadere med new Function (testet: uten den feiler vertsappen ved
-// oppstart). Fjern den når apps/host importerer `pixi.js/unsafe-eval`. Inline style trengs for style-attributter.
+// PixiJS klarer seg uten 'unsafe-eval' fordi GameScreen importerer `pixi.js/unsafe-eval`.
+// Inline style trengs for style-attributter.
 const csp = [
   "default-src 'none'",
-  "script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'",
+  "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "media-src 'self' blob:",

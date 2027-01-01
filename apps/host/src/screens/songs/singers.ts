@@ -22,14 +22,14 @@ export function nextSingers(here: readonly string[], turns: ReadonlyMap<string, 
   return here.filter((id) => next.includes(id));
 }
 
-/** De som er valgt og fortsatt er her. `null` betyr at turen går på omgang. */
+/** De som er valgt og fortsatt er her. `null` betyr at turen går på omgang, og det gjør den også når alle de valgte er gått. */
 export function pickSingers(
   here: readonly string[],
   chosen: readonly string[] | null,
   turns: ReadonlyMap<string, number>,
   max = MAX_PLAYERS,
 ): string[] {
-  if (chosen === null) return nextSingers(here, turns, max);
+  if (chosen === null || (chosen.length > 0 && !chosen.some((id) => here.includes(id)))) return nextSingers(here, turns, max);
   return here.filter((id) => chosen.includes(id)).slice(0, max);
 }
 

@@ -840,11 +840,16 @@ pub mod tests {
                     host_now_ns: capture_host + cap_delay_ns,
                 },
             );
+            // Vent til analysetråden er à jour (første ramme etter 2048 prøver, så én per 960).
+            // En fast pause holdt ikke på en travel maskin: da gikk det tomt for buffere.
             if k % 8 == 7 {
-                std::thread::sleep(Duration::from_millis(10));
+                let due = ((k + 1) * block - 2048) / 960 + 1;
+                let give_up = std::time::Instant::now() + Duration::from_secs(5);
+                while frames_rx.len() < due && std::time::Instant::now() < give_up {
+                    std::thread::sleep(Duration::from_millis(1));
+                }
             }
         }
-        std::thread::sleep(Duration::from_millis(200));
         let frames: Vec<PitchFrame> = frames_rx.try_iter().collect();
         assert!(frames.len() > 80, "{} rammer", frames.len());
         for f in &frames {

@@ -35,7 +35,7 @@ describe("protokoll", () => {
     expect(rust).toContain(`MAX_PLAYERS_PER_ROOM: usize = ${MAX_PLAYERS_PER_ROOM};`);
     expect(MAX_MESSAGE_BYTES).toBe(16 * 1024);
     expect(rust).toContain("MAX_MESSAGE_BYTES: usize = 16 * 1024;");
-    expect(HOST_GRACE_MS).toBe(600_000);
-    expect(rust).toContain("HOST_GRACE_MS: f64 = 10.0 * 60.0 * 1000.0;");
+    expect(HOST_GRACE_MS).toBe(3_600_000);
+    expect(rust).toContain("HOST_GRACE_MS: f64 = 60.0 * 60.0 * 1000.0;");
   });
 });

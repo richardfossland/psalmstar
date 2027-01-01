@@ -1,4 +1,5 @@
 import type { PitchFrame } from "@psalmstar/protocol";
+import { AudioLoadError, fetchAudio, STALL_MS } from "./player";
 import { stampFrame, type RawPitch, type RenderToSong } from "./stamp";
 
 export interface PitchNodeUrls {
@@ -8,17 +9,25 @@ export interface PitchNodeUrls {
   wasmUrl: string;
 }
 
-/** Henter WASM-bytes. */
-export async function fetchPitchWasm(wasmUrl: string): Promise<ArrayBuffer> {
-  const res = await fetch(wasmUrl);
-  if (!res.ok) throw new Error(`Kunne ikke laste ${wasmUrl}: ${res.status}`);
-  return await res.arrayBuffer();
+/** Laster workleten, med ett nytt forsøk. Nettleseren melder nettfeil som «AbortError», så vi gir vår egen feil. */
+export async function addWorklet(ctx: Pick<BaseAudioContext, "audioWorklet">, url: string, waitMs = STALL_MS): Promise<void> {
+  for (let attempt = 0; ; attempt++) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      const late = new Promise<never>((_, no) => (timer = setTimeout(() => no(new Error("nettet svarer ikke")), waitMs)));
+      return await Promise.race([ctx.audioWorklet.addModule(url), late]);
+    } catch (e) {
+      if (attempt) throw new AudioLoadError(`${url}: ${e instanceof Error ? e.message : String(e)}`);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
 }
 
 /** Kompilerer WASM-modulen på hovedtråden (kan deles mellom flere noder). */
 export async function compilePitchWasm(wasmUrl: string): Promise<WebAssembly.Module> {
   // `compile` av bytes fungerer overalt (compileStreaming krever riktig MIME-type og finnes ikke i alle).
-  return await WebAssembly.compile(await fetchPitchWasm(wasmUrl));
+  return await WebAssembly.compile(await fetchAudio(wasmUrl));
 }
 
 /**
@@ -41,8 +50,8 @@ export class PitchNode {
    * `mode` i resultatet sier hva som virket.
    */
   static async create(ctx: AudioContext, urls: PitchNodeUrls, module?: WebAssembly.Module): Promise<PitchNode> {
-    await ctx.audioWorklet.addModule(urls.workletUrl);
-    const bytes = await fetchPitchWasm(urls.wasmUrl);
+    await addWorklet(ctx, urls.workletUrl);
+    const bytes = await fetchAudio(urls.wasmUrl);
     const mod = module ?? (await WebAssembly.compile(bytes));
     let lastError: unknown;
     for (const mode of ["module", "bytes"] as const) {

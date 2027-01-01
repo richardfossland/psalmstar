@@ -17,6 +17,10 @@ import { FrameBuffer, levelOf, VoiceCheck } from "./frames";
 import { micErrorOf, PhoneMic, type MicError } from "./mic";
 
 const STORE = "psalmstar.mobil";
+/** Avvisninger som går over av seg selv. */
+const FULL_OR_BUSY: ReadonlySet<RejectCode> = new Set(["roomFull", "tooMuchTraffic"]);
+/** Så mange ganger prøver vi selv før vi sier fra. Det tar rundt ett minutt. */
+const MAX_RETRIES = 12;
 /** Skjermene der storskjermen trenger tonehøydene våre. */
 const SENDS: ReadonlySet<PhoneScreen["screen"]> = new Set(["singing", "listening"]);
 
@@ -73,6 +77,9 @@ export class PhoneSession {
   private voice = new VoiceCheck();
   /** Verten har gitt oss plassen på denne tilkoblingen. */
   private joined = false;
+  private micTry = 0;
+  private retries = 0;
+  private retryTimer: ReturnType<typeof setTimeout> | undefined;
   private wakeLock: WakeLockSentinel | null = null;
   private readonly mic = new PhoneMic(
     (f, synced) => {
@@ -147,11 +154,13 @@ export class PhoneSession {
     const before = this.step.value;
     if (before === "join") this.step.value = "starting";
     this.micError.value = null;
+    const attempt = ++this.micTry;
     try {
       await this.mic.start();
       this.micLost.value = false;
       return true;
     } catch (e) {
+      if (attempt !== this.micTry) return false; // et nyere trykk har tatt over
       console.error(e);
       this.micError.value = micErrorOf(e);
       if (before === "join") this.step.value = "join";
@@ -162,11 +171,13 @@ export class PhoneSession {
   /** Etter en avvisning: prøv samme rom igjen, eller gå til kodefeltet. */
   retry(newCode: boolean): void {
     this.rejected.value = null;
+    this.retries = 0;
     if (newCode) {
       this.mic.stop();
       this.level.value = 0;
       history.replaceState(null, "", location.pathname);
       this.code.value = null;
+      this.player.value = null;
       this.step.value = "code";
     } else this.connect();
   }
@@ -174,6 +185,7 @@ export class PhoneSession {
   // ---------- Tilkobling ----------
 
   private connect(): void {
+    clearTimeout(this.retryTimer);
     this.socket?.stop();
     this.joined = false;
     const proto = location.protocol === "https:" ? "wss" : "ws";
@@ -198,6 +210,7 @@ export class PhoneSession {
         return;
       case "welcome": {
         this.joined = true;
+        this.retries = 0;
         this.swapped.value = m.player.avatar !== this.saved.avatar;
         this.player.value = m.player;
         Object.assign(this.saved, { playerId: m.player.id, key: m.rejoinKey });
@@ -233,6 +246,12 @@ export class PhoneSession {
         return;
       case "rejected":
         this.socket?.stop();
+        if (this.player.value && FULL_OR_BUSY.has(m.code) && this.retries++ < MAX_RETRIES) {
+          // Vi har alt en plass. Hele rommet kobler nok til på nytt samtidig, så vi prøver igjen om litt.
+          this.link.value = "lost";
+          this.retryTimer = setTimeout(() => this.connect(), 3000 + Math.random() * 5000);
+          return;
+        }
         this.rejected.value = m.code;
         // Er rommet stengt, kan storskjermen ha laget et nytt der plassen vår fortsatt gjelder.
         if (m.code === "kicked") {

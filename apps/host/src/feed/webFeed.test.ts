@@ -72,6 +72,28 @@ describe("webFeed", () => {
     expect(calls).toEqual(["tick 500"]);
   });
 
+  it("sier fra én gang når poengmotoren svikter, og kan ryddes etterpå", () => {
+    const { engine, calls } = fakeEngine();
+    const boom = () => {
+      throw new Error("motoren stoppet");
+    };
+    const feed = createWebFeed({
+      createEngine: () => ({ ...engine, tick: boom, latencyOf: boom }),
+      frames: { subscribe: () => () => {} },
+      clock: { songMs: () => 500 },
+      setInterval: () => () => calls.push("stoppet"),
+    });
+    const got: HostEvent[] = [];
+    const errors: unknown[] = [];
+    const off = feed.subscribe((e) => got.push(e), (e) => errors.push(e));
+    feed.step();
+    feed.step();
+    expect(errors).toHaveLength(1);
+    expect(calls).toEqual(["stoppet"]);
+    expect(got.some((e) => e.type === "finished")).toBe(false);
+    expect(off).not.toThrow();
+  });
+
   it("melder målt forsinkelse når runden avbrytes, før motoren frigjøres", () => {
     const { engine, calls } = fakeEngine();
     const lanes = [{ player: { id: "p1" }, trackIndex: 0 }];

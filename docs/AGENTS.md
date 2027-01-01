@@ -175,7 +175,7 @@ Gjelder etter at Richard bestemte «web-app først» (se `docs/PLAN.md`, «Web-a
   - Romkoden er fire bokstaver uten tvetydige tegn.
   - Verten får et `host_token`.
   - Frames fra mobilene går bare til verten. Vertens meldinger går bare til den mobilen de gjelder.
-  - Rommet stenges når verten har vært borte i 10 minutter.
+  - Rommet stenges når verten har vært borte i en time.
   - Ingenting lagres utover tilkoblingene, og tonehøyde logges ikke.
   - Grenser: maks 12 spillere per rom, maks pakkestørrelse, og ratebegrensning per tilkobling.
 - Testsidene for W0 (`worker/spike/`):

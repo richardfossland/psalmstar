@@ -40,13 +40,13 @@ export function startErrorText(e: unknown): string {
 
 /** Filene en åpen side trenger, er borte når en ny versjon er lagt ut. */
 export async function isOutdated(e: unknown): Promise<boolean> {
-  if (e instanceof Error && /dynamically imported module|importing a module script/i.test(e.message)) return true;
+  const missing = e instanceof Error && /dynamically imported module|importing a module script/i.test(e.message);
   const entry = document.querySelector<HTMLScriptElement>('script[type="module"][src]')?.getAttribute("src");
-  if (!entry) return false;
+  if (!entry) return missing;
   try {
     const res = await fetch("/", { cache: "no-store" });
-    return res.ok && !(await res.text()).includes(entry);
+    return res.ok && (missing || !(await res.text()).includes(entry));
   } catch {
-    return false; // nettet er nede
+    return false; // nettet er nede, og da ville en omlasting tatt bort hele siden
   }
 }

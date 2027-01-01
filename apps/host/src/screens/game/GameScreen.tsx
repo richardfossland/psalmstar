@@ -1,3 +1,4 @@
+import "pixi.js/unsafe-eval"; // lar oss holde `unsafe-eval` ute av CSP
 import { Application } from "pixi.js";
 import { roseSvg } from "@psalmstar/glass";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
@@ -53,7 +54,7 @@ export function GameScreen({ feed, theme = kirkeglassTheme, onStore, ...hud }: P
 
       onStore?.(store);
       const scene = new GameScene(app, store, theme, palette);
-      const unsubscribe = feed.subscribe((e) => store.dispatch(e, performance.now()));
+      const unsubscribe = feed.subscribe((e) => store.dispatch(e, performance.now()), (e) => setBroken(e ?? new Error("ukjent feil")));
       // Bare i utvikling: lar oss måle bildekostnad fra konsollen (se docs i rapporten).
       if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__psalmstar = { app, scene, store };
       const onResize = () => scene.resize(app.screen.width, app.screen.height);

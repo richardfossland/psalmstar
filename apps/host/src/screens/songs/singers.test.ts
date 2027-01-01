@@ -18,6 +18,9 @@ describe("hvem som synger", () => {
     expect(pickSingers(here, [], new Map())).toEqual([]);
     expect(pickSingers(["a", "b"], null, new Map())).toEqual(["a", "b"]);
   });
+  it("lar turen gå på omgang igjen når alle de valgte er gått hjem", () => {
+    expect(pickSingers(here, ["x", "y"], new Map())).toEqual(["a", "b", "c", "d"]);
+  });
   it("trekker fire ulike, eller alle når de er færre", () => {
     for (const r of [0, 0.4, 0.999]) expect(new Set(drawSingers(here, () => r)).size).toBe(4);
     expect(drawSingers(["a", "b"])).toEqual(["a", "b"]);

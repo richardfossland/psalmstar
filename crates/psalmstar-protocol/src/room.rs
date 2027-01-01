@@ -28,7 +28,7 @@ pub const MAX_PLAYERS_PER_ROOM: usize = 30;
 /// Største tillatte melding (byte) over WebSocket.
 pub const MAX_MESSAGE_BYTES: usize = 16 * 1024;
 /// Rommet stenges når verten har vært borte så lenge (ms).
-pub const HOST_GRACE_MS: f64 = 10.0 * 60.0 * 1000.0;
+pub const HOST_GRACE_MS: f64 = 60.0 * 60.0 * 1000.0;
 
 /// Svar på `POST /api/rooms`.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]

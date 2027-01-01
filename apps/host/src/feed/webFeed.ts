@@ -79,6 +79,7 @@ export function createWebFeed(opts: WebFeedOptions): WebFeed {
   const graceMs = opts.graceMs ?? 300;
   const startTimer = opts.setInterval ?? defaultInterval;
   const handlers = new Set<HostEventHandler>();
+  const onErrors = new Set<(e: unknown) => void>();
   let engine: ScoringEngine | null = null;
   let songLoaded: HostEvent | null = null;
   let durationMs = 0;
@@ -93,6 +94,25 @@ export function createWebFeed(opts: WebFeedOptions): WebFeed {
     for (const e of events) for (const h of handlers) h(e);
   };
 
+  const halt = () => {
+    stopTimer?.();
+    stopFrames?.();
+    stopTimer = stopFrames = null;
+  };
+
+  /** Spør motoren. Svikter den, stopper runden og skjermen får beskjed, i stedet for å stå fast. */
+  const ask = (call: () => string | void): HostEvent[] => {
+    try {
+      return JSON.parse(call() || "[]") as HostEvent[];
+    } catch (e) {
+      finished = true;
+      halt();
+      if (!onErrors.size) console.error(e);
+      for (const f of onErrors) f(e);
+      return [];
+    }
+  };
+
   const reportLatency = () => {
     if (songLoaded?.type !== "songLoaded") return;
     for (const { player } of songLoaded.lanes) {
@@ -104,11 +124,10 @@ export function createWebFeed(opts: WebFeedOptions): WebFeed {
   const finish = () => {
     if (!engine || finished) return;
     finished = true;
-    stopTimer?.();
-    stopFrames?.();
-    stopTimer = stopFrames = null;
-    const last = JSON.parse(engine.finish()) as HostEvent[];
-    reportLatency();
+    halt();
+    const e = engine;
+    const last = ask(() => e.finish());
+    if (last.length) reportLatency();
     emit(last);
   };
 
@@ -117,7 +136,9 @@ export function createWebFeed(opts: WebFeedOptions): WebFeed {
     const t = opts.clock.songMs();
     const delay = opts.displayDelayMs?.() ?? 0;
     emit([{ type: "tick", songMs: t - delay }]);
-    emit(JSON.parse(engine.tick(t)) as HostEvent[]);
+    const e = engine;
+    emit(ask(() => e.tick(t)));
+    if (finished) return;
     const ended = t >= durationMs || (opts.clock.hasEnded?.() ?? false);
     if (!ended) return;
     sinceEndMs = sinceEndMs === null ? 0 : sinceEndMs + tickMs;
@@ -132,18 +153,20 @@ export function createWebFeed(opts: WebFeedOptions): WebFeed {
     durationMs = songLoaded.type === "songLoaded" ? (songLoaded.song as SongView).durationMs : 0;
     const e = engine;
     stopFrames = opts.frames.subscribe((frames) => {
-      if (frames.length > 0 && !finished) e.pushFrames(JSON.stringify(frames));
+      if (frames.length > 0 && !finished) ask(() => e.pushFrames(JSON.stringify(frames)));
     });
     emit([songLoaded]);
     stopTimer = startTimer(step, tickMs);
   };
 
   const end = () => {
-    stopTimer?.();
-    stopFrames?.();
-    stopTimer = stopFrames = null;
-    reportLatency();
-    engine?.free?.();
+    halt();
+    try {
+      reportLatency();
+      engine?.free?.();
+    } catch (e) {
+      console.error(e); // motoren har alt sviktet
+    }
     engine = null;
     songLoaded = null;
   };
@@ -153,12 +176,14 @@ export function createWebFeed(opts: WebFeedOptions): WebFeed {
     get finished() {
       return finished;
     },
-    subscribe(handler) {
+    subscribe(handler, onError) {
       handlers.add(handler);
+      if (onError) onErrors.add(onError);
       if (handlers.size === 1) begin();
       else if (songLoaded) handler(songLoaded); // senere lyttere får se sangen fra starten av
       return () => {
         handlers.delete(handler);
+        if (onError) onErrors.delete(onError);
         if (handlers.size === 0) end();
       };
     },
