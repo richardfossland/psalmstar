@@ -4,6 +4,7 @@ import { useState } from "preact/hooks";
 import { Icon, Lancet, spaced } from "../../ui";
 import { uiText } from "../../uiText";
 import { MAX_ENTRANTS, MIN_ENTRANTS, nextMatch, slotId, type Cup, type CupStep, type Entrant, type Match, type RoundKind, type Slot } from "../../web/cup";
+import { Intro, Menu, Names, type Bar } from "../menu/Menu";
 import { nextSingers } from "../songs/singers";
 
 const t = uiText.turnering;
@@ -11,6 +12,7 @@ const t = uiText.turnering;
 export const roundName = (k: RoundKind | undefined): string => (k ? t.runder[k].navn : "");
 
 interface Props {
+  bar: Bar;
   cup: Cup | null;
   /** De som er her nå. */
   here: readonly Player[];
@@ -26,17 +28,18 @@ interface Props {
 }
 
 /** Turneringen: trekningen, oppsettet med neste kamp, og vinneren. Alt på én skjerm. */
-export function CupScreen({ cup, onEnd, onBack, ...p }: Props) {
+export function CupScreen({ cup, bar, onEnd, onBack, ...p }: Props) {
   const [sure, setSure] = useState(false);
+  if (!cup) return <Draw bar={bar} onBack={onBack} {...p} />;
   return (
     <div class="screen">
       <div class="stage songs-stage cup">
         <header>
           <h1>{t.tittel}</h1>
           <button class="link" onClick={onBack}>
-            {uiText.sangvalg.tilbake}
+            {uiText.meny.tilbake}
           </button>
-          {cup && !cup.view.champion && (
+          {!cup.view.champion && (
             <button
               class="link"
               onBlur={() => setSure(false)}
@@ -49,55 +52,47 @@ export function CupScreen({ cup, onEnd, onBack, ...p }: Props) {
             </button>
           )}
         </header>
-        {cup ? <Running cup={cup} onEnd={onEnd} {...p} /> : <Draw {...p} />}
+        <Running cup={cup} onEnd={onEnd} {...p} />
       </div>
     </div>
   );
 }
 
-type Inner = Omit<Props, "cup" | "onEnd" | "onBack">;
+type Inner = Omit<Props, "cup" | "bar" | "onEnd" | "onBack">;
 
-function Draw({ here, turns, onDraw, error }: Inner) {
+/** Før trekningen: slik går det, og hvem som er med. */
+function Draw({ bar, here, turns, onDraw, onBack, error }: Inner & Pick<Props, "bar" | "onBack">) {
   const [out, setOut] = useState<readonly string[]>([]);
+  const [choosing, setChoosing] = useState(false);
   // Er de flere enn det er plass til, står de som har sunget minst, først for tur.
   const ids = nextSingers(here.filter((q) => !out.includes(q.id)).map((q) => q.id), turns, MAX_ENTRANTS);
   const enough = ids.length >= MIN_ENTRANTS;
-  return (
-    <>
-      <main class="entrants">
-        <h2>{t.hvem}</h2>
-        <div role="group" aria-label={t.hvem}>
-          {here.map((q) => {
-            const on = ids.includes(q.id);
-            return (
-              <button key={q.id} class={on ? "chip on" : "chip"} aria-pressed={on} onClick={() => setOut(on ? [...out, q.id] : out.filter((x) => x !== q.id))}>
-                <Icon w={windowOf(q)} />
-                <span>{q.name}</span>
-              </button>
-            );
-          })}
+  if (choosing) {
+    const done = () => setChoosing(false);
+    return (
+      <Menu key="hvem" {...bar} title={t.hvem} lead={t.hvemHjelp} onBack={done}>
+        <Names players={here} on={ids} onToggle={(id, on) => setOut(on ? out.filter((x) => x !== id) : [...out, id])} />
+        <div class="bottom">
+          <button class="primary" onClick={done}>
+            {uiText.sangvalg.ferdig}
+          </button>
         </div>
-      </main>
-      <section class="chosen" aria-label={t.slik}>
-        <h2>{t.slik}</h2>
-        <ol class="steps-list">
-          {t.steg.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ol>
-        <p class="count-in" role="status">
+      </Menu>
+    );
+  }
+  return (
+    <Menu key="start" {...bar} title={t.tittel} lead={t.lead} error={error} onBack={onBack}>
+      <Intro steps={t.steg} go={t.trekk} disabled={!enough} onGo={() => onDraw(here.filter((q) => ids.includes(q.id)))}>
+        <p role="status">
           {enough ? t.erMed.replace("{n}", String(ids.length)) : t.forFaa}
+          {here.length >= MIN_ENTRANTS && (
+            <button class="link" onClick={() => setChoosing(true)}>
+              {t.taUt}
+            </button>
+          )}
         </p>
-        {error && (
-          <p class="warn" role="alert">
-            {error}
-          </p>
-        )}
-        <button class="primary" disabled={!enough} onClick={() => onDraw(here.filter((q) => ids.includes(q.id)))}>
-          {t.trekk}
-        </button>
-      </section>
-    </>
+      </Intro>
+    </Menu>
   );
 }
 

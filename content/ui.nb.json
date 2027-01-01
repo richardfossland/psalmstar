@@ -48,10 +48,6 @@
     "venterPaaRom": "Lager rom …",
     "tennerFelt": "Hver som blir med, tenner et felt.",
     "erMed": "{n} er med",
-    "velgSang": "Velg sang",
-    "prove": "Prøv en linje",
-    "lydsjekk": "Lydsjekk",
-    "solo": "Syng solo",
     "romkode": "Romkode {kode}",
     "borte": "borte",
     "fjern": "Ta bort {navn}",
@@ -62,10 +58,8 @@
     "overtatt": "Rommet er åpent i en annen fane.",
     "ingenHer": "Ingen mobiler er koblet til. Romkoden er {kode}.",
     "nyttRom": "Lag nytt rom",
-    "turnering": "Turnering",
-    "soloKort": "Solo",
-    "arrangor": "Slik gjør dere",
-    "quiz": "Quiz"
+    "start": "Kom i gang",
+    "solo": "Syng solo uten mobil"
   },
   "fullskjerm": {
     "paa": "Fullskjerm",
@@ -97,42 +91,35 @@
     "senereHjelp": "Teksten kommer for tidlig. Vis den senere."
   },
   "sangvalg": {
-    "tittel": "Velg sang",
     "hvemSynger": "Hvem synger?",
     "duett": "duett",
-    "sok": "Søk",
-    "sokHjelp": "Søk etter sang",
-    "grupper": "Vis sanger",
+    "sokHjelp": "Søk etter salme",
     "gruppe": {
-      "onsker": "Ønsker",
+      "onsker": "Ønsket fra mobilene",
       "kjent": "Mest kjente",
-      "jul": "Advent og jul",
+      "jul": "Jul",
       "paaske": "Påske",
       "aaret": "Hele året",
       "barn": "Barn",
       "engelsk": "Engelske",
       "alle": "Alle"
     },
-    "ingenTreff": "Fant ingen sang med «{sok}».",
-    "ingenTreffHjelp": "Prøv et annet ord fra tittelen.",
+    "ingenTreff": "Fant ingen salme med «{sok}». Prøv et annet ord fra tittelen.",
     "trekkSang": "Trekk en salme",
     "sunget": "Sunget i dag",
     "varighet": "{n} min",
-    "valgt": "Valgt sang",
-    "nivaa": "Nivå",
+    "valgt": "Valgt salme",
     "bytt": "Bytt sangere",
     "trekkSangere": "Trekk fire",
     "ferdig": "Ferdig",
-    "hoyst": "Velg opptil {n}. De andre lytter til neste sang.",
+    "hoyst": "Velg opptil {n}. De andre lytter til neste salme.",
     "ingen": "Ingen er med ennå. Skann koden i lobbyen.",
-    "tilbake": "Til lobbyen",
     "syng": "Syng!",
     "starter": "Starter …",
     "utdrag": "Hør utdrag",
-    "stopp": "Stopp",
+    "stopp": "Stopp utdraget",
     "autoUtdrag": "Spill utdrag automatisk",
     "onsketAv": "{n} ønsker denne",
-    "antall": "{n} sangere",
     "alleSynger": "Alle {n} synger",
     "trekkLag": "Bland lagene",
     "flytt": "Trykk på et navn for å bytte lag.",
@@ -140,41 +127,53 @@
     "lagSynger": "{lag} synger",
     "avslutt": "Avslutt kvelden",
     "melodi": "Melodistemme",
-    "melodiHjelp": "Spiller melodien svakt sammen med orgelet, til hjelp for dem som ikke kan salmen.",
+    "melodiHjelp": "Spiller melodien svakt sammen med orgelet.",
     "lengde": "Lengde",
     "lang": "Hele salmen",
-    "kort": "Kort versjon"
+    "kort": "Kort versjon",
+    "hva": "Hva vil dere synge?",
+    "sokTittel": "Søk",
+    "salmer": "{n} salmer",
+    "ingenOnsker": "Ingen ønsker ennå",
+    "forrige": "Forrige salme",
+    "neste": "Neste salme",
+    "tilpass": "Tilpass",
+    "huskes": "Valgene gjelder til dere endrer dem.",
+    "byttLag": "Bytt lag",
+    "antall": "{n} sangere",
+    "alleOnsker": "Se alle {n}"
   },
   "resultatknapper": {
-    "nySang": "Velg neste sang",
+    "nySang": "Velg neste salme",
     "igjen": "Syng igjen",
     "nesteTur": "Neste tur"
   },
   "spillemaate": {
-    "tittel": "Spillemåte",
     "forFaa": "Her må minst to være med.",
     "duel": {
       "navn": "Hver for seg",
-      "tekst": "Opptil fire synger samtidig. Hver har sitt eget vindu."
+      "kort": "Opptil fire synger om kapp"
     },
     "singAlong": {
       "navn": "Fyll rosevinduet",
-      "tekst": "Alle synger sammen. Hver linje dere treffer, tenner en rute."
+      "kort": "Alle synger sammen"
     },
     "teams": {
       "navn": "Lag mot lag",
-      "tekst": "To lag synger annenhver salme. Laget får snittet av sangerne sine."
+      "kort": "To lag synger annenhver salme"
     },
     "party": {
       "navn": "Party",
-      "tekst": "Salmen byr på nye utfordringer hele veien. I to lag eller alle mot alle.",
       "lag": "To lag",
       "alene": "Alle mot alle",
-      "hvem": "Hvem spiller mot hvem?"
+      "hvem": "Hvem spiller mot hvem?",
+      "kort": "Ny utfordring hvert vers",
+      "lagTekst": "Alle er med. Lagene trekkes når dere starter.",
+      "aleneTekst": "To til fire synger hver for seg."
     },
     "passTheMic": {
       "navn": "Stafett",
-      "tekst": "Dere bytter på linjene. Skjermen teller ned til neste sanger."
+      "kort": "Dere bytter på linjene"
     }
   },
   "lag": [
@@ -235,10 +234,9 @@
     "velg": "Velg salme",
     "slett": "Slett rekordene",
     "slettSikker": "Trykk en gang til for å slette alle",
-    "tilbake": "Til lobbyen",
     "samling": "{n} av {av} salmer sunget",
     "rekord": "Rekord",
-    "ingenRekord": "Ikke sunget på dette nivået ennå",
+    "ingenRekord": "Ikke sunget ennå",
     "foran": "{n} foran rekorden",
     "bak": "{n} bak rekorden",
     "likt": "Likt med rekorden",
@@ -254,13 +252,12 @@
   "turnering": {
     "tittel": "Turnering",
     "hvem": "Hvem er med?",
-    "slik": "Slik går det",
     "steg": [
       "To og to synger samme salme.",
       "Den som får flest poeng, går videre.",
       "Til slutt står to igjen i finalen."
     ],
-    "erMed": "{n} er med. Trykk på et navn for å ta noen ut.",
+    "erMed": "{n} er med",
     "forFaa": "Dere må være minst tre.",
     "trekk": "Trekk kampene",
     "oppsett": "Kampene",
@@ -301,7 +298,10 @@
         "bestemt": "åttedelsfinalen"
       }
     },
-    "beggeMaa": "Begge må være koblet til."
+    "beggeMaa": "Begge må være koblet til.",
+    "lead": "Tre til seksten synger seg fram til en finale.",
+    "hvemHjelp": "Trykk på et navn for å ta noen ut.",
+    "taUt": "Ta noen ut"
   },
   "quiz": {
     "tittel": "Bibel eller kjøleskapsmagnet?",
@@ -319,9 +319,15 @@
     "ferdigTekst": "Riktige svar av {av}. Hvert av dem ga {n} poeng på topplista.",
     "alleNull": "Null riktige. Magnetene ler av dere.",
     "fem": "Fem til",
-    "knapp": "Quiz",
     "auto": "Quiz mellom salmene",
-    "hoppOver": "Hopp over"
+    "hoppOver": "Hopp over",
+    "lead": "Gjett hvor sitatet kommer fra. Riktig svar gir litt bonus på topplista.",
+    "start": "Start quizen",
+    "steg": [
+      "Sitatet står på storskjermen.",
+      "Alle svarer på mobilen.",
+      "Så viser dere svaret."
+    ]
   },
   "priser": {
     "tittel": "Kveldens priser",
@@ -353,16 +359,42 @@
   "potpurri": {
     "navn": "Potpurri",
     "lag": "Lag potpurri",
-    "enSang": "Velg én sang",
-    "tittel": "Potpurri",
-    "hjelp": "Trykk på {min} til {max} sanger i lista, eller la «Overrask oss» velge. Orgelet spiller dere fra den ene til den neste.",
+    "hjelp": "Trykk på {min} til {max} salmer. Orgelet spiller dere fra den ene til den neste.",
     "lang": "To vers av hver",
     "kort": "Ett vers av hver",
     "flyttOpp": "Flytt {sang} opp",
     "fjern": "Fjern {sang}",
     "nestemann": "Nå kommer: {sang}",
     "av": "{n} av {av} i potpurriet",
-    "antall": "{n} av {av} sanger",
-    "overrask": "Overrask oss"
+    "antall": "{n} av {av} valgt",
+    "overrask": "Overrask oss",
+    "forFaa": "Velg minst {min} salmer."
+  },
+  "meny": {
+    "hva": "Hva vil dere gjøre?",
+    "tilbake": "Tilbake",
+    "bytt": "Bytt spillemåte",
+    "rom": "Kode {kode} · {n} er med",
+    "hjelp": "Lyd og hjelp",
+    "lukk": "Lukk",
+    "leker": {
+      "turnering": {
+        "navn": "Turnering",
+        "kort": "Syng dere fram til en finale"
+      },
+      "quiz": {
+        "navn": "Quiz",
+        "kort": "Bibel eller kjøleskapsmagnet?"
+      }
+    },
+    "lydsjekk": "Får teksten i takt med høyttaleren.",
+    "prove": "Prøv en linje",
+    "proveTekst": "Syng én linje sammen, uten poeng.",
+    "slik": "Slik gjør dere",
+    "slikTekst": "Utstyr, spillemåter og råd når noe ikke virker.",
+    "fullskjerm": "Skjul resten av nettleseren.",
+    "trengerMobil": "Her må minst én mobil være med.",
+    "utdragTekst": "Når dere velger en salme.",
+    "quizTekst": "Ett sitat kommer av seg selv etter hver salme."
   }
 }

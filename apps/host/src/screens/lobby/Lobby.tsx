@@ -28,19 +28,14 @@ const Petal = ({ i, n, w }: { i: number; n: number; w: GlassWindow }) => <Svg cl
 
 interface Props {
   room: HostRoom;
-  onSongs: () => void;
-  onPractice: () => void;
-  onSync: () => void;
+  onStart: () => void;
   onSolo: () => void;
-  onCup: () => void;
-  onArrange: () => void;
-  onQuiz: () => void;
-  busy: boolean;
+  onHelp: () => void;
   error: string | null;
 }
 
 /** Rosevinduet med QR-koden i midten. Hver som blir med, tenner et felt. */
-export function Lobby({ room, onSongs, onPractice, onSync, onSolo, onCup, onArrange, onQuiz, busy, error }: Props) {
+export function Lobby({ room, onStart, onSolo, onHelp, error }: Props) {
   const code = room.code.value;
   const players = room.players.value;
   const status = room.status.value;
@@ -129,29 +124,15 @@ export function Lobby({ room, onSongs, onPractice, onSync, onSolo, onCup, onArra
                 </p>
               )}
               <div class="actions">
-                <div class="ways">
-                  <button class="primary" disabled={!here} onClick={onSongs}>
-                    {t.velgSang}
-                  </button>
-                  <button class="secondary" disabled={!here} onClick={onCup}>
-                    {t.turnering}
-                  </button>
-                  <button class="secondary" aria-label={t.solo} onClick={onSolo}>
-                    {t.soloKort}
-                  </button>
-                </div>
+                <button class="primary" disabled={!here} onClick={onStart}>
+                  {t.start}
+                </button>
                 <div class="links">
-                  <button class="link" disabled={!here || busy} onClick={onPractice}>
-                    {t.prove}
+                  <button class="link" onClick={onSolo}>
+                    {t.solo}
                   </button>
-                  <button class="link" disabled={!here || busy} onClick={onSync}>
-                    {t.lydsjekk}
-                  </button>
-                  <button class="link" disabled={!here} onClick={onQuiz}>
-                    {t.quiz}
-                  </button>
-                  <button class="link" onClick={onArrange}>
-                    {t.arrangor}
+                  <button class="link" onClick={onHelp}>
+                    {uiText.meny.hjelp}
                   </button>
                 </div>
               </div>

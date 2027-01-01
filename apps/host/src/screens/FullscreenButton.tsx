@@ -3,7 +3,7 @@ import { uiText } from "../uiText";
 
 const t = uiText.fullskjerm;
 
-function toggle(): void {
+export function toggleFullscreen(): void {
   // Hele siden, ikke bare én skjerm, så fullskjermen varer fra lobbyen til resultatet.
   const done = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   done.catch(() => {}); // nettleseren sa nei: vi blir der vi er
@@ -18,7 +18,7 @@ export function FullscreenButton() {
     const key = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() !== "f" || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.target instanceof HTMLElement && e.target.closest("input, select, textarea")) return;
-      toggle();
+      toggleFullscreen();
     };
     document.addEventListener("fullscreenchange", change);
     window.addEventListener("keydown", key);
@@ -30,11 +30,10 @@ export function FullscreenButton() {
   if (!document.fullscreenEnabled) return null;
   const name = on ? t.av : t.paa;
   return (
-    <button class="fullscreen" aria-label={name} title={`${name} ${t.tast}`} onClick={toggle}>
+    <button class="fullscreen" aria-label={name} title={`${name} ${t.tast}`} onClick={toggleFullscreen}>
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d={on ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"} />
       </svg>
-      <span>{t.paa}</span>
     </button>
   );
 }

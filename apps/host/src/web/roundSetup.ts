@@ -1,5 +1,5 @@
 // Rene hjelpere for web-runden (testbare uten nettleser og WASM).
-import type { Lane, PitchFrame } from "@psalmstar/protocol";
+import type { Difficulty, Lane, PitchFrame } from "@psalmstar/protocol";
 import type { InputChoice, PlayerSetup, StartRequest } from "../api";
 
 /** Som `StartRequest` fra Tauri, men en spiller kan også synge i en mobil (over reléet). */
@@ -13,6 +13,9 @@ export type WebRequest = Omit<StartRequest, "players"> & {
 };
 
 /** Samme oppsett som `game.rs` lager i Tauri: én bane per spiller. */
+/** Alle synger på samme nivå, så poengene kan sammenlignes hele kvelden. */
+export const LEVEL: Difficulty = "medium";
+
 export function buildLanes(req: WebRequest): Lane[] {
   return req.players.map((p) => ({
     player: {

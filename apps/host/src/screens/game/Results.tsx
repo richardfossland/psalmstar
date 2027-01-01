@@ -161,7 +161,7 @@ export function Results({
         </div>
         {onQuiz && (
           <button class="secondary" onClick={onQuiz}>
-            {uiText.quiz.knapp}
+            {uiText.meny.leker.quiz.navn}
           </button>
         )}
         {onAgain && (

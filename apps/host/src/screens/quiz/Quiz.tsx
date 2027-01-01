@@ -4,9 +4,18 @@ import type { HostRoom } from "../../room/hostRoom";
 import { Icon } from "../../ui";
 import { uiText } from "../../uiText";
 import { QUIZ_BONUS, type QuizPlayer } from "../../web/evening";
+import { Intro, Menu, type Bar } from "../menu/Menu";
 import { drawQuotes, QUOTES } from "../../web/quiz";
 
 const t = uiText.quiz;
+
+/** Startsiden: slik går det, og «Start quizen». */
+export const QuizIntro = ({ bar, ready, onGo, onBack }: { bar: Bar; ready: boolean; onGo: () => void; onBack: () => void }) => (
+  <Menu {...bar} title={t.tittel} lead={t.lead} onBack={onBack}>
+    <Intro steps={t.steg} go={t.start} disabled={!ready} onGo={onGo} />
+  </Menu>
+);
+
 /** Så lenge kan de svare. */
 export const ANSWER_MS = 20_000;
 /** Runden teller videre i hele kvelden, så et sent svar aldri havner på neste sitat. */
@@ -98,7 +107,7 @@ export function Quiz({ room, pause, auto, onAuto, onRight, onSongs, onBack }: Pr
             <i aria-hidden="true" />
           </button>
           <button class="link" onClick={pause ? onSongs : onBack}>
-            {pause ? t.hoppOver : uiText.sangvalg.tilbake}
+            {pause ? t.hoppOver : uiText.meny.tilbake}
           </button>
         </header>
         {quote ? (
@@ -129,7 +138,7 @@ export function Quiz({ room, pause, auto, onAuto, onRight, onSongs, onBack }: Pr
                 </div>
               )}
               <button class={shown ? "primary" : "secondary"} onClick={shown ? next : reveal}>
-                {!shown ? t.visFasit : pause ? uiText.lobby.velgSang : i + 1 < quotes.length ? t.neste : t.resultat}
+                {!shown ? t.visFasit : pause ? uiText.turnering.velgSalme : i + 1 < quotes.length ? t.neste : t.resultat}
               </button>
             </footer>
           </>
@@ -176,7 +185,7 @@ function Score({ score, onMore, onSongs }: { score: (QuizPlayer & { right: numbe
           {t.fem}
         </button>
         <button class="primary" onClick={onSongs}>
-          {uiText.lobby.velgSang}
+          {uiText.turnering.velgSalme}
         </button>
       </footer>
     </>

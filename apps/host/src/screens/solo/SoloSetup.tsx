@@ -75,7 +75,7 @@ export function SoloSetup({ solo, onChange, auto, onReady, onBack }: Props) {
               </button>
             )}
             <button class="secondary" onClick={onBack}>
-              {t.tilbake}
+              {uiText.meny.tilbake}
             </button>
             {Object.keys(solo.best).length > 0 && (
               <button

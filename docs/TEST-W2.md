@@ -43,7 +43,7 @@ Trengs: PC med storskjerm og høyttaler, fire mobiler (minst én iPhone og én A
 2. Fyll rosevinduet med alle (opptil 30). Er det for lett eller for vanskelig når mange synger? Noter hvor mange dere var, og hvor mange ruter som ble tent.
 3. Stafett med minst fire. Rekker dere å ta over når skjermen teller ned? Se om mobilen sier «Din tur» i tide.
 4. Lag mot lag, to salmer. Lagene skal bytte på av seg selv.
-5. Slå på «Melodistemme» i sangvalget og syng en ukjent salme. Hjelper den? Hører mobilene den, så tause mobiler får poeng?
+5. Slå på «Melodistemme» under «Tilpass» og syng en ukjent salme. Hjelper den? Hører mobilene den, så tause mobiler får poeng?
 6. Lås en mobil i fem minutter mellom to salmer. Den skal få plassen og poengene sine tilbake.
 7. Trykk «Avslutt kvelden». Poengene skal være summen av alt dere har sunget.
 
@@ -62,7 +62,7 @@ Trengs: PC med storskjerm og høyttaler, fire mobiler (minst én iPhone og én A
 
 ## Solo
 
-Trykk «Syng solo» i lobbyen. Prøv med og uten hodetelefoner, i Chrome og Safari.
+Trykk «Syng solo uten mobil» i lobbyen. Prøv med og uten hodetelefoner, i Chrome og Safari.
 
 - [ ] Vinduet lyser når du synger, og «Vi hører deg!» kommer.
 - [ ] Syng samme salme to ganger. Andre gang står det hvor du ligger mot rekorden etter hver linje.
@@ -71,7 +71,7 @@ Trykk «Syng solo» i lobbyen. Prøv med og uten hodetelefoner, i Chrome og Safa
 
 ## Turnering og kommentator
 
-1. Trykk «Turnering» i lobbyen med minst tre med. Trekk kampene og syng fram til en vinner.
+1. Velg «Turnering» under «Hva vil dere gjøre?» med minst tre med. Trekk kampene og syng fram til en vinner.
 2. Får de to neste beskjed på mobilen i tide?
 3. Lukk siden på en mobil som skal synge. «Meld av» skal sende den andre videre.
 4. Syng en kamp om igjen med «Syng igjen». Bare det siste resultatet skal gjelde.
@@ -82,7 +82,7 @@ Trykk «Syng solo» i lobbyen. Prøv med og uten hodetelefoner, i Chrome og Safa
 1. Går tøys og bibelvers på skift øverst til venstre? Rekker dere å lese dem mens dere synger?
 2. Er tonen passe frekk for gruppa? Tekstene ligger i `content/commentary.nb.json`, `dom.nb.json` og `kunngjoringer.nb.json`.
 3. Syng to salmer. Quizen skal komme av seg selv når dere trykker «Ny sang». Er ett sitat passe, og er 250 poeng passe bonus?
-   Trykk også «Quiz» i lobbyen. Rekker alle å svare på 20 sekunder? Er noen sitater for lette?
+   Velg også «Quiz» under «Hva vil dere gjøre?». Rekker alle å svare på 20 sekunder? Er noen sitater for lette?
    Kunngjøringene ruller nederst i lobbyen. Går de passe fort?
 4. Trykk «Avslutt kvelden» og «Del ut prisene». Ler dere, også den som får «Mest høykirkelige bom»?
 

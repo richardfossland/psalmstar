@@ -27,13 +27,15 @@ Richard har bestemt at PsalmStar i første omgang skal være en **web-app** på 
 | Poengberegning | Rust i Tauri | **Fortsatt Rust**, kompilert til WebAssembly og kjørt i nettleseren |
 | Vertens mikrofon | cpal, valgfri kanal | `getUserMedia`. Én mikrofon per enhet, uten kanalvalg |
 | Turnering | 4, 8 eller 16 | Tre til seksten. Går det ikke opp, står noen over i første runde. Reglene ligger i `modes/tournament.rs`, og turneringen bare i nettleseren (`sessionStorage`) |
-| «Bibel eller kjøleskapsmagnet?» | Alle, opptil 30 | Fem sitater på rad fra lobbyen eller resultatet, og ett sitat av seg selv mellom salmene (kan slås av). Svar på mobilen innen 20 sekunder. Hvert riktig svar gir 250 poeng på topplista (`QUIZ_BONUS`), men ikke til laget. Flest riktige får prisen «Kveldens skriftlærde». Tekst i `content/quiz.nb.json` |
-| Kort versjon | Fantes ikke | Bryter i sangvalget. De første versene, minst 40 sekunder sang, og alltid minst ett vers kortere enn hele. Lyden klippes i pusten mellom versene (`web/medley.ts`). Solo har egne rekorder for kort versjon |
+| «Bibel eller kjøleskapsmagnet?» | Alle, opptil 30 | Fem sitater på rad fra «Hva vil dere gjøre?» eller resultatet, og ett sitat av seg selv mellom salmene (kan slås av). Svar på mobilen innen 20 sekunder. Hvert riktig svar gir 250 poeng på topplista (`QUIZ_BONUS`), men ikke til laget. Flest riktige får prisen «Kveldens skriftlærde». Tekst i `content/quiz.nb.json` |
+| Kort versjon | Fantes ikke | Velges under «Tilpass». De første versene, minst 40 sekunder sang, og alltid minst ett vers kortere enn hele. Lyden klippes i pusten mellom versene (`web/medley.ts`). Solo har egne rekorder for kort versjon |
 | Potpurri | Fantes ikke | To til seks sanger etter hverandre, med ett eller to vers av hver. Rundt seks sekunder fra siste tone til neste ord: orgelet improviserer en ny overgang hver gang (`packages/noter/src/overgang.mjs`), og forspillet til neste sang er ikke med. «Overrask oss» trekker tre til seks sanger. Ikke i turnering eller solo |
 | Alene, uten mobil | Sangvalg med mikrofon per spiller | **Solo:** én sanger med mikrofonen på PC-en, mot sin egen rekord. Rekordene ligger bare i nettleseren (`localStorage`) |
 | Lydkort med flere kanaler | Kanal 1–8 per spiller | **Ikke i web-versjonen.** Venter til en lokal app |
 | Sanger | Mappe på PC-en | Frie salmer ligger på serveren. Egne sanger lastes inn i nettleseren og lagres der, uten opplasting |
 | Innlogging | Ingen | Ingen. Romkode og QR, som Chase og Quiz |
+
+**Menyen (1. jan. 2027): ett valg om gangen.** «Kom i gang» → «Hva vil dere gjøre?» (spillemåte, turnering eller quiz) → «Hva vil dere synge?» (tema) → salmen → «Syng!». Etter en salme går det rett til temaene, med samme spillemåte. Ønsker fra mobilene ligger på egen linje over temaene, og vises bare når noen har ønsket. Lengde og melodistemme ligger bak «Tilpass». Lydsjekk, prøvelinje, «Slik gjør dere» og bryterne for utdrag og quiz ligger bak «Lyd og hjelp». Solo startes bare fra forsiden. Vanskelighetsgrad er tatt bort i web-appen: alle synger på middels (`LEVEL` i `web/roundSetup.ts`). Skjermene ligger i `screens/menu/` og `screens/songs/SongMenu.tsx`.
 
 Det som står seg: storskjermen (Preact og PixiJS), `encore-core`, `psalmstar-core`, protokollen i `crates/psalmstar-protocol`, sangformatet, humortekstene i `content/` og testene.
 
@@ -67,7 +69,7 @@ Det som står seg: storskjermen (Preact og PixiJS), `encore-core`, `psalmstar-co
 - Mobilen synkroniserer klokka med verten via ping/pong gjennom reléet. Hver frame stemples med **sangtiden da lyden ble fanget**.
 - Nettforsinkelsen påvirker derfor ikke poengene, bare hvor fort tonekurven dukker opp på skjermen. Verten venter en kort frist (ca. 300 ms, justerbar) før en note gjøres opp.
 - Forsinkelsen fra høyttaler til mikrofon trekkes fra én gang, i `ScoringSession`. Den måles på to måter:
-  - **Lydsjekken** (foreslås før første sang, kan hoppes over og tas på nytt fra lobbyen): storskjermen spiller en fanfare, mobilene sender tonehøydene de hører, og `sync_check.rs` finner avviket (0–1000 ms). Lyden forlater aldri mobilen.
+  - **Lydsjekken** (foreslås før første sang, kan hoppes over og tas på nytt under «Lyd og hjelp»): storskjermen spiller en fanfare, mobilene sender tonehøydene de hører, og `sync_check.rs` finner avviket (0–1000 ms). Lyden forlater aldri mobilen.
   - **Under sang** (`latency.rs`): finjusterer hele tiden, og er reserven når lydsjekken er hoppet over.
 - Er høyttaleren treg (Bluetooth, TV), tegnes tekst og noter like mye senere (`displayDelayMs`), så de følger lyden i rommet. Høyttalerens del er den raskeste mobilens forsinkelse minus 80 ms for en vanlig mikrofon. Resten rettes med «Tidligere» og «Senere» under sangen.
 - Storskjermfanen må være synlig. Nettlesere struper skjulte faner, akkurat som WKWebView gjorde. Avspilling og poeng går videre, men tegningen stopper.
@@ -130,7 +132,7 @@ Gjelder foran eldre tekst i planen.
 
 - **Sangere:** 2–4 i duell med hver sin notebane. Allsang med opptil 30 mobiler som fyller ett felles vindu. `MAX_PLAYERS_PER_ROOM` er 30 siden 30. des., etter bestått belastningstest med 30 simulerte mobiler (se `docs/TEST-W2.md`). Er de flere enn fire, må minst en fjerdedel av dem som høres, treffe tonen.
 - **Lyd lages fra noter:** Richard leverer firstemte noter (MusicXML eller MIDI) av frie salmer. Et skript i repoet lager både lydspor og UltraStar-fil fra samme kilde, så de passer sammen uten manuell timing. Stavelsene hentes fra teksten i MusicXML; MIDI uten tekst krever at teksten legges til. Instrumentlydene må ha en lisens som tillater dette i et offentlig repo (føres i THIRD_PARTY_NOTICES).
-- **Lydbilde:** bare orgel (Richards valg 30. des.). En svak melodistemme kan slås på i sangvalget. Den lages i nettleseren av notene og er av som standard.
+- **Lydbilde:** bare orgel (Richards valg 30. des.). En svak melodistemme kan slås på under «Tilpass». Den lages i nettleseren av notene og er av som standard.
 - **Startpakke:** 10 frie, prøvesungne salmer. Forslagslista står under «Sangbibliotek og rettigheter». Tekst, melodi, oversettelse og selve noteutgaven må være fri.
 - **Rekkefølge:** én sang gjennom hele løypa først (noter → lyd → spill), før de ni andre lages.
 
@@ -144,7 +146,7 @@ Ingen skal trenge å lese en bruksanvisning. Veilederen ligger der spørsmålet 
    - «Syng når streken treffer glasset.»
 2. **Mobilen (W2):** ett kort før mikrofonen slås på, og en lydprøve etterpå: «Syng en tone, så tennes vinduet.» Slik vet alle at mikrofonen virker før sangen starter. Avslått mikrofon gir hjelp for iPhone eller Android.
 3. **Prøvelinja (W2, valgfri):** én kort linje på rundt 15 sekunder uten poeng. Den viser tre ting: treff lyser, bom viser hvor stemmen ligger, og gylne noter gir mer. «Du trenger ikke synge i samme oktav.»
-4. **For den som arrangerer (W5):** en side bak «Slik spiller dere» i lobbyen, med utstyr og romoppsett (PC, storskjerm, høyttaler, avstand mellom sangerne), spillmodusene i én setning hver, og hjelp når noe ikke virker.
+4. **For den som arrangerer (W5):** en side bak «Slik gjør dere» under «Lyd og hjelp», med utstyr og romoppsett (PC, storskjerm, høyttaler, avstand mellom sangerne), spillmodusene i én setning hver, og hjelp når noe ikke virker.
 
 **Krav:** en gruppe som aldri har sett spillet, kommer i gang med første sang på under to minutter uten hjelp.
 

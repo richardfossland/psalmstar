@@ -14,6 +14,8 @@ export const uiText = {
   start: ui.start,
   falskSanger: (prosent: number): string => ui.start.falskSanger.replace("{n}", String(prosent)),
   lobby: ui.lobby,
+  /** Menyen: det som er likt på alle skjermene mellom lobbyen og sangen. */
+  meny: ui.meny,
   sangvalg: ui.sangvalg,
   potpurri: ui.potpurri,
   fullskjerm: ui.fullskjerm,
