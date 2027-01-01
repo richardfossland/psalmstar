@@ -1,0 +1,9 @@
+{
+  "name": "@psalmstar/e2e",
+  "private": true,
+  "type": "module",
+  "description": "Nettlesertester: hele kvelder mot en lokal server, med simulerte mobiler",
+  "devDependencies": {
+    "playwright-core": "1.63.0"
+  }
+}

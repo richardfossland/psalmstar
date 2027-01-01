@@ -12,7 +12,8 @@
     "gen:protocol": "cargo test -p psalmstar-protocol",
     "build:wasm": "bash crates/psalmstar-wasm/build.sh && bash crates/pitch-wasm/build.sh",
     "lag:sang": "node packages/noter/src/lag.mjs",
-    "test:worker": "pnpm --filter @psalmstar/worker test"
+    "test:worker": "pnpm --filter @psalmstar/worker test",
+    "e2e": "node e2e/kjor.mjs"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.13.1",
