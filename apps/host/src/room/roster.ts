@@ -149,6 +149,14 @@ export class Roster {
         this.changed();
         return;
       }
+      case "vote": {
+        const p = this.byConn(conn);
+        const s = p?.screen;
+        if (!p || s?.screen !== "vote" || s.chosen !== null || !s.options.some((o) => o.id === msg.id)) return;
+        this.setScreen(p.player.id, { ...s, chosen: msg.id });
+        this.changed();
+        return;
+      }
       case "frames": {
         const p = this.byConn(conn);
         if (!p) return;

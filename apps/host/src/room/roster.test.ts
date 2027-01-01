@@ -111,7 +111,7 @@ describe("ny tilkobling", () => {
   it("gir plassen og skjermen tilbake med riktig nøkkel", () => {
     join("c1", "Ingrid");
     const { player, rejoinKey } = welcome("c1");
-    r.setScreen(player.id, { screen: "singing", songTitle: "X", singAlong: false, cue: null });
+    r.setScreen(player.id, { screen: "singing", songTitle: "X", singAlong: false, cue: null, message: null });
     r.handle({ type: "playerDisconnected", conn: "c1" });
     expect(r.players[0]!.player.connected).toBe(false);
     join("c9", "Ingrid", "stjerne", { playerId: player.id, key: rejoinKey });
@@ -244,4 +244,19 @@ it("quiz: bare første svar på sitatet som vises, teller", () => {
   answer(2, false);
   answer(2, true);
   expect(chosen()).toBe(false);
+});
+
+it("avstemning: bare første stemme på et svar som finnes, teller", () => {
+  const r = new Roster({ send: () => {}, now: () => 0 });
+  r.handle({ type: "fromPlayer", conn: "c1", msg: { type: "join", protocolVersion: PROTOCOL_VERSION, name: "Ada", color: "", avatar: "fisk", rejoin: null } });
+  const vote = (id: string) => r.handle({ type: "fromPlayer", conn: "c1", msg: { type: "vote", id } });
+  const chosen = () => (r.players[0]!.screen as { chosen?: string | null }).chosen;
+  vote("x");
+  expect(r.players[0]!.screen.screen).toBe("lobby");
+  r.setScreen(r.players[0]!.player.id, { screen: "vote", question: "?", options: [{ id: "x", label: "X" }, { id: "y", label: "Y" }], chosen: null });
+  vote("z");
+  expect(chosen()).toBeNull();
+  vote("y");
+  vote("x");
+  expect(chosen()).toBe("y");
 });

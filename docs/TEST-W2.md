@@ -47,6 +47,13 @@ Trengs: PC med storskjerm og høyttaler, fire mobiler (minst én iPhone og én A
 6. Lås en mobil i fem minutter mellom to salmer. Den skal få plassen og poengene sine tilbake.
 7. Trykk «Avslutt kvelden». Poengene skal være summen av alt dere har sunget.
 
+## Party
+
+1. To lag med minst seks mobiler. Skjønner alle hvilket lag de er på, og rekker dere å lese «Snart» på skjermen?
+2. Alle mot alle med tre eller fire. Kommer «Din tur» i tide i vekselsang, kirkebytte og loddtrekning?
+3. Er 20 sekunder passe for hver utfordring, eller blir det for mye?
+4. Avstemningen etter en måte å synge på: Stemmer folk før de 20 sekundene er gått?
+
 ## Kort versjon og potpurri
 
 1. Velg «Kort versjon» og syng en salme. Hører dere hvor det er klippet, like før siste tone?

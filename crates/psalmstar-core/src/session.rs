@@ -14,12 +14,13 @@ use encore_core::{
     ScoreCalculator, Song,
 };
 use psalmstar_protocol::{
-    Difficulty, GameMode, HostEvent, Lane, LineRating, PitchFrame, PlayerResult, RelayLeg,
+    Difficulty, GameMode, HostEvent, Lane, LineRating, PartyKind, PartyPlan, PitchFrame,
+    PlayerResult, RelayLeg,
 };
 
 use crate::difficulty::{octave_free_distance, tolerance_semitones};
 use crate::latency::LatencyTracker;
-use crate::modes::{plan_pass_mic, LineSpan, ModeError, PassMicConfig};
+use crate::modes::{plan_party, plan_pass_mic, LineSpan, ModeError, PassMicConfig};
 use crate::song_view::ULTRASTAR_TO_MIDI;
 use crate::titles::Titles;
 
@@ -43,6 +44,23 @@ pub const SING_ALONG_SMALL_GROUP: usize = 4;
 pub const SING_ALONG_HIT_SHARE: usize = 4;
 /// Stafett: så lenge før og etter strekket sitt (ms) vises tonen til sangeren.
 pub const RELAY_EDGE_MS: f64 = 400.0;
+
+/// Party, «dobbel kollekt»: så mye mer teller notene i bolken.
+pub const PARTY_DOUBLE: f64 = 2.0;
+/// Party, «sistemann får hjelp»: så mye mer får den som ligger sist.
+pub const PARTY_HELP: f64 = 1.5;
+
+/// Party: hvordan en note teller.
+#[derive(Clone, Copy)]
+struct NoteRule {
+    weight: f64,
+    /// Noten må være truffet nesten helt ut (over [`COMBO_RATIO`]).
+    strict: bool,
+    /// Ganges med poengene, men ikke med det det er mulig å få.
+    help: f64,
+}
+
+const PLAIN: NoteRule = NoteRule { weight: 1.0, strict: false, help: 1.0 };
 
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
 pub enum SessionError {
@@ -74,6 +92,8 @@ struct Mic {
     track: usize,
     /// Plassen i `Track::mic_last` (allsang).
     pos: usize,
+    /// Har sunget noe i denne runden.
+    heard: bool,
     /// Måler forsinkelsen underveis når `follow_latency` er slått på.
     tracker: Option<LatencyTracker>,
 }
@@ -81,6 +101,8 @@ struct Mic {
 /// Ett poengregnskap: én per spiller i konkurranse, ett felles i allsang.
 struct Track {
     calc: ScoreCalculator,
+    /// Party: én regel per note. Tom ellers.
+    rules: Vec<NoteRule>,
     players: Vec<String>,
     /// Sum av vekter for alle noter som gir poeng.
     total_weight: f64,
@@ -107,6 +129,7 @@ impl Track {
         let players_len = players.len();
         Self {
             calc,
+            rules: Vec::new(),
             players,
             total_weight,
             scorable_lines,
@@ -129,10 +152,26 @@ impl Track {
             .calc
             .notes
             .iter()
-            .map(|n| note_weight(n) * (n.credited_ms / n.duration_ms.max(1e-9)).min(1.0))
+            .enumerate()
+            .map(|(i, n)| {
+                let rule = self.rules.get(i).unwrap_or(&PLAIN);
+                let hit = (n.credited_ms / n.duration_ms.max(1e-9)).min(1.0);
+                if rule.strict && hit <= COMBO_RATIO {
+                    return 0.0;
+                }
+                note_weight(n) * rule.weight * rule.help * hit
+            })
             .sum();
         let points = NOTE_POINTS * earned / self.total_weight + self.line_bonus;
         points.round().clamp(0.0, 10_000.0) as u32
+    }
+
+    /// Party: setter reglene. Det er fortsatt 10 000 poeng til sammen.
+    fn set_rules(&mut self, rule: impl Fn(u32) -> NoteRule) {
+        let notes = &self.calc.notes;
+        self.rules = notes.iter().map(|n| rule(n.line_index as u32)).collect();
+        let weigh = notes.iter().zip(&self.rules);
+        self.total_weight = weigh.map(|(n, r)| note_weight(n) * r.weight).sum();
     }
 
     /// Mater en ferdig utvalgt ramme til Encore og samler linjer, combo og hendelser.
@@ -324,12 +363,40 @@ fn pitch_result(frame: &PitchFrame, midi: f32) -> PitchResult {
     }
 }
 
+/// Linjene det er poeng å få for: numrene deres, og når de synges.
+fn scored_lines(lines: &[encore_core::Line]) -> (Vec<usize>, Vec<LineSpan>) {
+    let scored = |i: &usize| lines[*i].notes.iter().any(|n| n.note_type != NoteType::Freestyle);
+    (0..lines.len())
+        .filter(scored)
+        .map(|i| {
+            let notes = &lines[i].notes;
+            (i, LineSpan { start_ms: notes[0].start_ms, end_ms: notes[notes.len() - 1].end_ms })
+        })
+        .unzip()
+}
+
+/// Sangen slik den gir poeng til én som ikke synger linjene i `others`.
+fn without_lines(song: &Song, part: usize, others: impl Iterator<Item = usize>) -> Song {
+    let mut own = song.clone();
+    for i in others {
+        for n in &mut own.parts[part].lines[i].notes {
+            n.note_type = NoteType::Freestyle;
+        }
+    }
+    own
+}
+
 pub struct ScoringSession {
     song: Song,
     tolerance: f32,
     mode: GameMode,
     /// Stafett: hvem som har hvilke linjer. Tom ellers.
     legs: Vec<RelayLeg>,
+    /// Party: utfordringene og lagene.
+    party: Option<PartyPlan>,
+    /// Party: så mange av bolkene er startet.
+    turns_begun: usize,
+    team_scores: Vec<u32>,
     titles: Titles,
     mics: Vec<Mic>,
     tracks: Vec<Track>,
@@ -407,6 +474,7 @@ impl ScoringSession {
                 pipeline: PitchPipeline::new(config),
                 track: if sing_along { 0 } else { tracks.len() - 1 },
                 pos,
+                heard: false,
                 tracker: None,
             });
         }
@@ -415,6 +483,9 @@ impl ScoringSession {
             tolerance: tolerance_semitones(difficulty),
             mode,
             legs: Vec::new(),
+            party: None,
+            turns_begun: 0,
+            team_scores: Vec::new(),
             titles,
             mics,
             tracks,
@@ -427,34 +498,13 @@ impl ScoringSession {
     pub fn plan_relay(&mut self, seed: u64) -> Result<&[RelayLeg], ModeError> {
         let part = self.mics[0].pipeline.config.part_index;
         let lines = &self.song.parts[part].lines;
-        // Linjer uten noter å få poeng for, gis ikke bort som en egen tur.
-        let numbers: Vec<usize> = (0..lines.len())
-            .filter(|&i| {
-                lines[i]
-                    .notes
-                    .iter()
-                    .any(|n| n.note_type != NoteType::Freestyle)
-            })
-            .collect();
-        let spans: Vec<LineSpan> = numbers
-            .iter()
-            .map(|&i| LineSpan {
-                start_ms: lines[i].notes[0].start_ms,
-                end_ms: lines[i].notes[lines[i].notes.len() - 1].end_ms,
-            })
-            .collect();
+        let (numbers, spans) = scored_lines(lines);
         let ids: Vec<String> = self.mics.iter().map(|m| m.player_id.clone()).collect();
         let config = PassMicConfig::for_everyone(spans.len(), ids.len());
         let plan = plan_pass_mic(&spans, &ids, seed, &config)?;
         for m in &mut self.mics {
-            let mut own = self.song.clone();
-            for (k, &i) in numbers.iter().enumerate() {
-                if plan.singer_for_line(k) != Some(m.player_id.as_str()) {
-                    for n in &mut own.parts[part].lines[i].notes {
-                        n.note_type = NoteType::Freestyle;
-                    }
-                }
-            }
+            let others = numbers.iter().enumerate().filter(|(k, _)| plan.singer_for_line(*k) != Some(m.player_id.as_str()));
+            let own = without_lines(&self.song, part, others.map(|(_, &i)| i));
             m.pipeline.config.part_index = part;
             self.tracks[m.track] = Track::new(&own, part, vec![m.player_id.clone()]);
         }
@@ -473,13 +523,112 @@ impl ScoringSession {
         Ok(&self.legs)
     }
 
-    /// Stafett: er det (nesten) turen til denne sangeren nå? Ellers synger alle hele tiden.
+    /// Party: trekker utfordringene, og lagene når `teams` er satt. Hver sanger får poeng bare av
+    /// linjene sine, og de er verdt 10 000 til sammen. Kalles før første ramme.
+    pub fn plan_party(&mut self, teams: bool, seed: u64) -> Result<&PartyPlan, ModeError> {
+        let part = self.mics[0].pipeline.config.part_index;
+        let (numbers, spans) = scored_lines(&self.song.parts[part].lines);
+        let ids: Vec<String> = self.mics.iter().map(|m| m.player_id.clone()).collect();
+        let mut plan = plan_party(&spans, &ids, teams, seed)?;
+        let number = |k: &mut u32| *k = numbers[*k as usize] as u32;
+        for t in &mut plan.turns {
+            number(&mut t.first_line);
+            number(&mut t.last_line);
+            for p in &mut t.parts {
+                number(&mut p.first_line);
+                number(&mut p.last_line);
+            }
+        }
+        for m in &mut self.mics {
+            let parts = plan.turns.iter().flat_map(|t| &t.parts);
+            let others = parts
+                .filter(|p| !p.player_ids.contains(&m.player_id))
+                .flat_map(|p| p.first_line as usize..=p.last_line as usize);
+            let own = without_lines(&self.song, part, others);
+            m.pipeline.config.part_index = part;
+            let mut track = Track::new(&own, part, vec![m.player_id.clone()]);
+            track.set_rules(|line| {
+                let turn = plan.turns.iter().find(|t| (t.first_line..=t.last_line).contains(&line));
+                match turn.map(|t| t.kind) {
+                    Some(PartyKind::Double) => NoteRule { weight: PARTY_DOUBLE, ..PLAIN },
+                    Some(PartyKind::AllOrNothing) => NoteRule { strict: true, ..PLAIN },
+                    _ => PLAIN,
+                }
+            });
+            self.tracks[m.track] = track;
+        }
+        self.team_scores = vec![0; plan.teams.len()];
+        Ok(self.party.insert(plan))
+    }
+
+    /// Party: når en bolk med hjelp starter, får den (eller laget) som ligger sist, mer for notene der.
+    fn begin_turns(&mut self, song_ms: f64) {
+        let Some(plan) = &self.party else { return };
+        while let Some(turn) = plan.turns.get(self.turns_begun) {
+            if song_ms < turn.start_ms {
+                return;
+            }
+            self.turns_begun += 1;
+            if turn.kind != PartyKind::HelpLast {
+                continue;
+            }
+            let score = |id: &String| self.score_of(id).unwrap_or(0);
+            let groups: Vec<(u32, Vec<&String>)> = if plan.teams.is_empty() {
+                self.mics.iter().map(|m| (score(&m.player_id), vec![&m.player_id])).collect()
+            } else {
+                let sums = self.team_averages();
+                plan.teams.iter().zip(sums).map(|(t, s)| (s, t.iter().collect())).collect()
+            };
+            let least = groups.iter().map(|g| g.0).min();
+            let helped: HashSet<&String> = groups.into_iter().filter(|g| Some(g.0) == least).flat_map(|g| g.1).collect();
+            for track in &mut self.tracks {
+                if !track.players.iter().any(|p| helped.contains(p)) {
+                    continue;
+                }
+                for (n, rule) in track.calc.notes.iter().zip(&mut track.rules) {
+                    if (turn.first_line..=turn.last_line).contains(&(n.line_index as u32)) {
+                        rule.help = PARTY_HELP;
+                    }
+                }
+            }
+        }
+    }
+
+    /// Snittet på hvert lag. Den som aldri er hørt (mobilen falt ut), trekker ikke laget ned.
+    fn team_averages(&self) -> Vec<u32> {
+        let teams = self.party.as_ref().map_or(&[][..], |p| &p.teams);
+        let average = |team: &Vec<String>| {
+            let heard = self.mics.iter().filter(|m| m.heard && team.contains(&m.player_id));
+            let scores: Vec<u32> = heard.map(|m| self.tracks[m.track].score()).collect();
+            let sum: f64 = scores.iter().map(|s| f64::from(*s)).sum();
+            (sum / scores.len().max(1) as f64).round() as u32
+        };
+        teams.iter().map(average).collect()
+    }
+
+    /// Party i lag: poengene til lagene, når de er endret siden sist.
+    pub fn team_scores(&mut self) -> Option<HostEvent> {
+        let now = self.team_averages();
+        if now == self.team_scores {
+            return None;
+        }
+        self.team_scores.clone_from(&now);
+        Some(HostEvent::TeamScores { scores: now })
+    }
+
+    /// Stafett og party: er det (nesten) turen til denne sangeren nå? Ellers synger alle hele tiden.
     fn on_turn(&self, player_id: &str, song_ms: f64) -> bool {
+        let near = |from: f64, to: f64| (from - RELAY_EDGE_MS..=to + RELAY_EDGE_MS).contains(&song_ms);
+        if let Some(plan) = &self.party {
+            let mut parts = plan.turns.iter().filter(|t| near(t.start_ms, t.end_ms)).peekable();
+            return parts.peek().is_none()
+                || parts.any(|t| {
+                    let mine = |p: &&psalmstar_protocol::PartyPart| p.player_ids.iter().any(|x| x == player_id);
+                    t.parts.is_empty() || t.parts.iter().filter(mine).any(|p| near(p.start_ms, p.end_ms))
+                });
+        }
         self.legs.is_empty()
-            || self.legs.iter().any(|l| {
-                l.player_id == player_id
-                    && (l.start_ms - RELAY_EDGE_MS..=l.end_ms + RELAY_EDGE_MS).contains(&song_ms)
-            })
+            || self.legs.iter().any(|l| l.player_id == player_id && near(l.start_ms, l.end_ms))
     }
 
     /// Oppdaterer inngangsforsinkelsen etter kalibrering.
@@ -542,6 +691,7 @@ impl ScoringSession {
             return events;
         };
         let latency = self.mics[at].pipeline.config.mic_latency_ms;
+        self.begin_turns(frame.t - latency);
         let on_turn = self.on_turn(&frame.player_id, frame.t - latency);
         let mic = &mut self.mics[at];
         let pitch = frame
@@ -556,6 +706,7 @@ impl ScoringSession {
             Some(&self.song),
         );
         processed.is_hit = is_hit(&processed, self.tolerance);
+        mic.heard |= processed.is_voicing && on_turn;
         if let (Some(tracker), Some(p), true) =
             (&mut mic.tracker, &pitch, processed.is_voicing && on_turn)
         {
@@ -614,6 +765,7 @@ impl ScoringSession {
         let sum: u64 = results.iter().map(|r| u64::from(r.score)).sum();
         let together = matches!(self.mode, GameMode::SingAlong | GameMode::Teams)
             .then(|| (sum as f64 / results.len() as f64).round() as u32);
+        events.extend(self.team_scores());
         events.push(HostEvent::Finished { results, together });
         events
     }

@@ -412,7 +412,7 @@ Eksempler på replikker:
 | 9 000–9 599 | Kordirigent |
 | 9 600–10 000 | Domkantor |
 
-**Utfordringskort (`content/challenges.nb.json`), eksempler fra startpakken:**
+**Utfordringskort (den første ideen; bygd som spillemåten Party, tekstene ligger i `content/party.nb.json`):**
 
 - Syng som om kirka har ti sekunders etterklang: langsomt og høytidelig.
 - Operavibrato på hver eneste tone.
@@ -499,7 +499,7 @@ psalmstar/
   content/
     commentary.nb.json
     titles.nb.json
-    challenges.nb.json
+    party.nb.json
     themes/
     sfx/
   songs-dev/             syntetiske testsanger for utvikling

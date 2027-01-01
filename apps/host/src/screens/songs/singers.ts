@@ -3,17 +3,17 @@ import { MAX_PLAYERS_PER_ROOM, type GameMode } from "@psalmstar/protocol";
 import { MAX_PLAYERS } from "../start/setup";
 
 /** Spillemåtene man kan velge, i rekkefølgen de vises. */
-export const MODES = ["duel", "passTheMic", "singAlong", "teams"] as const satisfies readonly GameMode[];
+export const MODES = ["duel", "passTheMic", "singAlong", "teams", "party"] as const satisfies readonly GameMode[];
 export type PlayMode = (typeof MODES)[number];
 
 /** Flere enn dette får for korte strekk i stafetten. Samme grense som i `pass_mic.rs`. */
 const MAX_RELAY = 12;
 
-/** Fire får hver sin bane. Deler de linjene, får tolv være med, og deler de vinduet, får alle i rommet. */
-export const maxSingers = (mode: GameMode): number => (mode === "singAlong" ? MAX_PLAYERS_PER_ROOM : mode === "passTheMic" ? MAX_RELAY : MAX_PLAYERS);
+/** Fire får hver sin bane. Deler de linjene, får tolv være med, og deler de vinduet, eller er de på lag i party, får alle i rommet. */
+export const maxSingers = (mode: GameMode, partyTeams = false): number => (mode === "singAlong" || (mode === "party" && partyTeams) ? MAX_PLAYERS_PER_ROOM : mode === "passTheMic" ? MAX_RELAY : MAX_PLAYERS);
 
 /** Så mange må være med for at spillemåten skal gi mening. */
-export const minPlayers = (mode: GameMode): number => (mode === "teams" || mode === "passTheMic" ? 2 : 1);
+export const minPlayers = (mode: GameMode): number => (mode === "teams" || mode === "passTheMic" || mode === "party" ? 2 : 1);
 
 /** De som har sunget minst, står først for tur. Ellers gjelder rekkefølgen de ble med i. */
 export function nextSingers(here: readonly string[], turns: ReadonlyMap<string, number>, max = MAX_PLAYERS): string[] {

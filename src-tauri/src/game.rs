@@ -338,7 +338,7 @@ pub async fn game_start(
     }
 
     let replay = Arc::new(Mutex::new(Replay {
-        song_loaded: Some(HostEvent::SongLoaded { song: loaded.view(), lanes, mode: request.mode, legs: Vec::new() }),
+        song_loaded: Some(HostEvent::SongLoaded { song: loaded.view(), lanes, mode: request.mode, legs: Vec::new(), party: None }),
         ..Default::default()
     }));
     let stop = Arc::new(AtomicBool::new(false));

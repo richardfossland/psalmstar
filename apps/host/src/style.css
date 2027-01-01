@@ -260,7 +260,7 @@ button:disabled { cursor: default; }
 .tight .picks { margin: calc(4 * var(--u)) 0; gap: 0; }
 .tight .picks li { height: calc(26 * var(--u)); font-size: calc(18 * var(--u)); }
 .tight .picks li button { height: calc(26 * var(--u)); }
-.tight .chip { min-height: calc(38 * var(--u)); }
+.tight .chip { min-height: calc(34 * var(--u)); }
 .tight .modes { margin-top: calc(8 * var(--u)); gap: calc(6 * var(--u)) calc(8 * var(--u)); }
 .tight .modes ~ .levels { margin-top: calc(8 * var(--u)); }
 .tight .levels { margin-bottom: calc(8 * var(--u)); }
@@ -567,3 +567,17 @@ button:disabled { cursor: default; }
 .prizes .name { max-width: 100%; font-size: calc(27 * var(--u)); font-weight: 800; line-height: 1.1; }
 .prizes p { margin-top: calc(8 * var(--u)); font-size: calc(19 * var(--u)); line-height: 1.25; color: var(--text-dim); text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { .prizes li, .quote .truth { animation: none; } }
+
+/* Party: ny utfordring på plassen til tittelen */
+.party, .party > div { display: grid; grid-auto-flow: column; gap: calc(8 * var(--u)); }
+.party { grid-column: 1 / -1; grid-auto-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
+.party > .chip:only-child { grid-column: 1 / -1; }
+.party > div { grid-auto-columns: minmax(0, 2fr) minmax(0, 3fr); gap: calc(4 * var(--u)); }
+.challenge { display: flex; align-items: center; gap: calc(18 * var(--u)); animation: smell 0.5s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.hud header .challenge h1 { padding: calc(6 * var(--u)) calc(16 * var(--u)); border-radius: calc(8 * var(--u)); background: var(--glass-gold); color: var(--on-gold); font: 800 calc(30 * var(--u))/1.1 var(--font-text); }
+.hud header .challenge.soon h1 { background: none; color: #ffd873; box-shadow: inset 0 0 0 calc(2 * var(--u)) var(--glass-gold); }
+.hud header .challenge p { color: var(--text); font-weight: 700; }
+.singer { transition: opacity 0.3s; }
+.singer.resting { opacity: 0.3; }
+.singer.team .name { font-size: calc(21 * var(--u)); }
+@keyframes smell { from { scale: 0.7; opacity: 0; } }

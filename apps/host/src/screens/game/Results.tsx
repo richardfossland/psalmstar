@@ -1,5 +1,5 @@
 // Resultatet etter en salme: vinduene til sangerne, eller det felles vinduet, og kvelden så langt.
-import { windowOf } from "@psalmstar/glass";
+import { WINDOWS, windowOf } from "@psalmstar/glass";
 import type { Player, PlayerResult, SongView } from "@psalmstar/protocol";
 import type { PlayerState } from "../../game/state";
 import { CountUp, Icon, Lancet, spaced } from "../../ui";
@@ -15,11 +15,35 @@ const NEXT_SHOWN = 4;
 /** Full pott. Da er vinduet helt tent. */
 export const MAX_SCORE = 10_000;
 
+/** Så mange av de beste vises under lagene i party. */
+const BEST_SHOWN = 6;
+
+/** De to lagene i party, vinneren størst. */
+function Sides({ sides }: { sides: readonly { score: number }[] }) {
+  const ranked = sides.map((s, i) => ({ ...s, w: WINDOWS[i]!, name: uiText.lag[i]! })).sort((a, b) => b.score - a.score);
+  const tie = ranked[0]!.score === ranked.at(-1)!.score;
+  return (
+    <div class={tie ? "podium tie" : "podium"}>
+      {ranked.map((s, i) => (
+        <section key={s.w.id} class={i === 0 && !tie ? "result big" : "result"}>
+          <Lancet w={s.w} level={s.score / MAX_SCORE} size={[168, 300]} />
+          <div>
+            <h2 class="long" style={{ color: s.w.text }}>{s.name}</h2>
+            <div class="points"><CountUp to={s.score} /></div>
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 export function Results({
   results,
   players,
   shared,
   together,
+  sides,
+  vote,
   team,
   match,
   evening,
@@ -35,6 +59,9 @@ export function Results({
   /** Sangen, når alle fylte samme vindu. */
   shared: SongView | null;
   together: number | null;
+  /** Lagene i party. */
+  sides?: readonly { ids: readonly string[]; score: number }[];
+  vote?: string;
   team?: string;
   match?: MatchHud;
   evening?: Evening;
@@ -51,7 +78,9 @@ export function Results({
   return (
     <main class="results">
       <div class="outcome">
-      {shared ? (
+      {sides?.length ? (
+        <Sides sides={sides} />
+      ) : shared ? (
         <div class="shared">
           <Rose song={shared} track={players[0]?.trackIndex ?? 0} />
           <div>
@@ -82,9 +111,9 @@ export function Results({
         })}
       </div>
       )}
-      {!shared && sorted.length > 4 && (
-        <ol class="rest" start={5}>
-          {sorted.slice(4).map((r) => {
+      {!shared && (!!sides?.length || sorted.length > 4) && (
+        <ol class="rest" start={sides?.length ? 1 : 5}>
+          {(sides?.length ? sorted.slice(0, BEST_SHOWN) : sorted.slice(4)).map((r) => {
             const p = players.find((q) => q.player.id === r.playerId)?.player;
             return (
               p && (
@@ -95,6 +124,11 @@ export function Results({
             );
           })}
         </ol>
+      )}
+      {vote && (
+        <p class="team-points vote" role="status">
+          {vote}
+        </p>
       )}
       {team && together !== null && (
         <p class="team-points">

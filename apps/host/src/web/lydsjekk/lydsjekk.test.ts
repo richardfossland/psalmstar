@@ -109,7 +109,7 @@ describe.skipIf(!existsSync(PITCH) && !process.env.CI)("lydsjekken", () => {
       expect(m, `${d} ms`).toBeDefined();
       expect(Math.abs(m! - d), `${d} ms ga ${m}`).toBeLessThanOrEqual(30);
     }
-  });
+  }, 20_000); // tung regning, skal ikke falle på en travel maskin
 
   it("gir ikke svar når mobilen ikke hører fanfaren", () => {
     for (let seed = 1; seed <= 3; seed++) {

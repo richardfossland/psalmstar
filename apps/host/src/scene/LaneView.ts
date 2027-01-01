@@ -132,6 +132,14 @@ export class LaneView {
     this.badge.position.set(hw.x + hw.w - r * 2, hw.y + hw.h / 2);
   }
 
+  /** Party: notene kan være borte en stund. Strekene etter stemmene står. */
+  showNotes(alpha: number): void {
+    this.notes.alpha = alpha;
+  }
+  get notesShown(): number {
+    return this.notes.alpha;
+  }
+
   update(now: number): void {
     const { highway: hw } = this.layout;
     const style = this.theme.noteStyle;

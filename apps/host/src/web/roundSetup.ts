@@ -6,8 +6,10 @@ import type { InputChoice, PlayerSetup, StartRequest } from "../api";
 export type WebPlayer = Omit<PlayerSetup, "input"> & { input: InputChoice | { kind: "phone" } };
 export type WebRequest = Omit<StartRequest, "players"> & {
   players: WebPlayer[];
-  /** Stafett: avgjør rekkefølgen og hvor det byttes. */
+  /** Stafett og party: avgjør hva som trekkes. */
   seed?: number;
+  /** Party: to lag. */
+  partyTeams?: boolean;
 };
 
 /** Samme oppsett som `game.rs` lager i Tauri: én bane per spiller. */
@@ -33,7 +35,7 @@ export function buildLanes(req: WebRequest): Lane[] {
 
 /** JSON til `WasmSession` (`RoundConfig` i `crates/psalmstar-wasm`). */
 export function roundConfigJson(req: WebRequest): string {
-  return JSON.stringify({ lanes: buildLanes(req), difficulty: req.difficulty, mode: req.mode, followLatency: true, seed: req.seed ?? 0 });
+  return JSON.stringify({ lanes: buildLanes(req), difficulty: req.difficulty, mode: req.mode, followLatency: true, seed: req.seed ?? 0, partyTeams: req.partyTeams ?? false });
 }
 
 /**

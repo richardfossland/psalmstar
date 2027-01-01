@@ -6,7 +6,8 @@ use encore_core::{parse_ultrastar_txt, Song};
 use psalmstar_core::fake_singer::FakeSinger;
 use psalmstar_core::{load_song_dir, ScoringSession, SessionError, Titles};
 use psalmstar_protocol::{
-    Difficulty, GameMode, HostEvent, Lane, LineRating, MicSource, PitchFrame, Player,
+    Difficulty, GameMode, HostEvent, Lane, LineRating, MicSource, PartyKind, PartyPlan, PartyTurn,
+    PitchFrame, Player,
 };
 
 fn songs_dev(name: &str) -> PathBuf {
@@ -1255,4 +1256,93 @@ fn together_is_shared_score_or_team_average() {
             _ => assert_eq!(expect_full, together.unwrap() > 9_000),
         }
     }
+}
+
+fn party_of(song: &Song, ids: &[String], teams: bool, seed: u64) -> (ScoringSession, PartyPlan) {
+    let lanes: Vec<Lane> = ids.iter().map(|id| lane(id, 0)).collect();
+    let mut s = session(song, &lanes, Difficulty::Medium, GameMode::Party);
+    let plan = s.plan_party(teams, seed).unwrap().clone();
+    (s, plan)
+}
+
+/// Syng rent, så er det 10 000 uansett hvilke utfordringer som trekkes og hvem som må stå over.
+#[test]
+fn party_is_worth_the_same_whatever_is_drawn() {
+    let song = many_lines(16);
+    let ids: Vec<String> = (0..3).map(|i| format!("p{i}")).collect();
+    for teams in [false, true] {
+        for seed in 0..40 {
+            let (mut s, plan) = party_of(&song, &ids, teams, seed);
+            let frames = ids.iter().flat_map(|id| perfect().frames(&song, 0, id)).collect();
+            let events = run(&mut s, frames);
+            for id in &ids {
+                let score = final_score(&events, id);
+                assert!((9_900..=10_000).contains(&score), "frø {seed}: {score} {plan:?}");
+            }
+        }
+    }
+}
+
+/// «a» synger bare i én bolk, og «b» synger hele salmen.
+#[test]
+fn party_help_and_all_or_nothing_change_what_a_turn_is_worth() {
+    let song = many_lines(16);
+    let ids = vec!["a".to_string(), "b".to_string()];
+    let find = |kind: PartyKind| {
+        (0..400)
+            .find_map(|seed| {
+                let (_, plan) = party_of(&song, &ids, false, seed);
+                let everyone = plan.turns.iter().all(|t| t.parts.is_empty());
+                let turn = plan.turns.iter().find(|t| t.kind == kind)?;
+                everyone.then(|| (seed, turn.clone()))
+            })
+            .unwrap()
+    };
+    // Andelen av hver note «a» synger.
+    let play = |(seed, turn): &(u64, PartyTurn), share: f64| {
+        let (mut s, _) = party_of(&song, &ids, false, *seed);
+        let mut frames = perfect().frames(&song, 0, "b");
+        for mut f in perfect().frames(&song, 0, "a") {
+            let mut notes = song.parts[0].lines.iter().flat_map(|l| &l.notes);
+            let sings = (turn.start_ms..=turn.end_ms).contains(&f.t)
+                && notes.any(|n| (n.start_ms..n.start_ms + (n.end_ms - n.start_ms) * share).contains(&f.t));
+            if !sings {
+                f.midi = None;
+                f.rms = 0.0;
+            }
+            frames.push(f);
+        }
+        f64::from(final_score(&run(&mut s, frames), "a"))
+    };
+
+    // «a» lå sist, så notene gir halvannen gang så mye. Linjebonusen er som før.
+    let help = find(PartyKind::HelpLast);
+    let share = f64::from(help.1.last_line - help.1.first_line + 1) / 16.0;
+    let expected = share * (9_000.0 * 1.5 + 1_000.0);
+    let got = play(&help, 1.0);
+    assert!((got - expected).abs() < 0.03 * expected, "{got} mot {expected}");
+
+    // Seksti prosent av hver note gir bare litt linjebonus.
+    let strict = find(PartyKind::AllOrNothing);
+    let (whole, part) = (play(&strict, 1.0), play(&strict, 0.6));
+    assert!(part > 0.0 && part * 5.0 < whole, "{part} mot {whole}");
+}
+
+#[test]
+fn party_teams_get_the_average_of_those_who_were_heard() {
+    let song = many_lines(12);
+    let ids: Vec<String> = (0..6).map(|i| format!("p{i}")).collect();
+    let (mut s, plan) = party_of(&song, &ids, true, 5);
+    // Én på første lag falt ut før salmen, og andre lag synger ikke.
+    let singing = &plan.teams[0][1..];
+    let frames = singing.iter().flat_map(|id| perfect().frames(&song, 0, id)).collect();
+    let events = run(&mut s, frames);
+    let last = events.iter().rev().find_map(|e| match e {
+        HostEvent::TeamScores { scores } => Some(scores.clone()),
+        _ => None,
+    });
+    let scores = last.unwrap();
+    assert!(scores[0] >= 9_900, "{scores:?}");
+    assert_eq!(scores[1], 0);
+    assert!(matches!(events.last(), Some(HostEvent::Finished { together: None, .. })));
 }

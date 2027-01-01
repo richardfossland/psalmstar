@@ -2,6 +2,7 @@
 import type { GameMode } from "./GameMode";
 import type { Lane } from "./Lane";
 import type { LineRating } from "./LineRating";
+import type { PartyPlan } from "./PartyPlan";
 import type { PlayerResult } from "./PlayerResult";
 import type { RelayLeg } from "./RelayLeg";
 import type { SongView } from "./SongView";
@@ -9,4 +10,4 @@ import type { SongView } from "./SongView";
 /**
  * Rust-kjernen → storskjermen.
  */
-export type HostEvent = { "type": "songLoaded", song: SongView, lanes: Array<Lane>, mode: GameMode, legs: Array<RelayLeg>, } | { "type": "tick", songMs: number, } | { "type": "pitch", playerId: string, songMs: number, midi: number | null, hit: boolean, } | { "type": "score", playerId: string, score: number, combo: number, } | { "type": "lineRated", playerId: string, lineIndex: number, rating: LineRating, } | { "type": "commentary", event: string, } | { "type": "finished", results: Array<PlayerResult>, together: number | null, };
+export type HostEvent = { "type": "songLoaded", song: SongView, lanes: Array<Lane>, mode: GameMode, legs: Array<RelayLeg>, party: PartyPlan | null, } | { "type": "tick", songMs: number, } | { "type": "pitch", playerId: string, songMs: number, midi: number | null, hit: boolean, } | { "type": "score", playerId: string, score: number, combo: number, } | { "type": "teamScores", scores: Array<number>, } | { "type": "lineRated", playerId: string, lineIndex: number, rating: LineRating, } | { "type": "commentary", event: string, } | { "type": "finished", results: Array<PlayerResult>, together: number | null, };

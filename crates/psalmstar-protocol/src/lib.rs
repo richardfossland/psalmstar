@@ -23,7 +23,7 @@ pub mod room;
 pub use room::RejectCode;
 
 /// Protokollversjon. Økes ved brytende endringer; mobilen viser «oppdater siden» ved avvik.
-pub const PROTOCOL_VERSION: u32 = 6;
+pub const PROTOCOL_VERSION: u32 = 7;
 
 /// Én tonehøydemåling fra én mikrofon, ca. hvert 20. ms.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -79,6 +79,8 @@ pub enum GameMode {
     PassTheMic,
     Tournament,
     SingAlong,
+    /// En ny utfordring for hver bolk, i to lag eller hver for seg (se [`PartyPlan`]).
+    Party,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
@@ -103,12 +105,24 @@ pub enum PhoneScreen {
     Waiting { message: String },
     /// Lydsjekk: mobilen skal sende frames mens storskjermen spiller en fanfare. Alle er stille.
     Listening,
-    /// Mobilen skal sende frames. `sing_along` = alle synger sammen. `cue` er satt i stafett.
-    Singing { song_title: String, sing_along: bool, cue: Option<SingCue> },
+    /// Mobilen skal sende frames. `sing_along` = alle synger sammen. `cue` er satt når ikke alle
+    /// synger hele tiden (stafett og party). `message` er utfordringen i party.
+    Singing { song_title: String, sing_along: bool, cue: Option<SingCue>, message: Option<String> },
     Result { score: u32, title: String, place: Option<u32> },
     /// «Bibel eller kjøleskapsmagnet?». Sitatet står på storskjermen. `chosen` er svaret verten har
     /// notert, og `bible` er fasiten når den er vist (sant = Bibelen).
     Quiz { round: u32, chosen: Option<bool>, bible: Option<bool> },
+    /// Avstemning etter en party-runde. `chosen` er svaret verten har notert.
+    Vote { question: String, options: Vec<VoteOption>, chosen: Option<String> },
+}
+
+/// Et svar mobilen kan gi i en avstemning.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export, export_to = "packages/protocol/src/generated/")]
+pub struct VoteOption {
+    pub id: String,
+    pub label: String,
 }
 
 /// Stafett: hvor nær sin tur sangeren er.
@@ -171,6 +185,8 @@ pub enum ClientMessage {
     Wish { song_id: Option<String> },
     /// Svar i quizen: står sitatet i Bibelen? Bare det første svaret i hver runde teller.
     Answer { round: u32, bible: bool },
+    /// Stemme i avstemningen som vises nå. Bare den første teller.
+    Vote { id: String },
 }
 
 /// Vert → mobil.
@@ -296,18 +312,84 @@ pub struct RelayLeg {
     pub notice_ms: f64,
 }
 
+/// Utfordringene i party.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export, export_to = "packages/protocol/src/generated/")]
+pub enum PartyKind {
+    /// Linjene teller dobbelt.
+    Double,
+    /// Bare noter som er truffet nesten helt ut, teller.
+    AllOrNothing,
+    /// Den som lå sist da bolken startet, får halvannen gang poeng.
+    HelpLast,
+    /// Teksten er borte.
+    NoLyrics,
+    /// Notene er borte.
+    NoNotes,
+    /// To grupper synger annenhver linje.
+    Antiphon,
+    /// Den ene gruppa begynner, den andre tar over på midten.
+    Swap,
+    /// Som `Swap`, men gruppene er trukket på tvers av lagene.
+    Lottery,
+    /// Syng på en bestemt måte. Måles ikke, men kan stemmes over etterpå.
+    Style,
+}
+
+/// Linjene én gruppe har alene i en bolk (første og siste er med).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export, export_to = "packages/protocol/src/generated/")]
+pub struct PartyPart {
+    pub player_ids: Vec<String>,
+    pub first_line: u32,
+    pub last_line: u32,
+    pub start_ms: f64,
+    pub end_ms: f64,
+}
+
+/// En bolk av salmen med sin utfordring.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export, export_to = "packages/protocol/src/generated/")]
+pub struct PartyTurn {
+    pub kind: PartyKind,
+    /// Tilfeldig tall som velger mellom tekstene i `content/party.nb.json`.
+    pub variant: u32,
+    pub first_line: u32,
+    pub last_line: u32,
+    pub start_ms: f64,
+    pub end_ms: f64,
+    /// Når utfordringen varsles.
+    pub notice_ms: f64,
+    /// Hvem som synger når. Tom når alle synger hele tiden.
+    pub parts: Vec<PartyPart>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[serde(rename_all = "camelCase")]
+#[ts(export, export_to = "packages/protocol/src/generated/")]
+pub struct PartyPlan {
+    pub turns: Vec<PartyTurn>,
+    /// To lag, eller tom når alle synger for seg selv.
+    pub teams: Vec<Vec<String>>,
+}
+
 /// Rust-kjernen → storskjermen.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
 #[serde(tag = "type", rename_all = "camelCase", rename_all_fields = "camelCase")]
 #[ts(export, export_to = "packages/protocol/src/generated/")]
 pub enum HostEvent {
-    /// `legs` er bare fylt ut i stafett (`GameMode::PassTheMic`).
-    SongLoaded { song: SongView, lanes: Vec<Lane>, mode: GameMode, legs: Vec<RelayLeg> },
+    /// `legs` er bare fylt ut i stafett (`GameMode::PassTheMic`), og `party` bare i party.
+    SongLoaded { song: SongView, lanes: Vec<Lane>, mode: GameMode, legs: Vec<RelayLeg>, party: Option<PartyPlan> },
     /// Sangklokka, ca. 60 ganger i sekundet mens sangen spilles.
     Tick { song_ms: f64 },
     /// Tonen som skal tegnes for en spiller (oktav allerede flyttet inn i notebjelken).
     Pitch { player_id: String, song_ms: f64, midi: Option<f32>, hit: bool },
     Score { player_id: String, score: u32, combo: u32 },
+    /// Poengene til lagene i party: snittet av dem på laget som er hørt.
+    TeamScores { scores: Vec<u32> },
     LineRated { player_id: String, line_index: u32, rating: LineRating },
     /// Kommentatoren reagerer. `event` er en nøkkel i content/commentary.nb.json.
     Commentary { event: String },
@@ -337,8 +419,8 @@ mod tests {
 
     #[test]
     fn phone_screen_fields_are_camel_case() {
-        let s = PhoneScreen::Singing { song_title: "X".into(), sing_along: false, cue: None };
-        assert_eq!(serde_json::to_string(&s).unwrap(), r#"{"screen":"singing","songTitle":"X","singAlong":false,"cue":null}"#);
+        let s = PhoneScreen::Singing { song_title: "X".into(), sing_along: false, cue: None, message: None };
+        assert_eq!(serde_json::to_string(&s).unwrap(), r#"{"screen":"singing","songTitle":"X","singAlong":false,"cue":null,"message":null}"#);
     }
 
     #[test]

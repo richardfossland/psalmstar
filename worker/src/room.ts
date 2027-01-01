@@ -31,7 +31,7 @@ const DEAD_AFTER_MS = 75_000;
  *  tilkoblinger fra før et nettbrudd. De skal ikke stenge ute de samme mobilene når de kommer tilbake. */
 const DEAD_WHEN_FULL_MS = 20_000;
 
-const TYPES_FROM_PLAYER = new Set(["join", "ping", "frames", "wish", "answer"]);
+const TYPES_FROM_PLAYER = new Set(["join", "ping", "frames", "wish", "answer", "vote"]);
 
 /** Bare meldingstypene en mobil har lov til å sende, med en grov sjekk av formen. Resten droppes. */
 function validFromPlayer(msg: unknown): msg is ClientMessage {
@@ -41,6 +41,7 @@ function validFromPlayer(msg: unknown): msg is ClientMessage {
   if (m.type === "frames") return Array.isArray(m.frames);
   if (m.type === "wish") return m.songId === null || typeof m.songId === "string";
   if (m.type === "answer") return typeof m.round === "number" && typeof m.bible === "boolean";
+  if (m.type === "vote") return typeof m.id === "string";
   if (m.type === "ping") return typeof m.id === "number";
   return typeof m.protocolVersion === "number";
 }

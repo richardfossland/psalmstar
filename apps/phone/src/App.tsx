@@ -3,6 +3,7 @@ import { iconSvg, lancetSvg, paneSvg, rollTicker, WINDOWS, windowOf, type GlassW
 import type { PhoneScreen, WishSong } from "@psalmstar/protocol";
 import { Component, type ComponentChildren } from "preact";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import party from "../../../content/party.nb.json";
 import type { PhoneSession } from "./session";
 import { fill, noticeLabel, notices, platform, text, windowName } from "./text";
 
@@ -218,6 +219,8 @@ function InRoom({ s }: { s: PhoneSession }) {
       return <Result s={s} r={screen} />;
     case "quiz":
       return <Quiz key={screen.round} s={s} q={screen} />;
+    case "vote":
+      return <Vote s={s} v={screen} />;
     default:
       return <Waiting s={s} message={screen.screen === "waiting" ? screen.message : null} />;
   }
@@ -283,6 +286,26 @@ function Quiz({ s, q }: { s: PhoneSession; q: Extract<PhoneScreen, { screen: "qu
           <StatusBar s={s} />
         </div>
       )}
+    </main>
+  );
+}
+
+/** Avstemning etter en party-runde. */
+function Vote({ s, v }: { s: PhoneSession; v: Extract<PhoneScreen, { screen: "vote" }> }) {
+  return (
+    <main class="page center quiz">
+      <h1 class="heading gap">{v.question}</h1>
+      <p class="dim" aria-live="polite">
+        {v.chosen === null ? party.stemme.hjelp : party.stemme.takk}
+      </p>
+      <StatusBar s={s} />
+      <div class="answers">
+        {v.options.map((o) => (
+          <button key={o.id} class={v.chosen === o.id ? "answer on" : "answer"} aria-pressed={v.chosen === o.id} disabled={v.chosen !== null} onClick={() => s.vote(o.id)}>
+            {o.label}
+          </button>
+        ))}
+      </div>
     </main>
   );
 }
@@ -371,6 +394,7 @@ function Singing({ s, r }: { s: PhoneSession; r: Extract<PhoneScreen, { screen: 
         <h1>{s.player.value?.name}</h1>
       </div>
       <div class="foot">
+        {r.message && <p class="challenge">{r.message}</p>}
         {!s.micLost.value && s.link.value === "open" && s.hostHere.value ? <p aria-live="polite">{r.cue ? text.syng[r.cue] : r.singAlong ? text.syng.sammen : text.syng.tekst}</p> : <StatusBar s={s} />}
       </div>
     </main>

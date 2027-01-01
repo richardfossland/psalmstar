@@ -9,11 +9,13 @@
 //! - [`teams`]: lagfordeling og lagpoeng (snitt som standard).
 //! - [`pass_mic`]: byttepunkter mellom linjer og poeng per spiller.
 //! - [`tournament`]: utslagsturnering for 4, 8 og 16 (2–16 støttes, med walkover).
+//! - [`party`]: en ny utfordring for hver bolk av salmen.
 //! - [`sing_along`]: menighetsmåler 0–100 og terskler. Ingen taper.
 //!
 //! Brukertekst (kommentarer, titler) hører hjemme i `content/*.json`, ikke her.
 
 pub mod duel;
+pub mod party;
 pub mod pass_mic;
 pub mod rng;
 pub mod sing_along;
@@ -24,6 +26,7 @@ pub use duel::{resolve_duel, DuelEntry, DuelOutcome, DuelRank, DuelResult};
 pub use pass_mic::{
     plan_pass_mic, LineSpan, PassMicConfig, PassMicPlan, PassMicStanding, PassMicTally, Segment,
 };
+pub use party::plan_party;
 pub use rng::SeededRng;
 pub use sing_along::{MeterEvent, MeterLevel, SingAlongMeter, SingAlongSummary};
 pub use teams::{

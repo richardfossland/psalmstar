@@ -132,6 +132,7 @@
     "stopp": "Stopp",
     "autoUtdrag": "Spill utdrag automatisk",
     "onsketAv": "{n} ønsker denne",
+    "antall": "{n} sangere",
     "alleSynger": "Alle {n} synger",
     "trekkLag": "Bland lagene",
     "flytt": "Trykk på et navn for å bytte lag.",
@@ -163,6 +164,13 @@
     "teams": {
       "navn": "Lag mot lag",
       "tekst": "To lag synger annenhver salme. Laget får snittet av sangerne sine."
+    },
+    "party": {
+      "navn": "Party",
+      "tekst": "Salmen byr på nye utfordringer hele veien. I to lag eller alle mot alle.",
+      "lag": "To lag",
+      "alene": "Alle mot alle",
+      "hvem": "Hvem spiller mot hvem?"
     },
     "passTheMic": {
       "navn": "Stafett",

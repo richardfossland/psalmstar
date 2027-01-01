@@ -141,6 +141,11 @@ export class PhoneSession {
     if (this.joined && s.screen === "quiz") this.socket?.send({ type: "answer", round: s.round, bible });
   }
 
+  /** Stemmen låses når storskjermen har notert den. */
+  vote(id: string): void {
+    if (this.joined) this.socket?.send({ type: "vote", id });
+  }
+
   soundcheckDone(): void {
     if (this.step.value === "soundcheck") this.step.value = "in";
   }
@@ -228,7 +233,7 @@ export class PhoneSession {
         if (!SENDS.has(was)) this.frames.clear();
         this.screen.value = m.screen;
         // Runden, lydsjekken og quizen venter ikke på lydprøven.
-        if (SENDS.has(m.screen.screen) || m.screen.screen === "quiz") {
+        if (SENDS.has(m.screen.screen) || m.screen.screen === "quiz" || m.screen.screen === "vote") {
           this.soundcheckDone();
           this.wishing.value = false;
         }

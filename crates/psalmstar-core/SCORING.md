@@ -56,6 +56,15 @@ uavhengig av hverandre.
 - **Lag (`Teams`):** hver sanger får sine egne poeng. `Finished.together` er snittet av dem som sang.
 - **Felles vindu (`SingAlong`):** `Finished.together` er den felles poengsummen.
 
+## Party
+
+- `ScoringSession::plan_party` deler salmen i bolker på rundt 20 sekunder, og trekker en utfordring til hver (`modes/party.rs`).
+- Som i stafetten er linjene til andre frie noter, så alle kan få 10 000, uansett hvor mye de må stå over.
+- **Dobbelt** vekter notene i bolken med 2. Summen er fortsatt 10 000, så resten av salmen blir verdt tilsvarende mindre.
+- **Alt eller ingenting:** en note teller bare når den er truffet over 80 %.
+- **Hjelp til den som ligger sist:** den (eller laget) som ligger sist når bolken starter, får 1,5 ganger notepoengene der. Ligger flere likt, får alle hjelp. Taket er 10 000.
+- **Lag:** `TeamScores` er snittet av dem på laget som er hørt minst én gang.
+
 ## Forsinkelse
 
 Lyden bruker tid fra høyttaler til øre, og fra stemme gjennom mikrofon og nettleser. Nettleseren oppgir bare litt av dette.

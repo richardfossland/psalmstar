@@ -7,6 +7,11 @@ export type { Difficulty } from "./generated/Difficulty";
 export type { PhoneScreen } from "./generated/PhoneScreen";
 export type { SingCue } from "./generated/SingCue";
 export type { WishSong } from "./generated/WishSong";
+export type { PartyKind } from "./generated/PartyKind";
+export type { PartyPart } from "./generated/PartyPart";
+export type { PartyPlan } from "./generated/PartyPlan";
+export type { PartyTurn } from "./generated/PartyTurn";
+export type { VoteOption } from "./generated/VoteOption";
 export type { RelayLeg } from "./generated/RelayLeg";
 export type { ClientMessage } from "./generated/ClientMessage";
 export type { Rejoin } from "./generated/Rejoin";
@@ -28,7 +33,7 @@ export type { RejectCode } from "./generated/RejectCode";
 export const HOST_EVENT = "psalmstar://host";
 
 /** Må være lik PROTOCOL_VERSION i crates/psalmstar-protocol/src/lib.rs. */
-export const PROTOCOL_VERSION = 6;
+export const PROTOCOL_VERSION = 7;
 
 // Rom og relé. Må være lik konstantene i crates/psalmstar-protocol/src/room.rs.
 export const ROOM_CODE_LEN = 4;

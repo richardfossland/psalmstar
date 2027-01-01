@@ -77,7 +77,7 @@ export class FakeSession {
   }
 
   start(): HostEvent[] {
-    return [{ type: "songLoaded", song: this.scenario.song, lanes: this.scenario.lanes, mode: "duel", legs: [] }];
+    return [{ type: "songLoaded", song: this.scenario.song, lanes: this.scenario.lanes, mode: "duel", legs: [], party: null }];
   }
 
   private scoreOf(r: LaneRun): number {

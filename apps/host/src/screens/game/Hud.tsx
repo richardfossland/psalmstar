@@ -1,15 +1,17 @@
 // HTML-laget over notebanene: topplinje, kirkevinduene med navn og poeng, tips i prøvelinja og resultatet.
 // Vinduene fylles med poengene (10 000 = helt tent). Alt leses av GameStore; ingenting regnes ut her.
-import { windowOf } from "@psalmstar/glass";
-import type { Player, SongView } from "@psalmstar/protocol";
+import { WINDOWS, windowOf } from "@psalmstar/glass";
+import type { PartyTurn, Player, SongView } from "@psalmstar/protocol";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import party from "../../../../../content/party.nb.json";
 import guide from "../../../../../content/guide.nb.json";
 import { computeLayout, type Rect } from "../../game/layout";
 import { remarkOn, SAY_MS, type Remark } from "../../game/commentator";
-import { entries, legIndexAt, lightsPane, paneLines, type PlayerState } from "../../game/state";
+import { entries, legIndexAt, restsAt, shownTurn, lightsPane, paneLines, type PlayerState } from "../../game/state";
 import type { GameStore } from "../../game/store";
 import { Lancet, litClip, spaced } from "../../ui";
 import { uiText } from "../../uiText";
+import { challengeOf } from "../../web/party";
 import { verdicts } from "../../web/dom";
 import type { Evening } from "../../web/evening";
 import { partAt, type MedleyPart } from "../../web/medley";
@@ -54,6 +56,8 @@ export interface HudProps {
   evening?: Evening;
   /** Kvelden før denne salmen, så stillingen kan flytte på seg. */
   before?: Evening;
+  /** Party: avstemningen, og hvem publikum valgte. */
+  vote?: string;
   /** Laget som synger. */
   team?: string;
   onFinale?: () => void;
@@ -62,7 +66,7 @@ export interface HudProps {
 
 const at = (r: Rect) => ({ left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px` });
 
-export function Hud({ medley, match, solo, store, practice = false, isConnected, onNewSong, onAgain, next = [], evening, before, team, onFinale, onQuiz }: HudProps) {
+export function Hud({ medley, match, solo, store, practice = false, isConnected, onNewSong, onAgain, next = [], evening, before, vote, team, onFinale, onQuiz }: HudProps) {
   const root = useRef<HTMLDivElement>(null);
   // Det som gjør at laget må bygges på nytt. Resten (poeng, lys, framdrift) skrives rett i DOM hver frame.
   const [key, setKey] = useState("");
@@ -79,6 +83,15 @@ export function Hud({ medley, match, solo, store, practice = false, isConnected,
   useEffect(() => {
     let id = 0;
     let last = performance.now();
+    /** Poengene teller opp, og vinduet fylles med dem. */
+    const fill = (box: HTMLElement, id: string, score: number, dt: number) => {
+      const prev = shown.current.get(id) ?? 0;
+      const next = Math.abs(score - prev) < 1 ? score : prev + (score - prev) * Math.min(1, dt / 120);
+      shown.current.set(id, next);
+      const lit = box.querySelector<HTMLElement>(".frame .lit");
+      if (lit) lit.style.clipPath = litClip(next / MAX_SCORE);
+      setText(box.querySelector(".score"), spaced(next));
+    };
     const frame = (now: number) => {
       id = requestAnimationFrame(frame);
       const dt = now - last;
@@ -95,7 +108,8 @@ export function Hud({ medley, match, solo, store, practice = false, isConnected,
       const tip = practice ? tipAt(songMs) : 0;
       const leg = legIndexAt(st.legs, songMs);
       const part = medley ? partAt(medley, songMs) : null;
-      setKey(`${part?.index}${part?.coming}|${leg}|${st.songSerial}|${st.phase}|${el.clientWidth}x${el.clientHeight}|${tip}|${st.players.map((p) => +p.player.connected).join("")}`);
+      const turn = st.party && st.phase !== "finished" ? shownTurn(st.party, songMs) : undefined;
+      setKey(`${turn?.startMs}${turn && songMs < turn.startMs}|${part?.index}${part?.coming}|${leg}|${st.songSerial}|${st.phase}|${el.clientWidth}x${el.clientHeight}|${tip}|${st.players.map((p) => +p.player.connected).join("")}`);
 
       const frac = st.song ? songMs / Math.max(1, st.song.durationMs) : 0;
       el.querySelectorAll(".progress i").forEach((n, i) => n.classList.toggle("on", i < frac * PROGRESS_PANES));
@@ -110,16 +124,18 @@ export function Hud({ medley, match, solo, store, practice = false, isConnected,
       const relayCounts = [...el.querySelectorAll(".count")].some((n) => n.textContent);
       const soon = st.phase === "finished" || relayCounts || !st.song ? undefined : startsOf(st.song, st.players).find((ms) => ms > songMs);
       setText(el.querySelector(".enter"), soon === undefined ? "" : countdown(0, soon, songMs));
+      st.party?.teams.forEach((ids, i) => {
+        const box = el.querySelector<HTMLElement>(`[data-team="${i}"]`);
+        if (!box) return;
+        box.classList.toggle("resting", ids.every((id) => restsAt(st.party, id, songMs)));
+        fill(box, `lag${i}`, st.teamScores[i] ?? 0, dt);
+      });
       for (const p of st.players) {
         const box = el.querySelector<HTMLElement>(`[data-player="${CSS.escape(p.player.id)}"]`);
         if (!box) continue;
-        const prev = shown.current.get(p.player.id) ?? 0;
-        const next = Math.abs(p.score - prev) < 1 ? p.score : prev + (p.score - prev) * Math.min(1, dt / 120);
-        shown.current.set(p.player.id, next);
-        const lit = box.querySelector<HTMLElement>(".frame .lit");
-        if (lit) lit.style.clipPath = litClip(next / MAX_SCORE);
+        fill(box, p.player.id, p.score, dt);
+        if (st.party) box.classList.toggle("resting", restsAt(st.party, p.player.id, songMs));
         if (solo) setText(box.querySelector(".pace"), paceText(solo));
-        setText(box.querySelector(".score"), spaced(next));
         setText(box.querySelector(".combo"), p.combo >= 2 ? uiText.kombo(p.combo) : "");
       }
     };
@@ -132,11 +148,12 @@ export function Hud({ medley, match, solo, store, practice = false, isConnected,
   if (!key || !el || !st.song || st.phase === "idle") return <div ref={root} class="hud" />;
 
   const tracks = new Set(st.players.map((p) => p.trackIndex)).size;
-  const L = computeLayout(el.clientWidth, el.clientHeight, st.players.length, tracks, st.mode);
+  const L = computeLayout(el.clientWidth, el.clientHeight, st.party?.teams.length || st.players.length, tracks, st.mode);
   const leg = st.legs.length ? legIndexAt(st.legs, store.now(performance.now())) : -1;
   const singerOf = (i: number) => st.players.find((p) => p.player.id === st.legs[i]?.playerId);
   const [current, upcoming] = [singerOf(leg), singerOf(leg + 1)];
   const done = st.phase === "finished" && st.results && !practice;
+  const turn = done ? undefined : shownTurn(st.party, store.now(performance.now()));
   // I mellomspillet må alle se hva som kommer, så da tier kommentatoren.
   const coming = !!medley && partAt(medley, store.now(performance.now())).coming;
   const [top, bottom] = [L.lanes[0]!.highway, L.lanes.at(-1)!.highway];
@@ -148,6 +165,8 @@ export function Hud({ medley, match, solo, store, practice = false, isConnected,
           <h1 class="tip" aria-live="polite">
             {guide.prove.tips[tipAt(st.songMs)]!.tekst}
           </h1>
+        ) : turn ? (
+          <Challenge key={turn.startMs} turn={turn} soon={store.now(performance.now()) < turn.startMs} />
         ) : says && !done && !coming ? (
           <p key={says.text} class={says.source ? "says verse" : "says"}>
             {says.source ? `«${says.text}»` : says.text}
@@ -169,6 +188,8 @@ export function Hud({ medley, match, solo, store, practice = false, isConnected,
       </header>
       {st.mode === "singAlong" ? (
         <Together song={st.song} players={st.players} r={L.lanes[0]!.window} solo={solo} />
+      ) : st.party?.teams.length ? (
+        st.party.teams.map((ids, i) => <TeamWindow key={`${st.songSerial}-${i}`} id={i} size={ids.length} r={L.lanes[i]!.window} />)
       ) : current ? (
         <>
           <div class="current">
@@ -206,6 +227,8 @@ export function Hud({ medley, match, solo, store, practice = false, isConnected,
           players={st.players}
           shared={st.mode === "singAlong" ? st.song : null}
           together={st.together}
+          sides={st.party?.teams.map((ids, i) => ({ ids, score: st.teamScores[i] ?? 0 }))}
+          vote={vote}
           team={team}
           match={match}
           evening={evening}
@@ -218,6 +241,34 @@ export function Hud({ medley, match, solo, store, practice = false, isConnected,
         />
       )}
     </div>
+  );
+}
+
+/** Utfordringen i party. Den låner plassen til tittelen, så den aldri dekker noter eller tekst. */
+function Challenge({ turn, soon }: { turn: PartyTurn; soon: boolean }) {
+  const c = challengeOf(turn);
+  return (
+    <div class={soon ? "challenge soon" : "challenge"} role="status">
+      <h1>{soon ? `${party.snart}: ${c.navn}` : c.navn}</h1>
+      <p>{c.tekst}</p>
+    </div>
+  );
+}
+
+/** Vinduet til et helt lag i party. */
+function TeamWindow({ id, size, r }: { id: number; size: number; r: Rect }) {
+  const w = WINDOWS[id]!;
+  return (
+    <section class="singer team" style={at(r)} data-team={id}>
+      <div class="frame" style={{ height: `${r.h}px` }}>
+        <Lancet w={w} seed={3} size={[Math.round(r.w), Math.round(r.h)]} />
+      </div>
+      <div class="name" style={{ color: w.text }}>
+        {uiText.lag[id]}
+      </div>
+      <div class="score" />
+      <div class="combo">{uiText.sangvalg.antall.replace("{n}", String(size))}</div>
+    </section>
   );
 }
 

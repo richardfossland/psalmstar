@@ -21,6 +21,8 @@ export type QuizPlayer = Pick<EveningSinger, "id" | "name" | "avatar" | "color">
 export interface Evening {
   /** Riktige svar i «Bibel eller kjøleskapsmagnet?». Gir egen pris og litt bonus på topplista. */
   quiz?: readonly (QuizPlayer & { right: number })[];
+  /** Hvor mange ganger hver har vunnet avstemningen i party. Gir også litt bonus. */
+  votes?: readonly (QuizPlayer & { right: number })[];
   /** Alle som har sunget, også de som er gått hjem. */
   singers: readonly EveningSinger[];
   /** Sangene som er sunget. */
@@ -83,15 +85,19 @@ export function addRound(e: Evening, r: FinishedRound): Evening {
 export const QUIZ_BONUS = 250;
 
 /** Teller riktige svar i quizen. Sangpoengene røres ikke; bonusen legges til i `standings`. */
-export function addQuiz(e: Evening, right: readonly QuizPlayer[]): Evening {
-  const quiz = [...(e.quiz ?? [])];
+export const addQuiz = (e: Evening, right: readonly QuizPlayer[]): Evening => ({ ...e, quiz: count(e.quiz, right) });
+/** Vinnerne av en avstemning i party. */
+export const addVote = (e: Evening, winners: readonly QuizPlayer[]): Evening => ({ ...e, votes: count(e.votes, winners) });
+
+function count(was: Evening["quiz"] = [], right: readonly QuizPlayer[]): NonNullable<Evening["quiz"]> {
+  const quiz = [...was];
   for (const { id, name, avatar, color } of right) {
     const i = quiz.findIndex((q) => q.id === id);
     const now = { id, name, avatar, color, right: (quiz[i]?.right ?? 0) + 1 };
     if (i < 0) quiz.push(now);
     else quiz[i] = now;
   }
-  return { ...e, quiz };
+  return quiz;
 }
 
 export type AwardId = "skriftlaerd" | "roykmaskin" | "halleluja" | "bom" | "berg";
@@ -131,10 +137,11 @@ export function awards(e: Evening): Award[] {
 
 export type Standing = EveningSinger & { place: number };
 
-/** Toppliste: sangpoeng og bonus fra quizen. Like poeng gir samme plass. */
+/** Toppliste: sangpoeng og bonus fra quizen og avstemningene. Like poeng gir samme plass. */
 export function standings(e: Evening): Standing[] {
   const quiz = e.quiz ?? [];
-  const bonus = (id: string) => (quiz.find((q) => q.id === id)?.right ?? 0) * QUIZ_BONUS;
+  const right = (from: Evening["quiz"], id: string) => from?.find((q) => q.id === id)?.right ?? 0;
+  const bonus = (id: string) => (right(quiz, id) + right(e.votes, id)) * QUIZ_BONUS;
   const all: EveningSinger[] = [
     ...e.singers.map((s) => ({ ...s, points: s.points + bonus(s.id) })),
     ...quiz.filter((q) => !e.singers.some((s) => s.id === q.id)).map(({ id, name, avatar, color }) => ({ id, name, avatar, color, points: bonus(id), songs: 0 })),

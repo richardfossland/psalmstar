@@ -4,8 +4,9 @@ import { resolve } from "node:path";
 import type { GameMode, HostEvent, PitchFrame } from "@psalmstar/protocol";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { ScoringEngine } from "../feed/webFeed";
-import { maxSingers, MODES } from "../screens/songs/singers";
+import { maxSingers, minPlayers, MODES } from "../screens/songs/singers";
 import { medley, shorten, surprise } from "./medley";
+import { challengeOf } from "./party";
 import { webSongs, type WebSong } from "./songs";
 
 const PKG = resolve(__dirname, "../../../../crates/psalmstar-wasm/pkg");
@@ -24,12 +25,12 @@ describe.skipIf(!existsSync(WASM))("alle sangene", () => {
     w.initSync({ module: readFileSync(WASM) });
   });
 
-  const start = (song: WebSong, mode: GameMode, n: number, seed: number) => {
+  const start = (song: WebSong, mode: GameMode, n: number, seed: number, partyTeams = false) => {
     const lanes = Array.from({ length: n }, (_, i) => ({
       player: { id: `p${i}`, name: "x", color: "#fff", avatar: "fisk", source: { kind: "phone" }, latencyMs: 0, connected: true },
-      trackIndex: mode === "singAlong" || mode === "passTheMic" ? 0 : i % song.summary.parts.length,
+      trackIndex: mode === "singAlong" || mode === "passTheMic" || mode === "party" ? 0 : i % song.summary.parts.length,
     }));
-    return new w.WasmSession(song.txt, song.metaJson, JSON.stringify({ lanes, difficulty: "medium", mode, followLatency: true, seed }));
+    return new w.WasmSession(song.txt, song.metaJson, JSON.stringify({ lanes, difficulty: "medium", mode, followLatency: true, seed, partyTeams }));
   };
   const loaded = (e: ScoringEngine) => JSON.parse(e.songLoadedJson()) as Extract<HostEvent, { type: "songLoaded" }>;
 
@@ -37,7 +38,7 @@ describe.skipIf(!existsSync(WASM))("alle sangene", () => {
     for (const whole of webSongs())
       for (const song of new Set([whole, shorten(whole)]))
         for (const mode of MODES)
-          for (const n of new Set([mode === "passTheMic" ? 2 : 1, maxSingers(mode)])) {
+          for (const n of new Set([minPlayers(mode), maxSingers(mode)])) {
             const e = start(song, mode, n, 7);
             const { legs, song: view } = loaded(e);
             expect(view.durationMs).toBeGreaterThan(0);
@@ -45,6 +46,27 @@ describe.skipIf(!existsSync(WASM))("alle sangene", () => {
             if (mode === "passTheMic") expect(new Set(legs.map((l) => l.playerId)).size, `${song.summary.id} ${n}`).toBe(Math.min(n, lines));
             e.free!();
           }
+  });
+
+  it("trekker utfordringer til alle sangene, med en tekst til hver", () => {
+    const songs = webSongs();
+    const mix = medley(songs.slice(0, 4), true, "x");
+    for (const whole of [...songs, mix])
+      for (const song of new Set(whole === mix ? [mix] : [whole, shorten(whole)]))
+        for (const [n, teams] of [[2, false], [4, false], [30, true]] as const) {
+          const e = start(song, "party", n, 11, teams);
+          const { party, song: view } = loaded(e);
+          expect(party!.teams.flat()).toHaveLength(teams ? n : 0);
+          let line = -1;
+          for (const t of party!.turns) {
+            expect(t.firstLine, song.summary.id).toBeGreaterThan(line);
+            line = t.lastLine;
+            expect(t.endMs).toBeGreaterThan(t.startMs);
+            expect(challengeOf(t).navn).not.toBe("");
+          }
+          expect(line).toBeLessThan(view.tracks[0]!.length);
+          e.free!();
+        }
   });
 
   it("gir nesten full pott til en som synger rent, også i kort versjon og potpurri", () => {

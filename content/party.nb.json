@@ -1,0 +1,59 @@
+{
+  "_kommentar": "Party. Nøklene under «utfordringer» er PartyKind i protokollen, og én tekst trekkes for hver bolk. «tekst» står på storskjermen ved siden av «navn», så den må være kort. Ingen tekst peker ut én sanger. {lag}, {navn} og {stil} byttes ut.",
+  "snart": "Snart",
+  "duErMed": "Du er med {lag}",
+  "utfordringer": {
+    "double": [
+      { "navn": "Dobbel kollekt", "tekst": "Alt teller dobbelt. Gi så det synger!" },
+      { "navn": "Høymesse", "tekst": "Nå gjelder det. Dobbelt opp!" }
+    ],
+    "allOrNothing": [
+      { "navn": "Alt eller ingenting", "tekst": "Bare noter som sitter helt, teller." },
+      { "navn": "Kantoren lytter", "tekst": "Nesten riktig er feil." }
+    ],
+    "helpLast": [
+      { "navn": "De siste skal bli de første", "tekst": "Ligger du sist, får du mer." },
+      { "navn": "Diakoni", "tekst": "Den som ligger sist, får hjelp." }
+    ],
+    "noLyrics": [
+      { "navn": "Strømbrudd", "tekst": "Teksten er borte. Syng det du husker!" },
+      { "navn": "Glemte brillene", "tekst": "Ingen ser teksten. Stå på!" }
+    ],
+    "noNotes": [
+      { "navn": "Organisten tok notene", "tekst": "Syng på gehør." },
+      { "navn": "Mørklagt kirke", "tekst": "Notene er borte. Ha tro!" }
+    ],
+    "antiphon": [
+      { "navn": "Vekselsang", "tekst": "Annenhver linje. Se på mobilen!" },
+      { "navn": "Munkekoret", "tekst": "Dere bytter for hver linje." }
+    ],
+    "swap": [
+      { "navn": "Kirkebytte", "tekst": "Plutselig er det de andres tur." },
+      { "navn": "Vaktskifte", "tekst": "Halvparten nå, resten om litt." }
+    ],
+    "lottery": [
+      { "navn": "Loddtrekning", "tekst": "Mobilen sier om du skal synge." },
+      { "navn": "Frivillig tvang", "tekst": "Noen er trukket ut. Se på mobilen!" }
+    ],
+    "style": [
+      { "navn": "Operasang", "tekst": "Full vibrato, store armer." },
+      { "navn": "Lovsangshender", "tekst": "Én hånd i været. Gjerne to." },
+      { "navn": "Hånda på hjertet", "tekst": "Syng som om mormor ser på." },
+      { "navn": "Biskopen er her", "tekst": "Rett rygg og alvorlig blikk." },
+      { "navn": "Stearinlys", "tekst": "Svai sakte fra side til side." },
+      { "navn": "Gospelkor", "tekst": "Klapp på to og fire!" },
+      { "navn": "Bedehuset 1974", "tekst": "Ikke rør hoftene." },
+      { "navn": "Korpsmarsj", "tekst": "Marsjer på stedet hvil." }
+    ]
+  },
+  "stemme": {
+    "lag": "Hvordan gjorde {lag} «{stil}»?",
+    "alene": "Hvem var best på «{stil}»?",
+    "karakterer": ["Ring presten", "Helt grei", "Halleluja!"],
+    "hjelp": "Trykk på svaret ditt.",
+    "takk": "Stemmen er levert. Vent på de andre.",
+    "stem": "Stem på mobilen: «{stil}». {n} av {av} har stemt.",
+    "vant": "Publikum valgte {navn}: +{n} poeng på topplista.",
+    "ingen": "Ingen stemte. Menigheten er målløs."
+  }
+}

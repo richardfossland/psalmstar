@@ -40,9 +40,12 @@ pub struct RoundConfig {
     /// Mål forsinkelsen til hver sanger underveis (se `psalmstar_core::latency`).
     #[serde(default)]
     pub follow_latency: bool,
-    /// Stafett: frøet som avgjør rekkefølgen og hvor det byttes.
+    /// Stafett og party: frøet som avgjør hva som trekkes.
     #[serde(default)]
     pub seed: u32,
+    /// Party: to lag i stedet for hver for seg.
+    #[serde(default)]
+    pub party_teams: bool,
 }
 
 /// Ren kjerne: sang + `ScoringSession` + kø med frames som venter på sangklokka.
@@ -91,6 +94,12 @@ impl Engine {
         } else {
             Vec::new()
         };
+        let party = if config.mode == GameMode::Party {
+            let plan = session.plan_party(config.party_teams, u64::from(config.seed));
+            Some(plan.map_err(|e| e.to_string())?.clone())
+        } else {
+            None
+        };
         Ok(Self {
             session,
             commentator: Commentator::new(&view, &config.lanes, config.mode),
@@ -99,6 +108,7 @@ impl Engine {
                 lanes: config.lanes,
                 mode: config.mode,
                 legs,
+                party,
             },
             queue: Vec::new(),
             last_tick_ms: 0.0,
@@ -155,6 +165,9 @@ impl Engine {
         let mut events = Vec::new();
         for f in &due {
             events.extend(self.session.process_frame(f));
+        }
+        if !due.is_empty() {
+            events.extend(self.session.team_scores());
         }
         // Etter siste linje er det resultatet som snakker.
         if song_ms.is_finite() {

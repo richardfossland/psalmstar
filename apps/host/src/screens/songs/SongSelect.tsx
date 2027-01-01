@@ -25,6 +25,9 @@ interface Props {
   evening: Evening;
   mode: PlayMode;
   onMode: (m: PlayMode) => void;
+  /** Party i to lag, eller hver for seg. */
+  partyTeams: boolean;
+  onPartyTeams: (on: boolean) => void;
   /** Flytter en spiller til det andre laget. */
   onMove: (id: string) => void;
   onShuffle: () => void;
@@ -67,9 +70,10 @@ export function SongSelect(p: Props) {
   const { teamOf } = p.evening;
   const sung = new Set(p.evening.sung);
   const teams = p.mode === "teams";
+  const most = maxSingers(p.mode, p.partyTeams);
   const team = teamTurn(p.evening, here);
   // I lagspill går turen på omgang innad i laget som skal synge.
-  const singers = p.match ? here.filter((id) => p.match!.ids.includes(id)) : teams ? pickSingers(here.filter((id) => teamOf[id] === team), null, p.turns) : pickSingers(here, p.chosen, p.turns, maxSingers(p.mode));
+  const singers = p.match ? here.filter((id) => p.match!.ids.includes(id)) : teams ? pickSingers(here.filter((id) => teamOf[id] === team), null, p.turns) : pickSingers(here, p.chosen, p.turns, most);
   const enough = p.match ? singers.length === 2 : here.length === 0 || (teams ? here.length : singers.length) >= minPlayers(p.mode);
   const wishes = countWishes(p.room.players.value);
   const whole = webSongs().find((s) => s.summary.id === p.songId);
@@ -120,7 +124,7 @@ export function SongSelect(p: Props) {
         {panel === "people" && teams ? (
           <Teams players={players} evening={p.evening} onMove={p.onMove} onShuffle={p.onShuffle} onDone={() => setPanel("song")} />
         ) : panel === "people" ? (
-          <People players={players} singers={singers} max={maxSingers(p.mode)} onChosen={p.onChosen} onDone={() => setPanel("song")} />
+          <People players={players} singers={singers} max={most} onChosen={p.onChosen} onDone={() => setPanel("song")} />
         ) : (
           <section class={tight ? "chosen tight" : "chosen"} aria-label={t.valgt}>
             {picks ? (
@@ -132,9 +136,7 @@ export function SongSelect(p: Props) {
                 <Length short={p.short} onShort={p.onShort} disabled={p.busy} />
               </>
             )}
-            {!p.match && (
-              <Modes mode={p.mode} onMode={p.onMode} />
-            )}
+            {!p.match && <Modes mode={p.mode} onMode={p.onMode} partyTeams={p.partyTeams} onPartyTeams={p.onPartyTeams} />}
             <div class="heading">
               <h3>{p.match ? p.match.label : teams && singers.length ? t.lagSynger.replace("{lag}", uiText.lag[team]) : t.hvemSynger}</h3>
               {!p.match && players.length > 1 && (
@@ -254,15 +256,28 @@ function People({
 }
 
 /** Spillemåtene står alltid framme. Forklaringen er i verktøytipset og på «Slik gjør dere». */
-function Modes({ mode, onMode }: { mode: PlayMode; onMode: (m: PlayMode) => void }) {
+function Modes({ mode, onMode, partyTeams, onPartyTeams }: Pick<Props, "mode" | "onMode" | "partyTeams" | "onPartyTeams">) {
   const m = uiText.spillemaate;
+  const chip = (id: PlayMode) => (
+    <button key={id} class={id === mode ? "chip on" : "chip"} aria-pressed={id === mode} title={m[id].tekst} onClick={() => onMode(id)}>
+      {m[id].navn}
+    </button>
+  );
   return (
     <div class="modes" role="group" aria-label={m.tittel}>
-      {MODES.map((id) => (
-        <button key={id} class={id === mode ? "chip on" : "chip"} aria-pressed={id === mode} title={m[id].tekst} onClick={() => onMode(id)}>
-          {m[id].navn}
-        </button>
-      ))}
+      {MODES.filter((id) => id !== "party").map(chip)}
+      <div class="party">
+        {chip("party")}
+        {mode === "party" && (
+          <div role="group" aria-label={m.party.hvem}>
+            {[true, false].map((on) => (
+              <button key={String(on)} class={on === partyTeams ? "chip on" : "chip"} aria-pressed={on === partyTeams} onClick={() => onPartyTeams(on)}>
+                {on ? m.party.lag : m.party.alene}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

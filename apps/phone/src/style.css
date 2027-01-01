@@ -100,3 +100,6 @@ button { font: 800 22px var(--font-text); cursor: pointer; touch-action: manipul
 .ticker > b { display: block; padding: 6px 24px 0; color: #ffd873; font-size: 15px; }
 .ticker span { padding: 2px 44px 8px 0; font-size: 18px; flex: none; }
 .ticker .track { display: flex; width: max-content; white-space: nowrap; padding-left: 24px; }
+
+/* Party: laget og utfordringen over beskjeden */
+.singing .challenge { margin-bottom: 8px; color: var(--glass-gold); font-size: 20px; line-height: 1.25; white-space: pre-line; }

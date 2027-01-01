@@ -1,7 +1,7 @@
 // Spilltilstand på skjermen, bygget bare av HostEvent-er. Skjermen regner ingen poeng selv:
 // `score`, `combo` og rangeringer kommer ferdige fra Rust.
 import { SEEK_THRESHOLD_MS } from "./clock";
-import type { GameMode, HostEvent, LineRating, LineView, Player, PlayerResult, RelayLeg, SongView } from "@psalmstar/protocol";
+import type { GameMode, HostEvent, LineRating, LineView, PartyPlan, PartyTurn, Player, PlayerResult, RelayLeg, SongView } from "@psalmstar/protocol";
 
 export interface PitchPoint {
   t: number;
@@ -44,6 +44,9 @@ export interface GameState {
   mode: GameMode;
   /** Stafett: hvem som har hvilke linjer. */
   legs: readonly RelayLeg[];
+  party: PartyPlan | null;
+  /** Party: poengene til lagene. */
+  teamScores: readonly number[];
   /** Poengene sangerne fikk sammen (felles vindu og lag). */
   together: number | null;
   /** Siste kommentatorhendelse (tegnes først i bølge 2). */
@@ -69,6 +72,8 @@ export function createGameState(): GameState {
     results: null,
     mode: "duel",
     legs: [],
+    party: null,
+    teamScores: [],
     together: null,
     commentary: null,
     songMs: 0,
@@ -122,6 +127,8 @@ export function applyEvent(state: GameState, event: HostEvent, nowSongMs = state
       state.results = null;
       state.mode = event.mode;
       state.legs = event.legs;
+      state.party = event.party;
+      state.teamScores = (event.party?.teams ?? []).map(() => 0);
       state.together = null;
       state.commentary = null;
       state.songMs = 0;
@@ -165,6 +172,10 @@ export function applyEvent(state: GameState, event: HostEvent, nowSongMs = state
       p.combo = event.combo;
       return;
     }
+    case "teamScores": {
+      state.teamScores = event.scores;
+      return;
+    }
     case "lineRated": {
       const p = state.byId.get(event.playerId);
       if (!p) return;
@@ -190,6 +201,19 @@ export function legIndexAt(legs: readonly RelayLeg[], songMs: number): number {
   let i = 0;
   while (i + 1 < legs.length && legs[i + 1]!.startMs <= songMs) i++;
   return i;
+}
+
+/** Bolken det synges i nå. */
+export const turnAt = (plan: PartyPlan | null, t: number): PartyTurn | undefined => plan?.turns.find((x) => x.startMs <= t && t <= x.endMs);
+
+/** Bolken som skal stå på skjermen: den som er varslet sist. */
+export const shownTurn = (plan: PartyPlan | null, t: number): PartyTurn | undefined => plan?.turns.filter((x) => x.noticeMs <= t).at(-1);
+
+/** Står denne spilleren over akkurat nå? */
+export function restsAt(plan: PartyPlan | null, playerId: string, t: number): boolean {
+  const parts = turnAt(plan, t)?.parts;
+  const now = parts?.filter((x) => x.startMs <= t).at(-1);
+  return !!now && !now.playerIds.includes(playerId);
 }
 
 /** Kommer det så mye stillhet før en linje, trenger sangerne en nedtelling. */
