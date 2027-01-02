@@ -1,6 +1,7 @@
 // Turneringen: hvem som møter hvem, og hvem som går videre. Reglene ligger i Rust
 // (`modes/tournament.rs`); her er bare typene, lagringen og oppslagene skjermen trenger.
 import type { Player } from "@psalmstar/protocol";
+import { keep, kept } from "./kept";
 
 export const MIN_ENTRANTS = 3;
 export const MAX_ENTRANTS = 16;
@@ -75,11 +76,11 @@ export function reportOf(match: Match, results: readonly { playerId: string; sco
   return { type: "report", id: match.id, scoreA: score(match.a), scoreB: score(match.b) };
 }
 
-const STORE = "psalmstar.turnering";
+const STORE = "psalmstar.turnering" as const;
 
 export function readCup(): Cup | null {
   try {
-    const c = JSON.parse(sessionStorage.getItem(STORE) ?? "null") as Cup | null;
+    const c = JSON.parse(kept(STORE) ?? "null") as Cup | null;
     return c && Array.isArray(c.entrants) && Array.isArray(c.view?.tournament?.rounds) ? c : null;
   } catch {
     return null;
@@ -87,10 +88,5 @@ export function readCup(): Cup | null {
 }
 
 export function saveCup(c: Cup | null): void {
-  try {
-    if (c) sessionStorage.setItem(STORE, JSON.stringify(c));
-    else sessionStorage.removeItem(STORE);
-  } catch {
-    /* uten lagring varer turneringen til siden lastes på nytt */
-  }
+  keep(STORE, c && JSON.stringify(c));
 }

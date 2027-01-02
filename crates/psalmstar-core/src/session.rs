@@ -594,16 +594,19 @@ impl ScoringSession {
         }
     }
 
-    /// Snittet på hvert lag. Den som aldri er hørt (mobilen falt ut), trekker ikke laget ned.
+    /// Snittet på hvert lag.
     fn team_averages(&self) -> Vec<u32> {
         let teams = self.party.as_ref().map_or(&[][..], |p| &p.teams);
-        let average = |team: &Vec<String>| {
-            let heard = self.mics.iter().filter(|m| m.heard && team.contains(&m.player_id));
-            let scores: Vec<u32> = heard.map(|m| self.tracks[m.track].score()).collect();
-            let sum: f64 = scores.iter().map(|s| f64::from(*s)).sum();
-            (sum / scores.len().max(1) as f64).round() as u32
-        };
-        teams.iter().map(average).collect()
+        teams.iter().map(|team| self.heard_average(|m| team.contains(&m.player_id))).collect()
+    }
+
+    /// Snittet av dem som hører til. Den som aldri er hørt (mobilen falt ut), trekker ikke snittet
+    /// ned. Er ingen hørt, er det 0.
+    fn heard_average(&self, among: impl Fn(&Mic) -> bool) -> u32 {
+        let heard = self.mics.iter().filter(|m| m.heard && among(m));
+        let scores: Vec<u32> = heard.map(|m| self.tracks[m.track].score()).collect();
+        let sum: f64 = scores.iter().map(|s| f64::from(*s)).sum();
+        (sum / scores.len().max(1) as f64).round() as u32
     }
 
     /// Party i lag: poengene til lagene, når de er endret siden sist.
@@ -750,9 +753,13 @@ impl ScoringSession {
             let ended = track.calc.settle_all();
             track.after_calc(ended, &mut events);
         }
+        // Stafett med flere sangere enn linjer: den som ikke fikk noe strekk, er ikke med i resultatet.
+        let had_a_turn =
+            |m: &&Mic| self.legs.is_empty() || self.legs.iter().any(|l| l.player_id == m.player_id);
         let results = self
             .mics
             .iter()
+            .filter(had_a_turn)
             .map(|m| {
                 let score = self.tracks[m.track].score();
                 PlayerResult {
@@ -762,9 +769,8 @@ impl ScoringSession {
                 }
             })
             .collect::<Vec<_>>();
-        let sum: u64 = results.iter().map(|r| u64::from(r.score)).sum();
         let together = matches!(self.mode, GameMode::SingAlong | GameMode::Teams)
-            .then(|| (sum as f64 / results.len() as f64).round() as u32);
+            .then(|| self.heard_average(|_| true));
         events.extend(self.team_scores());
         events.push(HostEvent::Finished { results, together });
         events

@@ -8,7 +8,7 @@ import { countWishes } from "../../web/wishes";
 import { Menu, Names } from "../menu/Menu";
 import { MAX_PLAYERS } from "../start/setup";
 import { singersText } from "./crowd";
-import { drawSingers, maxSingers, minPlayers, pickSingers, tooFew, type PlayMode } from "./singers";
+import { drawSingers, minPlayers, pickSingers, tooFew, type PlayMode } from "./singers";
 import { SongMenu, type SongMenuProps } from "./SongMenu";
 
 const t = uiText.sangvalg;
@@ -18,8 +18,8 @@ interface Props extends Omit<SongMenuProps, "sung" | "onStart"> {
   /** Lagene, og salmene som er sunget i kveld. */
   evening: Evening;
   mode: PlayMode;
-  /** Party i to lag, eller hver for seg. */
-  partyTeams: boolean;
+  /** Så mange kan synge den valgte salmen samtidig (se `maxSingers`). */
+  most: number;
   /** Flytter en spiller til det andre laget. */
   onMove: (id: string) => void;
   onShuffle: () => void;
@@ -39,13 +39,13 @@ interface Props extends Omit<SongMenuProps, "sung" | "onStart"> {
 }
 
 /** Salmen til rommet, og hvem som synger den. */
-export function SongSelect({ room, evening, mode, partyTeams, onMove, onShuffle, turns, chosen, onChosen, onStart, match, picks, onPicks, medley, ...menu }: Props) {
-  const players = room.players.value.filter((q) => q.player.connected).map((q) => q.player);
+export function SongSelect({ room, evening, mode, most, onMove, onShuffle, turns, chosen, onChosen, onStart, match, picks, onPicks, medley, ...menu }: Props) {
+  // Også den som nettopp falt ut: et blunk i nettet skal ikke koste en salme.
+  const players = room.players.value.filter((q) => room.roster.isHere(q)).map((q) => q.player);
   const here = players.map((q) => q.id);
   const { teamOf } = evening;
   const sung = new Set(evening.sung);
   const teams = !match && mode === "teams";
-  const most = maxSingers(mode, partyTeams);
   const team = teamTurn(evening, here);
   // I lagspill går turen på omgang innad i laget som skal synge.
   const singers = match ? here.filter((id) => match.ids.includes(id)) : teams ? pickSingers(here.filter((id) => teamOf[id] === team), null, turns) : pickSingers(here, chosen, turns, most);

@@ -1,6 +1,6 @@
 #VERSION:1.0.0
 #TITLE:Det hev ei rosa sprunge
-#ARTIST:Peter Hognestad / Michael Praetorius
+#ARTIST:Fra 1500-tallet, ved Peter Hognestad
 #MP3:audio.mp3
 #BPM:104
 #GAP:1000

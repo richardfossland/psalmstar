@@ -35,7 +35,7 @@ export function startErrorText(e: unknown): string {
   if (name === "NotReadableError") return uiText.start.mikrofonOpptatt;
   if (name === "AudioLoadError") return uiText.start.lydFeilet;
   if (name === "AudioStalledError") return uiText.start.lydStopper;
-  return uiText.start.startFeilet.replace("{feil}", e instanceof Error ? e.message : String(e));
+  return uiText.start.startFeilet;
 }
 
 /** Filene en åpen side trenger, er borte når en ny versjon er lagt ut. */

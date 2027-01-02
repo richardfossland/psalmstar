@@ -15,6 +15,8 @@ pub const VERSE_MS: f64 = 14_000.0;
 pub const VERSE: &str = "verse";
 /// Så mye (poeng) må den nye lederen ligge foran.
 pub const LEAD_MARGIN: u32 = 150;
+/// Replikker om bom og ledelse trenger så mange sangere. Ellers skjønner alle hvem det gjelder.
+pub const ANONYMOUS_SINGERS: usize = 3;
 /// Andelen av en gyllen note som må treffes.
 const GOLDEN_RATIO: f64 = 0.8;
 const GOLDEN_MIN_FRAMES: u32 = 5;
@@ -157,7 +159,8 @@ impl Commentator {
                 _ => {}
             }
         }
-        let lead = rated && self.lead_changed();
+        let anonymous = self.singers.len() >= ANONYMOUS_SINGERS;
+        let lead = rated && anonymous && self.lead_changed();
         let wanted = [
             (silence, "silence"),
             (lead, "leadChange"),
@@ -165,7 +168,7 @@ impl Commentator {
             (golden, "goldenHit"),
             (combo10, "combo10"),
             // Den som er helt stille, bommer ikke.
-            (misses && self.quiet_lines == 0, "threeMisses"),
+            (misses && anonymous && self.quiet_lines == 0, "threeMisses"),
             (perfect, "perfectLine"),
         ];
         if song_ms < self.last_ms + GAP_MS {
@@ -192,7 +195,7 @@ impl Commentator {
 
     /// I duell: har en annen tatt ledelsen? Måles når alle er ferdige med samme linje.
     fn lead_changed(&mut self) -> bool {
-        if self.mode != GameMode::Duel || self.singers.len() < 2 {
+        if self.mode != GameMode::Duel {
             return false;
         }
         let mut lines = self.singers.values().map(|s| s.last_line);
@@ -303,7 +306,7 @@ mod tests {
         let e = c.react(&[line("a", 1, LineRating::Poor)], 2e3);
         assert_eq!(said(e).as_deref(), Some("silence"));
 
-        let mut c = talker(&["a"]);
+        let mut c = talker(&["a", "b", "c"]);
         for i in 0..2 {
             let ev = [
                 pitch("a", 5e3, Some(50.0), false),
@@ -320,7 +323,7 @@ mod tests {
 
     #[test]
     fn lead_changes_when_both_have_sung_the_line() {
-        let mut c = talker(&["a", "b"]);
+        let mut c = talker(&["a", "b", "c"]);
         let sung = |i, a, b| {
             [
                 pitch("a", 0.0, Some(60.0), false),
@@ -328,14 +331,40 @@ mod tests {
                 score("a", a, 0),
                 line("b", i, LineRating::Ok),
                 score("b", b, 0),
+                line("c", i, LineRating::Ok),
+                score("c", 0, 0),
             ]
         };
         assert_eq!(c.react(&sung(0, 500, 100), 1e3), None);
         // Bare den ene er ferdig med linja: ingen dom ennå.
-        let half = [line("b", 1, LineRating::Ok), score("b", 900, 0)];
+        let half = [line("b", 1, LineRating::Ok), score("b", 900, 0)]; // «a» og «c» mangler
         assert_eq!(c.react(&half, 2e3), None);
         let e = c.react(&sung(2, 600, 1000), 3e3);
         assert_eq!(said(e).as_deref(), Some("leadChange"));
+    }
+
+    /// Med én eller to sangere skjønner alle hvem replikken gjelder.
+    #[test]
+    fn never_points_at_one_of_one_or_two_singers() {
+        for ids in [&["a"][..], &["a", "b"]] {
+            let mut c = talker(ids);
+            for i in 0..6 {
+                let t = f64::from(i) * 30e3;
+                // Siste sanger er stille god, den første bommer på alt. Ledelsen skifter underveis.
+                let mut ev = vec![pitch("a", t, Some(50.0), false)];
+                for (k, id) in ids.iter().enumerate() {
+                    let lead = (i as usize / 2 + k) % 2;
+                    ev.push(line(id, i, LineRating::Poor));
+                    ev.push(score(id, 500 + lead as u32 * 1000, 0));
+                }
+                let got = said(c.react(&ev, t));
+                assert!(
+                    !matches!(got.as_deref(), Some("threeMisses" | "leadChange")),
+                    "{} sangere: {got:?}",
+                    ids.len()
+                );
+            }
+        }
     }
 
     #[test]

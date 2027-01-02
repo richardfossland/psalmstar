@@ -1,6 +1,6 @@
 #VERSION:1.0.0
 #TITLE:Fra himlen høyt jeg kommer her
-#ARTIST:Martin Luther / M.B. Landstad
+#ARTIST:Martin Luther, ved M.B. Landstad
 #MP3:audio.mp3
 #BPM:96
 #GAP:1000

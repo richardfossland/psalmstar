@@ -19,6 +19,8 @@ const MAX_NAME = 14;
 export const PHONE_LATENCY_MS = 80;
 /** En mobil som har vært borte så lenge, vises ikke lenger. Plassen er der fortsatt når den kommer tilbake. */
 export const FORGET_MS = 3 * 60 * 1000;
+/** En mobil som falt ut for så kort tid siden, regnes fortsatt som med: den kobler seg på igjen av seg selv. */
+export const REJOIN_MS = 20_000;
 /** Så mange plasser huskes, med dem som er gått. Poengene følger plassen. */
 const MAX_REMEMBERED = 100;
 /** Flere frames enn dette i én pakke tas ikke imot (mobilen sender maks 50). */
@@ -110,6 +112,8 @@ export class Roster {
   private locked = new Set<string>();
   /** Hvor mange frames hver spiller har igjen å sende. */
   private readonly budget = new WeakMap<RoomPlayer, { tokens: number; at: number }>();
+  /** Tilkoblingen spilleren sist fikk sanglista på. */
+  private readonly listed = new WeakMap<RoomPlayer, string>();
   /** Forsinkelsen nye mobiler starter med. Lydsjekken legger til det høyttaleren bruker. */
   startLatencyMs = PHONE_LATENCY_MS;
   private readonly frameListeners = new Set<(frames: readonly PitchFrame[]) => void>();
@@ -124,6 +128,15 @@ export class Roster {
   /** De som er her, og de som nettopp ble borte. */
   get visible(): RoomPlayer[] {
     return this.players.filter((p) => p.goneAt === null || this.locked.has(p.player.id) || this.now() - p.goneAt < FORGET_MS);
+  }
+
+  isHere(p: RoomPlayer): boolean {
+    return p.goneAt === null || this.now() - p.goneAt < REJOIN_MS;
+  }
+
+  /** De som kan velges til å synge: her nå, eller nettopp falt ut. */
+  get present(): RoomPlayer[] {
+    return this.players.filter((p) => this.isHere(p));
   }
 
   // ---------- Fra reléet ----------
@@ -282,7 +295,11 @@ export class Roster {
       this.players = [...this.players, p];
     }
     this.welcome(p);
-    if (this.opts.songs) this.toPlayer(p, { type: "songs", songs: [...this.opts.songs] });
+    // Hele lista bare én gang per tilkobling, så gjentatte `Join` ikke gir mye trafikk tilbake.
+    if (this.opts.songs && this.listed.get(p) !== conn) {
+      this.listed.set(p, conn);
+      this.toPlayer(p, { type: "songs", songs: [...this.opts.songs] });
+    }
     this.toPlayer(p, { type: "wished", songId: p.wish });
     this.changed();
   }

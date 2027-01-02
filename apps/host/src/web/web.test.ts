@@ -83,7 +83,7 @@ describe("feilmeldinger", () => {
   it("gir norsk tekst når mikrofonen nektes eller mangler", () => {
     expect(startErrorText(new DOMException("Permission denied", "NotAllowedError"))).toMatch(/tillatelse/);
     expect(startErrorText(new DOMException("x", "NotFoundError"))).toMatch(/Fant ingen mikrofon/);
-    expect(startErrorText(new Error("boom"))).toMatch(/boom/);
+    expect(startErrorText(new Error("boom"))).not.toMatch(/boom/);
   });
 });
 

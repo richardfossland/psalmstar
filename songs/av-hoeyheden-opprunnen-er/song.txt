@@ -1,6 +1,6 @@
 #VERSION:1.0.0
 #TITLE:Av høyheden opprunnen er
-#ARTIST:Philipp Nicolai / H.C. Sthen
+#ARTIST:Philipp Nicolai, ved Sthen og Landstad
 #MP3:audio.mp3
 #BPM:144
 #GAP:1000

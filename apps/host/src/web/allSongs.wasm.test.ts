@@ -5,7 +5,7 @@ import type { GameMode, HostEvent, PitchFrame } from "@psalmstar/protocol";
 import { beforeAll, describe, expect, it } from "vitest";
 import type { ScoringEngine } from "../feed/webFeed";
 import { maxSingers, minPlayers, MODES } from "../screens/songs/singers";
-import { medley, shorten, surprise } from "./medley";
+import { medley, shorten, singableLines, surprise } from "./medley";
 import { challengeOf } from "./party";
 import { webSongs, type WebSong } from "./songs";
 
@@ -42,8 +42,13 @@ describe.skipIf(!existsSync(WASM))("alle sangene", () => {
             const e = start(song, mode, n, 7);
             const { legs, song: view } = loaded(e);
             expect(view.durationMs).toBeGreaterThan(0);
-            const lines = view.tracks[0]!.length;
-            if (mode === "passTheMic") expect(new Set(legs.map((l) => l.playerId)).size, `${song.summary.id} ${n}`).toBe(Math.min(n, lines));
+            if (mode === "passTheMic") {
+              // Klarskjermen teller linjene selv, og må komme til det samme som motoren.
+              const turns = Math.min(n, singableLines(song.txt));
+              expect(new Set(legs.map((l) => l.playerId)).size, `${song.summary.id} ${n}`).toBe(turns);
+              const done = (JSON.parse(e.finish()) as HostEvent[]).at(-1)!;
+              expect(done.type === "finished" && done.results.length, `${song.summary.id} ${n}`).toBe(turns);
+            }
             e.free!();
           }
   });

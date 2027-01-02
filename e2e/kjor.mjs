@@ -19,6 +19,7 @@ const LOYPER = {
   potpurri: ["potpurri", REPO, "pot"], kort: ["potpurri", REPO, "kort"],
   kveld: ["stress", REPO, "kveld"], tilbake: ["stress", REPO, "tilbake"], omlast: ["stress", REPO, "omlast"], lyd: ["stress", REPO, "lyd"], feil: ["stress", REPO, "feil"],
   nett: ["nett", REPO], safari: ["safari", REPO],
+  "rett-cup": ["rettelser", REPO, "cup"], "rett-blunk": ["rettelser", REPO, "blunk"], "rett-stafett": ["rettelser", REPO, "stafett"], "rett-quiz": ["rettelser", REPO, "quiz"], "rett-fane": ["rettelser", REPO, "fane"],
 };
 const valgt = process.argv.slice(2), ukjent = valgt.filter((n) => !LOYPER[n]);
 if (ukjent.length) { console.error(`Ukjent løype: ${ukjent.join(", ")}. Velg blant ${Object.keys(LOYPER).join(", ")}`); process.exit(2); }

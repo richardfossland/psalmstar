@@ -1247,15 +1247,35 @@ fn together_is_shared_score_or_team_average() {
         };
         match mode {
             GameMode::Duel => assert_eq!(*together, None),
-            GameMode::Teams => {
-                assert_eq!(
-                    *together,
-                    Some((f64::from(results[0].score) / 2.0).round() as u32)
-                );
-            }
+            // «b» ble aldri hørt, og trekker ikke laget ned.
+            GameMode::Teams => assert_eq!(*together, Some(results[0].score)),
             _ => assert_eq!(expect_full, together.unwrap() > 9_000),
         }
     }
+}
+
+/// Flere sangere enn linjer: de som ikke får noe strekk, skal ikke stå oppført med null poeng.
+#[test]
+fn relay_leaves_singers_without_a_line_out_of_the_results() {
+    let song = many_lines(4);
+    let ids = ["a", "b", "c", "d", "e", "f"];
+    let mut s = relay_of(&song, &ids, 7);
+    let events = s.finish();
+    let Some(HostEvent::Finished { results, .. }) = events.last() else {
+        panic!("mangler Finished");
+    };
+    assert_eq!(results.len(), 4, "{results:?}");
+    let mut s = session(&song, &ids.map(|id| lane(id, 0)), Difficulty::Medium, GameMode::PassTheMic);
+    let legs = s.plan_relay(7).unwrap();
+    assert!(results.iter().all(|r| legs.iter().any(|l| l.player_id == r.player_id)));
+}
+
+#[test]
+fn a_team_nobody_was_heard_from_gets_nothing() {
+    let song = many_lines(4);
+    let mut s = session(&song, &[lane("a", 0), lane("b", 0)], Difficulty::Medium, GameMode::Teams);
+    let events = s.finish();
+    assert!(matches!(events.last(), Some(HostEvent::Finished { together: Some(0), .. })));
 }
 
 fn party_of(song: &Song, ids: &[String], teams: bool, seed: u64) -> (ScoringSession, PartyPlan) {

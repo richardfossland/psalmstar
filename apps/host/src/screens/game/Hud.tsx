@@ -104,7 +104,7 @@ export function Hud({ medley, match, solo, store, practice = false, isConnected,
       const songMs = store.now(now);
       if (st.commentary !== heard.current) {
         heard.current = st.commentary;
-        if (st.commentary && !practice) setSays(remarkOn(st.commentary.event));
+        if (st.commentary && !practice) setSays(remarkOn(st.commentary.event, !!solo));
       }
       if (isConnected) for (const p of st.players) store.setConnected(p.player.id, isConnected(p.player.id));
       const tip = practice ? tipAt(songMs) : 0;
@@ -272,7 +272,7 @@ function TeamWindow({ id, size, r }: { id: number; size: number; r: Rect }) {
         {uiText.lag[id]}
       </div>
       <div class="score" />
-      <div class="combo">{uiText.sangvalg.antall.replace("{n}", String(size))}</div>
+      <div class="combo">{size === 1 ? uiText.sangvalg.enSanger : uiText.sangvalg.antall.replace("{n}", String(size))}</div>
     </section>
   );
 }

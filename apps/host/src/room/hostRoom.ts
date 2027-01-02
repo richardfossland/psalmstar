@@ -3,10 +3,11 @@ import { signal } from "@preact/signals";
 import type { HostToRelay, RelayToHost, RoomCreated } from "@psalmstar/protocol";
 import { LiveSocket, type SocketStatus } from "@psalmstar/room";
 import { uiText } from "../uiText";
+import { keep, kept, setOwner, stillHere } from "../web/kept";
 import { wishSongs } from "../web/wishes";
 import { Roster, type RoomPlayer } from "./roster";
 
-const STORE = "psalmstar.rom";
+const STORE = "psalmstar.rom" as const;
 /** Reléets kode når en nyere fane har tatt over rommet. */
 const REPLACED = 4000;
 /** Så lenge venter vi på svar fra serveren. */
@@ -18,7 +19,7 @@ type Saved = Pick<RoomCreated, "code" | "hostToken"> & { players: string };
 
 function readSaved(): Saved | null {
   try {
-    const s = JSON.parse(sessionStorage.getItem(STORE) ?? "null") as Partial<Saved> | null;
+    const s = JSON.parse(kept(STORE) ?? "null") as Partial<Saved> | null;
     return s && s.code && s.hostToken && s.players ? (s as Saved) : null;
   } catch {
     return null;
@@ -60,6 +61,7 @@ export class HostRoom {
   async start(): Promise<void> {
     // De som har vært borte lenge, forsvinner fra skjermen.
     this.pruner ??= setInterval(() => {
+      stillHere();
       const now = this.roster.visible;
       if (now.length !== this.players.value.length) this.players.value = now;
     }, 15_000);
@@ -111,6 +113,7 @@ export class HostRoom {
 
   private connect({ code, hostToken }: Pick<RoomCreated, "code" | "hostToken">): void {
     this.token = hostToken;
+    setOwner(true);
     this.code.value = code;
     this.save();
     const proto = location.protocol === "https:" ? "wss" : "ws";
@@ -125,7 +128,8 @@ export class HostRoom {
       stopOn: [REPLACED],
       onStopped: () => {
         this.status.value = "replaced";
-        sessionStorage.removeItem(STORE); // den andre fanen eier rommet nå
+        setOwner(false); // den andre fanen eier rommet og kvelden nå
+        keep(STORE, null);
       },
       onRefused: (n) => {
         if (n >= 3) void this.checkGone(socket);
@@ -153,10 +157,6 @@ export class HostRoom {
   private save(): void {
     if (!this.code.value || this.status.value === "replaced") return;
     const s: Saved = { code: this.code.value, hostToken: this.token, players: this.roster.save() };
-    try {
-      sessionStorage.setItem(STORE, JSON.stringify(s));
-    } catch {
-      /* uten lagring virker rommet, men ikke omlasting */
-    }
+    keep(STORE, JSON.stringify(s));
   }
 }

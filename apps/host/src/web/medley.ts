@@ -101,6 +101,12 @@ function songLines(txt: string): { head: string[]; lines: string[][] } {
   }
   return { head, lines };
 }
+/** Linjene det er poeng å få for i stemmen alle deler, altså så mange det kan bli strekk av i stafetten. */
+export function singableLines(txt: string): number {
+  // I en duett veksler `P1`- og `P2`-bolker. Bare den første stemmen deles.
+  const first = txt.split(/^(?=P\d)/m).filter((part) => !/^P(?!1\s)\d/.test(part)).join("");
+  return songLines(first).lines.filter((line) => line.some((r) => /^[:*RG] /.test(r))).length;
+}
 const linesIn = (o: OrganInfo, n: number) => o.verses.slice(0, n).reduce((sum, v) => sum + v.lines, 0);
 
 /** Sangen med bare de første versene. Er den kort fra før, er det den samme sangen. */

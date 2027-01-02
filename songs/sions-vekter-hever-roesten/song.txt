@@ -1,6 +1,6 @@
 #VERSION:1.0.0
 #TITLE:Sions vekter hever røsten
-#ARTIST:Philipp Nicolai / M.B. Landstad
+#ARTIST:Philipp Nicolai, ved M.B. Landstad
 #MP3:audio.mp3
 #BPM:152
 #GAP:1000
