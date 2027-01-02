@@ -121,6 +121,8 @@
     "autoUtdrag": "Spill utdrag automatisk",
     "onsketAv": "{n} ønsker denne",
     "alleSynger": "Alle {n} synger",
+    "avSynger": "{n} av {av} synger denne. De andre får neste salme.",
+    "avSyngerEn": "{n} av {av} synger denne. Den siste får neste salme.",
     "trekkLag": "Bland lagene",
     "flytt": "Trykk på et navn for å bytte lag.",
     "hoystAlle": "Trykk på et navn for å la noen hvile.",
@@ -150,6 +152,7 @@
   },
   "spillemaate": {
     "forFaa": "Her må minst to være med.",
+    "velgEn": "Velg minst én som skal synge.",
     "duel": {
       "navn": "Hver for seg",
       "kort": "Opptil fire synger om kapp"
@@ -258,6 +261,8 @@
       "Til slutt står to igjen i finalen."
     ],
     "erMed": "{n} er med",
+    "publikum": "{n} er med. {m} får være publikum denne gangen.",
+    "publikumEn": "{n} er med. Én får være publikum denne gangen.",
     "forFaa": "Dere må være minst tre.",
     "trekk": "Trekk kampene",
     "oppsett": "Kampene",

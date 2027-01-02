@@ -1,6 +1,6 @@
 import type { GameMode, Player } from "@psalmstar/protocol";
 import { beforeAll, describe, expect, it } from "vitest";
-import { addQuiz, addRound, assignTeams, awards, moveToOtherTeam, NEW_EVENING, readEvening, saveEvening, shuffleTeams, standings, teamTurn, turnsOf, type Evening, type TeamId } from "./evening";
+import { addQuiz, addRound, assignTeams, awards, finaleScreens, moveToOtherTeam, NEW_EVENING, readEvening, redoRound, saveEvening, shuffleTeams, standings, teamTurn, turnsOf, type Evening, type TeamId } from "./evening";
 
 const player = (id: string): Player => ({ id, name: id.toUpperCase(), color: "#fff", avatar: "fisk", source: { kind: "phone" }, latencyMs: 0, connected: true });
 const sing = (e: Evening, scores: Record<string, number>, o: { mode?: GameMode; team?: TeamId; together?: number; songIds?: string[] } = {}) =>
@@ -101,4 +101,18 @@ describe("tullepriser", () => {
     expect(awards(NEW_EVENING)).toEqual([]);
     expect(awards(sing(NEW_EVENING, { a: 500, b: 500, c: 500 }))).toEqual([]);
   });
+});
+
+it("omkampen erstatter salmen i kvelden, og beholder quizen", () => {
+  const before = sing(NEW_EVENING, { a: 100 });
+  const now = addQuiz(sing(before, { a: 900, b: 100 }), [player("b")]);
+  const again = redoRound(now, before, { songIds: ["s"], mode: "duel", team: 0, together: null, players: [player("a"), player("b")], results: [{ playerId: "a", score: 10, title: "" }, { playerId: "b", score: 20, title: "" }] });
+  expect(again.singers.map((s) => [s.id, s.points, s.songs])).toEqual([["a", 110, 2], ["b", 20, 1]]);
+  expect(again.quiz).toEqual(now.quiz);
+});
+
+it("mobilene i avslutningen får poengene med det som er talt opp", () => {
+  const e = sing(NEW_EVENING, { a: 100, b: 300 });
+  expect(finaleScreens(e, "t")[0]).toEqual(["b", { screen: "result", score: 300, title: "t", place: 1 }]);
+  expect(finaleScreens(addQuiz(e, [player("a")]), "t")[0]![1]).toMatchObject({ score: 350, place: 1 });
 });

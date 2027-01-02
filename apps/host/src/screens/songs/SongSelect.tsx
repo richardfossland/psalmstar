@@ -7,7 +7,8 @@ import type { WebSong } from "../../web/songs";
 import { countWishes } from "../../web/wishes";
 import { Menu, Names } from "../menu/Menu";
 import { MAX_PLAYERS } from "../start/setup";
-import { drawSingers, maxSingers, minPlayers, pickSingers, type PlayMode } from "./singers";
+import { singersText } from "./crowd";
+import { drawSingers, maxSingers, minPlayers, pickSingers, tooFew, type PlayMode } from "./singers";
 import { SongMenu, type SongMenuProps } from "./SongMenu";
 
 const t = uiText.sangvalg;
@@ -80,9 +81,9 @@ export function SongSelect({ room, evening, mode, partyTeams, onMove, onShuffle,
           {players.length === 0 ? (
             <p>{t.ingen}</p>
           ) : !enough ? (
-            <p>{match ? uiText.turnering.beggeMaa : uiText.spillemaate.forFaa}</p>
+            <p>{match ? uiText.turnering.beggeMaa : uiText.spillemaate[tooFew(mode)]}</p>
           ) : singers.length > MAX_PLAYERS ? (
-            <p>{t.alleSynger.replace("{n}", String(singers.length))}</p>
+            <p>{singersText(singers.length, players.length)}</p>
           ) : (
             <ul>
               {players

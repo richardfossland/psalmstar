@@ -26,7 +26,7 @@ import { useWakeLock } from "./ui";
 import { ballotFor } from "./web/party";
 import { useVote } from "./web/useVote";
 import { uiText } from "./uiText";
-import { addQuiz, addVote, addRound, assignTeams, moveToOtherTeam, NEW_EVENING, readEvening, saveEvening, shuffleTeams, standings, teamTurn, turnsOf, type TeamId } from "./web/evening";
+import { addQuiz, addVote, addRound, assignTeams, finaleScreens, moveToOtherTeam, NEW_EVENING, readEvening, redoRound, saveEvening, shuffleTeams, standings, teamTurn, turnsOf, type TeamId } from "./web/evening";
 import { drawCup, matchOf, nextMatch, readCup, reportOf, saveCup, stepCup, type Cup, type Match } from "./web/cup";
 import { startRoomRound } from "./web/roomRound";
 import { LEVEL } from "./web/roundSetup";
@@ -194,7 +194,7 @@ export function WebApp() {
   const here = () => room.roster.players.filter((p) => p.player.connected).map((p) => p.player.id);
 
   /** Kalles rett fra klikket: lydkonteksten må lages før første `await` (Safari). */
-  const startRoom = async (song: WebSong | undefined, singers: string[], practice: boolean, team: TeamId = 0, match?: Match) => {
+  const startRoom = async (song: WebSong | undefined, singers: string[], practice: boolean, team: TeamId = 0, match?: Match, rematch?: Cup) => {
     if (!song || round.busy) return;
     // Orgelet improviserer overgangene på nytt hver gang, også når dere synger om igjen.
     if (song.medley) song = medley(song.medley.flatMap((m) => songOf(m.id) ?? []), !!song.short, song.summary.title);
@@ -203,7 +203,8 @@ export function WebApp() {
     const ctx = new AudioContext({ latencyHint: "interactive" });
     const how = practice || match ? "duel" : mode;
     const ids = song.medley?.map((m) => m.id) ?? [song.summary.id];
-    if (match) cupBefore.current = cupNow.current;
+    // Ved omkamp står det forrige resultatet til den nye runden faktisk er i gang.
+    const cupWas = rematch ?? cupNow.current;
     const r = await round.start(ctx, (base) =>
       startRoomRound(ctx, room.roster, {
         ...base,
@@ -217,8 +218,12 @@ export function WebApp() {
           ? // Bare hvis prøvelinja fortsatt er det som vises.
             () => setTimeout(() => round.round.current === r && go(practiceFrom.current), 1500)
           : ({ results, together }, players, party) => {
-              before.current = latest.current;
-              setEvening((k) => addRound(k, { songIds: ids, mode: how, players, results, together, team }));
+              const done = { songIds: ids, mode: how, players, results, together, team };
+              if (rematch) setEvening((k) => redoRound(k, before.current, done));
+              else {
+                before.current = latest.current;
+                setEvening((k) => addRound(k, done));
+              }
               for (const id of ids) room.roster.fulfil(id);
               if (match && cupBefore.current) void stepCup(cupBefore.current, reportOf(match, results)).then(cupStepped, round.report);
               // Får ikke alle plass samtidig, er det noen andre sin tur.
@@ -229,8 +234,13 @@ export function WebApp() {
     );
     if (!r) {
       // «Syng igjen» som ikke startet: tilbake til sangvalget, der feilen står.
-      setView((v) => (v.v === "game" ? (practice ? practiceFrom.current : readyFor(match ? "match" : "room", songId, !!song.medley)) : v));
+      setView((v) => (v.v === "game" ? (practice ? practiceFrom.current : rematch ? { v: "cup" } : readyFor(match ? "match" : "room", songId, !!song.medley)) : v));
       return;
+    }
+    if (match) cupBefore.current = cupWas;
+    if (rematch) {
+      setCup(rematch);
+      cupNow.current = rematch;
     }
     if (!practice) {
       lastSingers.current = singers;
@@ -302,20 +312,22 @@ export function WebApp() {
   );
   const connected = room.players.value.filter((p) => p.player.connected).map((p) => p.player);
   const ids = connected.map((p) => p.id);
-  // Alle som er her, har et lag, også de som kommer sent.
+  // Alle som er her, har et lag, også de som kommer sent, og etter «Ny kveld». `assignTeams` gir
+  // samme objekt tilbake når ingen mangler lag, så det går ikke i ring.
   useEffect(() => {
     if (mode === "teams") setEvening((e) => assignTeams(e, ids));
-  }, [mode, ids.join()]);
+  }, [mode, ids.join(), evening.teamOf]);
 
   const openFinale = () => {
     go({ v: "finale" });
     room.roster.allToLobby();
-    // Mobilene viser hver sin samlede poengsum mens storskjermen feirer.
-    const rows = standings(evening);
-    const equal = rows.every((s) => s.place === 1);
-    for (const s of rows)
-      room.roster.setScreen(s.id, { screen: "result", score: s.points, title: uiText.kvelden.mobil, place: equal ? null : s.place });
   };
+  // Mobilene viser hver sin samlede poengsum mens storskjermen feirer. Etter opptellingen, for
+  // stemmene fra siste salme kommer først med når skjermen byttes.
+  useEffect(() => {
+    if (view.v !== "finale") return;
+    for (const [id, screen] of finaleScreens(evening, uiText.kvelden.mobil)) room.roster.setScreen(id, screen);
+  }, [view.v, evening]);
 
   const upcoming = nextMatch(cup);
   // De to som skal synge nå, får beskjed på mobilen.
@@ -513,9 +525,7 @@ export function WebApp() {
       if (g.match) {
         // Omkampen erstatter resultatet som står.
         if (lastSingers.current.some((id) => !ids.includes(id)) || !cupBefore.current) return back();
-        setCup(cupBefore.current);
-        cupNow.current = cupBefore.current;
-        void startRoom(lastSong.current, lastSingers.current, false, 0, g.match);
+        void startRoom(lastSong.current, lastSingers.current, false, 0, g.match, cupBefore.current);
         return;
       }
       const left = lastSingers.current.filter((id) => ids.includes(id));

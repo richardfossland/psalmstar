@@ -5,6 +5,7 @@ import { Icon, Lancet, spaced } from "../../ui";
 import { uiText } from "../../uiText";
 import { MAX_ENTRANTS, MIN_ENTRANTS, nextMatch, slotId, type Cup, type CupStep, type Entrant, type Match, type RoundKind, type Slot } from "../../web/cup";
 import { Intro, Menu, Names, type Bar } from "../menu/Menu";
+import { entrantsText } from "../songs/crowd";
 import { nextSingers } from "../songs/singers";
 
 const t = uiText.turnering;
@@ -65,7 +66,8 @@ function Draw({ bar, here, turns, onDraw, onBack, error }: Inner & Pick<Props, "
   const [out, setOut] = useState<readonly string[]>([]);
   const [choosing, setChoosing] = useState(false);
   // Er de flere enn det er plass til, står de som har sunget minst, først for tur.
-  const ids = nextSingers(here.filter((q) => !out.includes(q.id)).map((q) => q.id), turns, MAX_ENTRANTS);
+  const willing = here.filter((q) => !out.includes(q.id)).map((q) => q.id);
+  const ids = nextSingers(willing, turns, MAX_ENTRANTS);
   const enough = ids.length >= MIN_ENTRANTS;
   if (choosing) {
     const done = () => setChoosing(false);
@@ -84,7 +86,7 @@ function Draw({ bar, here, turns, onDraw, onBack, error }: Inner & Pick<Props, "
     <Menu key="start" {...bar} title={t.tittel} lead={t.lead} error={error} onBack={onBack}>
       <Intro steps={t.steg} go={t.trekk} disabled={!enough} onGo={() => onDraw(here.filter((q) => ids.includes(q.id)))}>
         <p role="status">
-          {enough ? t.erMed.replace("{n}", String(ids.length)) : t.forFaa}
+          {enough ? entrantsText(ids.length, willing.length - ids.length) : t.forFaa}
           {here.length >= MIN_ENTRANTS && (
             <button class="link" onClick={() => setChoosing(true)}>
               {t.taUt}
@@ -131,6 +133,11 @@ function Running({ cup, here, onStep, onSing, onEnd, error }: Inner & { cup: Cup
               <h2>{who(champion).name}</h2>
               <p>{t.vinnerTekst}</p>
             </>
+          )}
+          {error && (
+            <p class="warn" role="alert">
+              {error}
+            </p>
           )}
           <button class="primary" onClick={onEnd}>
             {t.ny}

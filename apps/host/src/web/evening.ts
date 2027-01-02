@@ -1,6 +1,6 @@
 // Kvelden samlet: toppliste, lag og hva som er sunget. Lever bare i denne fanen, og sendes aldri noe sted.
 // Poengene kommer ferdige fra Rust; her legges de bare sammen.
-import type { GameMode, Player, PlayerResult } from "@psalmstar/protocol";
+import type { GameMode, PhoneScreen, Player, PlayerResult } from "@psalmstar/protocol";
 
 export type TeamId = 0 | 1;
 
@@ -81,6 +81,12 @@ export function addRound(e: Evening, r: FinishedRound): Evening {
   };
 }
 
+/** Omkamp i turneringen: den nye salmen erstatter den forrige, så poengene ikke telles to ganger. */
+export function redoRound(now: Evening, before: Evening, r: FinishedRound): Evening {
+  const { singers, sung, teams } = addRound(before, r);
+  return { ...now, singers, sung, teams };
+}
+
 /** Så mye gir et riktig svar på topplista. Litt, for en god salme gir flere tusen. */
 export const QUIZ_BONUS = 250;
 
@@ -147,6 +153,13 @@ export function standings(e: Evening): Standing[] {
     ...quiz.filter((q) => !e.singers.some((s) => s.id === q.id)).map(({ id, name, avatar, color }) => ({ id, name, avatar, color, points: bonus(id), songs: 0 })),
   ];
   return all.sort((a, b) => b.points - a.points).map((s) => ({ ...s, place: 1 + all.filter((o) => o.points > s.points).length }));
+}
+
+/** Avslutningen på mobilene: hver sin samlede poengsum. Sang alle sammen, er det ingen plasser. */
+export function finaleScreens(e: Evening, title: string): [string, PhoneScreen][] {
+  const rows = standings(e);
+  const equal = rows.every((s) => s.place === 1);
+  return rows.map((s) => [s.id, { screen: "result", score: s.points, title, place: equal ? null : s.place }]);
 }
 
 /** Hvor mange sanger hver har sunget, så turen går på omgang. */

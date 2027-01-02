@@ -20,6 +20,10 @@ interface Say {
   message: string | null;
 }
 
+/** Mobiler som kom til mens det synges, står i lobbyen. De skal få vite at andre synger. */
+export const latecomers = (players: Roster["players"], singing: readonly string[]): string[] =>
+  players.filter((p) => p.player.connected && p.screen.screen === "lobby" && !singing.includes(p.player.id)).map((p) => p.player.id);
+
 /** Plasseringen til hver spiller. Like poeng gir samme plass. Alene gir ingen plass. */
 export function placesOf(results: readonly PlayerResult[]): Map<string, number | null> {
   return new Map(
@@ -54,6 +58,8 @@ export async function startRoomRound(ctx: AudioContext, roster: Roster, o: RoomR
     ({ screen: "singing", songTitle: song.summary.title, singAlong: o.mode === "singAlong", cue, message }) as const;
   let legs: readonly RelayLeg[] = [];
   let party: PartyPlan | null = null;
+  let done = false;
+  const others = { screen: "waiting", message: guide.mobil.vent.andre } as const;
   /** Det mobilene viser nå, når det skifter underveis. */
   const said = new Map<string, Say>();
   const sayAt = (id: string, t: number): Say => (party ? partyCue(party, id, t) : { cue: cueAt(legs, id, t), message: null });
@@ -88,7 +94,7 @@ export async function startRoomRound(ctx: AudioContext, roster: Roster, o: RoomR
             player.id,
             ids.includes(player.id)
               ? singing(said.get(player.id) ?? { cue: null, message: null })
-              : { screen: "waiting", message: guide.mobil.vent.andre },
+              : others,
           );
         }
         roster.arm(ids, startsInMs);
@@ -99,7 +105,8 @@ export async function startRoomRound(ctx: AudioContext, roster: Roster, o: RoomR
           party = e.party;
           for (const id of party ? ids : legs.map((l) => l.playerId)) said.set(id, sayAt(id, 0));
         }
-        if (e.type !== "tick") return;
+        if (e.type !== "tick" || done) return;
+        for (const id of latecomers(roster.players, ids)) roster.setScreen(id, others);
         for (const [id, was] of said) {
           const now = sayAt(id, e.songMs);
           if (now.cue === was.cue && now.message === was.message) continue;
@@ -108,6 +115,10 @@ export async function startRoomRound(ctx: AudioContext, roster: Roster, o: RoomR
         }
       },
       onFinished: (e) => {
+        done = true;
+        // Publikum venter ikke på noen lenger.
+        for (const { player, screen } of roster.players)
+          if (screen.screen === "waiting" && screen.message === others.message) roster.setScreen(player.id, { screen: "lobby" });
         if (o.practice) roster.allToLobby();
         else {
           // Bare de som synger mot hverandre, får en plass.
