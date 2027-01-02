@@ -1,0 +1,16 @@
+{
+  "id": "den-fyrste-song",
+  "category": "salme",
+  "theme": "kirkeglass",
+  "difficulty": 2,
+  "rights": {
+    "text": "Per Sivle (d. 1904)",
+    "melody": "Lars Søraas d.e. (d. 1925). Sats: PsalmStar",
+    "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+    "license": "free"
+  },
+  "tags": [
+    "norsk",
+    "kjent"
+  ]
+}

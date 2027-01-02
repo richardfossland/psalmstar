@@ -1,0 +1,14 @@
+X: 1
+T: Den fyrste song
+% Skrevet av for hånd av PsalmStar etter «Barnas tone-ABC: for skole og heim» (1946), s. 72, der
+% melodien står under «Lars Søraas». Lest i nb.no-viseren, og flyttet fra Ess-dur til D-dur.
+% Fermaten på sluttonen er ikke tatt med. https://www.nb.no/items/URN:NBN:no-nb_digibok_2010070506005
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Per Sivle (d. 1904)
+C: Melodi: Lars Søraas d.e. (d. 1925)
+C: Fri: opphavspersonene er døde for mer enn 70 år siden.
+M: 6/8
+L: 1/8
+K: D
+[V: S1V1] "D"F | "D"A2 B "A7"AG E | "A7"G2 A "D"F2 A | "D"d2 d "A"cA c | "G"B3 "D"A2 A |
+[V: S1V1] "G"B2 d "A7"c2 A | "D"FG "G"B "D"A2 F | !sintro!"D"DE "Em"G "D"FA F | "A7"E3 "D"D2 |]

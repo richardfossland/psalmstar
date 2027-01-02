@@ -1,0 +1,49 @@
+{
+  "tittel": "No livnar det i lundar",
+  "artist": "Elias Blix / L.M. Lindeman",
+  "noter": "avskrevet/no-livnar-det-i-lundar.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 92,
+  "vers": [
+    [
+      "No liv-nar det i lun-dar,",
+      "*No lau-vast det i lid,",
+      "Den hei-le skap-ning stun-dar",
+      "No fram til su-mars tid."
+    ],
+    [
+      "Det er vel fag-re stun-der",
+      "*Når vå-ren kjem her nord",
+      "Og at-ter som eit un-der",
+      "Nytt liv av dau-de gror."
+    ],
+    [
+      "Du vår med ljo-se da-gar,",
+      "*Med leng-ting, liv og song!",
+      "Du spår at Gud oss la-gar",
+      "Ein bet-re vår ein gong."
+    ],
+    [
+      "Då me med vigs-la tun-ga,",
+      "*Med kjær-leik heil og klår,",
+      "Alt u-tan brest og sprun-ga,",
+      "Skal lo-va Her-ren vår."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Elias Blix (d. 1902)",
+      "melody": "L.M. Lindeman (d. 1887). Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "kjent"
+    ]
+  }
+}
