@@ -177,16 +177,20 @@ describe("fullt rom", () => {
   const pingFor = async (socks: Sock[], ms: number) => {
     for (const end = Date.now() + ms; Date.now() < end; await sleep(200)) for (const s of socks) s.ws.send("ping");
   };
-  const fill = async (code: string) => {
+  /** Fyller rommet. På en treg maskin tar det over ett sekund, så de som alt er inne (`alive`), pinger underveis og blir ikke ryddet som døde. */
+  const fill = async (code: string, alive: Sock[] = []) => {
     const socks: Sock[] = [];
-    for (let i = 0; i < MAX_PLAYERS_PER_ROOM; i++) socks.push(await openPlayer(code));
+    for (let i = 0; i < MAX_PLAYERS_PER_ROOM; i++) {
+      for (const s of [...alive, ...socks]) s.ws.send("ping");
+      socks.push(await openPlayer(code));
+    }
     return socks;
   };
 
   it("tause tilkoblinger som bare pinger, må vike for en ny mobil", async () => {
     const r = await createRoom();
     const host = await openHost(r);
-    const silent = await fill(r.code);
+    const silent = await fill(r.code, [host]);
     await pingFor([host, ...silent], 800); // en taus vert regnes som borte
     const fresh = await openPlayer(r.code);
     await fresh.until(() => fresh.msgs.length > 0, "svar");
@@ -199,7 +203,7 @@ describe("fullt rom", () => {
   it("den som har blitt med, må aldri vike", async () => {
     const r = await createRoom();
     const host = await openHost(r);
-    const joined = await fill(r.code);
+    const joined = await fill(r.code, [host]);
     for (const s of joined) s.ws.send(JSON.stringify(join));
     await host.until(() => host.msgs.filter((m: any) => m.type === "fromPlayer").length === MAX_PLAYERS_PER_ROOM, "alle med");
     for (const end = Date.now() + 800; Date.now() < end; await sleep(200)) {
