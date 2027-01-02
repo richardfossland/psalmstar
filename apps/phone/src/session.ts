@@ -19,6 +19,8 @@ import { micErrorOf, PhoneMic, type MicError } from "./mic";
 const STORE = "psalmstar.mobil";
 /** Avvisninger som går over av seg selv. */
 const FULL_OR_BUSY: ReadonlySet<RejectCode> = new Set(["roomFull", "tooMuchTraffic"]);
+/** Avvisninger der det ikke er noe mer å synge i: mikrofonen og skjermlåsen slippes. */
+const OVER: ReadonlySet<RejectCode> = new Set(["kicked", "roomClosed", "roomNotFound"]);
 /** Så mange ganger prøver vi selv før vi sier fra. Det tar rundt ett minutt. */
 const MAX_RETRIES = 12;
 /** Skjermene der storskjermen trenger tonehøydene våre. */
@@ -275,8 +277,8 @@ export class PhoneSession {
         if (m.code === "kicked") {
           delete this.saved.key;
           this.save();
-          this.release();
         }
+        if (OVER.has(m.code)) this.release();
     }
   }
 
@@ -332,7 +334,7 @@ export class PhoneSession {
   }
 
   private async keepAwake(): Promise<void> {
-    if (this.step.value === "code" || this.step.value === "join" || this.rejected.value === "kicked") return;
+    if (this.step.value === "code" || this.step.value === "join" || (this.rejected.value && OVER.has(this.rejected.value))) return;
     try {
       if (!this.wakeLock || this.wakeLock.released) this.wakeLock = await navigator.wakeLock.request("screen");
     } catch {

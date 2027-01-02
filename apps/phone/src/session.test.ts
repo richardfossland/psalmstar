@@ -68,6 +68,20 @@ describe("PhoneSession", () => {
     vi.stubGlobal("navigator", {
       wakeLock: { request: async () => ({ released: false, release: async () => void released++ }) },
     });
+    // Egne «faner» for hver test: en ekte kanal ville nådd øktene fra testene før, når som helst.
+    const tabs: { onmessage: (() => void) | null }[] = [];
+    vi.stubGlobal(
+      "BroadcastChannel",
+      class {
+        onmessage: (() => void) | null = null;
+        constructor() {
+          tabs.push(this);
+        }
+        postMessage() {
+          for (const t of tabs) if (t !== this) queueMicrotask(() => t.onmessage?.());
+        }
+      },
+    );
     return () => vi.unstubAllGlobals();
   });
 
@@ -136,5 +150,16 @@ describe("PhoneSession", () => {
     expect(await during("listening")).toEqual(["ping", "ping"]);
     expect(await during("result")).toEqual(["tick", "tick"]);
     vi.useRealTimers();
+  });
+
+  it.each(["roomClosed", "roomNotFound"] as const)("slår av mikrofonen og slipper skjermlåsen ved %s, og tar dem ikke igjen", async (code) => {
+    await joined();
+    const before = fake.micStops;
+    fake.sockets[0]!.say({ type: "rejected", code });
+    expect(fake.micStops).toBe(before + 1);
+    expect(released).toBe(1);
+    const request = vi.spyOn(navigator.wakeLock, "request");
+    heard.visibilitychange!();
+    expect(request).not.toHaveBeenCalled();
   });
 });
