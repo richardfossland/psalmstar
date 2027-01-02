@@ -58,8 +58,11 @@ export function Quiz({ room, pause, auto, onAuto, onRight, onSongs, onBack }: Pr
   }, [ids, round, shown]);
   useEffect(() => () => room.roster.allToLobby(), []);
 
+  /** Runden fasiten er vist for. Tida, det siste svaret og et trykk kan komme før skjermen er tegnet på nytt. */
+  const revealed = useRef(0);
   const reveal = () => {
-    if (shown || !quote) return;
+    if (shown || !quote || revealed.current === round) return;
+    revealed.current = round;
     setShown(true);
     for (const p of room.roster.players)
       if (p.screen.screen === "quiz" && p.screen.round === round) room.roster.setScreen(p.player.id, { ...p.screen, bible: quote.bible });
