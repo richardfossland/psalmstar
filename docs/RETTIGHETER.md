@@ -390,9 +390,10 @@ Tekst og noter er hentet fra Open Hymnal, og krediteringene er derfra. Alle navn
 | Joyful, Joyful, We Adore Thee (`songs/joyful-joyful`) | Henry van Dyke (d. 1933), vers 1–3 | L. van Beethoven (d. 1827), ved Edward Hodges (d. 1867) | The Methodist Hymnal 1905 |
 | O Come, All Ye Faithful (`songs/o-come-all-ye-faithful`) | Frederick Oakeley (d. 1880), vers 1–3 | John F. Wade (d. 1786) | A Hymnal 1916 |
 | Away in a Manger (`songs/away-in-a-manger`) | Vers 1–2 ukjent, 1885. Vers 3 John T. MacFarland (d. 1913) | James R. Murray (d. 1905) | Hymnal for American Youth 1919 |
-| I Am Jesus' Little Lamb (`songs/i-am-jesus-little-lamb`) | Henrietta L. von Hayn (d. 1782), oversettelse sammensatt og oppgitt som fri av Open Hymnal | Brüder Choral-Buch 1784 | Harriet R. Krauth (d. 1925) |
 | Savior, Like a Shepherd Lead Us (`songs/savior-like-a-shepherd`) | Tilskrevet Dorothy A. Thrupp (d. 1847) | William B. Bradbury (d. 1868) | William B. Bradbury |
 | What a Friend We Have in Jesus (`songs/what-a-friend`) | Joseph M. Scriven (d. 1886), vers 1–3 | Charles C. Converse (d. 1918) | Book of Hymns and Tunes 1874 |
+
+**Tatt ut 2. januar 2027, til kilden er funnet:** «I Am Jesus' Little Lamb» ligger i `songs-venter/i-am-jesus-little-lamb` og er ikke med i spillet. Den engelske oversettelsen er oppgitt som «sammensatt» og fri av Open Hymnal, uten oversetter og dødsår, og det holder ikke etter regelen over. Tysk tekst: Henrietta L. von Hayn (d. 1782). Melodi: Brüder Choral-Buch 1784. Sats: Harriet R. Krauth (d. 1925). Sangen flyttes tilbake til `songs/` når oversetteren og dødsåret er bekreftet. Notebeskrivelsen ligger i `noter/sanger-venter/`, og flyttes tilbake til `noter/sanger/` samtidig.
 
 W.T. Brookes vers i «O Come, All Ye Faithful» og de anonyme versene i «Amazing Grace» er ikke med.
 
