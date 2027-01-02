@@ -15,6 +15,9 @@ export const maxSingers = (mode: GameMode, partyTeams = false): number => (mode 
 /** Så mange må være med for at spillemåten skal gi mening. */
 export const minPlayers = (mode: GameMode): number => (mode === "teams" || mode === "passTheMic" || mode === "party" ? 2 : 1);
 
+/** Teksten når det ikke kan startes. Er én nok, mangler det bare at noen velges. */
+export const tooFew = (mode: GameMode): "velgEn" | "forFaa" => (minPlayers(mode) === 1 ? "velgEn" : "forFaa");
+
 /** De som har sunget minst, står først for tur. Ellers gjelder rekkefølgen de ble med i. */
 export function nextSingers(here: readonly string[], turns: ReadonlyMap<string, number>, max = MAX_PLAYERS): string[] {
   const n = (id: string) => turns.get(id) ?? 0;

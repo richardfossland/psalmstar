@@ -4,7 +4,7 @@ import { windowOf } from "@psalmstar/glass";
 import type { ComponentChildren } from "preact";
 import { useEffect, useRef } from "preact/hooks";
 import type { HostRoom } from "../../room/hostRoom";
-import { Icon } from "../../ui";
+import { Icon, useMainFocus } from "../../ui";
 import { uiText } from "../../uiText";
 
 const t = uiText.meny;
@@ -30,11 +30,7 @@ interface Props extends Bar {
 
 export function Menu({ room, name, link, onHelp, title, lead, onBack, error, class: c = "", children }: Props) {
   const here = room?.players.value.filter((p) => p.player.connected).length ?? 0;
-  // Knappen som ble trykket på, er borte. Tastatur og skjermleser fortsetter på den nye skjermen.
-  const main = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (!main.current!.contains(document.activeElement)) main.current!.focus({ preventScroll: true });
-  }, []);
+  const main = useMainFocus();
   return (
     <div class="screen">
       <div class={`stage menu ${c}`}>
@@ -72,9 +68,9 @@ export function Menu({ room, name, link, onHelp, title, lead, onBack, error, cla
 }
 
 /** Et stort valg med tegning, navn og én kort linje. */
-export function Card({ art, name, text, disabled, onPick }: { art: ComponentChildren; name: string; text: string; disabled?: boolean; onPick: () => void }) {
+export function Card({ art, name, text, onPick }: { art: ComponentChildren; name: string; text: string; onPick: () => void }) {
   return (
-    <button class="card" disabled={disabled} onClick={onPick}>
+    <button class="card" onClick={onPick}>
       {art}
       <strong>{name}</strong>
       <span>{text}</span>

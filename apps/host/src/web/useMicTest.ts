@@ -3,6 +3,7 @@ import { openMic } from "@psalmstar/audio-web";
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
 import type { InputDeviceInfo } from "../api";
 import { litClip } from "../ui";
+import { audioSession } from "./audioSession";
 import { listWebInputs, startErrorText } from "./backend";
 import { DEFAULT_MIC } from "./roundSetup";
 
@@ -28,6 +29,7 @@ export function useMicTest(onFallback: () => void) {
   /** Kalles rett fra klikket: lydkonteksten må lages før første `await` (Safari). */
   const start = useCallback(async (deviceId: string) => {
     stop();
+    audioSession(true);
     const ctx = new AudioContext();
     let gone = false;
     const cleanups: (() => void)[] = [() => void ctx.close()];

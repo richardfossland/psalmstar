@@ -53,10 +53,10 @@ export function What({ bar, error, onMode, onGame, onFinale, onBack }: Props) {
   );
 }
 
-export function PartyWho({ bar, onPick, onBack }: { bar: Bar; onPick: (teams: boolean) => void; onBack: () => void }) {
+export function PartyWho({ bar, error, onPick, onBack }: { bar: Bar; error: string | null; onPick: (teams: boolean) => void; onBack: () => void }) {
   const p = uiText.spillemaate.party;
   return (
-    <Menu {...bar} title={p.hvem} onBack={onBack}>
+    <Menu {...bar} title={p.hvem} error={error} onBack={onBack}>
       <div class="cards two">
         <Card art={<Art id="teams" />} name={p.lag} text={p.lagTekst} onPick={() => onPick(true)} />
         <Card art={<Art id="duel" />} name={p.alene} text={p.aleneTekst} onPick={() => onPick(false)} />

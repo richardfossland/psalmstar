@@ -39,7 +39,7 @@
       "rom": "Du er i rom",
       "navn": "Hva heter du?",
       "vindu": "Velg vinduet ditt",
-      "personvern": "Mobilen blir mikrofon. Lyden forlater den aldri, bare tonehøyden sendes.",
+      "personvern": "Mobilen blir mikrofon. Ingen lyd tas opp eller sendes, bare hvor høy og kraftig tonen er, sammen med navnet du skriver.",
       "knapp": "Slå på mikrofonen",
       "starter": "Slår på mikrofonen …"
     },
@@ -197,6 +197,10 @@
         [
           "Skjermen henger",
           "Last siden på nytt på PC-en. Rommet og poengene blir husket."
+        ],
+        [
+          "Hva lagres om elevene?",
+          "Lyden blir på mobilen. Navn og toner går via serveren vår til storskjermen og lagres ikke der. Poengene ligger i denne fanen til den lukkes."
         ]
       ]
     }

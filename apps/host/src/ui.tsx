@@ -36,6 +36,37 @@ export function Lancet({
 
 export const litClip = (level: number): string => `inset(${(1 - Math.min(1, Math.max(0, level))) * 100}% 0 0 0)`;
 
+/** Knapper som ødelegger noe, må trykkes to ganger. Det andre trykket står det hva gjør. */
+export function Sure({ class: c, text, again, label, onSure }: { class: string; text: string; again: string; /** For knapper med bare et tegn: hva de gjør, før og etter første trykk. */ label?: readonly [string, string]; onSure: () => void }) {
+  const [sure, setSure] = useState(false);
+  const name = label?.[sure ? 1 : 0];
+  return (
+    <button
+      class={sure ? `${c} sure` : c}
+      aria-label={name}
+      title={name}
+      onBlur={() => setSure(false)}
+      onClick={(e) => {
+        e.currentTarget.focus(); // Safari fokuserer ikke knapper ved klikk, og da kom `onBlur` aldri
+        if (sure) onSure();
+        setSure(!sure);
+      }}
+    >
+      {sure ? again : text}
+    </button>
+  );
+}
+
+/** Knappen man trykket på, er borte på den nye skjermen. Da får innholdet fokus, så tastatur og
+ *  skjermleser fortsetter der. `screen` endres når samme komponent bytter skjerm. */
+export function useMainFocus<T extends HTMLElement = HTMLElement>(screen?: unknown) {
+  const main = useRef<T>(null);
+  useEffect(() => {
+    if (main.current && !main.current.contains(document.activeElement)) main.current.focus({ preventScroll: true });
+  }, [screen]);
+  return main;
+}
+
 /** Tusenskille som ikke bryter linjen. */
 export const spaced = (n: number): string => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
 

@@ -1,7 +1,7 @@
 // Kvelden så langt (ved siden av resultatet) og avslutningen, der tredje-, andre- og førsteplassen kommer én etter én.
 import { windowOf } from "@psalmstar/glass";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
-import { BUILD_MS, calm, Icon, Lancet, spaced } from "../../ui";
+import { BUILD_MS, calm, Icon, Lancet, spaced, Sure, useMainFocus } from "../../ui";
 import { uiText } from "../../uiText";
 import { awards, standings, type Award, type Evening, type Standing } from "../../web/evening";
 
@@ -137,10 +137,11 @@ export function Finale({ evening, onMore, onNew }: { evening: Evening; onMore: (
   const verdict = teamVerdict(evening);
   const prizes = awards(evening);
   const [party, setParty] = useState(false);
+  const main = useMainFocus<HTMLDivElement>();
   const columns = Math.ceil(rows.length / (rows.length > 14 ? 3 : rows.length > 6 ? 2 : 1));
   return (
     <div class="screen">
-      <div class="stage finale">
+      <div ref={main} tabIndex={-1} class="stage finale">
         <header>
           <h1>{party ? pr.tittel : t.tittel}</h1>
           <p>{party ? pr.undertittel : n === 1 ? t.enUndertittel : t.undertittel.replace("{n}", String(n))}</p>
@@ -167,7 +168,7 @@ export function Finale({ evening, onMore, onNew }: { evening: Evening; onMore: (
               <li key={s.id} class={`step step-${i + 1}`} style={{ animationDelay: `${0.4 + (top.length - 1 - i) * 1.6}s` }}>
                 <Lancet w={windowOf(s)} level={s.points / best} size={[168, 300]} />
                 <div class="place">{t.plass.replace("{n}", String(s.place))}</div>
-                <div class="name" style={{ color: windowOf(s).text }}>
+                <div class={s.name.length > 11 ? "name long" : "name"} style={{ color: windowOf(s).text }}>
                   {s.name}
                 </div>
                 <div class="points">{spaced(s.points)}</div>
@@ -199,9 +200,7 @@ export function Finale({ evening, onMore, onNew }: { evening: Evening; onMore: (
               {party ? pr.tilbake : pr.vis}
             </button>
           )}
-          <button class="secondary" onClick={onNew}>
-            {t.ny}
-          </button>
+          <Sure class="secondary" text={t.ny} again={t.nySikker} onSure={onNew} />
           <button class="primary" onClick={onMore}>
             {t.fortsett}
           </button>

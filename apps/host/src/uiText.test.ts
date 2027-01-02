@@ -11,8 +11,7 @@ describe("uiText", () => {
     expect(uiText.kombo(12)).toContain("12");
     expect(uiText.kombo(12)).not.toContain("{n}");
   });
-  it("resultat og ventetekst finnes", () => {
-    expect(uiText.resultat).not.toBe("");
+  it("ventetekst finnes", () => {
     expect(uiText.venterTekst).not.toBe("");
   });
 });

@@ -1,7 +1,7 @@
 import { windowOf } from "@psalmstar/glass";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { HostRoom } from "../../room/hostRoom";
-import { Icon } from "../../ui";
+import { Icon, useMainFocus } from "../../ui";
 import { uiText } from "../../uiText";
 import { QUIZ_BONUS, type QuizPlayer } from "../../web/evening";
 import { Intro, Menu, type Bar } from "../menu/Menu";
@@ -10,8 +10,8 @@ import { drawQuotes, QUOTES } from "../../web/quiz";
 const t = uiText.quiz;
 
 /** Startsiden: slik går det, og «Start quizen». */
-export const QuizIntro = ({ bar, ready, onGo, onBack }: { bar: Bar; ready: boolean; onGo: () => void; onBack: () => void }) => (
-  <Menu {...bar} title={t.tittel} lead={t.lead} onBack={onBack}>
+export const QuizIntro = ({ bar, ready, error, onGo, onBack }: { bar: Bar; ready: boolean; error: string | null; onGo: () => void; onBack: () => void }) => (
+  <Menu {...bar} title={t.tittel} lead={t.lead} error={error} onBack={onBack}>
     <Intro steps={t.steg} go={t.start} disabled={!ready} onGo={onGo} />
   </Menu>
 );
@@ -43,6 +43,8 @@ export function Quiz({ room, pause, auto, onAuto, onRight, onSongs, onBack }: Pr
   const here = room.players.value.filter((p) => p.player.connected);
   const ids = here.map((p) => p.player.id).join();
   const quote = quotes[i];
+  // Sitatet og resultatet er to skjermer.
+  const main = useMainFocus<HTMLDivElement>(!!quote);
   const answer = (p: (typeof here)[number]) => (p.screen.screen === "quiz" && p.screen.round === round ? p.screen.chosen : null);
   const answered = here.filter((p) => answer(p) !== null);
   const right = quote ? here.filter((p) => answer(p) === quote.bible) : [];
@@ -98,7 +100,7 @@ export function Quiz({ room, pause, auto, onAuto, onRight, onSongs, onBack }: Pr
 
   return (
     <div class="screen">
-      <div class="stage quiz">
+      <div ref={main} tabIndex={-1} class="stage quiz">
         <header>
           <h1>{t.tittel}</h1>
           {quote && !pause && <p>{t.runde.replace("{n}", String(i + 1)).replace("{av}", String(quotes.length))}</p>}
