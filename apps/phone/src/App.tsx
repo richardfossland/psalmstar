@@ -2,7 +2,7 @@ import { useSignalEffect } from "@preact/signals";
 import { iconSvg, lancetSvg, paneSvg, rollTicker, WINDOWS, windowOf, type GlassWindow, type SymbolId } from "@psalmstar/glass";
 import type { PhoneScreen, WishSong } from "@psalmstar/protocol";
 import { Component, type ComponentChildren } from "preact";
-import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import party from "../../../content/party.nb.json";
 import type { PhoneSession } from "./session";
 import { fill, noticeLabel, notices, platform, text, windowName } from "./text";
@@ -94,7 +94,7 @@ function Join({ s }: { s: PhoneSession }) {
   if (s.micError.value) return <MicHelp s={s} retry={() => void s.join(name, avatar)} />;
   return (
     <form
-      class="page"
+      class="page join"
       onSubmit={(e) => {
         e.preventDefault();
         void s.join(name, avatar); // rett fra trykket: Safari krever det for lyd
@@ -229,7 +229,7 @@ function InRoom({ s }: { s: PhoneSession }) {
 function Waiting({ s, message }: { s: PhoneSession; message: string | null }) {
   const p = s.player.value;
   return (
-    <main class="page center">
+    <main class="page center waiting">
       <LiveWindow s={s} w={myWindow(s)} />
       <h1 class="heading">{p ? fill(text.vent.tittel, { navn: p.name }) : text.status.kobler}</h1>
       {s.swapped.value && <p>{text.vent.byttet}</p>}
@@ -347,6 +347,7 @@ function Wishes({ s }: { s: PhoneSession }) {
   const [query, setQuery] = useState("");
   const t = text.onsk;
   const songs = findWishes(s.songs.value, query);
+  useLayoutEffect(() => scrollTo(0, 0), []); // ellers arver lista hvor langt ned forrige side var
   return (
     <main class="page wishes">
       <h1 class="heading">{t.tittel}</h1>
@@ -415,7 +416,8 @@ function Result({ s, r }: { s: PhoneSession; r: Extract<PhoneScreen, { screen: "
         <Svg html={off} />
         <div class="lit" style={{ clipPath: `inset(${Math.max(0, 100 - r.score / 100)}% 0 0 0)` }} dangerouslySetInnerHTML={{ __html: on }} />
       </div>
-      <h1 class="title">{r.title}</h1>
+      {/* Lengden på det lengste ordet, så skriften kan bli liten nok til at det ikke deles. */}
+      <h1 class="title" style={{ "--ord": Math.max(...r.title.split(/\s+/).map((w) => w.length)) }}>{r.title}</h1>
       <div class="score">{spaced(r.score)}</div>
       {r.place !== null && <p class="dim">{fill(text.resultat.plass, { n: r.place })}</p>}
       <StatusBar s={s} />
