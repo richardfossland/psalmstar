@@ -68,6 +68,11 @@ Trykk «Syng solo uten mobil» i lobbyen. Prøv med og uten hodetelefoner, i Chr
 - [ ] Syng samme salme to ganger. Andre gang står det hvor du ligger mot rekorden etter hver linje.
 - [ ] Rekorden står i sangvalget, også etter at siden er lastet på nytt.
 - [ ] Uten hodetelefoner: hvor mange poeng gir orgelet alene når du er stille?
+  Simulert 2. jan. (rene lydfiler, rom-etterklang, ikke ekte mobiler): en taus mobil som hører
+  orgelet, får 20–60 av 100 poeng, og 40–45 i midten. Høres orgelet svært svakt, er det nær 0.
+  En fast klarhetsgrense på 0,70 omtrent halverer det og koster bare de svakeste og mest pustende
+  stemmene 10–15 poeng. Grensen 0,80 gir under 10 poeng, men da kan en pustende stemme få null.
+  En port etter volumet i forspillet ble forkastet: prat før salmen gjør den for streng.
 
 ## Turnering og kommentator
 
@@ -85,6 +90,15 @@ Trykk «Syng solo uten mobil» i lobbyen. Prøv med og uten hodetelefoner, i Chr
    Velg også «Quiz» under «Hva vil dere gjøre?». Rekker alle å svare på 20 sekunder? Er noen sitater for lette?
    Kunngjøringene ruller nederst i lobbyen. Går de passe fort?
 4. Trykk «Avslutt kvelden» og «Del ut prisene». Ler dere, også den som får «Mest høykirkelige bom»?
+
+## Etter kvalitetsrunden 2. jan.
+
+- [ ] iPhone: lås skjermen midt i en salme og lås opp. Mikrofonen skal komme tilbake, eller mobilen skal si fra
+- [ ] iPhone: ta imot en samtale midt i en salme, og gå tilbake til spillet
+- [ ] iPad som storskjerm med ringebryteren på lydløs: orgelet skal høres
+- [ ] Safari på en skole-Mac, både som storskjerm og i solo
+- [ ] Åpne spillet i to faner på samme mobil: bare den siste er med
+- [ ] «Ny romkode» under «Lyd og hjelp»: de gamle mobilene må skanne på nytt, og poengene er der fortsatt
 
 ## Lydsjekken med ekte utstyr
 

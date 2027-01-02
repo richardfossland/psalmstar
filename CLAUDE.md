@@ -33,6 +33,7 @@ Arbeidsstrømmer og briefer: `docs/AGENTS.md`.
 - `pnpm lag:sang <id>` – lag lyd og sangfil av notene i `noter/` (se `packages/noter/README.md`)
 - `pnpm test:worker` – reléets tester (Cloudflare Worker)
 - `pnpm test` – alle TS-tester (Vitest)
+- `pnpm e2e [løype …]` – hele spillet i nettleser med simulerte mobiler, mot lokal server (krever `pnpm build` først). `PORT=…` når flere kjører samtidig. Løypene står i `e2e/kjor.mjs`
 - `pnpm typecheck` og `pnpm build` – TS-typesjekk og bygg av begge frontendene
 - `cargo test --workspace` – alle Rust-tester (genererer også TS-protokolltypene)
 - `cargo clippy --workspace --all-targets -- -D warnings`
