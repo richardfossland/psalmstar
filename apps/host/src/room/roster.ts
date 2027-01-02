@@ -110,6 +110,8 @@ export class Roster {
   private locked = new Set<string>();
   /** Hvor mange frames hver spiller har igjen å sende. */
   private readonly budget = new WeakMap<RoomPlayer, { tokens: number; at: number }>();
+  /** Tilkoblingen spilleren sist fikk sanglista på. */
+  private readonly listed = new WeakMap<RoomPlayer, string>();
   /** Forsinkelsen nye mobiler starter med. Lydsjekken legger til det høyttaleren bruker. */
   startLatencyMs = PHONE_LATENCY_MS;
   private readonly frameListeners = new Set<(frames: readonly PitchFrame[]) => void>();
@@ -282,7 +284,11 @@ export class Roster {
       this.players = [...this.players, p];
     }
     this.welcome(p);
-    if (this.opts.songs) this.toPlayer(p, { type: "songs", songs: [...this.opts.songs] });
+    // Hele lista bare én gang per tilkobling, så gjentatte `Join` ikke gir mye trafikk tilbake.
+    if (this.opts.songs && this.listed.get(p) !== conn) {
+      this.listed.set(p, conn);
+      this.toPlayer(p, { type: "songs", songs: [...this.opts.songs] });
+    }
     this.toPlayer(p, { type: "wished", songId: p.wish });
     this.changed();
   }
