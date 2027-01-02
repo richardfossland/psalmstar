@@ -4,6 +4,7 @@ import type { PhoneScreen, WishSong } from "@psalmstar/protocol";
 import { Component, type ComponentChildren } from "preact";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import party from "../../../content/party.nb.json";
+import type { MicError } from "./mic";
 import type { PhoneSession } from "./session";
 import { fill, noticeLabel, notices, platform, text, windowName } from "./text";
 
@@ -137,21 +138,26 @@ function Join({ s }: { s: PhoneSession }) {
   );
 }
 
-function MicHelp({ s, retry }: { s: PhoneSession; retry: () => void }) {
+/** Hva man gjør når mikrofonen ikke vil starte. */
+function MicAdvice({ err }: { err: MicError }) {
   const h = text.mikrofonhjelp;
+  return err === "nektet" ? (
+    <ol class="steps">
+      {h[platform()].map((l) => (
+        <li key={l}>{l}</li>
+      ))}
+    </ol>
+  ) : (
+    <p>{h[err]}</p>
+  );
+}
+
+function MicHelp({ s, retry }: { s: PhoneSession; retry: () => void }) {
   const err = s.micError.value!;
   return (
     <main class="page">
-      <h1 class="heading">{h.tittel}</h1>
-      {err === "nektet" ? (
-        <ol class="steps">
-          {h[platform()].map((l) => (
-            <li key={l}>{l}</li>
-          ))}
-        </ol>
-      ) : (
-        <p>{h[err]}</p>
-      )}
+      <h1 class="heading">{text.mikrofonhjelp.tittel}</h1>
+      <MicAdvice err={err} />
       <div class="bottom">
         {/* «feil» kan være at filene er byttet ut siden siden ble åpnet. */}
         <button class="primary" onClick={err === "feil" ? () => location.reload() : retry}>
@@ -433,17 +439,21 @@ function Result({ s, r }: { s: PhoneSession; r: Extract<PhoneScreen, { screen: "
 }
 
 /** Det som er galt akkurat nå, eller ingenting. */
-function StatusBar({ s }: { s: PhoneSession }) {
+export function StatusBar({ s }: { s: PhoneSession }) {
   const st = text.status;
-  if (s.micLost.value)
+  if (s.micLost.value) {
+    // Satt når «Slå på igjen» ikke gikk: da må vi si hvorfor.
+    const err = s.micError.value;
     return (
       <div class="status" role="alert">
         {st.mikrofonStoppet}{" "}
-        <button class="link" onClick={() => void s.startMic()}>
-          {st.mikrofonPaa}
+        {err && <MicAdvice err={err} />}
+        <button class="link" onClick={err === "feil" ? () => location.reload() : () => void s.startMic()}>
+          {err === "feil" ? text.lastPaaNytt : err ? text.provIgjen : st.mikrofonPaa}
         </button>
       </div>
     );
+  }
   const msg =
     s.link.value === "connecting" ? st.kobler : s.link.value === "lost" ? st.brutt : !s.hostHere.value ? st.storskjermBorte : null;
   return msg ? (

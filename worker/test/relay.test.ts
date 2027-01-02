@@ -282,6 +282,9 @@ describe("vert borte", () => {
     host.ws.close(1000);
     await phone.next(); // hostStatus false
 
+    // Alarmen rydder også, og testfristen for døde er like kort (1 s): si fra at mobilen lever, som ekte mobiler gjør.
+    phone.send("ping");
+    expect(await phone.next()).toBe("pong");
     const stub = env.ROOM.get(env.ROOM.idFromName(room.code));
     await runDurableObjectAlarm(stub); // fristen (1 s) er ikke ute
     expect(await phone.quiet(20)).toBe(0);
@@ -383,5 +386,23 @@ describe("grenser", () => {
     phone.send({ type: "ping", id: 1, clientSent: 1 });
     expect(((await host.next()) as { msg: ClientMessage }).msg.type).toBe("ping");
     expect(await host.quiet()).toBe(0);
+  });
+});
+
+describe("vertens grense", () => {
+  /** En beskjed til alle, fylt opp til `size` tegn. */
+  const big = (size: number) => JSON.stringify({ type: "toAll", msg: { type: "state", screen: { screen: "lobby" } }, pad: "x".repeat(size) });
+
+  it("verten får sende mer enn en mobil", async () => {
+    const { host, phone } = await roomWithPlayer();
+    host.send(big(4 * MAX_MESSAGE_BYTES));
+    expect(await phone.next()).toEqual({ type: "state", screen: { screen: "lobby" } });
+    expect(host.closed).toBeNull();
+  });
+
+  it("men ikke over 256 KiB", async () => {
+    const { host } = await roomWithPlayer();
+    host.send(big(256 * 1024));
+    expect((await host.waitClosed()).code).toBe(1009);
   });
 });

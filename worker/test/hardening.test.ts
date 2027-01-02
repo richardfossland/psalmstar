@@ -1,4 +1,4 @@
-import { SELF, env } from "cloudflare:test";
+import { SELF, env, runDurableObjectAlarm, runInDurableObject } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import { MAX_PLAYERS_PER_ROOM, PROTOCOL_VERSION, type ClientMessage, type RelayToHost, type RoomCreated, type ServerMessage } from "@psalmstar/protocol";
 import worker from "../src/index";
@@ -256,3 +256,88 @@ describe("SPA-reserve under /m/", () => {
   });
 });
 
+
+describe("alarmen rydder selv", () => {
+  const stubOf = (code: string) => env.ROOM.get(env.ROOM.idFromName(code));
+  const alarmAt = (code: string) => runInDurableObject(stubOf(code), (_, state) => state.storage.getAlarm());
+  /** Lang frist for borte vert, så den ikke går ut midt i testen. */
+  const HOUR = 60 * 60 * 1000;
+  const longGrace = (code: string) =>
+    runInDurableObject(stubOf(code), (room) => {
+      const r = room as unknown as { env: Env };
+      r.env = { ...r.env, HOST_GRACE_MS_OVERRIDE: String(HOUR) };
+    });
+
+  it("fjerner en død mobil uten at noen kobler til, og går igjen så lenge noen er der", async () => {
+    const r = await createRoom();
+    const host = await openHost(r);
+    const phone = await openPlayer(r.code);
+    await phone.until(() => phone.msgs.length > 0, "inne");
+    await sleep(1300); // lenger enn 1000 ms uten et ord fra mobilen
+    host.ws.send("ping");
+    await host.until(() => host.has((m) => m === "pong"), "pong");
+    const before = Date.now();
+    expect(await runDurableObjectAlarm(stubOf(r.code))).toBe(true);
+    await phone.until(() => phone.closed !== null, "død mobil lukket");
+    expect(phone.closed!.code).toBe(1001);
+    await host.until(() => host.has((m: RelayToHost) => m.type === "playerDisconnected"), "verten får beskjed");
+    expect(host.closed).toBeNull();
+    const next = (await alarmAt(r.code))!;
+    expect(next).toBeGreaterThanOrEqual(before + 30_000);
+    expect(next).toBeLessThanOrEqual(Date.now() + 30_000);
+  });
+
+  it("et tomt rom får ingen ryddealarm, bare fristen for borte vert", async () => {
+    const r = await createRoom();
+    await longGrace(r.code);
+    const host = await openHost(r);
+    await host.until(() => host.msgs.length > 0, "ready");
+    await sleep(1300);
+    const before = Date.now();
+    await runDurableObjectAlarm(stubOf(r.code)); // verten er taus og ryddes
+    await host.until(() => host.closed !== null, "vert lukket");
+    expect((await alarmAt(r.code))!).toBeGreaterThanOrEqual(before + HOUR);
+  });
+
+  it("fristen for borte vert står fast selv om alarmen også rydder", async () => {
+    const r = await createRoom();
+    await longGrace(r.code);
+    const host = await openHost(r);
+    await host.until(() => host.msgs.length > 0, "ready");
+    const phone = await openPlayer(r.code);
+    await phone.until(() => phone.msgs.length > 0, "inne");
+    host.ws.close(1000);
+    await phone.until(() => phone.has((m) => m.type === "hostStatus" && !m.connected), "verten borte");
+    // Mens mobilen er der, går ryddealarmen først.
+    expect((await alarmAt(r.code))!).toBeLessThanOrEqual(Date.now() + 30_000);
+    // Når fristen er ute, stenges rommet, og den alarmen røres ikke av ryddingen.
+    await runInDurableObject(stubOf(r.code), (_, state) => state.storage.kv.put("hostGoneAt", Date.now() - HOUR));
+    const before = Date.now();
+    await runDurableObjectAlarm(stubOf(r.code));
+    await phone.until(() => phone.has((m) => m.type === "rejected" && m.code === "roomClosed"), "roomClosed");
+    expect((await alarmAt(r.code))!).toBeGreaterThanOrEqual(before + 10 * 60_000);
+  });
+});
+
+describe("fullt rom etter et nettbrudd", () => {
+  it("rydder dem som har vært stille i 13 sekunder, også de som har blitt med", async () => {
+    const r = await createRoom();
+    const host = await openHost(r);
+    const gone: Sock[] = [];
+    for (let i = 0; i < MAX_PLAYERS_PER_ROOM; i++) gone.push(await openPlayer(r.code));
+    await host.until(() => host.msgs.length === 1 + MAX_PLAYERS_PER_ROOM, "alle inne");
+    await runInDurableObject(env.ROOM.get(env.ROOM.idFromName(r.code)), (room, state) => {
+      // Den vanlige fristen (75 s), ikke testenes korte.
+      const o = room as unknown as { env: Env };
+      o.env = { ...o.env, DEAD_AFTER_MS_OVERRIDE: undefined };
+      for (const ws of state.getWebSockets()) {
+        const att = ws.deserializeAttachment();
+        if (att.role === "player") ws.serializeAttachment({ ...att, joined: true, at: Date.now() - 13_000 });
+      }
+    });
+    const fresh = await openPlayer(r.code);
+    await fresh.until(() => fresh.msgs.length > 0, "svar");
+    expect(fresh.has((m) => m.type === "rejected")).toBe(false);
+    await gone[0]!.until(() => gone[0]!.closed !== null, "død mobil lukket");
+  });
+});
