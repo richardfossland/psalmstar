@@ -2,7 +2,7 @@
 import type { LineRating, SongView } from "@psalmstar/protocol";
 import guide from "../../../../../content/guide.nb.json";
 import { lightsPane, paneLines, type PlayerState } from "../../game/state";
-import { CountUp, spaced } from "../../ui";
+import { CountUp, spaced, useMainFocus } from "../../ui";
 import { uiText } from "../../uiText";
 import type { SoloRun } from "../../web/solo";
 import { Rose } from "../game/Rose";
@@ -39,12 +39,15 @@ interface Props {
   onMic?: () => void;
   onAgain?: () => void;
   onNewSong?: () => void;
+  /** «Syng igjen» laster. */
+  busy?: boolean;
 }
 
-export function SoloResults({ song, player, score, title, best, onMic, onAgain, onNewSong }: Props) {
+export function SoloResults({ song, player, score, title, best, onMic, onAgain, onNewSong, busy }: Props) {
+  const main = useMainFocus();
   const weak = score > 0 ? weakLines(song, player) : [];
   return (
-    <main class="results solo-results">
+    <main ref={main} tabIndex={-1} class="results solo-results">
       <div class="shared">
         <Rose song={song} track={player.trackIndex} />
         <div>
@@ -78,8 +81,8 @@ export function SoloResults({ song, player, score, title, best, onMic, onAgain, 
         <button class="secondary" onClick={onNewSong}>
           {uiText.resultatknapper.nySang}
         </button>
-        <button class="primary" onClick={onAgain}>
-          {uiText.resultatknapper.igjen}
+        <button class="primary" disabled={busy} onClick={onAgain}>
+          {busy ? uiText.sangvalg.starter : uiText.resultatknapper.igjen}
         </button>
       </footer>
     </main>

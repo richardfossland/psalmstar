@@ -5,7 +5,7 @@ import { useMemo } from "preact/hooks";
 import kunngjoringer from "../../../../../content/kunngjoringer.nb.json";
 import guide from "../../../../../content/guide.nb.json";
 import type { HostRoom } from "../../room/hostRoom";
-import { Icon, Svg, Ticker } from "../../ui";
+import { Icon, Sure, Svg, Ticker, useMainFocus } from "../../ui";
 import { uiText } from "../../uiText";
 
 const t = uiText.lobby;
@@ -36,6 +36,7 @@ interface Props {
 
 /** Rosevinduet med QR-koden i midten. Hver som blir med, tenner et felt. */
 export function Lobby({ room, onStart, onSolo, onHelp, error }: Props) {
+  const main = useMainFocus();
   const code = room.code.value;
   const players = room.players.value;
   const status = room.status.value;
@@ -58,7 +59,7 @@ export function Lobby({ room, onStart, onSolo, onHelp, error }: Props) {
           </div>
           {qr && status !== "replaced" && <Svg class="qr" html={qr} />}
         </div>
-        <main>
+        <main ref={main} tabIndex={-1}>
           <h1 class="logo">PsalmStar</h1>
           {status === "replaced" || status === "failed" ? (
             <div class="notice" role="alert">
@@ -83,6 +84,20 @@ export function Lobby({ room, onStart, onSolo, onHelp, error }: Props) {
               ) : (
                 <p class="dim">{t.venterPaaRom}</p>
               )}
+              {/* Først i rekkefølgen, så tastaturet når «Kom i gang» før ×-knappene. CSS legger den nederst. */}
+              <div class="actions">
+                <button class="primary" disabled={!here} onClick={onStart}>
+                  {t.start}
+                </button>
+                <div class="links">
+                  <button class="link" onClick={onSolo}>
+                    {t.solo}
+                  </button>
+                  <button class="link" onClick={onHelp}>
+                    {uiText.meny.hjelp}
+                  </button>
+                </div>
+              </div>
               {players.length === 0 ? (
                 <>
                   <ol class="how">
@@ -100,14 +115,13 @@ export function Lobby({ room, onStart, onSolo, onHelp, error }: Props) {
                       <li key={p.id} class={p.connected ? "" : "gone"} style={{ color: windowOf(p).text }}>
                         <Icon w={windowOf(p)} />
                         <span>{p.name}</span>
-                        <button
+                        <Sure
                           class="remove"
-                          aria-label={t.fjern.replace("{navn}", p.name)}
-                          title={t.fjern.replace("{navn}", p.name)}
-                          onClick={() => room.roster.kick(p.id)}
-                        >
-                          ×
-                        </button>
+                          text="×"
+                          again="×?"
+                          label={[t.fjern.replace("{navn}", () => p.name), t.fjernSikker.replace("{navn}", () => p.name)]}
+                          onSure={() => room.roster.kick(p.id)}
+                        />
                       </li>
                     ))}
                   </ul>
@@ -123,19 +137,6 @@ export function Lobby({ room, onStart, onSolo, onHelp, error }: Props) {
                   {error}
                 </p>
               )}
-              <div class="actions">
-                <button class="primary" disabled={!here} onClick={onStart}>
-                  {t.start}
-                </button>
-                <div class="links">
-                  <button class="link" onClick={onSolo}>
-                    {t.solo}
-                  </button>
-                  <button class="link" onClick={onHelp}>
-                    {uiText.meny.hjelp}
-                  </button>
-                </div>
-              </div>
             </>
           )}
         </main>

@@ -1,6 +1,6 @@
 import { windowOf } from "@psalmstar/glass";
 import type { HostRoom } from "../../room/hostRoom";
-import { Lancet } from "../../ui";
+import { Lancet, useMainFocus } from "../../ui";
 import { uiText } from "../../uiText";
 import type { SyncResult } from "../../web/syncCheck";
 
@@ -20,6 +20,7 @@ interface Props {
 
 /** Lydsjekken: ett vindu per mobil, som tennes når mobilen har hørt fanfaren. */
 export function SyncCheck({ room, state, error, next, onRun, onNext }: Props) {
+  const main = useMainFocus(state.s);
   const here = room.players.value.filter((p) => p.player.connected);
   const ms = (id: string) => (state.s === "done" ? (state.result.get(id) ?? null) : null);
   const deaf = state.s === "done" ? here.filter((p) => state.result.has(p.player.id) && ms(p.player.id) === null) : [];
@@ -33,7 +34,7 @@ export function SyncCheck({ room, state, error, next, onRun, onNext }: Props) {
           : [t.ikkeAlle, t.ikkeAlleTekst];
   return (
     <div class="screen">
-      <div class="stage sync-stage">
+      <main ref={main} tabIndex={-1} class="stage sync-stage">
         <div aria-live="polite">
           <h1>{title}</h1>
           <p>{text}</p>
@@ -77,7 +78,7 @@ export function SyncCheck({ room, state, error, next, onRun, onNext }: Props) {
             </>
           )}
         </footer>
-      </div>
+      </main>
     </div>
   );
 }

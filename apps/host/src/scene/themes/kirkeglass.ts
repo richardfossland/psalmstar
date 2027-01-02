@@ -75,6 +75,8 @@ function createDust(p: Palette): Background {
   let w = 1;
   let h = 1;
   let time = 0;
+  // Støvet står stille for dem som har bedt om mindre bevegelse.
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   return {
     container,
     resize(width, height) {
@@ -82,10 +84,11 @@ function createDust(p: Palette): Background {
       h = height;
     },
     update(_songMs, dtMs) {
-      time += dtMs / 1000;
+      const dt = still ? 0 : dtMs / 1000;
+      time += dt;
       dust.clear();
       for (const s of specks) {
-        s.y -= s.speed * (dtMs / 1000);
+        s.y -= s.speed * dt;
         if (s.y < -0.02) s.y = 1.02;
         dust.circle(s.x * w + Math.sin(time * 0.4 + s.x * 20) * 6, s.y * h, s.r);
       }

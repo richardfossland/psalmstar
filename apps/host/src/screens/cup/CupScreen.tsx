@@ -1,7 +1,7 @@
 import { windowOf } from "@psalmstar/glass";
 import type { Player } from "@psalmstar/protocol";
 import { useState } from "preact/hooks";
-import { Icon, Lancet, spaced } from "../../ui";
+import { Icon, Lancet, spaced, useMainFocus } from "../../ui";
 import { uiText } from "../../uiText";
 import { MAX_ENTRANTS, MIN_ENTRANTS, nextMatch, slotId, type Cup, type CupStep, type Entrant, type Match, type RoundKind, type Slot } from "../../web/cup";
 import { Intro, Menu, Names, type Bar } from "../menu/Menu";
@@ -102,10 +102,11 @@ function Running({ cup, here, onStep, onSing, onEnd, error }: Inner & { cup: Cup
   // Vinduet kan være byttet siden trekningen, så den som er her, vises slik han er nå.
   const who = (id: string): Entrant => here.find((q) => q.id === id) ?? cup.entrants.find((q) => q.id === id)!;
   const next = nextMatch(cup);
+  const main = useMainFocus();
   const { champion, kinds, tournament } = cup.view;
   return (
     <>
-      <main class="bracket" aria-label={t.oppsett}>
+      <main ref={main} tabIndex={-1} class="bracket" aria-label={t.oppsett}>
         {tournament.rounds.map((round, r) => (
           <section key={r}>
             <h2>{roundName(kinds[r])}</h2>

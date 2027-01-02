@@ -2,7 +2,7 @@
 import { WINDOWS, windowOf } from "@psalmstar/glass";
 import type { Player, PlayerResult, SongView } from "@psalmstar/protocol";
 import type { PlayerState } from "../../game/state";
-import { CountUp, Icon, Lancet, spaced } from "../../ui";
+import { CountUp, Icon, Lancet, spaced, useMainFocus } from "../../ui";
 import { uiText } from "../../uiText";
 import type { Evening } from "../../web/evening";
 import { EveningCard } from "../finale/Finale";
@@ -52,6 +52,8 @@ export function Results({
   onQuiz,
   onNewSong,
   onAgain,
+  busy,
+  quizNext,
   next,
 }: {
   results: PlayerResult[];
@@ -70,13 +72,18 @@ export function Results({
   onQuiz?: () => void;
   onNewSong?: () => void;
   onAgain?: () => void;
+  /** «Syng igjen» laster. */
+  busy?: boolean;
+  /** «Videre» går til et quizspørsmål først. */
+  quizNext?: boolean;
   next: readonly Player[];
 }) {
   const sorted = [...results].sort((a, b) => b.score - a.score);
   // Deler flere førsteplassen, står alle like store.
   const tie = sorted.length > 1 && sorted[0]!.score === sorted[1]!.score;
+  const main = useMainFocus();
   return (
-    <main class="results">
+    <main ref={main} tabIndex={-1} class="results">
       <div class="outcome">
       {sides?.length ? (
         <Sides sides={sides} />
@@ -165,13 +172,13 @@ export function Results({
           </button>
         )}
         {onAgain && (
-          <button class="secondary" onClick={onAgain}>
-            {uiText.resultatknapper.igjen}
+          <button class="secondary" disabled={busy} onClick={onAgain}>
+            {busy ? uiText.sangvalg.starter : uiText.resultatknapper.igjen}
           </button>
         )}
         {onNewSong && (
           <button class="primary" onClick={onNewSong}>
-            {match ? uiText.turnering.tilTurnering : uiText.resultatknapper.nySang}
+            {match ? uiText.turnering.tilTurnering : quizNext ? uiText.resultatknapper.quizForst : uiText.resultatknapper.nySang}
           </button>
         )}
       </footer>

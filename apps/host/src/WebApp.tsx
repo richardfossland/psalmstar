@@ -22,7 +22,7 @@ import { SongSelect } from "./screens/songs/SongSelect";
 import { SoloSelect } from "./screens/solo/SoloSelect";
 import { SoloSetup } from "./screens/solo/SoloSetup";
 import { SyncCheck, type SyncState } from "./screens/sync/SyncCheck";
-import { useWakeLock } from "./ui";
+import { Sure, useWakeLock } from "./ui";
 import { ballotFor } from "./web/party";
 import { useVote } from "./web/useVote";
 import { uiText } from "./uiText";
@@ -30,6 +30,7 @@ import { addQuiz, addVote, addRound, assignTeams, finaleScreens, moveToOtherTeam
 import { drawCup, matchOf, nextMatch, readCup, reportOf, saveCup, stepCup, type Cup, type Match } from "./web/cup";
 import { startRoomRound } from "./web/roomRound";
 import { LEVEL } from "./web/roundSetup";
+import { audioSession } from "./web/audioSession";
 import { bestOf, readSolo, recordId, saveSolo, withRun, type SoloState } from "./web/solo";
 import { startSoloRound } from "./web/soloRound";
 import { MAX_MEDLEY, medley, MIN_MEDLEY, shorten, type MedleyPart } from "./web/medley";
@@ -88,6 +89,10 @@ export function WebApp() {
   const [singingTeam, setSingingTeam] = useState<TeamId | null>(null);
   const lastSingers = useRef<string[]>([]);
   const lastSong = useRef<WebSong | undefined>(undefined);
+  /** Sangen som vises, er ferdig, så knappen i hjørnet avbryter ingenting. */
+  const [sung, setSung] = useState(false);
+  /** Det som lastes, er prøvelinja. Den har ingen egen knapp som kan vise det. */
+  const practicing = useRef(false);
   const games = useRef(0);
   const [solo, setSolo] = useState(readSolo);
   useEffect(() => saveSolo(solo), [solo]);
@@ -186,10 +191,14 @@ export function WebApp() {
     vote.end();
     round.stop();
     preview.stop();
-    round.setError(null);
+    // Ble ikke kampen ført, skal feilen fortsatt stå når man kommer til kampene.
+    if (!(view.v === "game" && to.v === "cup")) round.setError(null);
     setView(to);
   };
-  const showRound = (feed: GameFeed, practice: boolean, more: { solo?: SoloHud; match?: Match; medley?: readonly MedleyPart[] } = {}) => setView({ v: "game", n: ++games.current, feed, practice, ...more });
+  const showRound = (feed: GameFeed, practice: boolean, more: { solo?: SoloHud; match?: Match; medley?: readonly MedleyPart[] } = {}) => {
+    setSung(false);
+    setView({ v: "game", n: ++games.current, feed, practice, ...more });
+  };
 
   const here = () => room.roster.players.filter((p) => p.player.connected).map((p) => p.player.id);
 
@@ -200,9 +209,11 @@ export function WebApp() {
     if (song.medley) song = medley(song.medley.flatMap((m) => songOf(m.id) ?? []), !!song.short, song.summary.title);
     preview.stop();
     vote.end();
+    audioSession();
     const ctx = new AudioContext({ latencyHint: "interactive" });
     const how = practice || match ? "duel" : mode;
     const ids = song.medley?.map((m) => m.id) ?? [song.summary.id];
+    practicing.current = practice;
     // Ved omkamp står det forrige resultatet til den nye runden faktisk er i gang.
     const cupWas = rematch ?? cupNow.current;
     const r = await round.start(ctx, (base) =>
@@ -218,6 +229,7 @@ export function WebApp() {
           ? // Bare hvis prøvelinja fortsatt er det som vises.
             () => setTimeout(() => round.round.current === r && go(practiceFrom.current), 1500)
           : ({ results, together }, players, party) => {
+              setSung(true);
               const done = { songIds: ids, mode: how, players, results, together, team };
               if (rematch) setEvening((k) => redoRound(k, before.current, done));
               else {
@@ -256,9 +268,11 @@ export function WebApp() {
     const song = chosenSong();
     if (!song || round.busy) return;
     preview.stop();
+    audioSession(true);
     const ctx = new AudioContext({ latencyHint: "interactive" });
     const best = bestOf(solo, recordId(song), LEVEL);
     const pace: SoloHud["pace"] = { current: null };
+    practicing.current = false;
     const r = await round.start(ctx, (base) =>
       startSoloRound(ctx, {
         ...base,
@@ -268,7 +282,10 @@ export function WebApp() {
         best,
         onPace: (diff) => (pace.current = diff),
         onLatency: (latencyMs) => changeSolo({ latencyMs }),
-        onFinished: (run) => setSolo((s) => withRun(s, recordId(song), LEVEL, run)),
+        onFinished: (run) => {
+          setSung(true);
+          setSolo((s) => withRun(s, recordId(song), LEVEL, run));
+        },
       }),
     );
     if (r) showRound(r.feed, false, { solo: { best, pace, onMic: () => go({ v: "mic" }) } });
@@ -280,6 +297,7 @@ export function WebApp() {
   const runSync = async (next: View) => {
     syncAbort.current?.abort();
     const abort = (syncAbort.current = new AbortController());
+    audioSession();
     const ctx = new AudioContext({ latencyHint: "interactive" });
     round.setError(null);
     setView({ v: "sync", next, state: { s: "running" } });
@@ -353,6 +371,7 @@ export function WebApp() {
       songId,
       onSong: pick,
       previewing: preview.id === songId,
+      previewFailed: preview.failed,
       onPreview: () => togglePreview(songId),
       short: sound.setup.short,
       onShort: (short: boolean) => sound.change({ short }),
@@ -417,6 +436,7 @@ export function WebApp() {
         return view.party ? (
           <PartyWho
             bar={bar}
+            error={round.error}
             onPick={(teams) => {
               setPartyTeams(teams);
               setMode("party");
@@ -460,7 +480,7 @@ export function WebApp() {
       case "arrange":
         return <Arrange onBack={() => go(view.from)} />;
       case "quizIntro":
-        return <QuizIntro bar={bar} ready={ids.length > 0} onGo={() => go({ v: "quiz" })} onBack={() => go({ v: "what" })} />;
+        return <QuizIntro bar={bar} ready={ids.length > 0} error={round.error} onGo={() => go({ v: "quiz" })} onBack={() => go({ v: "what" })} />;
       case "quiz":
         return <Quiz room={room} pause={!!view.pause} auto={sound.setup.autoQuiz} onAuto={(autoQuiz) => sound.change({ autoQuiz })} onRight={(right) => setEvening((e) => addQuiz(e, right))} onSongs={() => go(SONGS)} onBack={() => go({ v: "what" })} />;
       case "cup":
@@ -555,11 +575,18 @@ export function WebApp() {
           onNewSong={quizNext ? () => go({ v: "quiz", pause: true }) : back}
           // Lagene synger annenhver gang, så da er det ingen omkamp på samme lag.
           onAgain={alone ? () => void startSolo() : singingTeam !== null ? undefined : again}
+          busy={round.busy}
+          quizNext={quizNext}
         />
         <ScreenTiming adjustMs={sound.setup.adjustMs} onAdjust={sound.adjust} />
-        <button class="corner-button in-game" onClick={back}>
-          {g.practice ? uiText.meny.tilbake : g.match ? uiText.turnering.tilTurnering : uiText.start.avslutt}
-        </button>
+        {g.practice || sung ? (
+          <button class="corner-button in-game" onClick={back}>
+            {g.practice ? uiText.meny.tilbake : g.match ? uiText.turnering.tilTurnering : uiText.start.avslutt}
+          </button>
+        ) : (
+          // Mens det synges, skal ett feiltrykk ikke kaste salmen.
+          <Sure key={g.n} class="corner-button in-game" text={g.match ? uiText.turnering.tilTurnering : uiText.start.avslutt} again={uiText.start.avsluttSikker} onSure={back} />
+        )}
         {round.stalled && (
           <div class="overlay">
             <div class="message" role="alert">
@@ -596,12 +623,18 @@ export function WebApp() {
             void startRoom(practiceSong(), nextSingers(here(), turns), true);
           }}
           onArrange={() => go({ v: "arrange", from: view })}
+          onNewCode={room.code.value && view.v !== "game" && !round.busy ? () => void room.create() : undefined}
           autoPreview={sound.setup.autoPreview}
           onAutoPreview={setAutoPreview}
           autoQuiz={sound.setup.autoQuiz}
           onAutoQuiz={(autoQuiz) => sound.change({ autoQuiz })}
           onClose={() => setHelp(false)}
         />
+      )}
+      {round.busy && practicing.current && (
+        <div class="notice-bar" role="status">
+          {uiText.sangvalg.starter}
+        </div>
       )}
       {round.outdated ? (
         <div class="notice-bar" role="alert">

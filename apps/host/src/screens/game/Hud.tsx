@@ -62,11 +62,13 @@ export interface HudProps {
   team?: string;
   onFinale?: () => void;
   onQuiz?: () => void;
+  busy?: boolean;
+  quizNext?: boolean;
 }
 
 const at = (r: Rect) => ({ left: `${r.x}px`, top: `${r.y}px`, width: `${r.w}px` });
 
-export function Hud({ medley, match, solo, store, practice = false, isConnected, onNewSong, onAgain, next = [], evening, before, vote, team, onFinale, onQuiz }: HudProps) {
+export function Hud({ medley, match, solo, store, practice = false, isConnected, onNewSong, onAgain, next = [], evening, before, vote, team, onFinale, onQuiz, busy, quizNext }: HudProps) {
   const root = useRef<HTMLDivElement>(null);
   // Det som gjør at laget må bygges på nytt. Resten (poeng, lys, framdrift) skrives rett i DOM hver frame.
   const [key, setKey] = useState("");
@@ -219,6 +221,7 @@ export function Hud({ medley, match, solo, store, practice = false, isConnected,
           onMic={solo.onMic}
           onNewSong={onNewSong}
           onAgain={onAgain}
+          busy={busy}
         />
       )}
       {done && !solo && (
@@ -237,6 +240,8 @@ export function Hud({ medley, match, solo, store, practice = false, isConnected,
           onQuiz={onQuiz}
           onNewSong={onNewSong}
           onAgain={onAgain}
+          busy={busy}
+          quizNext={quizNext}
           next={next}
         />
       )}

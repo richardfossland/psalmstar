@@ -8,7 +8,6 @@
     "perfect": "Perfekt!"
   },
   "kombo": "Kombo ×{n}",
-  "resultat": "Resultat",
   "venter": {
     "tittel": "PsalmStar",
     "tekst": "Venter på sang …"
@@ -31,6 +30,7 @@
     "start": "Syng!",
     "starter": "Starter …",
     "avslutt": "Til sangvalg",
+    "avsluttSikker": "Trykk en gang til for å avbryte",
     "allsang": "Allsang (alle synger sammen)",
     "ingenSangerWeb": "Fant ingen sanger.",
     "standardMikrofon": "Mikrofonen på denne maskinen",
@@ -38,7 +38,6 @@
     "mikrofonNektet": "Nettleseren fikk ikke bruke mikrofonen. Gi tillatelse (ikonet i adressefeltet) og prøv igjen.",
     "ingenMikrofon": "Fant ingen mikrofon på denne maskinen.",
     "mikrofonOpptatt": "Mikrofonen er i bruk av et annet program.",
-    "ukjentSang": "Fant ikke sangen. Last siden på nytt.",
     "startFeilet": "Runden kunne ikke starte: {feil}",
     "lydFeilet": "Fikk ikke hentet lyden. Sjekk nettet på denne maskinen og prøv igjen.",
     "lydStopper": "Det kommer ingen lyd fra maskinen. Sjekk høyttaleren og prøv igjen."
@@ -51,6 +50,7 @@
     "romkode": "Romkode {kode}",
     "borte": "borte",
     "fjern": "Ta bort {navn}",
+    "fjernSikker": "Trykk en gang til for å ta bort {navn}",
     "sangerNavn": "Sanger {n}",
     "brutt": "Mistet forbindelsen. Prøver igjen …",
     "feilet": "Fikk ikke laget et rom. Sjekk nettet på denne maskinen.",
@@ -117,6 +117,8 @@
     "syng": "Syng!",
     "starter": "Starter …",
     "utdrag": "Hør utdrag",
+    "utdragFeilet": "Fikk ikke spilt utdraget. Sjekk nettet.",
+    "onskTips": "Ønsk en salme på mobilen, så dukker den opp her.",
     "stopp": "Stopp utdraget",
     "autoUtdrag": "Spill utdrag automatisk",
     "onsketAv": "{n} ønsker denne",
@@ -147,6 +149,7 @@
   },
   "resultatknapper": {
     "nySang": "Velg neste salme",
+    "quizForst": "Quiz, så neste salme",
     "igjen": "Syng igjen",
     "nesteTur": "Neste tur"
   },
@@ -193,7 +196,6 @@
   },
   "kvelden": {
     "stilling": "Kvelden så langt",
-    "poeng": "poeng",
     "salmer": "{n} salmer",
     "enSalme": "1 salme",
     "tittel": "Takk for sangen!",
@@ -208,6 +210,7 @@
     "sted": "Matteus 20,16",
     "fortsett": "Syng mer",
     "ny": "Start en ny kveld",
+    "nySikker": "Trykk en gang til for å slette poengene",
     "mobil": "Kvelden samlet",
     "alleLikt": "Dette sang dere sammen"
   },
@@ -400,6 +403,9 @@
     "fullskjerm": "Skjul resten av nettleseren.",
     "trengerMobil": "Her må minst én mobil være med.",
     "utdragTekst": "Når dere velger en salme.",
-    "quizTekst": "Ett sitat kommer av seg selv etter hver salme."
+    "quizTekst": "Ett sitat kommer av seg selv etter hver salme.",
+    "nyKode": "Ny romkode",
+    "nyKodeSikker": "Trykk en gang til for å lage ny kode",
+    "nyKodeTekst": "Alle må skanne på nytt. Poengene blir med."
   }
 }

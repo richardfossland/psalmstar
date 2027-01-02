@@ -1,6 +1,7 @@
 // Et utdrag av sangen i sangvalget, så man kan høre den før man synger.
 import { loadAudio } from "@psalmstar/audio-web";
 import { useCallback, useEffect, useRef, useState } from "preact/hooks";
+import { audioSession } from "./audioSession";
 import { parseHeader, type WebSong } from "./songs";
 
 const MIN_SEC = 9;
@@ -47,6 +48,8 @@ export function excerpt(txt: string): { fromSec: number; toSec: number } {
 export interface Preview {
   /** Sangen som spilles, eller hentes. */
   id: string | null;
+  /** Det siste utdraget kom aldri i gang. */
+  failed: boolean;
   play: (song: WebSong) => void;
   stop: () => void;
 }
@@ -54,16 +57,19 @@ export interface Preview {
 /** `play` kalles rett fra klikket: lydkonteksten må lages før første `await` (Safari). */
 export function usePreview(): Preview {
   const [id, setId] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
   const current = useRef<(() => void) | null>(null);
 
   const stop = useCallback(() => {
     current.current?.();
     current.current = null;
     setId(null);
+    setFailed(false);
   }, []);
 
   const play = useCallback((song: WebSong) => {
     current.current?.();
+    audioSession();
     const ctx = new AudioContext();
     const abort = new AbortController();
     const out = new GainNode(ctx);
@@ -76,6 +82,7 @@ export function usePreview(): Preview {
     };
     current.current = end;
     setId(song.summary.id);
+    setFailed(false);
     const run = async () => {
       const audio = await loadAudio(ctx, song.audioUrl, abort.signal);
       if (abort.signal.aborted) return;
@@ -95,10 +102,12 @@ export function usePreview(): Preview {
     run().catch((e) => {
       if (abort.signal.aborted) return;
       console.error(e);
-      if (current.current === end) stop();
+      if (current.current !== end) return;
+      stop();
+      setFailed(true);
     });
   }, []);
 
   useEffect(() => stop, []);
-  return { id, play, stop };
+  return { id, failed, play, stop };
 }

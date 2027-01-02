@@ -54,6 +54,7 @@ export interface SongMenuProps {
   /** Salmene «Trekk en salme» helst hopper over. */
   sung: ReadonlySet<string>;
   previewing: boolean;
+  previewFailed: boolean;
   onPreview: () => void;
   short: boolean;
   onShort: (on: boolean) => void;
@@ -121,9 +122,14 @@ export function SongMenu(p: Props) {
   if (step.at === "themes")
     return (
       <Menu key="themes" {...p.bar} title={t.hva} error={p.error} onBack={back}>
-        {wished.length > 0 && (
+        {/* Plassen holdes av fra start, så kortene ikke hopper ned når det første ønsket kommer. */}
+        {p.wishes && (
           <div class="wished" role="group" aria-label={t.gruppe.onsker}>
-            <strong>{t.gruppe.onsker}</strong>
+            {wished.length === 0 ? (
+              <p class="dim">{t.onskTips}</p>
+            ) : (
+              <strong>{t.gruppe.onsker}</strong>
+            )}
             {wished.slice(0, MAX_WISHED).map((s) => (
               <button key={s.summary.id} class="chip" title={s.summary.title} onClick={() => choose(s.summary.id, wished)}>
                 <Icon w={songWindow(s)} />
@@ -259,6 +265,11 @@ export function SongMenu(p: Props) {
                   </svg>
                   {p.previewing ? t.stopp : t.utdrag}
                 </button>
+                {p.previewFailed && (
+                  <p class="warn" role="alert">
+                    {t.utdragFeilet}
+                  </p>
+                )}
               </div>
             </section>
           )}
