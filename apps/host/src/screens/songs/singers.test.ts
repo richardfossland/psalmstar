@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { drawSingers, maxSingers, MODES, nextSingers, pickSingers } from "./singers";
+import { singableLines } from "../../web/medley";
 
 const here = ["a", "b", "c", "d", "e", "f"];
 
@@ -32,5 +33,17 @@ describe("spillemåter", () => {
     expect(MODES.map((m) => maxSingers(m))).toEqual([4, 12, 30, 4, 4]);
     expect(maxSingers("party", true)).toBe(30);
     expect(pickSingers(here, null, new Map(), maxSingers("passTheMic"))).toEqual(here);
+  });
+});
+
+describe("stafett på korte salmer", () => {
+  it("tar ikke med flere enn det er linjer å synge", () => {
+    expect(maxSingers("passTheMic", false, 4)).toBe(4);
+    expect(maxSingers("passTheMic", false, 36)).toBe(12);
+    expect(maxSingers("singAlong", false, 4)).toBe(30);
+  });
+  it("teller bare linjer det er poeng å få for", () => {
+    expect(singableLines("#TITLE:x\n: 0 4 0 a\n- 5\nF 6 4 0 fritt\n- 11\n* 12 4 0 b\n: 17 2 0 c\n- 20\nR 22 2 0 d\nE\n")).toBe(3);
+    expect(singableLines("P1\n: 0 4 0 a\n- 5\nP2\n: 6 4 0 a\n- 11\nP1\n: 12 4 0 b\nE\n")).toBe(2);
   });
 });

@@ -33,7 +33,7 @@ import { LEVEL } from "./web/roundSetup";
 import { audioSession } from "./web/audioSession";
 import { bestOf, readSolo, recordId, saveSolo, withRun, type SoloState } from "./web/solo";
 import { startSoloRound } from "./web/soloRound";
-import { MAX_MEDLEY, medley, MIN_MEDLEY, shorten, type MedleyPart } from "./web/medley";
+import { MAX_MEDLEY, medley, MIN_MEDLEY, shorten, singableLines, type MedleyPart } from "./web/medley";
 import { usePreview } from "./web/preview";
 import { practiceSong, webSongs, type WebSong } from "./web/songs";
 import { applySync, runSyncCheck } from "./web/syncCheck";
@@ -76,7 +76,8 @@ export function WebApp() {
   const [mode, setMode] = useState<PlayMode>("duel");
   /** Party i to lag, eller hver for seg. */
   const [partyTeams, setPartyTeams] = useState(true);
-  const most = maxSingers(mode, partyTeams);
+  /** Så mange kan synge `song` samtidig i spillemåten. */
+  const mostFor = (song: WebSong | undefined, how: PlayMode = mode) => maxSingers(how, partyTeams, song && singableLines(song.txt));
   /** Poeng, lag og hvem som har sunget, siden kvelden startet. */
   const [evening, setEvening] = useState(readEvening);
   useEffect(() => saveEvening(evening), [evening]);
@@ -200,7 +201,8 @@ export function WebApp() {
     setView({ v: "game", n: ++games.current, feed, practice, ...more });
   };
 
-  const here = () => room.roster.players.filter((p) => p.player.connected).map((p) => p.player.id);
+  /** De som kan synge: her nå, eller nettopp falt ut (mobilen kobler seg på igjen). */
+  const here = () => room.roster.present.map((p) => p.player.id);
 
   /** Kalles rett fra klikket: lydkonteksten må lages før første `await` (Safari). */
   const startRoom = async (song: WebSong | undefined, singers: string[], practice: boolean, team: TeamId = 0, match?: Match, rematch?: Cup) => {
@@ -239,7 +241,7 @@ export function WebApp() {
               for (const id of ids) room.roster.fulfil(id);
               if (match && cupBefore.current) void stepCup(cupBefore.current, reportOf(match, results)).then(cupStepped, round.report);
               // Får ikke alle plass samtidig, er det noen andre sin tur.
-              if (!match && here().length > most) setChosen(null);
+              if (!match && here().length > mostFor(song, how === "duel" ? mode : how)) setChosen(null);
               if (party) vote.begin(ballotFor(party, players, here()));
             },
       }),
@@ -402,7 +404,7 @@ export function WebApp() {
         room={room}
         evening={evening}
         mode={mode}
-        partyTeams={partyTeams}
+        most={mostFor(mix ? potpourri : chosenSong())}
         onMove={(id) => setEvening((e) => moveToOtherTeam(e, id))}
         onShuffle={() => setEvening((e) => shuffleTeams(e, here()))}
         turns={turns}
@@ -416,7 +418,10 @@ export function WebApp() {
         onStart={(singers) => {
           // Rekkefølgen fra oppsettet: den øverste står til venstre.
           if (match) void startRoom(chosenSong(), match.ids, false, 0, match.match);
-          else void startRoom(mix ? potpourri : chosenSong(), singers, false, teamTurn(evening, here()));
+          else {
+            const still = here();
+            void startRoom(mix ? potpourri : chosenSong(), singers.filter((id) => still.includes(id)), false, teamTurn(evening, still));
+          }
         }}
       />
     );
@@ -544,16 +549,18 @@ export function WebApp() {
     const quizNext = sound.setup.autoQuiz && !alone && !g.match && !g.practice && ids.length > 0;
     // «Syng igjen» gjelder dem som fortsatt er her.
     const again = () => {
+      const still = here();
       if (g.match) {
         // Omkampen erstatter resultatet som står.
-        if (lastSingers.current.some((id) => !ids.includes(id)) || !cupBefore.current) return back();
+        if (lastSingers.current.some((id) => !still.includes(id)) || !cupBefore.current) return back();
         void startRoom(lastSong.current, lastSingers.current, false, 0, g.match, cupBefore.current);
         return;
       }
-      const left = lastSingers.current.filter((id) => ids.includes(id));
+      const left = lastSingers.current.filter((id) => still.includes(id));
       if (left.length >= minPlayers(mode)) void startRoom(lastSong.current, left, false);
       else back();
     };
+    const most = mostFor(lastSong.current);
     const nextTeam = teamTurn(evening, ids);
     const nextIds = mode === "teams" ? nextSingers(ids.filter((id) => evening.teamOf[id] === nextTeam), turns) : nextSingers(ids, turns, most);
     const next = alone || g.match || (mode !== "teams" && connected.length <= most) ? [] : connected.filter((p) => nextIds.includes(p.id));

@@ -9,8 +9,10 @@ export type PlayMode = (typeof MODES)[number];
 /** Flere enn dette får for korte strekk i stafetten. Samme grense som i `pass_mic.rs`. */
 const MAX_RELAY = 12;
 
-/** Fire får hver sin bane. Deler de linjene, får tolv være med, og deler de vinduet, eller er de på lag i party, får alle i rommet. */
-export const maxSingers = (mode: GameMode, partyTeams = false): number => (mode === "singAlong" || (mode === "party" && partyTeams) ? MAX_PLAYERS_PER_ROOM : mode === "passTheMic" ? MAX_RELAY : MAX_PLAYERS);
+/** Fire får hver sin bane. Deler de linjene, får tolv være med, men aldri flere enn det er linjer i salmen
+ *  (`lines`). Deler de vinduet, eller er de på lag i party, får alle i rommet. */
+export const maxSingers = (mode: GameMode, partyTeams = false, lines = MAX_RELAY): number =>
+  mode === "singAlong" || (mode === "party" && partyTeams) ? MAX_PLAYERS_PER_ROOM : mode === "passTheMic" ? Math.min(MAX_RELAY, lines) : MAX_PLAYERS;
 
 /** Så mange må være med for at spillemåten skal gi mening. */
 export const minPlayers = (mode: GameMode): number => (mode === "teams" || mode === "passTheMic" || mode === "party" ? 2 : 1);

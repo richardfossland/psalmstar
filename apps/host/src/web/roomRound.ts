@@ -6,6 +6,7 @@ import type { WebRound } from "./round";
 import type { WebRequest } from "./roundSetup";
 import { partyCue } from "./party";
 import { maxSingers } from "../screens/songs/singers";
+import { singableLines } from "./medley";
 import type { WebSong } from "./songs";
 
 /** Stafett: hva mobilen til en sanger skal si ved sangtid `t`. */
@@ -50,7 +51,7 @@ export interface RoomRoundOptions {
 /** `ctx` må være laget i klikket som startet runden (Safari krever det for lyd). */
 export async function startRoomRound(ctx: AudioContext, roster: Roster, o: RoomRoundOptions): Promise<WebRound> {
   const { song } = o;
-  const players = roster.prepareSingers(o.singers, maxSingers(o.mode, o.partyTeams));
+  const players = roster.prepareSingers(o.singers, maxSingers(o.mode, o.partyTeams, singableLines(song.txt)));
   const ids = players.map((p) => p.id);
   // Når linjene eller vinduet er felles, synger alle samme stemme.
   const shared = o.mode === "singAlong" || o.mode === "passTheMic" || o.mode === "party";

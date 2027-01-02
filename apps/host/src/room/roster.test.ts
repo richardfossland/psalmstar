@@ -353,3 +353,33 @@ it("avstemning: bare første stemme på et svar som finnes, teller", () => {
   vote("x");
   expect(chosen()).toBe("y");
 });
+
+describe("blunk i nettet", () => {
+  it("den som nettopp falt ut, regnes fortsatt som med", () => {
+    join("c1", "A");
+    join("c2", "B");
+    r.handle({ type: "playerDisconnected", conn: "c2" });
+    t += 19_000;
+    expect(r.present.map((p) => p.player.name)).toEqual(["A", "B"]);
+    t += 2_000;
+    expect(r.present.map((p) => p.player.name)).toEqual(["A"]);
+  });
+});
+
+describe("sanglista", () => {
+  const songs = [{ id: "a", title: "A", known: true }];
+  const lists = (conn: string) => to(conn).filter((m) => m.type === "songs").length;
+  beforeEach(() => {
+    r = new Roster({ send: (m) => sent.push(m), now: () => t, randomId: () => `id${++n}`, songs });
+  });
+  it("sendes bare ved første Join på en tilkobling", () => {
+    join("c1", "A");
+    join("c1", "A");
+    join("c1", "B");
+    expect(lists("c1")).toBe(1);
+    const { player, rejoinKey } = welcome("c1");
+    r.handle({ type: "playerDisconnected", conn: "c1" });
+    join("c2", "A", "stjerne", { playerId: player.id, key: rejoinKey });
+    expect(lists("c2")).toBe(1);
+  });
+});

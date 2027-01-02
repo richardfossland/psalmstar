@@ -19,6 +19,8 @@ const MAX_NAME = 14;
 export const PHONE_LATENCY_MS = 80;
 /** En mobil som har vært borte så lenge, vises ikke lenger. Plassen er der fortsatt når den kommer tilbake. */
 export const FORGET_MS = 3 * 60 * 1000;
+/** En mobil som falt ut for så kort tid siden, regnes fortsatt som med: den kobler seg på igjen av seg selv. */
+export const REJOIN_MS = 20_000;
 /** Så mange plasser huskes, med dem som er gått. Poengene følger plassen. */
 const MAX_REMEMBERED = 100;
 /** Flere frames enn dette i én pakke tas ikke imot (mobilen sender maks 50). */
@@ -126,6 +128,15 @@ export class Roster {
   /** De som er her, og de som nettopp ble borte. */
   get visible(): RoomPlayer[] {
     return this.players.filter((p) => p.goneAt === null || this.locked.has(p.player.id) || this.now() - p.goneAt < FORGET_MS);
+  }
+
+  isHere(p: RoomPlayer): boolean {
+    return p.goneAt === null || this.now() - p.goneAt < REJOIN_MS;
+  }
+
+  /** De som kan velges til å synge: her nå, eller nettopp falt ut. */
+  get present(): RoomPlayer[] {
+    return this.players.filter((p) => this.isHere(p));
   }
 
   // ---------- Fra reléet ----------
