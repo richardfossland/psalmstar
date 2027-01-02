@@ -242,3 +242,28 @@ describe("LiveSocket etter oppvåkning", () => {
     expect(sockets).toHaveLength(1);
   });
 });
+
+describe("ClockSync.tick", () => {
+  it("pinger tett til ti svar er samlet, så hvert 25. sekund", () => {
+    vi.useFakeTimers();
+    let pings = 0;
+    const clock: ClockSync = new ClockSync(
+      (m) => {
+        pings++;
+        if (m.type === "ping") setTimeout(() => clock.pong(m.id, Date.now()), 10);
+        return true;
+      },
+      () => Date.now(),
+    );
+    const timer = setInterval(() => clock.tick(), 5000);
+    vi.advanceTimersByTime(51_000);
+    expect(pings).toBe(10);
+    vi.advanceTimersByTime(54_000);
+    expect(pings).toBe(12);
+    clock.reset();
+    vi.advanceTimersByTime(15_000);
+    expect(pings).toBe(15);
+    clearInterval(timer);
+    vi.useRealTimers();
+  });
+});

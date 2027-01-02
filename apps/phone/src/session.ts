@@ -102,12 +102,19 @@ export class PhoneSession {
       if (document.visibilityState !== "visible") return;
       this.mic.wake();
       this.socket?.nudge();
+      // Klokka kan ha stått stille mens mobilen sov.
+      if (this.joined) this.measure();
       void this.keepAwake();
     });
     for (const type of ["online", "pageshow", "focus"]) window.addEventListener(type, () => this.socket?.nudge());
     if (this.tabs) this.tabs.onmessage = () => this.stepDown();
     setInterval(() => this.flush(), 100);
-    setInterval(() => this.joined && this.sync.ping(), 5000);
+    setInterval(() => {
+      if (!this.joined) return;
+      // Tett bare når tonene skal stemples. Ellers får rommet hvile.
+      if (SENDS.has(this.screen.value.screen)) this.sync.ping();
+      else this.sync.tick();
+    }, 5000);
   }
 
   setCode(raw: string): boolean {
@@ -310,6 +317,11 @@ export class PhoneSession {
       rejoin: s.key && s.playerId ? { playerId: s.playerId, key: s.key } : null,
     });
     // Verten kan være lastet på nytt, og da er klokka dens en annen.
+    this.measure();
+  }
+
+  /** Ny måleserie: de gamle tallene kastes, og pingene kommer tett. */
+  private measure(): void {
     this.sync.reset();
     for (let i = 0; i < 10; i++) setTimeout(() => this.sync.ping(), i * 100);
   }
