@@ -200,7 +200,7 @@
         ],
         [
           "Hva lagres om elevene?",
-          "Lyden blir på mobilen. Navn og toner går via serveren vår til storskjermen og lagres ikke der. Poengene ligger i denne fanen til den lukkes."
+          "Lyden blir på mobilen. Navn og toner går via serveren vår til storskjermen og lagres ikke der. Navn og poeng huskes på storskjermmaskinen i tre timer."
         ]
       ]
     }

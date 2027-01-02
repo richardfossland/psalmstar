@@ -22,13 +22,18 @@ const tick = (ms = 0) => vi.advanceTimersByTimeAsync(ms);
 
 describe("storskjermens rom", () => {
   let room: HostRoom;
+  /** En ny fane har tom sessionStorage, men samme localStorage. */
+  let newTab: () => void;
   beforeEach(() => {
     vi.useFakeTimers();
     sockets.length = 0;
     vi.stubGlobal("WebSocket", FakeWs);
     vi.stubGlobal("location", { protocol: "https:", host: "t", origin: "https://t" });
     const kept = new Map<string, string>();
-    vi.stubGlobal("sessionStorage", { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => kept.set(k, v), removeItem: (k: string) => kept.delete(k) });
+    const store = (m: Map<string, string>) => ({ getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => m.set(k, v), removeItem: (k: string) => m.delete(k) });
+    newTab = () => vi.stubGlobal("sessionStorage", store(new Map()));
+    vi.stubGlobal("sessionStorage", store(kept));
+    vi.stubGlobal("localStorage", store(new Map()));
     room = new HostRoom();
   });
   afterEach(() => {
@@ -81,5 +86,42 @@ describe("storskjermens rom", () => {
     answer = 403;
     await refuse(1);
     expect(room.code.value).toBe("NYTT");
+  });
+
+  const rooms = (...codes: string[]) => vi.fn().mockImplementation(async () => made(codes.shift()!));
+
+  it("tar opp igjen rommet i en ny fane, så lenge det er under tre timer siden", async () => {
+    vi.stubGlobal("fetch", rooms("ABCD", "NYTT"));
+    await room.start();
+    room.stop();
+    await tick(2 * 60 * 60_000);
+    newTab();
+    room = new HostRoom();
+    await room.start();
+    expect(room.code.value).toBe("ABCD");
+  });
+
+  it("lager nytt rom når det har gått mer enn tre timer", async () => {
+    vi.stubGlobal("fetch", rooms("ABCD", "NYTT"));
+    await room.start();
+    room.stop();
+    await tick(3 * 60 * 60_000 + 60_000);
+    newTab();
+    room = new HostRoom();
+    await room.start();
+    expect(room.code.value).toBe("NYTT");
+  });
+
+  it("en fane som er overtatt, sletter ikke rommet for den som tok det", async () => {
+    vi.stubGlobal("fetch", rooms("ABCD", "NYTT"));
+    await room.start();
+    const old = sockets.at(-1)!;
+    old.onclose?.({ code: 4000 });
+    expect(room.status.value).toBe("replaced");
+    newTab();
+    const next = new HostRoom();
+    await next.start();
+    expect(next.code.value).toBe("ABCD");
+    next.stop();
   });
 });

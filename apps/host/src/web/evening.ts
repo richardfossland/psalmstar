@@ -1,6 +1,8 @@
-// Kvelden samlet: toppliste, lag og hva som er sunget. Lever bare i denne fanen, og sendes aldri noe sted.
+// Kvelden samlet: toppliste, lag og hva som er sunget. Lagres bare i denne nettleseren (se `kept.ts`), og
+// sendes aldri noe sted.
 // Poengene kommer ferdige fra Rust; her legges de bare sammen.
 import type { GameMode, PhoneScreen, Player, PlayerResult } from "@psalmstar/protocol";
+import { keep, kept } from "./kept";
 
 export type TeamId = 0 | 1;
 
@@ -191,13 +193,13 @@ export function teamTurn(e: Evening, here: readonly string[]): TeamId {
   return here.some((id) => e.teamOf[id] === first) ? first : first === 0 ? 1 : 0;
 }
 
-// ---------- Lagring, så en omlasting ikke sletter kvelden ----------
+// ---------- Lagring, så en omlasting eller en lukket fane ikke sletter kvelden ----------
 
-const STORE = "psalmstar.kveld";
+const STORE = "psalmstar.kveld" as const;
 
 export function readEvening(): Evening {
   try {
-    const e = JSON.parse(sessionStorage.getItem(STORE) ?? "null") as Evening | null;
+    const e = JSON.parse(kept(STORE) ?? "null") as Evening | null;
     return e && Array.isArray(e.singers) && Array.isArray(e.sung) && e.teams?.length === 2 && e.teamOf ? e : NEW_EVENING;
   } catch {
     return NEW_EVENING;
@@ -205,9 +207,5 @@ export function readEvening(): Evening {
 }
 
 export function saveEvening(e: Evening): void {
-  try {
-    sessionStorage.setItem(STORE, JSON.stringify(e));
-  } catch {
-    /* uten lagring varer kvelden til siden lastes på nytt */
-  }
+  keep(STORE, JSON.stringify(e));
 }
