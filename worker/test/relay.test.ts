@@ -282,6 +282,9 @@ describe("vert borte", () => {
     host.ws.close(1000);
     await phone.next(); // hostStatus false
 
+    // Alarmen rydder også, og testfristen for døde er like kort (1 s): si fra at mobilen lever, som ekte mobiler gjør.
+    phone.send("ping");
+    expect(await phone.next()).toBe("pong");
     const stub = env.ROOM.get(env.ROOM.idFromName(room.code));
     await runDurableObjectAlarm(stub); // fristen (1 s) er ikke ute
     expect(await phone.quiet(20)).toBe(0);
