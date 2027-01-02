@@ -13,6 +13,8 @@ declare namespace Cloudflare {
     RATE_LIMIT_OVERRIDE?: string;
     /** Bare i tester: overstyrer hvor lenge en tilkobling kan være stille før den regnes som død (ms). */
     DEAD_AFTER_MS_OVERRIDE?: string;
+    /** Bare i tester: overstyrer hvor lenge en mobil kan stå uten `Join` før den må vike i et fullt rom (ms). */
+    UNJOINED_MS_OVERRIDE?: string;
   }
 }
 interface Env extends Cloudflare.Env {}
