@@ -27,3 +27,12 @@ it("viser alltid hvor bibelverset står, og aldri noe sted for tøys", () => {
   expect(remarkOn("verse")!.source).toMatch(/\d+,\d+$/);
   expect(remarkOn("combo10")!.source).toBe("");
 });
+
+it("sier ikke «dere» til den som synger alene", () => {
+  for (const [event, lines] of Object.entries(commentary.replikker)) {
+    const said = lines.map(() => pickLine(event, Math.random, true)).filter((l) => l !== null);
+    for (const l of said) expect(l).not.toMatch(/\bdere(s)?\b/i);
+  }
+  for (const l of commentary.tilFlere) expect(Object.values(commentary.replikker).flat(), l).toContain(l);
+  expect(remarkOn("silence", true)).not.toBeNull();
+});

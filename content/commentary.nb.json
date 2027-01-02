@@ -1,5 +1,5 @@
 {
-  "_kommentar": "Kommentatoren i spillet. Høyst 58 tegn per replikk, så den står på én linje. Frekk tone: alle kirketradisjoner kan ertes, men ingen replikk peker ut én sanger. `vers` er ekte bibelvers som kommer på skift med replikkene. De er ordrette utdrag fra 1930-oversettelsen (bare første bokstav er gjort stor), og skal aldri feilsiteres. Når noe skjer, avgjøres i crates/psalmstar-core/src/commentary.rs.",
+  "_kommentar": "Kommentatoren i spillet. Høyst 58 tegn per replikk, så den står på én linje. Frekk tone: alle kirketradisjoner kan ertes, men ingen replikk peker ut én sanger. `vers` er ekte bibelvers som kommer på skift med replikkene. De er ordrette utdrag fra 1930-oversettelsen (bare første bokstav er gjort stor), og skal aldri feilsiteres. `tilFlere` er replikkene som snakker til et helt rom, og som ikke vises når noen synger solo. Når noe skjer, avgjøres i crates/psalmstar-core/src/commentary.rs.",
   "replikker": {
     "combo10": [
       "Nå hørte de dere helt ned på kirkekaffen.",
@@ -73,6 +73,15 @@
       "Ny forsanger! Den forrige får bære stoler."
     ]
   },
+  "tilFlere": [
+    "Nå hørte de dere helt ned på kirkekaffen.",
+    "Gospeldirigenten peker på dere. Det er bra.",
+    "Vi savner stemmene deres. Syng ut!",
+    "Er dette høymessen, eller har alle sovnet?",
+    "Lovsangslederen sier «bare dere nå». Ingen svarer.",
+    "Fint kor. Synd at det er usynlig.",
+    "Nå bytter dere plass på benken."
+  ],
   "vers": [
     {
       "tekst": "Syng for Herren en ny sang, syng for Herren, all jorden!",
