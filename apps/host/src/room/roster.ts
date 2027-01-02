@@ -23,6 +23,11 @@ export const FORGET_MS = 3 * 60 * 1000;
 const MAX_REMEMBERED = 100;
 /** Flere frames enn dette i én pakke tas ikke imot (mobilen sender maks 50). */
 const MAX_FRAMES = 100;
+/** Frames per sekund fra én spiller (mobilen sender 50). Bøtta rommer det som hoper seg opp når nettet hikker. */
+const FRAMES_PER_SEC = 150;
+const FRAME_BURST = 600;
+/** Tegn i ett sammensatt tegn (familie-emoji er sju), så ett «tegn» ikke kan fylle hele skjermen. */
+const MAX_CLUSTER = 14;
 
 export interface RoomPlayer {
   player: Player;
@@ -51,12 +56,35 @@ export interface RosterOptions {
   songs?: readonly WishSong[];
 }
 
-/** Navn fra en mobil: uten styretegn, uten doble mellomrom, og kort nok til skjermen. */
+/** Det brukeren ser på som ett tegn. Uten `Intl.Segmenter` telles kodepunkter. */
+function graphemes(s: string): string[] {
+  if (typeof Intl.Segmenter !== "function") return [...s];
+  return Array.from(new Intl.Segmenter("nb").segment(s), (x) => x.segment);
+}
+
+/** Skjøten i sammensatte emoji og merkene i flagg beholdes. Andre styretegn og mellomrom blir til ett mellomrom. */
+const JUNK =
+  /(?<=\p{Extended_Pictographic}[\uFE0F\u{1F3FB}-\u{1F3FF}]*)\u200D(?=\p{Extended_Pictographic})|(?<=\u{1F3F4}[\u{E0020}-\u{E007F}]*)[\u{E0020}-\u{E007F}]|([\p{C}\p{Z}\s\u115F\u1160\u2800\u3164\uFFA0]+)/gu;
+const INVISIBLE = /^[\p{Default_Ignorable_Code_Point}\p{M}\p{C}\p{Z}\s]*$/u;
+
+const cut = (s: string, n: number): string => graphemes(s).slice(0, n).join("").trim();
+
+/** Navn fra en mobil: uten styretegn, uten doble mellomrom, synlig, og kort nok til skjermen. */
 export function cleanName(raw: unknown): string {
   if (typeof raw !== "string") return "";
-  const s = raw.normalize("NFC").replace(/[\p{C}\p{Z}\s]+/gu, " ").trim();
-  return [...s].slice(0, MAX_NAME).join("").trim();
+  const s = raw
+    .slice(0, 500)
+    .normalize("NFC")
+    .replace(JUNK, (m: string, junk?: string) => (junk ? " " : m))
+    .replace(/(\p{M}{2})\p{M}+/gu, "$1")
+    .trim();
+  const name = cut(graphemes(s).filter((g) => [...g].length <= MAX_CLUSTER).join(""), MAX_NAME);
+  return INVISIBLE.test(name) ? "" : name;
 }
+
+/** `name` med nummer `n` bak, innenfor lengden. */
+const numbered = (name: string, n: number): string => (n < 2 ? name : `${cut(name, MAX_NAME - ` ${n}`.length)} ${n}`);
+const same = (a: string, b: string): boolean => a.toLocaleLowerCase("nb") === b.toLocaleLowerCase("nb");
 
 /**
  * Frames fra nettet er data vi ikke stoler på: alt som ikke er endelige tall, kastes, og
@@ -79,6 +107,8 @@ export class Roster {
   players: RoomPlayer[] = [];
   /** Spillere som synger nå, og ikke skal glemmes selv om de faller ut. */
   private locked = new Set<string>();
+  /** Hvor mange frames hver spiller har igjen å sende. */
+  private readonly budget = new WeakMap<RoomPlayer, { tokens: number; at: number }>();
   /** Forsinkelsen nye mobiler starter med. Lydsjekken legger til det høyttaleren bruker. */
   startLatencyMs = PHONE_LATENCY_MS;
   private readonly frameListeners = new Set<(frames: readonly PitchFrame[]) => void>();
@@ -159,11 +189,49 @@ export class Roster {
       }
       case "frames": {
         const p = this.byConn(conn);
-        if (!p) return;
-        const frames = cleanFrames(msg.frames, p.player.id);
+        // Bare mens storskjermen faktisk hører på denne spilleren.
+        if (!p || (p.screen.screen !== "singing" && p.screen.screen !== "listening")) return;
+        const frames = this.withinBudget(p, cleanFrames(msg.frames, p.player.id));
         if (frames.length) for (const l of this.frameListeners) l(frames);
       }
     }
+  }
+
+  private withinBudget(p: RoomPlayer, frames: PitchFrame[]): PitchFrame[] {
+    const now = this.now();
+    const b = this.budget.get(p) ?? { tokens: FRAME_BURST, at: now };
+    b.tokens = Math.min(FRAME_BURST, b.tokens + (Math.max(0, now - b.at) * FRAMES_PER_SEC) / 1000);
+    b.at = now;
+    this.budget.set(p, b);
+    const ok = frames.slice(0, Math.floor(b.tokens));
+    b.tokens -= ok.length;
+    return ok;
+  }
+
+  /**
+   * To som er her, skal ikke hete det samme: den som kom sist får « 2», « 3» …
+   * Navn til dem som nettopp falt ut, holdes av til de kommer tilbake.
+   */
+  private uniqueName(base: string, p: RoomPlayer | undefined): string {
+    const others = this.visible.filter((q) => q !== p);
+    if (p) {
+      // Har vi alt et nummer på dette navnet, beholder vi det.
+      const own = p.player.name;
+      const n = Number(/ (\d+)$/.exec(own)?.[1] ?? 1);
+      const taken = others.some((q) => q.conn !== null && same(q.player.name, own));
+      if (!taken && (same(own, base) || same(own, numbered(base, n)))) return numbered(base, same(own, base) ? 1 : n);
+    }
+    let n = 1;
+    while (others.some((q) => same(q.player.name, numbered(base, n)))) n++;
+    return numbered(base, n);
+  }
+
+  /** «Sanger 2», eller neste ledige nummer. */
+  private freeFallback(n: number): string {
+    const make = this.opts.fallbackName;
+    if (!make) return "?";
+    while (this.visible.some((q) => same(q.player.name, make(n)))) n++;
+    return make(n);
   }
 
   private join(conn: string, msg: Extract<ClientMessage, { type: "join" }>): void {
@@ -180,7 +248,7 @@ export class Roster {
     if (p) {
       p.goneAt = null;
       if (used.has(p.petal)) p.petal = freePetal(); // noen tok feltet imens
-      p.player = { ...p.player, connected: true, name: name || p.player.name };
+      p.player = { ...p.player, connected: true, name: this.uniqueName(name || p.player.name, p) };
     } else {
       if (others.length >= MAX_PLAYERS_PER_ROOM) {
         this.opts.send({ type: "kick", conn }); // reléet slipper egentlig ikke inn flere enn dette
@@ -196,7 +264,7 @@ export class Roster {
       p = {
         player: {
           id: this.randomId(),
-          name: name || (this.opts.fallbackName?.(others.length + 1) ?? "?"),
+          name: name ? this.uniqueName(name, undefined) : this.freeFallback(others.length + 1),
           color: win.color,
           avatar: win.id,
           source: { kind: "phone" },
