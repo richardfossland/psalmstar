@@ -42,7 +42,8 @@ const kjor = (navn) => new Promise((ferdig) => {
   const klokke = setTimeout(() => p.kill(), 200_000);
   p.on("close", (kode) => {
     clearTimeout(klokke);
-    const feil = tekst.split("\n").filter((l) => /FEIL|Error:/.test(l) && !/^\s+'error: |konsoll/.test(l)), ok = !feil.length && kode === 0;
+    // «NotAllowedError: nei» er den nektede mikrofonen løypa lager selv.
+    const feil = tekst.split("\n").filter((l) => /FEIL|Error:/.test(l) && !/^\s+'error: |konsoll|NotAllowedError: nei/.test(l)), ok = !feil.length && kode === 0;
     console.log(`${ok ? "OK  " : "FEIL"} ${navn} (${Math.round((Date.now() - t0) / 1000)} s)`); if (!ok || process.env.ALT) console.log(tekst.trimEnd().replace(/^/gm, "     "));
     ferdig(ok);
   });

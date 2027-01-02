@@ -187,7 +187,7 @@ describe("fullt rom", () => {
     const r = await createRoom();
     const host = await openHost(r);
     const silent = await fill(r.code);
-    await pingFor(silent, 800);
+    await pingFor([host, ...silent], 800); // en taus vert regnes som borte
     const fresh = await openPlayer(r.code);
     await fresh.until(() => fresh.msgs.length > 0, "svar");
     expect(fresh.has((m) => m.type === "rejected")).toBe(false);

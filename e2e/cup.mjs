@@ -27,7 +27,7 @@ try{const code=await h.until("document.querySelector('.code')?.textContent");
   // Uavgjort: begge tause.
   sims.forEach(s=>s.notes=[]);await h.click("Velg salme");await sleep(300);await h.click("Alle");await sleep(150);await h.click("Alltid freidig");await sleep(300);await shot("velg");log("velg:",await txt(".go"));await h.click("Syng!");await fin();log("likt:",await txt(".team-points"));await h.click("Til turneringen");await sleep(300);log(await txt(".chosen"));await shot("likt");await h.click("Trekk lodd");await sleep(400);
   // Avbrutt kamp teller ikke. Omlasting beholder turneringen.
-  const before=await txt(".bracket");const r=await sing();await sleep(2500);await h.click("Til turneringen");await sleep(300);ok("avbrutt kamp teller ikke",before===await txt(".bracket"));
+  const before=await txt(".bracket");const r=await sing();await sleep(2500);await h.click("Til turneringen");await h.click("Trykk en gang til");await sleep(300);ok("avbrutt kamp teller ikke",before===await txt(".bracket"));
   h.cmd("Page.reload");await sleep(400);await h.cmd("Page.handleJavaScriptDialog",{accept:true});await sleep(1500);await h.until("document.querySelectorAll('.who li:not(.gone)').length===5",15000);await h.click("Kom i gang");await sleep(300);if(await has(".sync-stage"))await h.click("Hopp over");await sleep(500);ok("turneringen er der etter omlasting",before===await txt(".bracket"));
   // En faller fra.
   const g=sims.find(s=>s.name===r[1]);g.end();await sleep(900);log("borte:",await txt(".chosen"));await shot("borte");await h.click("Meld av ");await sleep(500);log(await txt(".chosen"));

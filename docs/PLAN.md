@@ -124,6 +124,8 @@ Fasene under erstatter fase 0–6 i «Faser og milepæler». Hver fase har et kr
 
 **Stabilitet (30. des.):** Plassen og poengene følger mobilen hele kvelden, også når den har vært låst lenge eller storskjermen må lage nytt rom. Stopper lyden, står sangklokka og skjermen sier fra. Feil i tegningen gir en vei tilbake, og en utdatert side ber om å bli lastet på nytt.
 
+**Kvalitetsrunde (2. jan.):** Det som sletter noe eller avbryter en salme, må trykkes to ganger. Omkamp i turneringen erstatter poengene fra forrige forsøk. Verten tar bare imot toner fra mobiler som synger eller er med i lydsjekken. Er rommet fullt, må tilkoblinger som aldri ble med, vike. To med samme navn får nummer. «Ny romkode» ligger under «Lyd og hjelp». Nettlesertestene ligger i `e2e/`. Åpent: om poengmotoren skal kreve klarere tone, så orgelet ikke gir poeng til den som tier (tallene står i `docs/TEST-W2.md`).
+
 **Klokke i W2:** Mellom mobil og vert er `PitchFrame.t` og `Pong.hostTime` vertens løpende klokke (`performance.now()`), ikke sangtid. Da holder synken fra sang til sang. Verten gjør tiden om til sangtid med `SongClock.songMsAtPerf`. Dette gjelder foran eldre tekst om klokker lenger ned.
 
 ### Beslutninger 29. des.: sangere, lyd og sanger

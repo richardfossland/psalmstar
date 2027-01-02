@@ -1,20 +1,23 @@
 // Liten CDP-driver: egen hodeløs Chrome per side, med falsk mikrofon.
 import { spawn } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 const CH = process.env.CHROME ?? (process.platform === "darwin" ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "google-chrome");
-let port = 9400 + Math.floor(Math.random() * 400);
+// Uansett hvordan løypa slutter, skal nettleseren lukkes. Ellers blir den stående og bruke maskinen.
+const apne = new Set(); process.on("exit", () => { for (const p of apne) p.kill("SIGKILL"); });
+for (const s of ["SIGINT", "SIGTERM"]) process.on(s, () => process.exit(1));
 export async function open(url, { w = 1280, h = 720, mobile = false, wav, extra = [], init } = {}) {
-  const p = port++;
   const dir = mkdtempSync(join(tmpdir(), "ss-"));
-  const proc = spawn(CH, ["--headless=new", `--remote-debugging-port=${p}`, `--user-data-dir=${dir}`, "--no-first-run", "--mute-audio", "--disable-features=AudioServiceSandbox",
-    `--window-size=${w},${h}`, "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", ...(wav ? [`--use-file-for-fake-audio-capture=${wav}`] : []), ...extra, "about:blank"], { stdio: "ignore" });
+  const proc = spawn(CH, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run", "--mute-audio", "--disable-features=AudioServiceSandbox",
+    `--window-size=${w},${h}`, "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", ...(wav ? [`--use-file-for-fake-audio-capture=${wav}`] : []), ...extra, "about:blank"], { stdio: "ignore" }); apne.add(proc); proc.on("exit", () => apne.delete(proc));
   let t;
   for (let i = 0; i < 100 && !t; i++) {
     await new Promise((r) => setTimeout(r, 100));
-    try { t = (await (await fetch(`http://127.0.0.1:${p}/json`)).json()).find((x) => x.type === "page"); } catch {}
+    // Chrome velger en ledig port selv og skriver den i profilmappa.
+    try { const p = readFileSync(join(dir, "DevToolsActivePort"), "utf8").split("\n")[0]; t = (await (await fetch(`http://127.0.0.1:${p}/json`)).json()).find((x) => x.type === "page"); } catch {}
   }
+  if (!t) throw new Error("Chrome startet ikke");
   const ws = new WebSocket(t.webSocketDebuggerUrl);
   await new Promise((r) => (ws.onopen = r));
   let id = 0; const wait = new Map(); const logs = [];
