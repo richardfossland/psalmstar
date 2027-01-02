@@ -15,11 +15,11 @@
     "@psalmstar/room": "workspace:*",
     "@tauri-apps/api": "^2.13.0",
     "pixi.js": "^8.24.0",
-    "preact": "^10.27.0",
+    "preact": "^11.3.0",
     "qrcode-generator": "^2.0.4"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.0",
-    "vite": "^8.0.0"
+    "vite": "^8.4.6"
   }
 }

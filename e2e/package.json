@@ -4,6 +4,6 @@
   "type": "module",
   "description": "Nettlesertester: hele kvelder mot en lokal server, med simulerte mobiler",
   "devDependencies": {
-    "playwright-core": "1.63.0"
+    "playwright-core": "1.66.1"
   }
 }

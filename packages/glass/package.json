@@ -7,7 +7,7 @@
   "types": "src/index.ts",
   "scripts": { "typecheck": "tsc -p ." },
   "dependencies": {
-    "@fontsource/alegreya-sans": "^5.0.0",
-    "@fontsource/grenze-gotisch": "^5.0.0"
+    "@fontsource/alegreya-sans": "^6.0.3",
+    "@fontsource/grenze-gotisch": "^6.0.3"
   }
 }

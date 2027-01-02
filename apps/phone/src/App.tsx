@@ -22,7 +22,7 @@ export class Crashed extends Component<{ children: ComponentChildren }, { failed
   override render({ children }: { children: ComponentChildren }) {
     if (!this.state.failed) return children;
     return (
-      <main class="page center" role="alert">
+      <div class="page center" role="alert">
         <h1 class="heading gap">{text.feil.tittel}</h1>
         <p>{text.feil.tekst}</p>
         <div class="bottom">
@@ -30,7 +30,7 @@ export class Crashed extends Component<{ children: ComponentChildren }, { failed
             {text.lastPaaNytt}
           </button>
         </div>
-      </main>
+      </div>
     );
   }
 }
