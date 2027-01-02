@@ -104,7 +104,7 @@ export class PhoneSession {
       this.socket?.nudge();
       void this.keepAwake();
     });
-    window.addEventListener("online", () => this.socket?.nudge());
+    for (const type of ["online", "pageshow", "focus"]) window.addEventListener(type, () => this.socket?.nudge());
     if (this.tabs) this.tabs.onmessage = () => this.stepDown();
     setInterval(() => this.flush(), 100);
     setInterval(() => this.joined && this.sync.ping(), 5000);

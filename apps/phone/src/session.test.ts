@@ -5,6 +5,7 @@ import { PhoneSession } from "./session";
 const fake = vi.hoisted(() => ({
   sockets: [] as { say: (m: unknown) => void; stopped: boolean }[],
   micStops: 0,
+  nudges: 0,
 }));
 
 vi.mock("./mic", () => ({
@@ -36,7 +37,9 @@ vi.mock("@psalmstar/room", () => ({
     send() {
       return true;
     }
-    nudge() {}
+    nudge() {
+      fake.nudges++;
+    }
   },
 }));
 
@@ -44,16 +47,20 @@ const welcome = { type: "welcome", protocolVersion: 1, rejoinKey: "k", player: {
 
 describe("PhoneSession", () => {
   let released: number;
+  let heard: Record<string, () => void>;
 
   beforeEach(() => {
     fake.sockets = [];
     fake.micStops = 0;
+    fake.nudges = 0;
     released = 0;
+    heard = {};
+    const listen = (type: string, f: () => void) => void (heard[type] = f);
     const store = new Map<string, string>();
     vi.stubGlobal("localStorage", { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) });
     vi.stubGlobal("location", { hash: "#KXBR", protocol: "https:", host: "t" });
-    vi.stubGlobal("window", { addEventListener() {} });
-    vi.stubGlobal("document", { addEventListener() {} });
+    vi.stubGlobal("window", { addEventListener: listen });
+    vi.stubGlobal("document", { addEventListener: listen, visibilityState: "visible" });
     vi.stubGlobal("navigator", {
       wakeLock: { request: async () => ({ released: false, release: async () => void released++ }) },
     });
@@ -83,5 +90,11 @@ describe("PhoneSession", () => {
     expect(fake.sockets[0]!.stopped).toBe(true);
     expect(fake.sockets[1]!.stopped).toBe(false);
     expect(second.step.value).toBe("soundcheck");
+  });
+
+  it.each(["visibilitychange", "online", "pageshow", "focus"])("sjekker forbindelsen ved %s", async (type) => {
+    await joined();
+    heard[type]!();
+    expect(fake.nudges).toBe(1);
   });
 });
