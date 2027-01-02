@@ -1,6 +1,6 @@
 import type { GameMode, Player } from "@psalmstar/protocol";
 import { beforeAll, describe, expect, it } from "vitest";
-import { addQuiz, addRound, assignTeams, awards, finaleScreens, moveToOtherTeam, NEW_EVENING, readEvening, redoRound, saveEvening, shuffleTeams, standings, teamTurn, turnsOf, type Evening, type TeamId } from "./evening";
+import { addQuiz, addRound, assignTeams, awards, finaleScreens, moveToOtherTeam, NEW_EVENING, readEvening, redoRound, saveEvening, shuffleTeams, standings, teamTurn, turnsOf, undoRound, type Evening, type TeamId } from "./evening";
 
 const player = (id: string): Player => ({ id, name: id.toUpperCase(), color: "#fff", avatar: "fisk", source: { kind: "phone" }, latencyMs: 0, connected: true });
 const sing = (e: Evening, scores: Record<string, number>, o: { mode?: GameMode; team?: TeamId; together?: number; songIds?: string[] } = {}) =>
@@ -115,4 +115,16 @@ it("mobilene i avslutningen får poengene med det som er talt opp", () => {
   const e = sing(NEW_EVENING, { a: 100, b: 300 });
   expect(finaleScreens(e, "t")[0]).toEqual(["b", { screen: "result", score: 300, title: "t", place: 1 }]);
   expect(finaleScreens(addQuiz(e, [player("a")]), "t")[0]![1]).toMatchObject({ score: 350, place: 1 });
+});
+
+describe("omkamp som avbrytes", () => {
+  it("tar poengene fra kampen ut igjen, men beholder quizen", () => {
+    const before = sing(NEW_EVENING, { c: 1000 });
+    const after = addQuiz(sing(before, { a: 5000, b: 7000 }, { songIds: ["t"] }), [{ id: "a", name: "A", avatar: "fisk", color: "#fff" }]);
+    const undone = undoRound(after, before);
+    expect(undone.singers).toEqual(before.singers);
+    expect(undone.sung).toEqual(["s"]);
+    expect(undone.quiz).toEqual(after.quiz);
+    expect(turnsOf(sing(undone, { a: 1, b: 2 })).get("a")).toBe(1);
+  });
 });

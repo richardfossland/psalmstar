@@ -26,7 +26,7 @@ import { Sure, useWakeLock } from "./ui";
 import { ballotFor } from "./web/party";
 import { useVote } from "./web/useVote";
 import { uiText } from "./uiText";
-import { addQuiz, addVote, addRound, assignTeams, finaleScreens, moveToOtherTeam, NEW_EVENING, readEvening, redoRound, saveEvening, shuffleTeams, standings, teamTurn, turnsOf, type TeamId } from "./web/evening";
+import { addQuiz, addVote, addRound, assignTeams, finaleScreens, moveToOtherTeam, NEW_EVENING, readEvening, redoRound, saveEvening, shuffleTeams, standings, teamTurn, turnsOf, undoRound, type TeamId } from "./web/evening";
 import { drawCup, matchOf, nextMatch, readCup, reportOf, saveCup, stepCup, type Cup, type Match } from "./web/cup";
 import { startRoomRound } from "./web/roomRound";
 import { LEVEL } from "./web/roundSetup";
@@ -253,6 +253,8 @@ export function WebApp() {
     if (rematch) {
       setCup(rematch);
       cupNow.current = rematch;
+      // Poengene fra kampen går ut sammen med resultatet, så de ikke telles igjen om omkampen avbrytes.
+      setEvening((k) => undoRound(k, before.current));
     }
     if (!practice) {
       lastSingers.current = singers;

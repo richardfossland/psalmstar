@@ -83,11 +83,11 @@ export function addRound(e: Evening, r: FinishedRound): Evening {
   };
 }
 
+/** Tar den siste salmen ut igjen. Quizen og avstemningene etter den står. */
+export const undoRound = (now: Evening, { singers, sung, teams }: Evening): Evening => ({ ...now, singers, sung, teams });
+
 /** Omkamp i turneringen: den nye salmen erstatter den forrige, så poengene ikke telles to ganger. */
-export function redoRound(now: Evening, before: Evening, r: FinishedRound): Evening {
-  const { singers, sung, teams } = addRound(before, r);
-  return { ...now, singers, sung, teams };
-}
+export const redoRound = (now: Evening, before: Evening, r: FinishedRound): Evening => addRound(undoRound(now, before), r);
 
 /** Så mye gir et riktig svar på topplista. Litt, for en god salme gir flere tusen. */
 export const QUIZ_BONUS = 250;
