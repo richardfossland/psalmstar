@@ -81,6 +81,8 @@ export class PhoneSession {
   private retries = 0;
   private retryTimer: ReturnType<typeof setTimeout> | undefined;
   private wakeLock: WakeLockSentinel | null = null;
+  /** Fanene på samme mobil. Den som sist ble med, beholder plassen. */
+  private readonly tabs = typeof BroadcastChannel === "function" ? new BroadcastChannel(STORE) : null;
   private readonly mic = new PhoneMic(
     (f, synced) => {
       const l = levelOf(f.rms);
@@ -103,6 +105,7 @@ export class PhoneSession {
       void this.keepAwake();
     });
     window.addEventListener("online", () => this.socket?.nudge());
+    if (this.tabs) this.tabs.onmessage = () => this.stepDown();
     setInterval(() => this.flush(), 100);
     setInterval(() => this.joined && this.sync.ping(), 5000);
   }
@@ -121,8 +124,11 @@ export class PhoneSession {
   async join(name: string, avatar: SymbolId): Promise<void> {
     this.saved.name = name.trim();
     this.saved.avatar = avatar;
+    const { playerId, key } = readSaved(); // en annen fane kan ha fått en nyere plass
+    if (key) Object.assign(this.saved, { playerId, key });
     this.save();
     if (!(await this.startMic())) return;
+    this.tabs?.postMessage("tatt over");
     this.voice = new VoiceCheck();
     this.heard.value = false;
     this.step.value = "soundcheck";
@@ -262,8 +268,35 @@ export class PhoneSession {
         if (m.code === "kicked") {
           delete this.saved.key;
           this.save();
+          this.release();
         }
     }
+  }
+
+  /** Mikrofonen av, og skjermen får sovne igjen. */
+  private release(): void {
+    this.micTry++; // et forsøk som pågår, skal ikke melde feil
+    this.mic.stop();
+    this.level.value = 0;
+    void this.wakeLock?.release().catch(() => {});
+    this.wakeLock = null;
+  }
+
+  /** En annen fane har blitt med. Vi slipper alt og står igjen på «bli med», uten å koble til igjen. */
+  private stepDown(): void {
+    if (this.step.value === "code" || this.step.value === "join") return;
+    clearTimeout(this.retryTimer);
+    this.socket?.stop();
+    this.socket = null;
+    this.joined = false;
+    this.release();
+    this.player.value = null;
+    this.rejected.value = null;
+    this.micError.value = null;
+    this.micLost.value = false;
+    this.wishing.value = false;
+    this.screen.value = { screen: "lobby" };
+    this.step.value = this.code.value ? "join" : "code";
   }
 
   private sendJoin(): void {
@@ -287,7 +320,7 @@ export class PhoneSession {
   }
 
   private async keepAwake(): Promise<void> {
-    if (this.step.value === "code" || this.step.value === "join") return;
+    if (this.step.value === "code" || this.step.value === "join" || this.rejected.value === "kicked") return;
     try {
       if (!this.wakeLock || this.wakeLock.released) this.wakeLock = await navigator.wakeLock.request("screen");
     } catch {

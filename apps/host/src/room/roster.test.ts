@@ -196,6 +196,7 @@ describe("sangere og frames", () => {
     r.handle({ type: "fromPlayer", conn: "x", msg: { type: "frames", frames } });
     expect(got).toEqual([]);
     join("c1", "A");
+    r.setScreen(r.players[0]!.player.id, { screen: "listening" });
     r.handle({ type: "fromPlayer", conn: "c1", msg: { type: "frames", frames } });
     expect(got).toEqual([{ ...frames[0], playerId: r.players[0]!.player.id }]);
   });
@@ -210,6 +211,98 @@ describe("sangere og frames", () => {
     expect(sent.at(-1)).toEqual({ type: "kick", conn: "c1" });
     join("c2", "A", "stjerne", { playerId: player.id, key: rejoinKey });
     expect(r.players[0]!.player.id).not.toBe(player.id);
+  });
+});
+
+describe("frames fra mobilen", () => {
+  const packet = (n: number) => Array.from({ length: n }, (_, i) => ({ playerId: "", t: i, midi: 60, clarity: 1, rms: 0.1 }));
+  const frames = (n: number) => r.handle({ type: "fromPlayer", conn: "c1", msg: { type: "frames", frames: packet(n) } });
+  let got: number;
+  beforeEach(() => {
+    got = 0;
+    r.onFrames((f) => (got += f.length));
+    join("c1", "A");
+  });
+  const sing = () => r.setScreen(r.players[0]!.player.id, { screen: "singing", songTitle: "X", singAlong: false, cue: null, message: null });
+
+  it("slippes bare inn mens spilleren synger eller blir lyttet til", () => {
+    frames(5);
+    r.setScreen(r.players[0]!.player.id, { screen: "result", score: 1, title: "", place: null });
+    frames(5);
+    expect(got).toBe(0);
+    sing();
+    frames(5);
+    r.setScreen(r.players[0]!.player.id, { screen: "listening" });
+    frames(5);
+    expect(got).toBe(10);
+  });
+  it("en ærlig mobil mister aldri noe, heller ikke etter et rykk på ti sekunder", () => {
+    sing();
+    for (let i = 0; i < 600; i++) {
+      t += 100;
+      frames(5);
+    }
+    t += 10_000;
+    for (let i = 0; i < 5; i++) frames(100);
+    expect(got).toBe(3500);
+  });
+  it("en flom kappes til 150 i sekundet etter bøtta", () => {
+    sing();
+    for (let i = 0; i < 100; i++) frames(100);
+    expect(got).toBe(600);
+    for (let i = 0; i < 100; i++) {
+      t += 100;
+      frames(100);
+    }
+    expect(got).toBe(600 + 1500);
+  });
+});
+
+describe("navn", () => {
+  const names = () => r.players.map((p) => p.player.name);
+  it("uten et eneste synlig tegn gir reservenavnet", () => {
+    for (const invisible of ["\u3164", "\u2800\u2800", "\u0301\u0301", "\u115F\uFFA0\u200D", "\u034F\uFE0F"])
+      expect(cleanName(invisible)).toBe("");
+    join("c1", "\u3164\u2800");
+    expect(names()).toEqual(["Sanger 1"]);
+  });
+  it("har høyst to merker per bokstav", () => {
+    expect(cleanName("a\u0300\u0301\u0302\u0303\u0304\u0305b")).toBe("à\u0301\u0302b");
+  });
+  it("holder sammensatte emoji hele, og teller dem som ett tegn", () => {
+    const family = "👨\u200D👩\u200D👧\u200D👦";
+    expect(cleanName(family)).toBe(family);
+    expect(cleanName("🏳️\u200D🌈 👩🏽\u200D🎤")).toBe("🏳️\u200D🌈 👩🏽\u200D🎤");
+    expect(cleanName("🏴\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}")).toHaveLength(14);
+    expect(cleanName(family.repeat(20))).toBe(family.repeat(14));
+    expect(cleanName("Per\u200DOla")).toBe("Per Ola");
+    expect(cleanName(Array(30).fill("👨").join("\u200D"))).toBe("");
+  });
+  it("to like navn får nummer, og beholder det etter ny tilkobling", () => {
+    join("c1", "Ola");
+    join("c2", "ola");
+    join("c3", "Ola");
+    expect(names()).toEqual(["Ola", "ola 2", "Ola 3"]);
+    const first = welcome("c1");
+    const second = welcome("c2");
+    r.handle({ type: "playerDisconnected", conn: "c1" });
+    r.handle({ type: "playerDisconnected", conn: "c2" });
+    join("c5", "ola", "stjerne", { playerId: second.player.id, key: second.rejoinKey });
+    join("c4", "Ola", "stjerne", { playerId: first.player.id, key: first.rejoinKey });
+    expect(names()).toEqual(["Ola", "ola 2", "Ola 3"]);
+  });
+  it("navnet til en som nettopp falt ut, holdes av", () => {
+    join("c1", "Ola");
+    const { player, rejoinKey } = welcome("c1");
+    r.handle({ type: "playerDisconnected", conn: "c1" });
+    join("c2", "Ola");
+    join("c3", "Ola", "stjerne", { playerId: player.id, key: rejoinKey });
+    expect(names()).toEqual(["Ola", "Ola 2"]);
+  });
+  it("nummeret får plass innenfor lengden", () => {
+    join("c1", "x".repeat(14));
+    join("c2", "x".repeat(14));
+    expect(names()[1]).toBe(`${"x".repeat(12)} 2`);
   });
 });
 

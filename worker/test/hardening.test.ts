@@ -172,6 +172,46 @@ describe("keepalive og døde tilkoblinger", () => {
   });
 });
 
+describe("fullt rom", () => {
+  /** Holder dem i live med «ping» i så lenge. */
+  const pingFor = async (socks: Sock[], ms: number) => {
+    for (const end = Date.now() + ms; Date.now() < end; await sleep(200)) for (const s of socks) s.ws.send("ping");
+  };
+  const fill = async (code: string) => {
+    const socks: Sock[] = [];
+    for (let i = 0; i < MAX_PLAYERS_PER_ROOM; i++) socks.push(await openPlayer(code));
+    return socks;
+  };
+
+  it("tause tilkoblinger som bare pinger, må vike for en ny mobil", async () => {
+    const r = await createRoom();
+    const host = await openHost(r);
+    const silent = await fill(r.code);
+    await pingFor(silent, 800);
+    const fresh = await openPlayer(r.code);
+    await fresh.until(() => fresh.msgs.length > 0, "svar");
+    expect(fresh.has((m) => m.type === "rejected")).toBe(false);
+    await silent[0]!.until(() => silent[0]!.closed !== null, "eldste lukket");
+    expect(silent.filter((s) => s.closed !== null)).toHaveLength(1);
+    await host.until(() => host.has((m: RelayToHost) => m.type === "playerDisconnected"), "verten får beskjed");
+  });
+
+  it("den som har blitt med, må aldri vike", async () => {
+    const r = await createRoom();
+    const host = await openHost(r);
+    const joined = await fill(r.code);
+    for (const s of joined) s.ws.send(JSON.stringify(join));
+    await host.until(() => host.msgs.filter((m: any) => m.type === "fromPlayer").length === MAX_PLAYERS_PER_ROOM, "alle med");
+    for (const end = Date.now() + 800; Date.now() < end; await sleep(200)) {
+      host.ws.send("ping");
+      for (const s of joined) s.ws.send("ping");
+    }
+    const fresh = await openPlayer(r.code);
+    await fresh.until(() => fresh.has((m) => m.type === "rejected" && m.code === "roomFull"), "roomFull");
+    expect(joined.some((s) => s.closed !== null)).toBe(false);
+  });
+});
+
 describe("meldinger fra mobil", () => {
   it("videresender ikke ukjente typer eller feil form", async () => {
     const r = await createRoom();

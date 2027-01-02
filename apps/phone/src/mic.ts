@@ -16,6 +16,8 @@ export function micErrorOf(e: unknown): MicError {
 
 /** Kommer det ingen målinger på så lenge mens siden er synlig, har mikrofonen stoppet. */
 const SILENT_MS = 2500;
+/** iPhone kan dempe sporet etter låsing eller en samtale uten å si at det er slutt. Så lenge venter vi. */
+const MUTED_MS = 2000;
 
 export class PhoneMic {
   private ctx: AudioContext | null = null;
@@ -24,6 +26,8 @@ export class PhoneMic {
   private clock: OffsetClock | null = null;
   private offset: number | null = null;
   private lastFrame = 0;
+  /** Når sporet ble dempet, eller `null`. */
+  private mutedAt: number | null = null;
   private watch: ReturnType<typeof setInterval> | null = null;
 
   constructor(
@@ -46,7 +50,7 @@ export class PhoneMic {
     this.stop();
     const ctx = new AudioContext({ latencyHint: "interactive" });
     this.ctx = ctx;
-    void ctx.resume();
+    void ctx.resume().catch(() => {}); // `check` prøver igjen
     try {
       const mic = await openMic(ctx);
       // Ble vi stoppet eller startet på nytt imens, må denne mikrofonen slås av igjen.
@@ -72,7 +76,13 @@ export class PhoneMic {
       };
       node.attach("", clock, (f) => this.onFrame(f, this.offset !== null));
       node.connectFrom(mic.source);
-      mic.stream.getAudioTracks()[0]?.addEventListener("ended", () => this.lost());
+      const track = mic.stream.getAudioTracks()[0];
+      // Et spor vi har byttet ut, har ikke noe å si lenger.
+      const ours = (): boolean => this.mic === mic;
+      track?.addEventListener("ended", () => ours() && this.lost());
+      track?.addEventListener("mute", () => ours() && (this.mutedAt = performance.now()));
+      track?.addEventListener("unmute", () => ours() && (this.mutedAt = null));
+      this.mutedAt = track?.muted ? performance.now() : null;
       if (ctx.state !== "running") await ctx.resume();
       this.lastFrame = performance.now();
       this.watch = setInterval(() => this.check(), 1000);
@@ -92,6 +102,7 @@ export class PhoneMic {
   wake(): void {
     if (!this.ctx) return;
     this.lastFrame = performance.now(); // gi den en ny frist
+    if (this.mutedAt !== null) this.mutedAt = this.lastFrame;
     void this.ctx.resume().catch(() => {});
   }
 
@@ -102,15 +113,18 @@ export class PhoneMic {
     this.mic?.stop();
     void this.ctx?.close().catch(() => {});
     this.node = this.mic = this.ctx = this.clock = null;
+    this.mutedAt = null;
   }
 
   private check(): void {
     if (document.visibilityState !== "visible") {
       this.lastFrame = performance.now();
+      if (this.mutedAt !== null) this.mutedAt = this.lastFrame;
       return;
     }
     if (this.ctx && this.ctx.state !== "running") void this.ctx.resume().catch(() => {});
-    if (performance.now() - this.lastFrame > SILENT_MS) this.lost();
+    const now = performance.now();
+    if (now - this.lastFrame > SILENT_MS || (this.mutedAt !== null && now - this.mutedAt >= MUTED_MS)) this.lost();
   }
 
   private lost(): void {

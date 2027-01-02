@@ -363,9 +363,16 @@ describe("grenser", () => {
 
   it("ratebegrenser en mobil som flommer", async () => {
     const { phone, host } = await roomWithPlayer();
-    for (let i = 0; i < 200; i++) phone.send({ type: "ping", id: i, clientSent: i });
+    for (let i = 0; i < 400; i++) phone.send({ type: "ping", id: i, clientSent: i });
     expect(await phone.next()).toEqual({ type: "rejected", code: "tooMuchTraffic" });
     await host.until(() => host.msgs.some((m) => (m as RelayToHost).type === "playerDisconnected"), "disconnect");
+  });
+
+  it("tåler et rykk med meldinger etter et nettbrudd", async () => {
+    const { phone, host } = await roomWithPlayer();
+    for (let i = 0; i < 150; i++) phone.send({ type: "ping", id: i, clientSent: i });
+    await host.until(() => host.msgs.filter((m) => (m as RelayToHost).type === "fromPlayer").length >= 150, "alle 150");
+    expect(phone.msgs.some((m) => (m as ServerMessage).type === "rejected")).toBe(false);
   });
 
   it("ignorerer søppel og ukjente meldingstyper", async () => {

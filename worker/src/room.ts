@@ -14,15 +14,20 @@ import {
 } from "@psalmstar/protocol";
 import { isValidRoomCode, randomConnId, tokensEqual } from "./codes";
 
-/** Mobiler som sender oftere enn dette (meldinger per sekund) blir avvist med tooMuchTraffic. */
+/** Mobiler som over tid sender oftere enn dette (meldinger per sekund) blir avvist med tooMuchTraffic. */
 const DEFAULT_RATE_PER_SEC = 60;
+/** Så mange kan komme på en gang, f.eks. når nettet har hopet dem opp. */
+const DEFAULT_BURST = 200;
+/** Er rommet fullt, må en tilkobling som ikke har sendt `Join` etter så lenge (ms), vike for en ny. */
+const UNJOINED_MS = 15_000;
 /** Når et lukket rom ryddes helt bort (ms). Så lenge svarer det roomClosed. */
 const CLOSED_KEEP_MS = 10 * 60 * 1000;
 
-/** `at` = sist vi hørte fra tilkoblingen (ms). `gone` = vi har allerede meldt den borte. */
+/** `at` = sist vi hørte fra tilkoblingen (ms). `gone` = vi har allerede meldt den borte.
+ *  `since` = når mobilen koblet til. `joined` = en gyldig `Join` er sendt videre til verten. */
 type Attachment =
   | { role: "host"; at: number; gone?: true }
-  | { role: "player"; conn: string; at: number; gone?: true };
+  | { role: "player"; conn: string; at: number; since: number; joined?: true; gone?: true };
 
 /** Tilkoblinger som har vært stille så lenge regnes som døde (klienter sender "ping" hvert fjerde sekund, og tiden noteres hvert femte). */
 const DEAD_AFTER_MS = 75_000;
@@ -48,7 +53,7 @@ function validFromPlayer(msg: unknown): msg is ClientMessage {
 
 export class Room extends DurableObject<Env> {
   /** Ratebegrensning per tilkobling. Nullstilles av dvale, og det er greit. */
-  private windows = new WeakMap<WebSocket, { start: number; count: number }>();
+  private buckets = new WeakMap<WebSocket, { at: number; tokens: number }>();
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -142,7 +147,7 @@ export class Room extends DurableObject<Env> {
     const full = () => this.playerSockets().length >= MAX_PLAYERS_PER_ROOM;
     if (!reject && full()) {
       await this.sweepDead(Math.min(DEAD_WHEN_FULL_MS, this.deadAfter()));
-      if (full()) reject = "roomFull";
+      if (full() && !this.evictUnjoined()) reject = "roomFull";
     }
     if (reject) {
       // Vi må godta oppgraderingen for at mobilen skal få se koden.
@@ -153,7 +158,7 @@ export class Room extends DurableObject<Env> {
     }
 
     const conn = randomConnId();
-    server.serializeAttachment({ role: "player", conn, at: Date.now() } satisfies Attachment);
+    server.serializeAttachment({ role: "player", conn, at: Date.now(), since: Date.now() } satisfies Attachment);
     this.ctx.acceptWebSocket(server, [`p:${conn}`]);
     server.send(JSON.stringify({ type: "hostStatus", connected: this.hostSocket() !== null } satisfies ServerMessage));
     this.notifyHost({ type: "playerConnected", conn });
@@ -184,6 +189,11 @@ export class Room extends DurableObject<Env> {
     if (msg.type === "join" && msg.protocolVersion !== PROTOCOL_VERSION) {
       this.reject(ws, "wrongVersion");
       return;
+    }
+    // Merket ligger i vedlegget, så det overlever dvale. Leses på nytt: `touch` kan ha skrevet.
+    if (msg.type === "join" && this.hostSocket() !== null) {
+      const now = ws.deserializeAttachment() as Attachment;
+      if (now.role === "player" && !now.joined) ws.serializeAttachment({ ...now, joined: true });
     }
     this.notifyHost({ type: "fromPlayer", conn: att.conn, msg });
   }
@@ -339,6 +349,28 @@ export class Room extends DurableObject<Env> {
     }
   }
 
+  /** Gjør plass ved å lukke den eldste tilkoblingen som aldri ble med. De som er med, røres aldri.
+   *  Ellers kunne tause tilkoblinger som bare sender "ping", holde hele rommet. */
+  private evictUnjoined(): boolean {
+    const o = this.env.UNJOINED_MS_OVERRIDE;
+    const before = Date.now() - (o !== undefined ? Number(o) : UNJOINED_MS);
+    let oldest: { ws: WebSocket; att: Extract<Attachment, { role: "player" }> } | null = null;
+    for (const [ws] of this.playerSockets()) {
+      const att = ws.deserializeAttachment() as Attachment;
+      if (att.role !== "player" || att.joined || att.since >= before) continue;
+      if (!oldest || att.since < oldest.att.since) oldest = { ws, att };
+    }
+    if (!oldest) return false;
+    oldest.ws.serializeAttachment({ ...oldest.att, gone: true });
+    try {
+      oldest.ws.close(1001, "timeout");
+    } catch {
+      /* allerede lukket */
+    }
+    this.notifyHost({ type: "playerDisconnected", conn: oldest.att.conn });
+    return true;
+  }
+
   // ---------- Hjelpere ----------
 
   private hostSocket(except?: WebSocket): WebSocket | null {
@@ -415,15 +447,18 @@ export class Room extends DurableObject<Env> {
     }
   }
 
+  /** Bøtte med poletter: `rate` per sekund i snitt, og inntil `burst` på en gang. */
   private withinRate(ws: WebSocket): boolean {
-    const limit = this.env.RATE_LIMIT_OVERRIDE ? Number(this.env.RATE_LIMIT_OVERRIDE) : DEFAULT_RATE_PER_SEC;
+    const o = this.env.RATE_LIMIT_OVERRIDE;
+    const rate = o ? Number(o) : DEFAULT_RATE_PER_SEC;
+    const burst = o ? Number(o) : DEFAULT_BURST;
     const now = Date.now();
-    let w = this.windows.get(ws);
-    if (!w || now - w.start >= 1000) {
-      w = { start: now, count: 0 };
-      this.windows.set(ws, w);
-    }
-    w.count++;
-    return w.count <= limit;
+    const b = this.buckets.get(ws) ?? { at: now, tokens: burst };
+    b.tokens = Math.min(burst, b.tokens + ((now - b.at) * rate) / 1000);
+    b.at = now;
+    this.buckets.set(ws, b);
+    if (b.tokens < 1) return false;
+    b.tokens--;
+    return true;
   }
 }

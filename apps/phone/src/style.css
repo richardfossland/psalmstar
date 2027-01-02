@@ -15,8 +15,8 @@ h1, p { margin: 0; }
 .bottom { margin-top: auto; padding-top: 20px; width: 100%; display: flex; flex-direction: column; gap: 14px; }
 .gap { margin-top: 32px; }
 .dim { color: var(--text-dim); }
-.logo { font: 700 60px/0.95 var(--font-heading); color: var(--glass-gold); }
-.heading { font: 600 40px/1.05 var(--font-heading); margin-bottom: 12px; text-wrap: balance; }
+.logo { font: 700 min(60px, 20vw)/0.95 var(--font-heading); color: var(--glass-gold); }
+.heading { font: 600 min(40px, 11.5vw)/1.05 var(--font-heading); margin-bottom: 12px; text-wrap: balance; overflow-wrap: anywhere; max-width: 100%; }
 .room { margin-top: 10px; }
 .room strong { color: var(--text); letter-spacing: 0.06em; }
 .big { font-size: 24px; margin-top: 32px; }
@@ -65,7 +65,10 @@ button { font: 800 22px var(--font-text); cursor: pointer; touch-action: manipul
 }
 .singing .status { margin: 0; font-size: 20px; }
 
-.title { font: 700 clamp(52px, 19vw, 84px)/0.9 var(--font-heading); color: var(--glass-gold); overflow-wrap: anywhere; }
+.title {
+  font: 700 clamp(28px, 19vw, 84px)/0.9 var(--font-heading); color: var(--glass-gold); overflow-wrap: anywhere; max-width: 100%;
+  font-size: clamp(24px, calc((min(100vw, 480px) - 48px) * 2 / var(--ord, 8)), min(19vw, 84px));
+}
 .score { margin-top: 14px; font-size: 56px; font-weight: 800; line-height: 1; }
 .quote { font-size: 23px; font-weight: 700; line-height: 1.25; }
 .quote span { display: block; margin-top: 4px; font-size: 18px; font-weight: 500; color: var(--text-dim); }
@@ -88,9 +91,9 @@ button { font: 800 22px var(--font-text); cursor: pointer; touch-action: manipul
 
 /* Quizen */
 .answers { flex: 1; width: 100%; margin: 20px 0; display: grid; gap: 16px; }
-.answer { border: 3px solid var(--edge); border-radius: 12px; background: none; color: var(--text); font-size: 32px; font-weight: 800; }
+.answer { min-width: 0; border: 3px solid var(--edge); border-radius: 12px; background: none; color: var(--text); font-size: min(32px, 8vw); font-weight: 800; overflow-wrap: anywhere; }
 .answer.on { background: var(--glass-gold); border-color: var(--glass-gold); color: var(--on-gold); }
-.answer:disabled:not(.on) { opacity: 0.35; }
+.answer:disabled:not(.on) { color: var(--text-dim); border-style: dashed; }
 .quiz .truth { margin: auto 0; }
 .quiz .truth .heading { font-size: 64px; }
 .quiz .truth .right { color: var(--glass-gold); }
@@ -103,3 +106,30 @@ button { font: 800 22px var(--font-text); cursor: pointer; touch-action: manipul
 
 /* Party: laget og utfordringen over beskjeden */
 .singing .challenge { margin-bottom: 8px; color: var(--glass-gold); font-size: 20px; line-height: 1.25; white-space: pre-line; }
+
+/* Lave skjermer: mindre vindu på venteplassen, så «Ønsk en salme» synes uten å rulle. */
+@media (max-height: 750px) {
+  .waiting { padding-top: calc(env(safe-area-inset-top) + 16px); }
+  .waiting .live-window { width: clamp(70px, calc((100dvh - 470px) * 0.55), min(56vw, 250px)); margin-bottom: 14px; }
+}
+/* Små mobiler: «Slå på mikrofonen» skal synes. */
+@media (max-height: 600px) {
+  .join { padding-block: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-bottom) + 12px); }
+  .join .logo { font-size: min(40px, 20vw); }
+  .join .room { margin-top: 2px; }
+  .join .gap, .join fieldset { margin-top: 10px; }
+  .join input:not([type="radio"]) { height: 48px; margin-top: 4px; }
+  .join .windows { margin-top: 4px; }
+  .join .window { padding: 3px; }
+  .join .window > div { height: 66px; margin: 0 auto; }
+  .join .bottom { padding-top: 10px; gap: 8px; font-size: 16px; }
+  .join .primary { min-height: 52px; }
+}
+/* Mobilen på tvers */
+@media (max-height: 450px) {
+  .singing .medal { top: 34%; width: min(40vw, 54dvh); gap: 4px; border-width: 6px; }
+  .singing .medal svg { width: 20dvh; height: auto; }
+  .singing h1 { font-size: 26px; }
+  .singing .foot { padding: 6px 16px calc(env(safe-area-inset-bottom) + 8px); font-size: 18px; line-height: 1.2; }
+  .singing .challenge { margin-bottom: 2px; font-size: 16px; }
+}
