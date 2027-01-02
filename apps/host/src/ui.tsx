@@ -46,7 +46,8 @@ export function Sure({ class: c, text, again, label, onSure }: { class: string; 
       aria-label={name}
       title={name}
       onBlur={() => setSure(false)}
-      onClick={() => {
+      onClick={(e) => {
+        e.currentTarget.focus(); // Safari fokuserer ikke knapper ved klikk, og da kom `onBlur` aldri
         if (sure) onSure();
         setSure(!sure);
       }}

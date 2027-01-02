@@ -168,7 +168,7 @@ export function Finale({ evening, onMore, onNew }: { evening: Evening; onMore: (
               <li key={s.id} class={`step step-${i + 1}`} style={{ animationDelay: `${0.4 + (top.length - 1 - i) * 1.6}s` }}>
                 <Lancet w={windowOf(s)} level={s.points / best} size={[168, 300]} />
                 <div class="place">{t.plass.replace("{n}", String(s.place))}</div>
-                <div class="name" style={{ color: windowOf(s).text }}>
+                <div class={s.name.length > 11 ? "name long" : "name"} style={{ color: windowOf(s).text }}>
                   {s.name}
                 </div>
                 <div class="points">{spaced(s.points)}</div>
