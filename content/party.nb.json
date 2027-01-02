@@ -49,7 +49,7 @@
   "stemme": {
     "lag": "Hvordan gjorde {lag} «{stil}»?",
     "alene": "Hvem var best på «{stil}»?",
-    "karakterer": ["Ring presten", "Helt grei", "Halleluja!"],
+    "karakterer": ["Ring presten", "Helt greit", "Halleluja!"],
     "hjelp": "Trykk på svaret ditt.",
     "takk": "Stemmen er levert. Vent på de andre.",
     "stem": "Stem på mobilen: «{stil}». {n} av {av} har stemt.",

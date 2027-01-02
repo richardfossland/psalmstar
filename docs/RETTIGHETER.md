@@ -4,7 +4,7 @@ Gjennomgang av Melodiboken (skannet utgave) 29. des. 2026. Dette er en teknisk s
 
 ## Regelen vi følger
 
-- Vernetiden er 70 år etter utløpet av opphaverens dødsår (åndsverkloven § 11). I 2026 er verk av opphavere som døde i 1955 eller tidligere, frie.
+- Vernetiden er 70 år etter utløpet av opphaverens dødsår (åndsverkloven § 11). I 2027 er verk av opphavere som døde i 1956 eller tidligere, frie.
 - Tekst, melodi, oversettelse og sats vurderes hver for seg. Alle delene vi bruker, må være frie.
 - Det vi ikke kan bekrefte, bruker vi ikke.
 - **Melodiboken, `.sib`-filer og skanninger legges aldri i repoet.** Boka er en nyere utgave med mange beskyttede satser. Vi bruker den til å finne kandidater, ikke som kilde til lyd eller utseende.

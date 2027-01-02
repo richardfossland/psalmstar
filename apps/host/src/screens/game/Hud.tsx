@@ -272,7 +272,7 @@ function TeamWindow({ id, size, r }: { id: number; size: number; r: Rect }) {
         {uiText.lag[id]}
       </div>
       <div class="score" />
-      <div class="combo">{uiText.sangvalg.antall.replace("{n}", String(size))}</div>
+      <div class="combo">{size === 1 ? uiText.sangvalg.enSanger : uiText.sangvalg.antall.replace("{n}", String(size))}</div>
     </section>
   );
 }

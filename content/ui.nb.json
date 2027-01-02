@@ -68,7 +68,7 @@
   },
   "lydsjekk": {
     "tittel": "Lydsjekk",
-    "tekst": "Høyttaleren spiller en kort fanfare, og mobilene lytter. Da kommer sangen din på rett sted, også med Bluetooth og TV.",
+    "tekst": "Høyttaleren spiller en kort fanfare, og mobilene lytter. Da kommer teksten i takt med musikken, også med Bluetooth og TV.",
     "start": "Spill fanfaren",
     "hoppOver": "Hopp over",
     "lytter": "Hysj, mobilene lytter",
@@ -106,7 +106,7 @@
     },
     "ingenTreff": "Fant ingen salme med «{sok}». Prøv et annet ord fra tittelen.",
     "trekkSang": "Trekk en salme",
-    "sunget": "Sunget i dag",
+    "sunget": "Sunget i kveld",
     "varighet": "{n} min",
     "valgt": "Valgt salme",
     "bytt": "Bytt sangere",
@@ -138,6 +138,7 @@
     "hva": "Hva vil dere synge?",
     "sokTittel": "Søk",
     "salmer": "{n} salmer",
+    "enSalme": "1 salme",
     "ingenOnsker": "Ingen ønsker ennå",
     "forrige": "Forrige salme",
     "neste": "Neste salme",
@@ -145,6 +146,7 @@
     "huskes": "Valgene gjelder til dere endrer dem.",
     "byttLag": "Bytt lag",
     "antall": "{n} sangere",
+    "enSanger": "1 sanger",
     "alleOnsker": "Se alle {n}"
   },
   "resultatknapper": {
@@ -173,7 +175,7 @@
       "lag": "To lag",
       "alene": "Alle mot alle",
       "hvem": "Hvem spiller mot hvem?",
-      "kort": "Ny utfordring hvert vers",
+      "kort": "Ny utfordring underveis",
       "lagTekst": "Alle er med. Lagene trekkes når dere starter.",
       "aleneTekst": "To til fire synger hver for seg."
     },
@@ -345,7 +347,8 @@
     "og": "og",
     "skriftlaerd": {
       "navn": "Kveldens skriftlærde",
-      "tekst": "Kan skille Bibelen fra kjøleskapet. {n} riktige."
+      "tekst": "Kan skille Bibelen fra kjøleskapet. {n} riktige.",
+      "enTekst": "Kan skille Bibelen fra kjøleskapet. Ett riktig."
     },
     "roykmaskin": {
       "navn": "Kveldens røykmaskin",

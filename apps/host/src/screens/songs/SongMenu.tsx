@@ -146,7 +146,7 @@ export function SongMenu(p: Props) {
         )}
         <div class="cards themes">
           {GROUPS.map((g) => (
-            <Card key={g} art={<Svg class="sign" html={SIGNS[g]} />} name={t.gruppe[g]} text={t.salmer.replace("{n}", String(inGroup(g).length))} onPick={() => to({ at: "list", group: g })} />
+            <Card key={g} art={<Svg class="sign" html={SIGNS[g]} />} name={t.gruppe[g]} text={inGroup(g).length === 1 ? t.enSalme : t.salmer.replace("{n}", String(inGroup(g).length))} onPick={() => to({ at: "list", group: g })} />
           ))}
         </div>
         {p.note && <p class="note">{p.note}</p>}

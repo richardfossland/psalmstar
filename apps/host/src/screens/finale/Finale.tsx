@@ -100,6 +100,8 @@ function teamVerdict({ teams: [a, b] }: Evening): string | null {
 }
 
 const pr = uiText.priser;
+const prizeText = (p: { tekst: string; enTekst?: string }, n: number): string =>
+  n === 1 && p.enTekst ? p.enTekst : p.tekst.replace("{n}", spaced(n));
 
 /** Tulleprisene, én etter én. */
 function Prizes({ prizes }: { prizes: readonly Award[] }) {
@@ -118,7 +120,7 @@ function Prizes({ prizes }: { prizes: readonly Award[] }) {
                 </span>
               ))}
             </div>
-            <p>{pr[id].tekst.replace("{n}", spaced(n))}</p>
+            <p>{prizeText(pr[id], n)}</p>
           </li>
         ))}
       </ol>
