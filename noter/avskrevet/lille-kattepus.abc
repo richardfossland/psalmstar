@@ -1,0 +1,15 @@
+X: 1
+T: Lille kattepus
+% Melodien (bare enstemt melodi) skrevet av etter notebildet på bethsnotesplus.com/2022/10/lille-kattepus.html,
+% som oppgir den som norsk folkesang. Hentet 2. jan. 2027.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Tradisjonell
+C: Melodi: Norsk folketone
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/8
+K: F
+[V: S1V1] "F"c c c c c3 "C7"B | "F"A2 A2 A2 z2 | "F"C2 A2 C2 A2 | "C7"B2 G2 G2 z2 |
+[V: S1V1] "C7"B B B B B3 A | "C7"G2 G G G2 z2 | "C7"C2 G2 C2 G2 | "F"A2 F2 F2 z2 |
+[V: S1V1] "F"c c c c c3 "C7"B | "F"A2 A2 A2 z2 | "F"C2 A2 C2 A2 | "C7"B2 G2 G2 z2 |
+[V: S1V1] "C7"B B B B B3 A | "C7"G2 G2 G2 z2 | !sintro!"F"c2 z2 "C7"c2 z2 | "F"A2 F2 F2 z2 |]

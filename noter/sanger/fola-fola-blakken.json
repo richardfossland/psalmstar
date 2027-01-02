@@ -1,0 +1,54 @@
+{
+  "tittel": "Fola, fola Blakken",
+  "artist": "Nordahl Rolfsen / Edvard Grieg",
+  "noter": "avskrevet/fola-fola-blakken.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 88,
+  "vers": [
+    [
+      "Fo-la, fo-la, Blak-ken!",
+      "Nå er Blak-ken god og trett,",
+      "Blak-ken skal bli god og mett.",
+      "Å, fo-la, fo-la, *Blak-ken!",
+      "Uff, den lei-e bak-ken",
+      "og den lan-ge, styg-ge hei!",
+      "Den var rik-tig dryg for deg,",
+      "du gam-le, gam-le *Blak-ken.",
+      "Snart skal Blak-ken so-ve!",
+      "Ik-ke me-re slit i dag,",
+      "ik-ke me-re se-le-gnag",
+      "og ik-ke me-re *trå-ve!"
+    ],
+    [
+      "Far, han kas-tet frak-ken.",
+      "Blak-ken kan ei kas-te sin,",
+      "svet-ter i det gam-le skinn,",
+      "den snil-le, snil-le *Blak-ken!",
+      "Fo-la, fo-la, Blak-ken!",
+      "Går du inn i stal-len din,",
+      "kom-mer ves-le gut-ten inn",
+      "og klap-per deg på *nak-ken.",
+      "Ser du gut-ten smi-le?",
+      "Hø-rer du det bud han har?",
+      "Han skal hil-se deg fra far:",
+      "i mor-gen skal du *hvi-le."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Nordahl Rolfsen (d. 1928), Læsebog for Folkeskolen 1892",
+      "melody": "Edvard Grieg (d. 1907). Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent"
+    ]
+  }
+}

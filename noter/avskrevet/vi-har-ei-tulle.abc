@@ -1,0 +1,14 @@
+X: 1
+T: Vi har ei tulle
+% Melodien («Normandssang», H. Matthison-Hansen) etter «Melodier til En liden Visebog for Hjemmet»
+% (Karl Seip, 1877), nr. 84, nb.no digibok_2012011712001, og seland-musikk.no/2014/10/vi-har-en-tulle/.
+% Flyttet fra e-moll til d-moll.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Margrethe Munthe (d. 1931)
+C: Melodi: Hans Matthison-Hansen (d. 1890)
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 6/8
+L: 1/8
+K: F
+[V: S1V1] D | "Dm"A2 A "A7"A G E | "Dm"F2 "A7"E "Dm"D2 "C"E | "F"F2 F "Gm"G F G | "A"A2 A A2 A |
+[V: S1V1] "Dm"d2 c "Gm"B A G | "A7"A2 G "Dm"F D E | !sintro!"Dm"F3 "A7"E3 | "Dm"D5 |]

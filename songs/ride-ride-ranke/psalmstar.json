@@ -1,0 +1,16 @@
+{
+  "id": "ride-ride-ranke",
+  "category": "salme",
+  "theme": "kirkeglass",
+  "difficulty": 1,
+  "rights": {
+    "text": "N.U. Krossing (d. 1872)",
+    "melody": "J.C. Gebauer (d. 1884). Sats: PsalmStar",
+    "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+    "license": "free"
+  },
+  "tags": [
+    "norsk",
+    "barn"
+  ]
+}

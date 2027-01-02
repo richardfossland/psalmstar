@@ -1,0 +1,15 @@
+X: 1
+T: Swing Low, Sweet Chariot
+% Melodien er skrevet av etter «John C. Campbell Folk School Song Book» (ABC-avskrift av Thornton Rose, 2002,
+% trillian.mit.edu). Flyttet fra D-dur til F-dur. Noen toner i verset er delt eller bundet så begge versene får plass.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Tradisjonell spiritual
+C: Melodi: Tradisjonell
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/4
+K: F
+[V: S1V1] "F"A F2 A | "Bb"F3/2 F/ "F"(D/ C3/2) | "F"F/ F/ F/ F/ A/ A/ c | "C7"c4 |
+[V: S1V1] (d/ c/) "F"A2 c | "Bb"F3/2 F/ "F"(D/ C3/2) | "F"F/ F/ F/ F/ A/ A/ "C7"G | "F"F3 A |
+[V: S1V1] "F"c "F"F/ C/ (F F) | "Bb"(F/ F/) F "F"(D/ C3/2) | "F"F/ F/ F/ F/ A/ A/ c | "C7"c3 c |
+[V: S1V1] (d/ c/) "F"A A F | "Bb"(F/ F/) (F/ F/) "F"(D/ C3/2) | !sintro!"F"F/ F/ F/ F/ A/ A/ "C7"G | "F"F4 |]

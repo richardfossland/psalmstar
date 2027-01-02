@@ -1,0 +1,18 @@
+{
+  "id": "kumbaya",
+  "category": "salme",
+  "theme": "kirkeglass",
+  "difficulty": 1,
+  "rights": {
+    "text": "Tradisjonell spiritual, skrevet ned 1926",
+    "melody": "Tradisjonell. Sats: PsalmStar",
+    "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+    "license": "free"
+  },
+  "tags": [
+    "engelsk",
+    "kjent",
+    "barn",
+    "kveld"
+  ]
+}

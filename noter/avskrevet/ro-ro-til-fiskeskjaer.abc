@@ -1,0 +1,13 @@
+X: 1
+T: Ro, ro til fiskeskjær
+% Melodien (bare enstemt melodi) skrevet av etter notebildet på bethsnotesplus.com/2019/03/ro-ro-til-fiskeskjaer.html,
+% som oppgir den som norsk folkesang. Hentet 2. jan. 2027.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Tradisjonell
+C: Melodi: Norsk folketone
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 2/4
+L: 1/8
+K: C
+[V: S1V1] "C"G2 G G | "F"A A A2 | "C"G A "G7"G F | "G7"E D "C"C2 | "Dm"F E "G7"D E | "Dm"F E "G7"D2 |
+[V: S1V1] "Dm"F E "G7"D E | "Dm"F E D A | "C"G F "G7"E D | !sintro!"C"C c "F"c A | "C"G F "G7"E D | "G7"D "C"C C2 |]

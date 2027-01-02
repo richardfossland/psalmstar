@@ -1,0 +1,17 @@
+X: 1
+T: Onward, Christian Soldiers
+% Melodien er skrevet av etter «The Everyday Song Book», Chicago 1927, nr. 132
+% (digitalisert av University of Pittsburgh, ABC-avskrift av John Chambers, trillian.mit.edu). Flyttet fra Ess-dur til D-dur.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Sabine Baring-Gould (d. 1924), 1865
+C: Melodi: Arthur Sullivan (d. 1900), «St. Gertrude», 1871
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/4
+K: D
+[V: S1V1] "D"A A A A | "D"(A3 B) "A7"A2 | "A7"E E D E | "D"F4 |
+[V: S1V1] "D"D F A d | "D"d2 c2 | "Bm"B B "E7"F ^G | "A"A4 |
+[V: S1V1] "A7"E E A E | "D"(F3/2 G/) F2 | "D"A A d A | "G"B4 |
+[V: S1V1] "G"B A "Em"G "A7"A | "G"(B A) "A7"(G A) | "G"B A "A7"G "D"F | "A7"E4 |
+[V: S1V1] "D"D D D D | "D"(D C/ B,/) "A7"(C D) | "A7"E E E (D/ E/) | "D"F4 |
+[V: S1V1] !sintro!"D"A A d "A7"c | "D"d2 A2 | "Em"G F "A7"E3/2 D/ | "D"D4 |]

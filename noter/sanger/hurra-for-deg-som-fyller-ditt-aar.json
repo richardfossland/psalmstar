@@ -1,0 +1,49 @@
+{
+  "tittel": "Hurra for deg som fyller ditt år",
+  "artist": "Margrethe Munthe / Norsk folketone",
+  "noter": "avskrevet/hurra-for-deg.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 108,
+  "vers": [
+    [
+      "Hur-ra for deg som fyl-ler ditt år!",
+      "Ja, deg vil vi gra-tu-le-re.",
+      "Al-le i ring om-kring deg vi står,",
+      "og se, nå vil vi mar-sje-re.",
+      "Buk-ke, nik-ke, nei-e, snu oss om-kring,",
+      "dan-se for deg med hopp og sprett og spring.",
+      "Øn-ske deg av hjer-tet al-le go-de ting!",
+      "Og si meg så, hva vil du *me-re?",
+      "*Gra-tu-le-re!"
+    ],
+    [
+      "Høyt vå-re flagg vi svin-ger, hur-ra!",
+      "Ja, nå vil vi rik-tig fes-te!",
+      "Da-gen er din, og da-gen er bra,",
+      "men du er den al-ler bes-te!",
+      "Se deg om i rin-gen hvem du vil ta!",
+      "Dans +en li-ten dans med den du helst vil ha!",
+      "Vi vil al-le sam-men svin-ge oss så gla',",
+      "og en av oss skal bli den *nes-te",
+      "*til å fes-te!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Margrethe Munthe (d. 1931)",
+      "melody": "Norsk folketone. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent",
+      "folketone"
+    ]
+  }
+}

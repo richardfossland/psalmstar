@@ -1,0 +1,14 @@
+X: 1
+T: Kjerringa med staven
+% Melodien skrevet av etter abcnotation.com (Musica Viva / Frank Nordberg, X:27, «anon.») og
+% noten hos klingendebruecke.de (nr. 1336). Bare melodien, som er folketone.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Folkevise
+C: Melodi: Folketone
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 3/4
+L: 1/16
+K: G
+[V: S1V1] "G"d4 d4 B3 B | d8 B4 | d4 (d3 d) B3 B | d8 B4 |
+[V: S1V1] "G"G3 A B3 c d3 B | "D7"A3 B c3 d "G"B4 | G3 A B3 c d3 B | "D7"A3 B c3 d "G"B4 |
+[V: S1V1] !sintro!"G"G4 B4 "D7"A3 F | "G"G8 G2 z2 |]

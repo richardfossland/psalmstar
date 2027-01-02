@@ -1,0 +1,48 @@
+{
+  "tittel": "Kjerringa med staven",
+  "artist": "Tradisjonell",
+  "noter": "avskrevet/kjerringa-med-staven.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 132,
+  "vers": [
+    [
+      "Kjer-rin-ga med sta-ven,",
+      "høgt op-+pi Ha-ka-*da-len,",
+      "åt-te pot-ter røm-me, fi-re mer-ker smør,",
+      "så-leis kin-na Ka-ri, O-la had-de før.",
+      "Kjer-rin-ga med sta-ven."
+    ],
+    [
+      "Kjer-rin-ga med slei-va",
+      "satt høgt op-pi *klei-va,",
+      "og så vart ho va-re Ju-tul-y-ten då:",
+      "«Ja-men var det ka-rar før i ver-da og!»",
+      "Kjer-rin-ga med slei-va."
+    ],
+    [
+      "Kjer-rin-ga med tvu-ru",
+      "set-+te seg i ei *fu-ru,",
+      "og så kom ein ha-re hop-pan-de for-bi.",
+      "Han sa: «Sit du ba-re! Ti-ri-ti-ri-ti!»",
+      "Kjer-rin-ga med tvu-ru."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Folkevise (ukjent opphav)",
+      "melody": "Norsk folketone. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent",
+      "folketone"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+X: 1
+T: Mikkel rev
+% Melodien (bare enstemt melodi) skrevet av etter notebildet på bethsnotesplus.com/2024/08/mikkel-rev.html,
+% som oppgir den som norsk folkesang. Hentet 2. jan. 2027.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Tradisjonell
+C: Melodi: Tradisjonell (samme tone som «Fastelavn er mit navn»)
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/8
+K: C
+[V: S1V1] "C"E2 G2 C2 z2 | "C"E2 G2 C2 z2 | "F"F2 A2 c2 A2 | "F"A4 "C"G4 |
+[V: S1V1] "C"E2 G2 C2 z2 | "C"E2 G2 C2 z2 | !sintro!"G7"D2 E2 F2 B,2 | "G7"D4 "C"C4 |]

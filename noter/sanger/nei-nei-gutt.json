@@ -1,0 +1,42 @@
+{
+  "tittel": "Nei, nei, gutt",
+  "artist": "Margrethe Munthe / Tradisjonell",
+  "noter": "avskrevet/nei-nei-gutt.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 100,
+  "vers": [
+    [
+      "Nei, nei, gutt,",
+      "det-te må bli slutt!",
+      "Ik-ke stor-me inn i stu-a",
+      "før du har tatt av deg lu-a!",
+      "Glem-te du det *rent?",
+      "Det var ik-ke pent!"
+    ],
+    [
+      "Husk å ta",
+      "all-tid lu-a a'!",
+      "Ik-ke kast den, ik-ke sleng den,",
+      "pent og rett på knag-gen heng den!",
+      "Tørk av fo-ten *din",
+      "og gå stil-le inn."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Margrethe Munthe (d. 1931)",
+      "melody": "Ukjent opphav. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent"
+    ]
+  }
+}

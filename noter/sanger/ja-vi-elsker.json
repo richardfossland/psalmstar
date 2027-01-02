@@ -1,0 +1,61 @@
+{
+  "tittel": "Ja, vi elsker dette landet",
+  "artist": "Bjørnstjerne Bjørnson / Rikard Nordraak",
+  "noter": "avskrevet/ja-vi-elsker.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 84,
+  "vers": [
+    [
+      "Ja, vi el-sker det-te lan-det,",
+      "som det sti-ger frem,",
+      "fu-ret, vær-bitt o-ver van-net,",
+      "med de tu-sen hjem.",
+      "El-sker, el-sker det og ten-ker",
+      "på vår far og mor",
+      "og den sa-ga-natt som sen-ker",
+      "drøm-me på vår jord,",
+      "og den sa-ga-*natt som sen-ker,",
+      "sen-ker drøm-me på vår jord."
+    ],
+    [
+      "Nor-ske mann i hus og hyt-te,",
+      "takk din sto-re Gud!",
+      "Lan-det vil-le han be-skyt-te,",
+      "skjønt det mørkt så ut.",
+      "Alt hva fed-re-ne har kjem-pet,",
+      "mø-dre-ne har grett,",
+      "har den Her-re stil-le lem-pet",
+      "så vi vant vår rett,",
+      "har den Her-re *stil-le lem-pet",
+      "så vi vant, vi vant vår rett."
+    ],
+    [
+      "Ja, vi el-sker det-te lan-det,",
+      "som det sti-ger frem,",
+      "fu-ret, vær-bitt o-ver van-net,",
+      "med de tu-sen hjem.",
+      "Og som fed-res kamp har he-vet",
+      "det av nød til seir,",
+      "og-så vi, når det blir kre-vet,",
+      "for dets fred slår leir,",
+      "og-så vi, når *det blir kre-vet,",
+      "for dets fred, dets fred slår leir."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 3,
+    "rights": {
+      "text": "Bjørnstjerne Bjørnson (d. 1910)",
+      "melody": "Rikard Nordraak (d. 1866). Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "kjent"
+    ]
+  }
+}

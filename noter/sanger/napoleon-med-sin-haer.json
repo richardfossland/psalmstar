@@ -1,0 +1,40 @@
+{
+  "tittel": "Napoleon med sin hær",
+  "artist": "Tradisjonell",
+  "noter": "avskrevet/napoleon-med-sin-haer.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 112,
+  "vers": [
+    [
+      "Na-po-leon med sin hær o-ver Al-pe-ne dro.",
+      "Na-po-leon med sin hær o-ver Al-pe-ne dro.",
+      "Na-po-leon med sin *hær, ja,",
+      "Na-po-leon med sin *hær, ja,",
+      "Na-po-leon med sin hær o-ver Al-pe-ne dro."
+    ],
+    [
+      "Og +da de kom til top-pen, så møt-te de en hær.",
+      "Og +da de kom til top-pen, så møt-te de en hær.",
+      "Og +da de kom til *top-pen, ja,",
+      "da de kom til *top-pen, ja,",
+      "da de kom til top-pen, så møt-te de en hær."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Tradisjonell",
+      "melody": "Ukjent opphav. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent"
+    ]
+  }
+}

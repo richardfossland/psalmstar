@@ -1,0 +1,47 @@
+{
+  "tittel": "Lille kattepus",
+  "artist": "Tradisjonell",
+  "noter": "avskrevet/lille-kattepus.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 120,
+  "vers": [
+    [
+      "Lil-le kat-te-pus, hvor har du vært?",
+      "Jeg har vært hos mam-man min.",
+      "Lil-le kat-te-pus, hva gjor-de du der?",
+      "Jeg stjal melk fra mam-man min.",
+      "Lil-le kat-te-pus, hva fikk du da?",
+      "Jeg fikk ris på ha-len min.",
+      "Lil-le kat-te-pus, hva sa du da?",
+      "*Mjau, *mjau, ha-len min!"
+    ],
+    [
+      "Lil-le kat-te-pus, hvor har du vært?",
+      "Jeg har vært hos mam-man min.",
+      "Lil-le kat-te-pus, hva gjor-de du der?",
+      "Jeg stjal melk fra mam-man min.",
+      "Lil-le kat-te-pus, hva fikk du da?",
+      "Jeg fikk ris på ha-len min.",
+      "Lil-le kat-te-pus, hva sa du da?",
+      "*Mjau, *mjau, ha-len min!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Tradisjonell",
+      "melody": "Norsk folketone. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent",
+      "folketone"
+    ]
+  }
+}

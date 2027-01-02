@@ -1,0 +1,15 @@
+X: 1
+T: Pål sine høner
+% Melodien skrevet av fra seland-musikk.no/2014/10/pal-sine-honer/ (bare melodistemmen, som er folketone),
+% flyttet fra C til F. Buene deler versene imellom. Tekst: barnesanger.no og mamalisa.com.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Folkevise
+C: Melodi: Folketone
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/8
+K: F
+[V: S1V1] "F"F2 (F A) c2 c A | "Bb"d2 d B "F"c2 c2 | "C7"B2 B G "F"A2 A F | "C7"G2 (G E) "F"F4 |
+[V: S1V1] "F"F2 (F A) c2 c A | "Bb"d2 d B "F"c2 c2 | "C7"B2 (B G) "F"A2 (A F) | "C7"G2 G E "F"F4 |
+[V: S1V1] "F"c3 A F3 A | "C7"G2 G F E2 C2 | "F"c3 A F3 A | "C7"G2 G F E2 C2 |
+[V: S1V1] "F"F2 (F A) c3 A | "Bb"d2 d B "F"c2 c2 | !sintro!"C7"B2 B G "F"A2 A F | "C7"G2 G E "F"F4 |]

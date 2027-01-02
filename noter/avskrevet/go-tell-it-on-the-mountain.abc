@@ -1,0 +1,15 @@
+X: 1
+T: Go, Tell It on the Mountain
+% Melodien er skrevet av etter ABC-avskriften på folkinfo.org (folkinfo.mainlynorfolk.info/songs/abc/296.abc),
+% bare melodien. Trioler er skrevet som to åttedeler og en fjerdedel, og verset står før refrenget.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Tradisjonell, versene tilskrevet John W. Work jr. (d. 1925), 1907
+C: Melodi: Tradisjonell spiritual
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/4
+K: F
+[V: S1V1] "F"A c c d | "F"c (A2 F) | "C7"G G F G | "F"A2 z F |
+[V: S1V1] "F"A c c d | "F"c (A2 F) | "C7"G F/ F/ "Bb"F D | "C7"C4 |
+[V: S1V1] "F"A2 A3/4 G/4 F3/4 D/4 | "F"C2 F z | "C7"G/ G G/ G "F"F | "F"A/ G/ A F z |
+[V: S1V1] !sintro!"F"A2 A3/4 G/4 F3/4 D/4 | "F"C2 F z/ F/ | "F"A/ A3/2 "C7"(G/ F/) G | "F"F4 |]

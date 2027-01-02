@@ -1,0 +1,13 @@
+X: 1
+T: Nei, nei, gutt
+% Melodien (ukjent opphav) skrevet av fra melodistemmen hos
+% seland-musikk.no/2014/10/nei-nei-gutt-dette-ma-bli-slutt/. Tekst: barnesanger.no/lua-av.html.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Margrethe Munthe (d. 1931)
+C: Melodi: Anonym
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/8
+K: F
+[V: S1V1] "F"F2 A2 c4 | c B "C7"A G "F"F4 | "C7"G G E C "F"c c A F | "C7"G G E C "F"c c A F |
+[V: S1V1] !sintro!"F"F G A B c4 | c B "C7"A G "F"F4 |]

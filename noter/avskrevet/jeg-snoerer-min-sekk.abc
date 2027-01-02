@@ -1,0 +1,13 @@
+X: 1
+T: Jeg snører min sekk
+% Melodien skrevet av fra øverste stemme hos seland-musikk.no/2014/11/jeg-snorer-min-sekk/
+% (bare melodien, av Mads Berg). Satsen der er ikke brukt.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Margrethe Munthe (d. 1931)
+C: Melodi: Mads Berg (d. 1955)
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/8
+K: G
+[V: S1V1] D | "G"B2 "D7"A B "Em"G2 z D | "C"E E F G "G"D2 z C | "G"B, D G B d2 B G | "Am"A4 "B7"B2 z B |
+[V: S1V1] "Am"c2 c B A2 z G | "D7"F2 E F D2 z C | !sintro!"G"B, D G B d d B c | "D7"A4 "G"G2 z |]

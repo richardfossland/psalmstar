@@ -1,0 +1,20 @@
+X: 1
+T: Jingle Bells
+% Melodien er skrevet av etter «The Everyday Song Book», Chicago 1927, nr. 62
+% (digitalisert av University of Pittsburgh, ABC-avskrift av John Chambers, trillian.mit.edu).
+% Flyttet fra G-dur til F-dur. Opptaktene og «fields we go» er satt slik sangen synges i dag.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: James Lord Pierpont (d. 1893), 1857
+C: Melodi: James Lord Pierpont (d. 1893), 1857; refrenget i den vanlige, forenklede formen
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/8
+K: F
+[V: S1V1] "F"C A G F C3 (C/ C/) | "F"C A G F "Bb"D4 |
+[V: S1V1] "Bb"D B A G "C7"E4 | "C7"c c B G "F"A4 |
+[V: S1V1] "F"C A G F C4 | "F"C A G F "Bb"D4 |
+[V: S1V1] "Bb"D B A G "C7"c c c c | "C7"d c B G "F"F4 |
+[V: S1V1] "F"A A A2 A A A2 | "F"A c F3/2 G/ A4 |
+[V: S1V1] "Bb"B B B3/2 B/ "F"B A A A/ A/ | "G7"A G G A "C7"G2 c2 |
+[V: S1V1] "F"A A A2 A A A2 | "F"A c F3/2 G/ A4 |
+[V: S1V1] !sintro!"Bb"B B B3/2 B/ "F"B A A A/ A/ | "C7"c c B G "F"F4 |]

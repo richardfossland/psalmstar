@@ -1,0 +1,14 @@
+X: 1
+T: Per Spelmann
+% Melodien skrevet av fra notebildet «Per spelmann – Norwegian folk song» på
+% bethsnotesplus.com/2022/10/per-spelmann.html (bare melodien, som er folketone).
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Folkevise
+C: Melodi: Folketone
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 6/8
+L: 1/8
+K: C
+[V: S1V1] G | "G7"G D F "C"E C c | "G7"B c A "C"G2 G | "G7"G D F "C"E C c | "G7"B c A "C"G2 G |
+[V: S1V1] "C"G3/2 A/ B c G E | "G7"E3/2 F/ D G2 G | "C"G3/2 A/ B c G E | "G7"E3/2 F/ D "C"C2 G |
+[V: S1V1] "C"c2 G E2 "G7"D | !sintro!"C"C/ C/ C E C/ C/ C E | "G7"D2 B, "C"C2 |]

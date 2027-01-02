@@ -1,0 +1,50 @@
+{
+  "tittel": "Twinkle, Twinkle, Little Star",
+  "artist": "Jane Taylor / fransk tradisjonell",
+  "noter": "avskrevet/twinkle-twinkle-little-star.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 92,
+  "vers": [
+    [
+      "Twin-kle, twin-kle, lit-tle star,",
+      "How I won-der what you *are!",
+      "Up a-bove the world so *high,",
+      "Like a dia-mond in the sky.",
+      "Twin-kle, twin-kle, lit-tle star,",
+      "How I won-der what you *are!"
+    ],
+    [
+      "When the blaz-ing sun is gone,",
+      "When he noth-ing shines up-*on,",
+      "Then you show your lit-tle *light,",
+      "Twin-kle, twin-kle, all the night.",
+      "Twin-kle, twin-kle, lit-tle star,",
+      "How I won-der what you *are!"
+    ],
+    [
+      "Then the trav'l-ler in the dark,",
+      "Thanks you for your ti-ny *spark,",
+      "He could not see which +way to *go,",
+      "If you did not twin-kle so.",
+      "Twin-kle, twin-kle, lit-tle star,",
+      "How I won-der what you *are!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Jane Taylor (d. 1824), 1806",
+      "melody": "Fransk tradisjonell, «Ah! vous dirai-je, maman». Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "barn",
+      "kjent"
+    ]
+  }
+}

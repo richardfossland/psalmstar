@@ -1,0 +1,114 @@
+#VERSION:1.0.0
+#TITLE:When the Saints Go Marching In
+#ARTIST:Tradisjonell
+#MP3:audio.mp3
+#BPM:168
+#GAP:1000
+: 64 4 0 Oh, 
+: 68 4 4 when 
+: 72 4 5 the 
+: 76 16 7 saints 
+: 96 4 0 go 
+: 100 4 4 march
+: 104 4 5 ing 
+* 108 15 7 in, 
+- 124
+: 128 4 0 Oh, 
+: 132 4 4 when 
+: 136 4 5 the 
+: 140 8 7 saints 
+: 148 8 4 go 
+: 156 8 0 march
+: 164 8 4 ing 
+* 172 15 2 in, 
+- 188
+: 192 3 4 Lord, 
+: 195 1 4 I 
+: 196 4 4 want 
+: 200 4 2 to 
+: 204 16 0 be 
+: 220 8 4 in 
+: 228 8 7 that 
+: 236 4 7 num
+: 240 11 5 ber 
+- 252
+: 260 4 4 When 
+: 264 4 5 the 
+: 268 8 7 saints 
+: 276 8 4 go 
+: 284 8 0 march
+: 292 8 2 ing 
+* 300 15 0 in, 
+- 316
+: 316 4 0 Oh, 
+: 320 4 4 when 
+: 324 4 5 the 
+: 328 16 7 sun 
+: 348 4 0 re
+: 352 4 4 fuse 
+: 356 4 5 to 
+* 360 15 7 shine, 
+- 376
+: 380 4 0 Oh, 
+: 384 4 4 when 
+: 388 4 5 the 
+: 392 8 7 sun 
+: 400 8 4 re
+: 408 8 0 fuse 
+: 416 8 4 to 
+* 424 15 2 shine, 
+- 440
+: 444 3 4 Lord, 
+: 447 1 4 I 
+: 448 4 4 want 
+: 452 4 2 to 
+: 456 16 0 be 
+: 472 8 4 in 
+: 480 8 7 that 
+: 488 4 7 num
+: 492 11 5 ber 
+- 504
+: 512 4 4 When 
+: 516 4 5 the 
+: 520 8 7 sun 
+: 528 8 4 re
+: 536 8 0 fuse 
+: 544 8 2 to 
+* 552 15 0 shine, 
+- 568
+: 568 4 0 Oh, 
+: 572 4 4 when 
+: 576 4 5 the 
+: 580 16 7 trum
+: 600 4 0 pet 
+: 604 4 4 sounds 
+: 608 4 5 its 
+* 612 15 7 call, 
+- 628
+: 632 4 0 Oh, 
+: 636 4 4 when 
+: 640 4 5 the 
+: 644 8 7 trum
+: 652 8 4 pet 
+: 660 8 0 sounds 
+: 668 8 4 its 
+* 676 15 2 call, 
+- 692
+: 696 3 4 Lord, 
+: 699 1 4 I 
+: 700 4 4 want 
+: 704 4 2 to 
+: 708 16 0 be 
+: 724 8 4 in 
+: 732 8 7 that 
+: 740 4 7 num
+: 744 11 5 ber 
+- 756
+: 764 4 4 When 
+: 768 4 5 the 
+: 772 8 7 trum
+: 780 8 4 pet 
+: 788 8 0 sounds 
+: 796 8 2 its 
+* 804 15 0 call, 
+E

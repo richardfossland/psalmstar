@@ -1,0 +1,45 @@
+{
+  "tittel": "Mikkel rev",
+  "artist": "Tradisjonell",
+  "noter": "avskrevet/mikkel-rev.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 112,
+  "vers": [
+    [
+      "Mik-kel rev satt og skrev",
+      "på ei li-ta *tav-le.",
+      "Tav-la sprakk, Mik-kel skvatt",
+      "op-pi pap-pas *floss-hatt."
+    ],
+    [
+      "Mik-kel rev skrev et brev,",
+      "send-te det til *må-nen.",
+      "Må-nen sa: Hipp hur-ra!",
+      "Send-te det til *A-+fri-ka."
+    ],
+    [
+      "A-fri-ka, A-fri-ka",
+      "vil-le ik-ke *ha det.",
+      "A-fri-ka, A-fri-ka",
+      "send-te det til-*ba-ke."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Tradisjonell",
+      "melody": "Tradisjonell (samme tone som «Fastelavn er mit navn»). Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent",
+      "folketone"
+    ]
+  }
+}

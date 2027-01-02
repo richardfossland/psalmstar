@@ -1,0 +1,13 @@
+X: 1
+T: Fader Jakob
+% Skrevet ned av PsalmStar slik melodien synges; tradisjonell melodi (samsvarer med notebildet
+% i «Fader Jakob» på no.wikipedia.org).
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Tradisjonell (norsk, fransk og engelsk)
+C: Melodi: Fransk folketone
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/8
+K: F
+[V: S1V1] "F"F2 "C7"G2 "F"A2 F2 | "F"F2 "C7"G2 "F"A2 F2 | "F"A2 "C7"B2 "F"c4 | "F"A2 "C7"B2 "F"c4 |
+[V: S1V1] "F"c d c B A2 F2 | "F"c d c B A2 F2 | !sintro!"F"F2 "C7"C2 "F"F4 | "F"F2 "C7"C2 "F"F4 |]

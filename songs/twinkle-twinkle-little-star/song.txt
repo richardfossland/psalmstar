@@ -1,0 +1,151 @@
+#VERSION:1.0.0
+#TITLE:Twinkle, Twinkle, Little Star
+#ARTIST:Jane Taylor / fransk tradisjonell
+#MP3:audio.mp3
+#BPM:92
+#GAP:1000
+: 64 4 0 Twin
+: 68 4 0 kle, 
+: 72 4 7 twin
+: 76 4 7 kle, 
+: 80 4 9 lit
+: 84 4 9 tle 
+: 88 7 7 star, 
+- 96
+: 96 4 5 How 
+: 100 4 5 I 
+: 104 4 4 won
+: 108 4 4 der 
+: 112 4 2 what 
+: 116 4 2 you 
+* 120 7 0 are! 
+- 128
+: 128 4 7 Up 
+: 132 4 7 a
+: 136 4 5 bove 
+: 140 4 5 the 
+: 144 4 4 world 
+: 148 4 4 so 
+* 152 7 2 high, 
+- 160
+: 160 4 7 Like 
+: 164 4 7 a 
+: 168 4 5 dia
+: 172 4 5 mond 
+: 176 4 4 in 
+: 180 4 4 the 
+: 184 7 2 sky. 
+- 192
+: 192 4 0 Twin
+: 196 4 0 kle, 
+: 200 4 7 twin
+: 204 4 7 kle, 
+: 208 4 9 lit
+: 212 4 9 tle 
+: 216 7 7 star, 
+- 224
+: 224 4 5 How 
+: 228 4 5 I 
+: 232 4 4 won
+: 236 4 4 der 
+: 240 4 2 what 
+: 244 4 2 you 
+* 248 7 0 are! 
+- 256
+: 256 4 0 When 
+: 260 4 0 the 
+: 264 4 7 blaz
+: 268 4 7 ing 
+: 272 4 9 sun 
+: 276 4 9 is 
+: 280 7 7 gone, 
+- 288
+: 288 4 5 When 
+: 292 4 5 he 
+: 296 4 4 noth
+: 300 4 4 ing 
+: 304 4 2 shines 
+: 308 4 2 up
+* 312 7 0 on, 
+- 320
+: 320 4 7 Then 
+: 324 4 7 you 
+: 328 4 5 show 
+: 332 4 5 your 
+: 336 4 4 lit
+: 340 4 4 tle 
+* 344 7 2 light, 
+- 352
+: 352 4 7 Twin
+: 356 4 7 kle, 
+: 360 4 5 twin
+: 364 4 5 kle, 
+: 368 4 4 all 
+: 372 4 4 the 
+: 376 7 2 night. 
+- 384
+: 384 4 0 Twin
+: 388 4 0 kle, 
+: 392 4 7 twin
+: 396 4 7 kle, 
+: 400 4 9 lit
+: 404 4 9 tle 
+: 408 7 7 star, 
+- 416
+: 416 4 5 How 
+: 420 4 5 I 
+: 424 4 4 won
+: 428 4 4 der 
+: 432 4 2 what 
+: 436 4 2 you 
+* 440 7 0 are! 
+- 448
+: 448 4 0 Then 
+: 452 4 0 the 
+: 456 4 7 trav'l
+: 460 4 7 ler 
+: 464 4 9 in 
+: 468 4 9 the 
+: 472 7 7 dark, 
+- 480
+: 480 4 5 Thanks 
+: 484 4 5 you 
+: 488 4 4 for 
+: 492 4 4 your 
+: 496 4 2 ti
+: 500 4 2 ny 
+* 504 7 0 spark, 
+- 512
+: 512 4 7 He 
+: 516 4 7 could 
+: 520 4 5 not 
+: 524 4 5 see 
+: 528 3 4 which 
+: 531 1 4 way 
+: 532 4 4 to 
+* 536 7 2 go, 
+- 544
+: 544 4 7 If 
+: 548 4 7 you 
+: 552 4 5 did 
+: 556 4 5 not 
+: 560 4 4 twin
+: 564 4 4 kle 
+: 568 7 2 so. 
+- 576
+: 576 4 0 Twin
+: 580 4 0 kle, 
+: 584 4 7 twin
+: 588 4 7 kle, 
+: 592 4 9 lit
+: 596 4 9 tle 
+: 600 7 7 star, 
+- 608
+: 608 4 5 How 
+: 612 4 5 I 
+: 616 4 4 won
+: 620 4 4 der 
+: 624 4 2 what 
+: 628 4 2 you 
+* 632 7 0 are! 
+E

@@ -1,0 +1,201 @@
+#VERSION:1.0.0
+#TITLE:Go, Tell It on the Mountain
+#ARTIST:Tradisjonell / John W. Work jr.
+#MP3:audio.mp3
+#BPM:96
+#GAP:1000
+: 64 4 9 While 
+: 68 4 12 shep
+: 72 4 12 herds 
+: 76 4 14 kept 
+: 80 4 12 their 
+: 84 8 9 watch
+: 92 3 5 ing 
+- 96
+: 96 4 7 O'er 
+: 100 4 7 si
+: 104 4 5 lent 
+: 108 3 7 flocks 
+: 111 1 7 by 
+: 112 7 9 night, 
+- 120
+: 124 4 5 Be
+: 128 4 9 hold 
+: 132 4 12 through
+: 136 4 12 out 
+: 140 4 14 the 
+: 144 4 12 heav
+: 148 8 9 ens
+: 156 3 5 ~ 
+- 160
+: 160 4 7 There 
+: 164 2 5 shone 
+: 166 2 5 a 
+: 168 4 5 ho
+: 172 4 2 ly 
+* 176 15 0 light. 
+- 192
+: 192 8 9 Go, 
+: 200 3 9 tell 
+: 203 1 7 it 
+: 204 3 5 on 
+: 207 1 2 the 
+: 208 8 0 moun
+: 216 3 5 tain, 
+- 220
+: 224 2 7 O
+: 226 4 7 ver 
+: 230 2 7 the 
+: 232 4 7 hills 
+: 236 4 5 and 
+: 240 2 9 ev
+: 242 2 7 er
+: 244 4 9 y
+: 248 3 5 where. 
+- 252
+: 256 8 9 Go, 
+: 264 3 9 tell 
+: 267 1 7 it 
+: 268 3 5 on 
+: 271 1 2 the 
+: 272 8 0 moun
+: 280 3 5 tain 
+- 284
+: 286 2 5 That 
+: 288 2 9 Je
+: 290 6 9 sus 
+: 296 2 7 Christ
+: 298 2 5 ~ 
+: 300 4 7 is 
+* 304 15 5 born. 
+- 320
+: 320 4 9 The 
+: 324 4 12 shep
+: 328 4 12 herds 
+: 332 4 14 feared 
+: 336 4 12 and 
+: 340 8 9 trem
+: 348 3 5 bled 
+- 352
+: 352 3 7 When 
+: 355 1 7 lo! 
+: 356 4 7 a
+: 360 4 5 bove 
+: 364 4 7 the 
+: 368 7 9 earth 
+- 376
+: 380 4 5 Rang 
+: 384 4 9 out 
+: 388 4 12 the 
+: 392 4 12 an
+: 396 4 14 gel 
+: 400 4 12 cho
+: 404 8 9 rus
+: 412 3 5 ~ 
+- 416
+: 416 4 7 That 
+: 420 2 5 hailed 
+: 422 2 5 our 
+: 424 4 5 Sav
+: 428 4 2 ior's 
+* 432 15 0 birth. 
+- 448
+: 448 8 9 Go, 
+: 456 3 9 tell 
+: 459 1 7 it 
+: 460 3 5 on 
+: 463 1 2 the 
+: 464 8 0 moun
+: 472 3 5 tain, 
+- 476
+: 480 2 7 O
+: 482 4 7 ver 
+: 486 2 7 the 
+: 488 4 7 hills 
+: 492 4 5 and 
+: 496 2 9 ev
+: 498 2 7 er
+: 500 4 9 y
+: 504 3 5 where. 
+- 508
+: 512 8 9 Go, 
+: 520 3 9 tell 
+: 523 1 7 it 
+: 524 3 5 on 
+: 527 1 2 the 
+: 528 8 0 moun
+: 536 3 5 tain 
+- 540
+: 542 2 5 That 
+: 544 2 9 Je
+: 546 6 9 sus 
+: 552 2 7 Christ
+: 554 2 5 ~ 
+: 556 4 7 is 
+* 560 15 5 born. 
+- 576
+: 576 4 9 Down 
+: 580 4 12 in 
+: 584 4 12 a 
+: 588 4 14 low
+: 592 4 12 ly 
+: 596 8 9 man
+: 604 3 5 ger 
+- 608
+: 608 3 7 The 
+: 611 1 7 hum
+: 612 4 7 ble 
+: 616 4 5 Christ 
+: 620 4 7 was 
+: 624 7 9 born, 
+- 632
+: 636 4 5 And 
+: 640 4 9 God 
+: 644 4 12 sent 
+: 648 4 12 us 
+: 652 4 14 sal
+: 656 4 12 va
+: 660 8 9 tion
+: 668 3 5 ~ 
+- 672
+: 672 4 7 That 
+: 676 2 5 bless
+: 678 2 5 ed 
+: 680 4 5 Christ
+: 684 4 2 mas 
+* 688 15 0 morn. 
+- 704
+: 704 8 9 Go, 
+: 712 3 9 tell 
+: 715 1 7 it 
+: 716 3 5 on 
+: 719 1 2 the 
+: 720 8 0 moun
+: 728 3 5 tain, 
+- 732
+: 736 2 7 O
+: 738 4 7 ver 
+: 742 2 7 the 
+: 744 4 7 hills 
+: 748 4 5 and 
+: 752 2 9 ev
+: 754 2 7 er
+: 756 4 9 y
+: 760 3 5 where. 
+- 764
+: 768 8 9 Go, 
+: 776 3 9 tell 
+: 779 1 7 it 
+: 780 3 5 on 
+: 783 1 2 the 
+: 784 8 0 moun
+: 792 3 5 tain 
+- 796
+: 798 2 5 That 
+: 800 2 9 Je
+: 802 6 9 sus 
+: 808 2 7 Christ
+: 810 2 5 ~ 
+: 812 4 7 is 
+* 816 15 5 born. 
+E

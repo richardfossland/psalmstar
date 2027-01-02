@@ -1,0 +1,45 @@
+{
+  "tittel": "Fader Jakob",
+  "artist": "Tradisjonell",
+  "noter": "avskrevet/fader-jakob.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 100,
+  "vers": [
+    [
+      "Fa-der Ja-kob, Fa-der Ja-kob,",
+      "so-ver du? So-ver du?",
+      "Hø-rer du ei klok-ken? Hø-rer du ei klok-ken?",
+      "Ding, dang, *dong! Ding, dang, *dong!"
+    ],
+    [
+      "Frè-re Jac-ques, Frè-re Jac-ques,",
+      "dor-mez-vous? Dor-mez-vous?",
+      "Son-nez les ma-ti-nes! Son-nez les ma-ti-nes!",
+      "Din, dan, *don! Din, dan, *don!"
+    ],
+    [
+      "Are you sleep-ing, are you sleep-ing,",
+      "bro-ther John, bro-ther John?",
+      "Mor-ning bells are ring-ing, mor-ning bells are ring-ing.",
+      "Ding, dang, *dong! Ding, dang, *dong!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Tradisjonell (norsk, fransk og engelsk)",
+      "melody": "Fransk folketone. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent",
+      "folketone"
+    ]
+  }
+}

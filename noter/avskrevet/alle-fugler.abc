@@ -1,0 +1,15 @@
+X: 1
+T: Alle fugler små de er
+% Melodien skrevet av etter notebildet (LilyPond) i «Alle Vögel sind schon da» på de.wikipedia.org,
+% hentet 2. jan. 2027. Den norske teksten har åtte linjer, så første frase synges to ganger (AABA).
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: A.H. Hoffmann von Fallersleben (d. 1874), norsk ved Johan Nicolaisen (d. 1929)
+C: Melodi: Tysk folketone
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/8
+K: D
+[V: S1V1] "D"D3 F A2 d2 | "G"B2 (d B) "D"A4 | "G"G3 A "D"F2 D2 | "A7"E4 "D"D4 |
+[V: S1V1] "D"D3 F A2 d2 | "G"B2 (d B) "D"A4 | "G"G3 A "D"F2 D2 | "A7"E4 "D"D4 |
+[V: S1V1] "D"A2 A2 "A7"G2 G2 | "D"F2 (A F) "A7"E4 | "D"A2 A2 "A7"G2 G2 | "D"F2 (A F) "A7"E4 |
+[V: S1V1] !sintro!"D"D3 F A2 d2 | "G"B2 (d B) "D"A4 | "G"G3 A "D"F2 D2 | "A7"E4 "D"D4 |]

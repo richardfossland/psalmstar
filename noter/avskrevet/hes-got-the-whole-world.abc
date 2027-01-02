@@ -1,0 +1,15 @@
+X: 1
+T: He's Got the Whole World in His Hands
+% Melodien er skrevet av etter Musica Viva sin ABC-avskrift (Frank Nordberg, trillian.mit.edu).
+% Noen lange toner er skrevet som bundne åttedeler så versene får plass.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Tradisjonell spiritual, trykt 1927
+C: Melodi: Tradisjonell
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/8
+K: D
+[V: S1V1] A A F | "D"(A2 A A) (F D2 D) | z A B A- A
+[V: S1V1] A A F | "A7"(G G) (G G) (E C2 C) | z A B A- A
+[V: S1V1] A A F | "D"(A2 A A) (F D2 D) | z A B A- A
+[V: S1V1] A A F | !sintro!"A7"A2 A2 G E (E D- | "D"D4) z4 |]

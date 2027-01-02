@@ -1,0 +1,16 @@
+{
+  "id": "kimer-i-klokker",
+  "category": "salme",
+  "theme": "kirkeglass",
+  "difficulty": 2,
+  "rights": {
+    "text": "N.F.S. Grundtvig (d. 1872), 1856, norsk form i M.B. Landstads (d. 1880) kirkesalmebog",
+    "melody": "Henrik Rung (d. 1871). Sats: PsalmStar",
+    "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+    "license": "free"
+  },
+  "tags": [
+    "norsk",
+    "jul"
+  ]
+}

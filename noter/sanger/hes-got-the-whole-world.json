@@ -1,0 +1,51 @@
+{
+  "tittel": "He's Got the Whole World in His Hands",
+  "artist": "Tradisjonell",
+  "noter": "avskrevet/hes-got-the-whole-world.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 104,
+  "vers": [
+    [
+      "He's got the whole world in His *hands,",
+      "He's got the whole wide world in His hands,",
+      "He's got the whole world in His *hands,",
+      "He's got the whole world in His *hands."
+    ],
+    [
+      "He's got the lit-+tle +bit-ty +ba-+by in His *hands,",
+      "He's got the lit-+tle bit-+ty ba-+by in His hands,",
+      "He's got the lit-+tle +bit-ty +ba-+by in His *hands,",
+      "He's got the whole world in His *hands."
+    ],
+    [
+      "He's got the wind +and the +rain in His *hands,",
+      "He's got the wind and the +rain in His hands,",
+      "He's got the wind +and the +rain in His *hands,",
+      "He's got the whole world in His *hands."
+    ],
+    [
+      "He's got you and +me, bro-+ther, in His *hands,",
+      "He's got you and me, bro-+ther, in His hands,",
+      "He's got you and +me, bro-+ther, in His *hands,",
+      "He's got the whole world in His *hands."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Tradisjonell spiritual, trykt 1927",
+      "melody": "Tradisjonell. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "barn",
+      "kjent",
+      "lovsang"
+    ]
+  }
+}

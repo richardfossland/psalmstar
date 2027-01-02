@@ -1,0 +1,13 @@
+X: 1
+T: Ride, ride ranke
+% Skrevet av for hånd av PsalmStar etter «Lege og sange for børn, med melodier, 1899», nr. 21, s. 16–17
+% (Nasjonalbiblioteket, fri for alle: digibok_2010101412006). Boka har bare melodien.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: N.U. Krossing (d. 1872)
+C: Melodi: J.C. Gebauer (d. 1884)
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 2/4
+L: 1/8
+K: C
+[V: S1V1] "C"G G G G | c2 G2 | "G7"d G G G | "C"e c c2 |
+[V: S1V1] "F"c c "G7"B A | "C"G c E2 | !sintro!"G7"D E F G | "C"C2 C2 |]

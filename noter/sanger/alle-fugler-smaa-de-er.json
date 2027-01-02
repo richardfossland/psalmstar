@@ -1,0 +1,57 @@
+{
+  "tittel": "Alle fugler små de er",
+  "artist": "Hoffmann von Fallersleben, ved Johan Nicolaisen / Tysk folketone",
+  "noter": "avskrevet/alle-fugler.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 120,
+  "vers": [
+    [
+      "Al-le fug-ler små de er",
+      "kom-met nå til-ba-ke!",
+      "Gjøk og si-sik, trost og stær",
+      "syn-ger al-le da-ge.",
+      "Ler-ka ju-bler høyt i *sky,",
+      "rin-ger vå-ren inn på ny.",
+      "Frost og snø de måt-te fly,",
+      "her er sol og *gle-de!"
+    ],
+    [
+      "Blom-ster hvi-te, gu-le, blå",
+      "tit-ter opp av u-ren,",
+      "nik-ker nå så blidt, de små,",
+      "et-ter vin-ter-lu-ren.",
+      "Skog og mark i grøn-ne *skrud",
+      "kler seg nå på Her-rens bud.",
+      "Knop-per små de sprin-ger ut,",
+      "her er sol og *gle-de!"
+    ],
+    [
+      "Lil-le søs-ter, lil-le bror,",
+      "kom så skal vi dan-se!",
+      "Pluk-ke blom-ster så til mor,",
+      "man-ge, man-ge kran-se!",
+      "Syn-ge, tral-le da-gen *lang,",
+      "krå-ke-stup og buk-ke-sprang!",
+      "Takk, o Gud, som enn en gang",
+      "gav oss sol og *gle-de!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "A.H. Hoffmann von Fallersleben (d. 1874), norsk ved Johan Nicolaisen (d. 1929)",
+      "melody": "Tysk folketone. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent",
+      "folketone"
+    ]
+  }
+}

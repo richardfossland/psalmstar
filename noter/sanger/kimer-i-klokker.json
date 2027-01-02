@@ -1,0 +1,52 @@
+{
+  "tittel": "Kimer, I klokker",
+  "artist": "N.F.S. Grundtvig / Henrik Rung",
+  "noter": "avskrevet/kimer-i-klokker.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 132,
+  "vers": [
+    [
+      "Ki-mer, I klok-ker! Ja, ki-mer før",
+      "dag i det dunk-le!",
+      "Tind-rer, I stjer-ner, som eng-le-nes",
+      "øy-ne kan funk-le!",
+      "Fred kom til jord,",
+      "him-me-lens fred med Guds ord.",
+      "*Æ-ren er Guds i det høy-e!"
+    ],
+    [
+      "Ju-len er kom-men med sol-hverv for",
+      "hjer-te-ne ban-ge,",
+      "jul med Guds-bar-net i svøp un-der",
+      "eng-le-nes san-ge,",
+      "kom-mer fra Gud,",
+      "brin-ger oss gled-ska-pens bud.",
+      "*Æ-ren er Guds i det høy-e!"
+    ],
+    [
+      "Syn-ger og le-ker og klap-per i",
+      "e-ders små-hen-der,",
+      "men-nes-ke-bar-ne-ne al-le til",
+      "jor-de-rigs en-der!",
+      "Født er i dag",
+      "bar-net til Guds vel-be-hag.",
+      "*Æ-ren er Guds i det høy-e!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "N.F.S. Grundtvig (d. 1872), 1856, norsk form i M.B. Landstads (d. 1880) kirkesalmebog",
+      "melody": "Henrik Rung (d. 1871). Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "jul"
+    ]
+  }
+}
