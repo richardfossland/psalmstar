@@ -1,0 +1,46 @@
+{
+  "tittel": "Swing Low, Sweet Chariot",
+  "artist": "Tradisjonell",
+  "noter": "avskrevet/swing-low-sweet-chariot.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 80,
+  "vers": [
+    [
+      "Swing low, sweet char-i-ot,",
+      "Com-ing for to car-ry me *home;",
+      "Swing low, sweet char-i-ot,",
+      "Com-ing for to car-ry me *home.",
+      "I looked o-ver Jor-+dan, and +what did +I see,",
+      "Com-ing for to car-ry me home?",
+      "A band of an-gels com-+ing af-+ter me,",
+      "Com-ing for to car-ry me *home."
+    ],
+    [
+      "Swing low, sweet char-i-ot,",
+      "Com-ing for to car-ry me *home;",
+      "Swing low, sweet char-i-ot,",
+      "Com-ing for to car-ry me *home.",
+      "If you get there be-fore I do,",
+      "Com-ing for to car-ry me home,",
+      "Tell all my friends I'm com-ing too,",
+      "Com-ing for to car-ry me *home."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Tradisjonell spiritual, nedtegnet i 1870-årene",
+      "melody": "Tradisjonell. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "kjent",
+      "lovsang"
+    ]
+  }
+}

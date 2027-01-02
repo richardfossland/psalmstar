@@ -1,0 +1,51 @@
+{
+  "tittel": "Jesus Loves the Little Children",
+  "artist": "C. Herbert Woolston / George F. Root",
+  "noter": "avskrevet/jesus-loves-the-little-children.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 84,
+  "vers": [
+    [
+      "Je-sus calls the chil-dren dear,",
+      "\"Come to me and nev-er fear,",
+      "For I love the lit-tle chil-dren of the *world;",
+      "I will take you by the hand,",
+      "Lead you to the bet-ter land,",
+      "For I love the lit-tle chil-dren of the world.\"",
+      "Je-sus loves the lit-tle chil-dren,",
+      "All the chil-dren of the world.",
+      "Red and yel-low, black and white,",
+      "All are pre-cious in His sight,",
+      "Je-sus loves the lit-tle chil-dren of the *world."
+    ],
+    [
+      "Je-sus is the Shep-herd true,",
+      "And He'll al-ways stand by you,",
+      "For He loves the lit-tle chil-dren of the *world;",
+      "He's a Sav-ior great and strong,",
+      "And He'll shield you from the wrong,",
+      "For He loves the lit-tle chil-dren of the world.",
+      "Je-sus loves the lit-tle chil-dren,",
+      "All the chil-dren of the world.",
+      "Red and yel-low, black and white,",
+      "All are pre-cious in His sight,",
+      "Je-sus loves the lit-tle chil-dren of the *world."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "C. Herbert Woolston (d. 1927)",
+      "melody": "George F. Root (d. 1895), «Tramp! Tramp! Tramp!», 1864. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "barn"
+    ]
+  }
+}

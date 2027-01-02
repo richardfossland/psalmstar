@@ -1,0 +1,18 @@
+{
+  "id": "ro-ro-til-fiskeskjaer",
+  "category": "salme",
+  "theme": "kirkeglass",
+  "difficulty": 1,
+  "rights": {
+    "text": "Tradisjonell",
+    "melody": "Norsk folketone. Sats: PsalmStar",
+    "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+    "license": "free"
+  },
+  "tags": [
+    "norsk",
+    "barn",
+    "kjent",
+    "folketone"
+  ]
+}

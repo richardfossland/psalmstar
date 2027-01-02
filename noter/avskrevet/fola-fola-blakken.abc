@@ -1,0 +1,17 @@
+X: 1
+T: Fola, fola Blakken
+% Melodien skrevet av etter «Kveldssong for Blakken» i Tunkattens songbok (tunkatten.no, 2008,
+% hentet fra ems.dimu.org 2. jan. 2027), der den står som Griegs. Arket er bare brukt til melodien;
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Nordahl Rolfsen (d. 1928), Læsebog for Folkeskolen 1892
+C: Melodi: Edvard Grieg (d. 1907)
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 2/4
+L: 1/8
+K: C
+[V: S1V1] "C"C D E G | "C"C2 C2 | "Dm"D E F A | "G7"F E D2 |
+[V: S1V1] "F"F G A c | "F"A G "G7"F E | "C"C D E G | "C"C2 C2 |
+[V: S1V1] "C"C D E G | "C"C2 C2 | "Dm"D E F A | "G7"F E D2 |
+[V: S1V1] "F"F G A c | "F"A G "G7"F E | "C"C D E G | "C"C2 C2 |
+[V: S1V1] "G"B, D "D7"C D | "G"B,2 B,2 | "Am"C E "D7"D ^F | "C"E G "G"D2 |
+[V: S1V1] !sintro!"C"E G "D7"^F A | "Em"G B "D7"A ^F | "C"E G "D7"^F D | "G"B,2 B,2 |]

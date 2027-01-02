@@ -1,0 +1,18 @@
+{
+  "id": "fader-jakob",
+  "category": "salme",
+  "theme": "kirkeglass",
+  "difficulty": 1,
+  "rights": {
+    "text": "Tradisjonell (norsk, fransk og engelsk)",
+    "melody": "Fransk folketone. Sats: PsalmStar",
+    "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+    "license": "free"
+  },
+  "tags": [
+    "norsk",
+    "barn",
+    "kjent",
+    "folketone"
+  ]
+}

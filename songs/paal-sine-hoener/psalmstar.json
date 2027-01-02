@@ -1,0 +1,18 @@
+{
+  "id": "paal-sine-hoener",
+  "category": "salme",
+  "theme": "kirkeglass",
+  "difficulty": 2,
+  "rights": {
+    "text": "Folkevise, trykt på 1800-tallet (ukjent opphav)",
+    "melody": "Norsk folketone. Sats: PsalmStar",
+    "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+    "license": "free"
+  },
+  "tags": [
+    "norsk",
+    "barn",
+    "kjent",
+    "folketone"
+  ]
+}

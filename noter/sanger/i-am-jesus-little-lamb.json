@@ -1,0 +1,49 @@
+{
+  "tittel": "I Am Jesus' Little Lamb",
+  "artist": "Henrietta L. von Hayn, ved W.F. Stevenson",
+  "noter": "open-hymnal/i-am-jesus-little-lamb.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 112,
+  "vers": [
+    [
+      "I am Je-sus' lit-tle lamb,",
+      "Ev-er glad at heart I am;",
+      "Je-sus loves me, Je-sus knows me,",
+      "All things fair and good He shows me;",
+      "Ev-en calls me by my name;",
+      "Ev-ery day He is the *same."
+    ],
+    [
+      "Safe-ly in and out I go,",
+      "Je-sus loves and keeps me so.",
+      "When I hun-ger, Je-sus feeds me;",
+      "When I thirst, my Shep-herd leads me",
+      "Where the wa-ters soft-ly flow,",
+      "Where the sweet-est pas-tures *grow."
+    ],
+    [
+      "Should I not be al-ways glad?",
+      "None whom Je-sus loves are sad;",
+      "And when this short life is end-ed,",
+      "Those whom the Good Shep-herd tend-ed",
+      "Will be tak-en to the skies,",
+      "There to dwell in Par-a-*dise."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Henrietta L. von Hayn (d. 1782), 1778. Engelsk ved William Fleming Stevenson (d. 1886), 1871, etter Common Service Book 1917",
+      "melody": "Brüder Choral-Buch, 1784. Sats: Harriet R. Krauth (d. 1925), 1893",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "barn"
+    ]
+  }
+}

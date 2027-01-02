@@ -1,0 +1,50 @@
+{
+  "tittel": "Blåmann, blåmann, bukken min",
+  "artist": "Aasmund O. Vinje / Anne Haavie",
+  "noter": "avskrevet/blaamann-blaamann-bukken-min.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 92,
+  "vers": [
+    [
+      "Blå-mann, Blå-mann, buk-ken min,",
+      "tenk på ve-sle gu-ten *din!",
+      "Bjør-nen med sin lod-ne feld",
+      "kann deg ta-ka seint i kveld."
+    ],
+    [
+      "Gam-le Lyk-le, mo-der di,",
+      "seint kom heim med bjøl-la *si.",
+      "Så i-kring seg hu mun sjå,",
+      "lik-som der var få-re på."
+    ],
+    [
+      "Det såg ut som der var naud,",
+      "kan-skje no du lig-ger *daud.",
+      "Titt du dan-sa kring-om meg,",
+      "mangt eg rød-de då med deg."
+    ],
+    [
+      "Blå-mann, Blå-mann, svar meg no,",
+      "mek-re med ditt kjen-te *ljod!",
+      "In-kje en-no, Blå-mann min,",
+      "må du døy frå gu-ten din."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Aasmund Olavsson Vinje (d. 1870)",
+      "melody": "Anne Haavie (d. 1888). Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+X: 1
+T: Å, jeg vet en seter
+% Melodien («Du og jeg og vi to», ukjent opphav) skrevet av fra melodistemmen hos
+% seland-musikk.no/2014/10/a-jeg-vet-en-seter/, flyttet fra C til D.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Margrethe Munthe (d. 1931)
+C: Melodi: Anonym («Du og jeg og vi to»)
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/16
+K: D
+[V: S1V1] "D"F3 F F3 E D4 D4 | F3 A d3 F A4 A4 | "A7"c3 c c3 B G4 G4 | "D"B3 B B3 A F4 F4 |
+[V: S1V1] "D"F3 F F3 E D4 D4 | F3 A d3 F A4 A4 | "A7"c3 c c3 B A3 G F3 E | "D"D4 d4 d8 |
+[V: S1V1] "G"G4 B4 G4 B4 | "D"D4 F3 A F4 A4 | "A7"A,4 C3 E G4 F3 E | "D"D4 F3 A d8 |
+[V: S1V1] "G"G4 B4 G4 B4 | "D"D4 F3 A F4 A4 | !sintro!"A7"A,4 C3 E G4 F3 E | "D"D4 D4 D8 |]

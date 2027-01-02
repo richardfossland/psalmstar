@@ -1,0 +1,51 @@
+{
+  "tittel": "Kumbaya",
+  "artist": "Tradisjonell",
+  "noter": "avskrevet/kumbaya.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 84,
+  "vers": [
+    [
+      "Kum ba yah, my Lord, kum ba yah;",
+      "Kum ba yah, my Lord, kum ba yah;",
+      "Kum ba yah, my Lord, kum ba yah;",
+      "Oh, Lord, kum ba *yah."
+    ],
+    [
+      "Some-one's cry-ing, Lord, kum ba yah;",
+      "Some-one's cry-ing, Lord, kum ba yah;",
+      "Some-one's cry-ing, Lord, kum ba yah;",
+      "Oh, Lord, kum ba *yah."
+    ],
+    [
+      "Some-one's pray-ing, Lord, kum ba yah;",
+      "Some-one's pray-ing, Lord, kum ba yah;",
+      "Some-one's pray-ing, Lord, kum ba yah;",
+      "Oh, Lord, kum ba *yah."
+    ],
+    [
+      "Some-one's sing-ing, Lord, kum ba yah;",
+      "Some-one's sing-ing, Lord, kum ba yah;",
+      "Some-one's sing-ing, Lord, kum ba yah;",
+      "Oh, Lord, kum ba *yah."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Tradisjonell spiritual, skrevet ned 1926",
+      "melody": "Tradisjonell. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "kjent",
+      "barn",
+      "kveld"
+    ]
+  }
+}

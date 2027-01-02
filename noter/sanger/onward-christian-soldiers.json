@@ -1,0 +1,68 @@
+{
+  "tittel": "Onward, Christian Soldiers",
+  "artist": "Sabine Baring-Gould / Arthur Sullivan",
+  "noter": "avskrevet/onward-christian-soldiers.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 108,
+  "vers": [
+    [
+      "On-ward, Chris-tian sol-diers,",
+      "March-ing as to war,",
+      "With the cross of Je-sus",
+      "Go-ing on be-fore!",
+      "Christ, the roy-al Mas-ter,",
+      "Leads a-gainst the foe;",
+      "For-ward in-to bat-tle,",
+      "See his ban-ner go!",
+      "On-ward, Chris-tian *sol-diers,",
+      "March-ing as to war,",
+      "With the cross of *Je-sus",
+      "Go-ing on be-fore!"
+    ],
+    [
+      "At the sign of tri-umph",
+      "Sa-tan's host doth flee;",
+      "On, then, Chris-tian sol-diers,",
+      "On to vic-to-ry!",
+      "Hell's foun-da-tions quiv-er",
+      "At the shout of praise;",
+      "Broth-ers, lift your voic-es,",
+      "Loud your an-thems raise!",
+      "On-ward, Chris-tian *sol-diers,",
+      "March-ing as to war,",
+      "With the cross of *Je-sus",
+      "Go-ing on be-fore!"
+    ],
+    [
+      "Like a might-y ar-my",
+      "Moves the church of God;",
+      "Broth-ers, we are tread-ing",
+      "Where the saints have trod;",
+      "We are not di-vid-ed;",
+      "All one bod-y we,",
+      "One in hope and doc-trine,",
+      "One in char-i-ty.",
+      "On-ward, Chris-tian *sol-diers,",
+      "March-ing as to war,",
+      "With the cross of *Je-sus",
+      "Go-ing on be-fore!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Sabine Baring-Gould (d. 1924), 1865",
+      "melody": "Arthur Sullivan (d. 1900), 1871. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "kjent",
+      "lovsang"
+    ]
+  }
+}

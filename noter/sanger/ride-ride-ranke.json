@@ -1,0 +1,43 @@
+{
+  "tittel": "Ride, ride ranke",
+  "artist": "N.U. Krossing / J.C. Gebauer",
+  "noter": "avskrevet/ride-ride-ranke.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 96,
+  "vers": [
+    [
+      "Ri-de, ri-de ran-ke!",
+      "Si, hvor skal nå *vei-en gå?",
+      "Bes-te-far be-søk skal få.",
+      "Ri-de, ri-de ran-ke!"
+    ],
+    [
+      "Ri-de, ri-de ran-ke!",
+      "Og når vi så *sti-ger av,",
+      "si-er vi: God dag, god dag!",
+      "Ri-de, ri-de ran-ke!"
+    ],
+    [
+      "Ri-de, ri-de ran-ke!",
+      "Bes-te-mor av *hjer-tens grunn",
+      "tryk-ker oss et kyss på munn.",
+      "Ri-de, ri-de ran-ke!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "N.U. Krossing (d. 1872)",
+      "melody": "J.C. Gebauer (d. 1884). Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn"
+    ]
+  }
+}

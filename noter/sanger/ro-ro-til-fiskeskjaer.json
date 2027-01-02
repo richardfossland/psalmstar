@@ -1,0 +1,51 @@
+{
+  "tittel": "Ro, ro til fiskeskjær",
+  "artist": "Tradisjonell",
+  "noter": "avskrevet/ro-ro-til-fiskeskjaer.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 88,
+  "vers": [
+    [
+      "Ro, ro til fis-ke-skjær,",
+      "man-ge fis-ker får vi der:",
+      "én til far og én til mor,",
+      "én til søs-ter, én til bror",
+      "og to til den som fis-ken *fikk,",
+      "og det var lil-le Fred-e-*rik."
+    ],
+    [
+      "Ro, ro til fis-ke-skjær,",
+      "hva slags fis-ker får vi der?",
+      "Lak-sen fet og flyn-dra bred,",
+      "tor-sken grå, no-en sil-der små",
+      "og å-len stor og lang som *så,",
+      "og +å-len stor og lang som *så."
+    ],
+    [
+      "Ro, ro til fis-ke-skjær,",
+      "man-ge fis-ker får vi der:",
+      "én til far og én til mor,",
+      "én til søs-ter, én til bror",
+      "og to til den som fis-ken *fikk,",
+      "og det var lil-le Fred-e-*rik."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Tradisjonell",
+      "melody": "Norsk folketone. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent",
+      "folketone"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+X: 1
+T: Jesus Loves the Little Children
+% Melodien er George F. Roots «Tramp! Tramp! Tramp!» (1864). Skrevet av etter John Chambers' ABC-avskrift av
+% samme melodi under navnet «God Save Ireland» (trillian.mit.edu/~jc/music/abc/Ireland/march/). Flyttet fra G-dur til A-dur.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: C. Herbert Woolston (d. 1927)
+C: Melodi: George F. Root (d. 1895), 1864
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 2/4
+L: 1/8
+K: A
+[V: S1V1] E3/2 D/ | "A"C3/2 E/ A3/2 B/ | "A"A2 A3/2 G/ | "D"F3/2 G/ A3/2 F/ | "A"E2 E3/2 D/ |
+[V: S1V1] "A"C3/2 E/ A3/2 B/ | "A"c3/2 A/ "D"d3/2 c/ | "E7"B4- | B2 "A"E3/2 D/ |
+[V: S1V1] "A"C3/2 E/ A3/2 B/ | "A"A2 A3/2 G/ | "D"F3/2 G/ A3/2 F/ | "A"E2 c3/2 B/ |
+[V: S1V1] "D"A3/2 G/ A3/2 F/ | "E7"G3/2 E/ G3/2 B/ | "A"A4- | A2 z2 |
+[V: S1V1] "A"c2 c2 | "A"c3/2 B/ A3/2 F/ | "A"E4 | A4 | "E7"B2 B2 | "E7"c3/2 B/ A3/2 c/ | "E7"B4- | B2 "A"E3/2 D/ |
+[V: S1V1] "A"C3/2 E/ A3/2 B/ | "A"A2 A3/2 G/ | "D"F3/2 G/ A3/2 F/ | "A"E2 c3/2 B/ |
+[V: S1V1] !sintro!"D"A3/2 G/ A3/2 F/ | "E7"G3/2 E/ G3/2 B/ | "A"A4- | A2 z2 |]

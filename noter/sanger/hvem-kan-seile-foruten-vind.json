@@ -1,0 +1,39 @@
+{
+  "tittel": "Hvem kan seile foruten vind",
+  "artist": "Tradisjonell",
+  "noter": "avskrevet/hvem-kan-seile-foruten-vind.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 96,
+  "vers": [
+    [
+      "Hvem kan sei-le for-u-ten vind?",
+      "Hvem kan ro u-ten *å-rer?",
+      "Hvem kan skil-les fra ven-nen sin",
+      "u-ten å fel-le tå-rer?"
+    ],
+    [
+      "Jeg kan sei-le for-u-ten vind,",
+      "jeg kan ro u-ten *å-rer,",
+      "men ei skil-les fra ven-nen min",
+      "u-ten å fel-le tå-rer."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Tradisjonell svensk/finlandssvensk vise, norsk tekst tradisjonell",
+      "melody": "Tradisjonell. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "kjent",
+      "folketone",
+      "kveld"
+    ]
+  }
+}

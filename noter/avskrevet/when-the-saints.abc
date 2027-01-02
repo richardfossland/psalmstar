@@ -1,0 +1,15 @@
+X: 1
+T: When the Saints Go Marching In
+% Melodien er skrevet av etter Musica Viva sin ABC-avskrift (Frank Nordberg),
+% hentet via trillian.mit.edu/~jc/music/abc/demo/Tunes/WhenTheSaintsGoMarchingIn.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Tradisjonell spiritual
+C: Melodi: Tradisjonell
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/4
+K: C
+[V: S1V1] "C"C E F | "C"G4 | z C E F | "C"G4 |
+[V: S1V1] z C E F | "C"G2 E2 | "C"C2 E2 | "G7"D4 |
+[V: S1V1] z "C"E E D | "C"C4 | "C"E2 G2 | "F"G F3 |
+[V: S1V1] !sintro!"F"z2 E F | "C"G2 E2 | "C"C2 "G7"D2 | "C"C4 |]

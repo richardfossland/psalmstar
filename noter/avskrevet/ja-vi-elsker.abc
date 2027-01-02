@@ -1,0 +1,17 @@
+X: 1
+T: Ja, vi elsker dette landet
+% Melodien (1. tenor) er skrevet av for hånd av PsalmStar etter notebildet «Ja, vi elsker.svg»
+% på Wikimedia Commons (Den norske Studentersangforening, merket fri), og flyttet fra E-dur til B-dur.
+% https://commons.wikimedia.org/wiki/File:Ja,_vi_elsker.svg
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass. Satsen i bildet er ikke brukt.
+C: Tekst: Bjørnstjerne Bjørnson (d. 1910)
+C: Melodi: Rikard Nordraak (d. 1866)
+C: Fri: opphavspersonene er døde for mer enn 70 år siden.
+M: 4/4
+L: 1/8
+K: Bb
+[V: S1V1] "Bb"F3 E D2 C2 | "Bb"B,2 "F"C2 "Bb"D2 "Eb"E2 | "Bb"F3 G "F7"F2 E2 | "Bb"D4 z4 |
+[V: S1V1] "Gm"G3 F "Eb"E2 "Bb"D2 | "Cm"C2 "G"D2 "Cm"E2 "F7"F2 | "Gm"F3 G "Eb"G2 "F7"A2 | "Bb"B4 z4 |
+[V: S1V1] "Gm"B3 B "Dm"A3/2 A/ "Gm"G3/2 G/ | "Dm"F4 "Gm"D4 | "Eb"G3 G "G7"F2 F2 | "Cm"E4 z2 "F7"F3/2 F/ |
+[V: S1V1] "Bb"F2 "Gm"G2 "Cm"G2 "F7"A2 | "Dm"A4 "Bb"B4 | "Eb"B3 B "F7"A2 "Bb"B2 | "Cm"c4 z2 "F7"c3/2 c/ |
+[V: S1V1] !sintro!"F7"c2 "Bb"d2 "F7"e2 "Bb"d2 | "Cm"c4 "Bb"B2 "F7"A3/2 G/ | "F"F7/2 G/ "Cm"G2 "F7"A2 | "Bb"B4 z4 |]

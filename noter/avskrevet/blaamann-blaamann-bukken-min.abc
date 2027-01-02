@@ -1,0 +1,13 @@
+X: 1
+T: Blåmann, blåmann, bukken min
+% Melodien skrevet av fra notebildet «Blåmann» (Anne Haavie) på ojtrumpet.no/melody/blaamann.jpg,
+% flyttet fra F til Ess. Teksten: «Norsk billedbok for barn», nb.no digibok_2021042148877, s. 20.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Aasmund Olavsson Vinje (d. 1870)
+C: Melodi: Anne Haavie (d. 1888)
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/8
+K: Eb
+[V: S1V1] "Eb"G2 G2 E2 E2 | "Bb7"E2 D2 F2 z2 | "Bb7"F3 D B,2 (D F) | A2 "Eb"G2 E2 z2 |
+[V: S1V1] "Eb"G2 B2 e2 "Bb7"d2 | "Cm"c2 "G7"=B2 "Cm"c2 z2 | !sintro!"Fm"A2 A2 "Bb7"B,2 (D F) | A2 "Eb"G2 E4 |]

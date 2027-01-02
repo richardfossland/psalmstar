@@ -1,0 +1,62 @@
+{
+  "tittel": "Jeg snører min sekk",
+  "artist": "Margrethe Munthe / Mads Berg",
+  "noter": "avskrevet/jeg-snoerer-min-sekk.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 108,
+  "vers": [
+    [
+      "Jeg snø-rer min sekk, jeg",
+      "spen-ner mi-ne ski, nå",
+      "ly-ser det så *fa-gert i hei-en.",
+      "Fra",
+      "ovns-kro-ken vekk! Så",
+      "glad og så fri mot",
+      "sto-re, hvi-te sko-gen tar jeg vei-en."
+    ],
+    [
+      "I fy-ken-de fei jeg",
+      "ba-ner meg en vei blant",
+      "vin-ter-kled-de *stub-ber og ste-ner.",
+      "Den",
+      "su-sen-de vind meg",
+      "stry-ker om kinn, og",
+      "snee-n drys-ser ned fra la-ve gre-ner."
+    ],
+    [
+      "De vin-ger på fot gir",
+      "liv og lyst og mot! Nå",
+      "stev-ner jeg mot *høy-es-te tin-den!",
+      "Alt",
+      "tungt og alt trått, alt",
+      "små-lig og grått, det",
+      "stry-ker og det fy-ker vekk med vin-den."
+    ],
+    [
+      "Og når jeg så opp, og",
+      "sku-er jeg fra topp den",
+      "ly-se dal med *skog-li-er blan-det,",
+      "da",
+      "ban-ker mitt bryst, jeg",
+      "ju-bler med lyst: «Jeg",
+      "el-sker, å, jeg el-sker det-te lan-det!»"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Margrethe Munthe (d. 1931)",
+      "melody": "Mads Berg (d. 1955). Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+X: 1
+T: Kimer, I klokker
+% Skrevet av for hånd av PsalmStar etter «Melodier til Sangbog for den danske Folkehøjskole»
+% (N.J. Laursen), nr. 137, s. 63, der den står under «H. Rung». Boka har bare melodien.
+% https://archive.org/details/melodiertilsang00laurgoog
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: N.F.S. Grundtvig (d. 1872), norsk form i M.B. Landstads (d. 1880) kirkesalmebog
+C: Melodi: Henrik Rung (d. 1871)
+C: Fri: opphavspersonene er døde for mer enn 70 år siden.
+M: 4/4
+L: 1/4
+K: D
+[V: S1V1] "D"F2 F "A"E | "D"D2 D "A7"E | "D"F2 F "G"G | "D"A2 F d | "D"d4 | "A"c4 |
+[V: S1V1] "G"B2 d B | "D"A2 F D | "D"D2 "A7"C "D"D | "D"A2 F "A"c | "G"B4 | "D"A4 |
+[V: S1V1] "Em"G4 | "D"F2 A2 | "A"E4 | "D"(F d) "A"c "G"B | "G"(B "D"A) "A"A "E7"^G | "A"A4 |
+[V: S1V1] !sintro!"Bm"B2 "A"c "D"d | "G"d2 "D"F "G"G | "A7"E4 | "D"D4 |]

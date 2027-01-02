@@ -1,0 +1,13 @@
+X: 1
+T: Napoleon med sin hær
+% Melodien (ukjent opphav) skrevet av etter abcnotation.com (Musica Viva / Frank Nordberg,
+% «Napoleon med sin hær», «anon.»). Tekst: barnesanger.no.
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Tradisjonell
+C: Melodi: Anonym
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 4/4
+L: 1/16
+K: G
+[V: S1V1] D2 | "G"G3 G G3 G B4 G3 G | "D7"A4 A3 A A4 z2 B2 | c3 c c3 c c4 d3 c | "G"B4 B3 B B4 z2 D2 |
+[V: S1V1] !sintro!"G"G3 G G3 G B4 G3 F | "C"E3 E E3 E c4 B3 "D7"A | "G"G3 G G3 G "D7"F4 E3 F | "G"G4 G3 G G4 z2 |]

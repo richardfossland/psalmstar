@@ -1,0 +1,51 @@
+{
+  "tittel": "Vi har ei tulle",
+  "artist": "Margrethe Munthe / Hans Matthison-Hansen",
+  "noter": "avskrevet/vi-har-ei-tulle.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 92,
+  "vers": [
+    [
+      "Vi har ei tul-le med øy-ne blå,",
+      "med sil-ke-hår og med ø-rer små",
+      "og midt i fje-set en li-ten *ne-se",
+      "så stor som så."
+    ],
+    [
+      "Så bløt som fløy-el er hen-nes kinn,",
+      "og hun er dei-lig og tykk og trinn,",
+      "med duk-ke-hen-der og to små *ten-ner",
+      "i mun-nen sin."
+    ],
+    [
+      "Og hun kan bi-te på si-ne tær,",
+      "og hun kan dan-se for-u-ten klær,",
+      "og hun kan spi-se og stå og *vi-se",
+      "hvor stor hun er."
+    ],
+    [
+      "Og Tul-la røs-ker i pap-pas hår",
+      "og ler og smi-ler til den som går,",
+      "og hun kan ba-ke så vi får *sma-ke",
+      "på det hun får."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Margrethe Munthe (d. 1931)",
+      "melody": "Hans Matthison-Hansen (d. 1890). Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent",
+      "kveld"
+    ]
+  }
+}

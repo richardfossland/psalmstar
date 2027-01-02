@@ -1,0 +1,51 @@
+{
+  "tittel": "Per Spelmann",
+  "artist": "Tradisjonell",
+  "noter": "avskrevet/per-spelmann.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 120,
+  "vers": [
+    [
+      "Per spel-mann, han had-de ei ei-nas-te ku,",
+      "Per spel-mann, han had-de ei ei-nas-te ku,",
+      "han byt-ta bort ku-a, fekk fe-la i-gjen.",
+      "han byt-ta bort ku-a, fekk fe-la i-gjen.",
+      "«Du gam-le go'-e",
+      "fi-o-lin, du fi-o-*lin, du fe-la mi!»"
+    ],
+    [
+      "Per spel-mann, han spe-la, og fe-la ho lét,",
+      "Per spel-mann, han spe-la, og fe-la ho lét,",
+      "så gu-ta-ne dan-sa, og jen-te-ne gret.",
+      "så gu-ta-ne dan-sa, og jen-te-ne gret.",
+      "«Du gam-le go'-e",
+      "fi-o-lin, du fi-o-*lin, du fe-la mi!»"
+    ],
+    [
+      "Og om eg vert gam-mal som stein un-der bru,",
+      "Og om eg vert gam-mal som stein un-der bru,",
+      "nei, al-dri eg by-ter bort fe-la for ku.",
+      "nei, al-dri eg by-ter bort fe-la for ku.",
+      "«Du gam-le go'-e",
+      "fi-o-lin, du fi-o-*lin, du fe-la mi!»"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Folkevise (ukjent opphav)",
+      "melody": "Norsk folketone. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent",
+      "folketone"
+    ]
+  }
+}

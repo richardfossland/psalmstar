@@ -1,0 +1,55 @@
+{
+  "tittel": "Og reven lå under birkerot",
+  "artist": "Bjørnstjerne Bjørnson / Halfdan Kjerulf",
+  "noter": "avskrevet/reven-laa-under-birkerot.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 132,
+  "vers": [
+    [
+      "Og re-ven lå un-der bir-ke-rot",
+      "bort-ved lyn-get, bort-ved lyn-get.",
+      "Og ha-ren hop-pe-de på let-te fot",
+      "o-ver lyn-get, o-ver lyn-get.",
+      "Det er vel no-e til sol-skinns-*dag!",
+      "Det glit-rer for og det glit-rer bak,",
+      "o-ver lyn-get, o-ver lyn-get.",
+      "Tra-la-la-la-*la!"
+    ],
+    [
+      "Og re-ven lå un-der bir-ke-rot",
+      "bort-ved lyn-get, bort-ved lyn-get.",
+      "Og ha-ren hop-pe-de i vil-le mot",
+      "o-ver lyn-get, o-ver lyn-get.",
+      "«Jeg er så glad o-ver al-le *ting!»",
+      "Hu-hei, gjør du sli-ke svæ-re spring",
+      "o-ver lyn-get, o-ver lyn-get?",
+      "Tra-la-la-la-*la!"
+    ],
+    [
+      "Og re-ven ven-tet bak bir-ke-rot",
+      "bort-ved lyn-get, bort-ved lyn-get.",
+      "Og ha-ren tum-le-de ham midt i-mot",
+      "o-ver lyn-get, o-ver lyn-get.",
+      "«Å, hut-te-tu da, men er du *der!»",
+      "«Å, kjæ-re, hvor tør du dan-se her",
+      "o-ver lyn-get, o-ver lyn-get?»",
+      "Tra-la-la-la-*la!"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Bjørnstjerne Bjørnson (d. 1910), 1857",
+      "melody": "Halfdan Kjerulf (d. 1868). Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "barn",
+      "kjent"
+    ]
+  }
+}

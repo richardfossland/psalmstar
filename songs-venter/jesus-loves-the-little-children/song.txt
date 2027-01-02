@@ -1,0 +1,208 @@
+#VERSION:1.0.0
+#TITLE:Jesus Loves the Little Children
+#ARTIST:C. Herbert Woolston / George F. Root
+#MP3:audio.mp3
+#BPM:84
+#GAP:1000
+: 32 3 4 Je
+: 35 1 2 sus 
+: 36 3 1 calls 
+: 39 1 4 the 
+: 40 3 9 chil
+: 43 1 11 dren 
+: 44 3 9 dear, 
+- 48
+: 48 3 9 "Come 
+: 51 1 8 to 
+: 52 3 6 me 
+: 55 1 8 and 
+: 56 3 9 nev
+: 59 1 6 er 
+: 60 3 4 fear, 
+- 64
+: 64 3 4 For 
+: 67 1 2 I 
+: 68 3 1 love 
+: 71 1 4 the 
+: 72 3 9 lit
+: 75 1 11 tle 
+: 76 3 13 chil
+: 79 1 9 dren 
+: 80 3 14 of 
+: 83 1 13 the 
+* 84 11 11 world; 
+- 96
+: 96 3 4 I 
+: 99 1 2 will 
+: 100 3 1 take 
+: 103 1 4 you 
+: 104 3 9 by 
+: 107 1 11 the 
+: 108 3 9 hand, 
+- 112
+: 112 3 9 Lead 
+: 115 1 8 you 
+: 116 3 6 to 
+: 119 1 8 the 
+: 120 3 9 bet
+: 123 1 6 ter 
+: 124 3 4 land, 
+- 128
+: 128 3 13 For 
+: 131 1 11 I 
+: 132 3 9 love 
+: 135 1 8 the 
+: 136 3 9 lit
+: 139 1 6 tle 
+: 140 3 8 chil
+: 143 1 4 dren 
+: 144 3 8 of 
+: 147 1 11 the 
+: 148 11 9 world." 
+- 160
+: 164 4 13 Je
+: 168 4 13 sus 
+: 172 3 13 loves 
+: 175 1 11 the 
+: 176 3 9 lit
+: 179 1 6 tle 
+: 180 8 4 chil
+: 188 7 9 dren, 
+- 196
+: 196 4 11 All 
+: 200 4 11 the 
+: 204 3 13 chil
+: 207 1 11 dren 
+: 208 3 9 of 
+: 211 1 13 the 
+: 212 11 11 world. 
+- 224
+: 224 3 4 Red 
+: 227 1 2 and 
+: 228 3 1 yel
+: 231 1 4 low, 
+: 232 3 9 black 
+: 235 1 11 and 
+: 236 3 9 white, 
+- 240
+: 240 3 9 All 
+: 243 1 8 are 
+: 244 3 6 pre
+: 247 1 8 cious 
+: 248 3 9 in 
+: 251 1 6 His 
+: 252 3 4 sight, 
+- 256
+: 256 3 13 Je
+: 259 1 11 sus 
+: 260 3 9 loves 
+: 263 1 8 the 
+: 264 3 9 lit
+: 267 1 6 tle 
+: 268 3 8 chil
+: 271 1 4 dren 
+: 272 3 8 of 
+: 275 1 11 the 
+* 276 11 9 world. 
+- 288
+: 292 3 4 Je
+: 295 1 2 sus 
+: 296 3 1 is 
+: 299 1 4 the 
+: 300 3 9 Shep
+: 303 1 11 herd 
+: 304 3 9 true, 
+- 308
+: 308 3 9 And 
+: 311 1 8 He'll 
+: 312 3 6 al
+: 315 1 8 ways 
+: 316 3 9 stand 
+: 319 1 6 by 
+: 320 3 4 you, 
+- 324
+: 324 3 4 For 
+: 327 1 2 He 
+: 328 3 1 loves 
+: 331 1 4 the 
+: 332 3 9 lit
+: 335 1 11 tle 
+: 336 3 13 chil
+: 339 1 9 dren 
+: 340 3 14 of 
+: 343 1 13 the 
+* 344 11 11 world; 
+- 356
+: 356 3 4 He's 
+: 359 1 2 a 
+: 360 3 1 Sav
+: 363 1 4 ior 
+: 364 3 9 great 
+: 367 1 11 and 
+: 368 3 9 strong, 
+- 372
+: 372 3 9 And 
+: 375 1 8 He'll 
+: 376 3 6 shield 
+: 379 1 8 you 
+: 380 3 9 from 
+: 383 1 6 the 
+: 384 3 4 wrong, 
+- 388
+: 388 3 13 For 
+: 391 1 11 He 
+: 392 3 9 loves 
+: 395 1 8 the 
+: 396 3 9 lit
+: 399 1 6 tle 
+: 400 3 8 chil
+: 403 1 4 dren 
+: 404 3 8 of 
+: 407 1 11 the 
+: 408 11 9 world. 
+- 420
+: 424 4 13 Je
+: 428 4 13 sus 
+: 432 3 13 loves 
+: 435 1 11 the 
+: 436 3 9 lit
+: 439 1 6 tle 
+: 440 8 4 chil
+: 448 7 9 dren, 
+- 456
+: 456 4 11 All 
+: 460 4 11 the 
+: 464 3 13 chil
+: 467 1 11 dren 
+: 468 3 9 of 
+: 471 1 13 the 
+: 472 11 11 world. 
+- 484
+: 484 3 4 Red 
+: 487 1 2 and 
+: 488 3 1 yel
+: 491 1 4 low, 
+: 492 3 9 black 
+: 495 1 11 and 
+: 496 3 9 white, 
+- 500
+: 500 3 9 All 
+: 503 1 8 are 
+: 504 3 6 pre
+: 507 1 8 cious 
+: 508 3 9 in 
+: 511 1 6 His 
+: 512 3 4 sight, 
+- 516
+: 516 3 13 Je
+: 519 1 11 sus 
+: 520 3 9 loves 
+: 523 1 8 the 
+: 524 3 9 lit
+: 527 1 6 tle 
+: 528 3 8 chil
+: 531 1 4 dren 
+: 532 3 8 of 
+: 535 1 11 the 
+* 536 11 9 world. 
+E

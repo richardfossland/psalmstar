@@ -1,0 +1,42 @@
+{
+  "tittel": "Silent Night",
+  "artist": "Joseph Mohr, ved John Freeman Young / F.X. Gruber",
+  "noter": "open-hymnal/silent-night.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 60,
+  "vers": [
+    [
+      "Si-lent night, ho-ly night,",
+      "All is calm, all is bright",
+      "Round yon vir-gin mo-+ther and Child.",
+      "Ho-ly In-+fant, so ten-+der and mild,",
+      "Sleep in heav-+en-ly *peace,",
+      "Sleep in heav-+en-ly peace."
+    ],
+    [
+      "Si-lent night, ho-ly night,",
+      "Son of God, love's pure light",
+      "Ra-diant beams from Thy +ho-ly face",
+      "With the dawn +of re-deem-ing grace,",
+      "Je-sus, Lord, +at Thy *birth,",
+      "Je-sus, Lord, +at Thy birth."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Joseph Mohr (d. 1848), 1818. Engelsk ved John Freeman Young (d. 1885), vers 1 og 3",
+      "melody": "F.X. Gruber (d. 1863), 1818. Sats: Concordia Kinderchöre 1908, uten navngitt arrangør",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "jul",
+      "kjent"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+X: 1
+T: Hurra for deg som fyller ditt år
+% Melodien skrevet av etter notebildet i artikkelen «Hurra for deg som fyller ditt år!» på
+% no.wikipedia.org (LilyPond), hentet 2. jan. 2027. Teksten er Munthes to vers (barnesanger.no).
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Margrethe Munthe (d. 1931)
+C: Melodi: Norsk folketone
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 3/4
+L: 1/8
+K: F
+[V: S1V1] "F"F2 A3/2 c/2 A3/2 F/2 | "C7"E2 G3/2 E/2 C3/2 C/2 | "F"F2 A3/2 c/2 A3/2 F/2 | "C7"E2 "F"F4 |
+[V: S1V1] "F"F2 A3/2 c/2 A3/2 F/2 | "C7"E2 G3/2 E/2 C3/2 C/2 | "F"F2 A3/2 c/2 A3/2 F/2 | "C7"E2 "F"F4 |
+[V: S1V1] "Bb"B3/2 B/2 B3/2 B/2 B3/2 B/2 | "F"A2 A3/2 A/2 A2 | "C7"G2 G3/2 G/2 G3/2 G/2 | "F"F3/2 G/2 A3/2 B/2 c2 |
+[V: S1V1] "Bb"B3/2 d/2 d3/2 d/2 d3/2 B/2 | "F"A3/2 c/2 c3/2 c/2 c3/2 A/2 |
+[V: S1V1] !sintro!"C7"G3/2 G/2 G3/2 A/2 B3/2 E/2 | "C"G2 "F"F2 A3/2 "C7"E/2 | "C7"G2 "F"F4 |]

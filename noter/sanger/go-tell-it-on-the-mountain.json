@@ -1,0 +1,56 @@
+{
+  "tittel": "Go, Tell It on the Mountain",
+  "artist": "Tradisjonell / John W. Work jr.",
+  "noter": "avskrevet/go-tell-it-on-the-mountain.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 96,
+  "vers": [
+    [
+      "While shep-herds kept their watch-+ing",
+      "O'er si-lent flocks +by night,",
+      "Be-hold through-out the heav-ens",
+      "There shone a ho-ly *light.",
+      "Go, tell it on the moun-tain,",
+      "O-ver the hills and ev-er-y-where.",
+      "Go, tell it on the moun-tain",
+      "That Je-sus Christ is *born."
+    ],
+    [
+      "The shep-herds feared and trem-+bled",
+      "When +lo! a-bove the earth",
+      "Rang out the an-gel cho-rus",
+      "That hailed our Sav-ior's *birth.",
+      "Go, tell it on the moun-tain,",
+      "O-ver the hills and ev-er-y-where.",
+      "Go, tell it on the moun-tain",
+      "That Je-sus Christ is *born."
+    ],
+    [
+      "Down in a low-ly man-+ger",
+      "The +hum-ble Christ was born,",
+      "And God sent us sal-va-tion",
+      "That bless-ed Christ-mas *morn.",
+      "Go, tell it on the moun-tain,",
+      "O-ver the hills and ev-er-y-where.",
+      "Go, tell it on the moun-tain",
+      "That Je-sus Christ is *born."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Tradisjonell spiritual, versene tilskrevet John W. Work jr. (d. 1925), 1907",
+      "melody": "Tradisjonell. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "jul",
+      "kjent"
+    ]
+  }
+}

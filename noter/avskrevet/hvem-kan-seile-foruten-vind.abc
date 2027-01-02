@@ -1,0 +1,14 @@
+X: 1
+T: Hvem kan seile foruten vind
+% Melodien («trad. Sweden», 3/4) skrevet av etter abcnotation.com
+% («Hvem kan segle förutan vind», RJ W-8), flyttet fra a-moll til e-moll. Takt 13–16 etter
+% Musica Vivas utgave samme sted (vem-kan-segla-44).
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Tradisjonell (svensk)
+C: Melodi: Folketone
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 3/4
+L: 1/8
+K: G
+[V: S1V1] "Em"E4 F2 | G2 F2 E2 | B4 B2 | B6 | "Am"A4 B2 | c2 B2 A2 | "Em"e6 | B6 |
+[V: S1V1] "Am"A4 B2 | c2 B2 A2 | "Em"G4 G2 | E6 | !sintro!"B7"F2 F2 F2 | B,4 ^D2 | "Em"E6 | E6 |]

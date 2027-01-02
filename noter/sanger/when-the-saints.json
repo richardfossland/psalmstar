@@ -1,0 +1,45 @@
+{
+  "tittel": "When the Saints Go Marching In",
+  "artist": "Tradisjonell",
+  "noter": "avskrevet/when-the-saints.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 168,
+  "vers": [
+    [
+      "Oh, when the saints go march-ing *in,",
+      "Oh, when the saints go march-ing *in,",
+      "Lord, +I want to be in that num-ber",
+      "When the saints go march-ing *in,"
+    ],
+    [
+      "Oh, when the sun re-fuse to *shine,",
+      "Oh, when the sun re-fuse to *shine,",
+      "Lord, +I want to be in that num-ber",
+      "When the sun re-fuse to *shine,"
+    ],
+    [
+      "Oh, when the trum-pet sounds its *call,",
+      "Oh, when the trum-pet sounds its *call,",
+      "Lord, +I want to be in that num-ber",
+      "When the trum-pet sounds its *call,"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 1,
+    "rights": {
+      "text": "Tradisjonell spiritual",
+      "melody": "Tradisjonell. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "engelsk",
+      "kjent",
+      "barn",
+      "lovsang"
+    ]
+  }
+}

@@ -349,16 +349,46 @@ Vers 1, 2, 6 og 7. Nynorsken er Blix sin, med fornyet rettskriving («Norig» er
 
 ### Barnesanger fra 1899
 
-Seks sanger er skrevet av for hånd fra «Lege og sange for børn, med melodier» (Hilda Olsen, 1899, Nasjonalbiblioteket digibok_2010101412006, fri for alle). Boka har bare melodien. Satsen er vår egen. Teksten har fått dagens rettskriving.
+Sju sanger er skrevet av for hånd fra «Lege og sange for børn, med melodier» (Hilda Olsen, 1899, Nasjonalbiblioteket digibok_2010101412006, fri for alle). Boka har bare melodien. Satsen er vår egen. Teksten har fått dagens rettskriving.
 
 | Sang | Nr. | Tekst | Melodi | Status |
 | --- | --- | --- | --- | --- |
 | Så går vi rundt om en enebærbusk (`songs/saa-gaar-vi-rundt-om-en-enebaerbusk`) | 10 | Tradisjonell | Tradisjonell | Fri: ukjent opphav og over 70 år gammel |
 | Jeg gikk meg over sjø og land (`songs/jeg-gikk-meg-over-sjoe-og-land`) | 7 | Tradisjonell | Tradisjonell | Fri: ukjent opphav og over 70 år gammel |
-| Og reven lå under bjerkerot (`songs/og-reven-laa-under-bjerkerot`) | 71 | Bjørnstjerne Bjørnson (d. 1910) | Halfdan Kjerulf (d. 1868) | Fri |
+| Og reven lå under birkerot (`songs/og-reven-laa-under-birkerot`) | 71 | Bjørnstjerne Bjørnson (d. 1910), 1857 (Synnøve Solbakken; Bjørnson skrev «Birkerod») | Halfdan Kjerulf (d. 1868) | Fri |
+| Ride, ride ranke (`songs/ride-ride-ranke`) | 21 | N.U. Krossing (d. 1872) | J.C. Gebauer (d. 1884). Uvisst om dette er melodien som synges mest i Norge i dag | Fri |
 | Nå titter til hinannen (`songs/naa-titter-til-hinannen`) | 51 | B.S. Ingemann (d. 1862), 1837 | C.E.F. Weyse (d. 1842), 1837 | Fri |
 | O jul med din glede (`songs/o-jul-med-din-glede`) | 91 | Gustava Kielland (d. 1889) | Ukjent, trykt 1899 | Fri |
 | Den lille Ole med paraplyen (`songs/den-lille-ole-med-paraplyen`) | 40 | Peter Lemche (d. 1901), 1873 | Ole Jacobsen (d. 1921), 1873 | Fri |
+
+### Barnesanger, viser og allsang lagt til 2. januar 2027
+
+Opphav og dødsår er slått opp på nett 2. januar 2027. Bare melodistemmen er skrevet av fra kilden; besifring, sats og lyd er våre egne. Munthes tekster er ikke kontrollert mot førsteutgavene av «Kom, skal vi synge», bare mot nyere gjengivelser med dagens rettskriving. Ingen av sangene var hørt gjennom da de ble lagt inn.
+
+| Sang | Tekst | Melodi | Kilde for melodien | Status |
+| --- | --- | --- | --- | --- |
+| Hurra for deg som fyller ditt år (`songs/hurra-for-deg-som-fyller-ditt-aar`) | Margrethe Munthe (d. 1931) | Norsk folketone | no.wikipedia.org | Fri |
+| Fader Jakob (`songs/fader-jakob`) | Tradisjonell (norsk, fransk, engelsk) | Fransk folketone | Slik den synges | Fri |
+| Bjørnen sover (`songs/bjoernen-sover`) | Tradisjonell | Tradisjonell, forenklet «Gubben Noak» (Bellman, d. 1795) | bethsnotesplus.com | Fri |
+| Alle fugler små de er (`songs/alle-fugler-smaa-de-er`) | Hoffmann von Fallersleben (d. 1874), norsk ved Johan Nicolaisen (d. 1929) | Tysk folketone | de.wikipedia.org | Fri |
+| Mikkel rev (`songs/mikkel-rev`) | Tradisjonell | Tradisjonell | bethsnotesplus.com | Fri |
+| Fola, fola Blakken (`songs/fola-fola-blakken`) | Nordahl Rolfsen (d. 1928), 1892. Strofene er flyttet om, og én linje er utelatt | Edvard Grieg (d. 1907) | Tunkattens songbok 2008 | Fri |
+| Ro, ro til fiskeskjær (`songs/ro-ro-til-fiskeskjaer`) | Tradisjonell | Norsk folketone | bethsnotesplus.com | Fri |
+| Lille kattepus (`songs/lille-kattepus`) | Tradisjonell | Norsk folketone | bethsnotesplus.com | Fri |
+| Blåmann, blåmann, bukken min (`songs/blaamann-blaamann-bukken-min`) | Aasmund O. Vinje (d. 1870) | Anne Haavie (d. 1888) | ojtrumpet.no; teksten fra Norsk billedbok for barn (nb.no) | Fri |
+| Per Spelmann (`songs/per-spelmann`) | Folkevise | Folketone | bethsnotesplus.com | Fri |
+| Pål sine høner (`songs/paal-sine-hoener`) | Folkevise, trykt 1848 | Folketone | seland-musikk.no | Fri |
+| Kjerringa med staven (`songs/kjerringa-med-staven`) | Folkevise. Vers 2–3 har ingen navngitt forfatter, men alderen er ikke belagt med gammel trykt kilde | Folketone | abcnotation.com (Musica Viva) | Fri |
+| Å, jeg vet en seter (`songs/aa-jeg-vet-en-seter`) | Margrethe Munthe (d. 1931) | Anonym («Du og jeg og vi to») | seland-musikk.no | Fri |
+| Nei, nei, gutt (`songs/nei-nei-gutt`) | Margrethe Munthe (d. 1931) | Ukjent opphav | seland-musikk.no | Fri |
+| Jeg snører min sekk (`songs/jeg-snoerer-min-sekk`) | Margrethe Munthe (d. 1931) | Mads Berg (d. 1955) | seland-musikk.no | Fri fra 2026 |
+| Vi har ei tulle (`songs/vi-har-ei-tulle`) | Margrethe Munthe (d. 1931) | Hans Matthison-Hansen (d. 1890), «Normandssang» | Seip: Melodier til En liden Visebog for Hjemmet, 1877, nr. 84 (nb.no) | Fri |
+| Napoleon med sin hær (`songs/napoleon-med-sin-haer`) | Tradisjonell. Vers 2 som for Kjerringa | Ukjent opphav | abcnotation.com (Musica Viva) | Fri |
+| Hvem kan seile foruten vind (`songs/hvem-kan-seile-foruten-vind`) | Tradisjonell (svensk/finlandssvensk) | Folketone | abcnotation.com | Fri |
+| Ja, vi elsker dette landet (`songs/ja-vi-elsker`) | Bjørnstjerne Bjørnson (d. 1910), 1859, vers 1, 7 og 8 etter Samlede værker 1910 | Rikard Nordraak (d. 1866) | Wikimedia Commons, «Ja, vi elsker.svg» | Fri |
+| Kimer, I klokker (`songs/kimer-i-klokker`) | N.F.S. Grundtvig (d. 1872), 1856, norsk form ved M.B. Landstad (d. 1880), Kirkesalmebog 1873 nr. 131 | Henrik Rung (d. 1871) | Melodier til Sangbog for den danske Folkehøjskole, nr. 137 (archive.org) | Fri |
+
+Vurdert og ikke tatt med 2. januar 2027: «Jeg folder mine hender små» (tekst Thorbjørn Egner), «Bjelleklang» (norsk tekst Juul Hansen, d. 1981), «Nå tennes tusen julelys» (bare nyere norske oversettelser), «Navnet Jesus blekner aldri» (David Welander, d. 1967). Usikre, fordi norsk oversetter eller komponist ikke er bekreftet: «Lille Petter Edderkopp», «Lisa gikk til skolen», «Bæ, bæ, lille lam», «Blinke, blinke, stjerne lill», «På låven sitter nissen», «Se min kjole», «Kjærlighet fra Gud», «Blott en dag». Frie, men ikke laget fordi vi ikke fant frie noter: «Du grønne, glitrende tre», «Mellom bakkar og berg», «Den fyrste song», «Mitt hjerte alltid vanker», «No livnar det i lundar», «Min båt er så liten», «Å leva, det er å elska», «Jesus, det eneste», «Jeg gikk en tur på stien».
 
 ### Jesus elsker meg (`songs/jesus-elsker-meg`)
 
@@ -392,8 +422,20 @@ Tekst og noter er hentet fra Open Hymnal, og krediteringene er derfra. Alle navn
 | Away in a Manger (`songs/away-in-a-manger`) | Vers 1–2 ukjent, 1885. Vers 3 John T. MacFarland (d. 1913) | James R. Murray (d. 1905) | Hymnal for American Youth 1919 |
 | Savior, Like a Shepherd Lead Us (`songs/savior-like-a-shepherd`) | Tilskrevet Dorothy A. Thrupp (d. 1847) | William B. Bradbury (d. 1868) | William B. Bradbury |
 | What a Friend We Have in Jesus (`songs/what-a-friend`) | Joseph M. Scriven (d. 1886), vers 1–3 | Charles C. Converse (d. 1918) | Book of Hymns and Tunes 1874 |
+| Twinkle, Twinkle, Little Star (`songs/twinkle-twinkle-little-star`) | Jane Taylor (d. 1824), 1806, vers 1–3 | Fransk tradisjonell | PsalmStar |
+| Jingle Bells (`songs/jingle-bells`) | James L. Pierpont (d. 1893), 1857, vers 1–2 | James L. Pierpont, refrenget i vanlig forenklet form | PsalmStar |
+| Silent Night (`songs/silent-night`) | Joseph Mohr (d. 1848), eng. John F. Young (d. 1885), vers 1 og 3. Vers 2 og 4 er anonym oversettelse og er ikke med | Franz X. Gruber (d. 1863) | Concordia Kinderchöre 1908 |
+| When the Saints Go Marching In (`songs/when-the-saints`) | Tradisjonell spiritual | Tradisjonell | PsalmStar |
+| Swing Low, Sweet Chariot (`songs/swing-low-sweet-chariot`) | Spiritual, 1870-årene | Tradisjonell | PsalmStar |
+| He's Got the Whole World in His Hands (`songs/hes-got-the-whole-world`) | Spiritual, trykt 1927 | Tradisjonell | PsalmStar |
+| Go, Tell It on the Mountain (`songs/go-tell-it-on-the-mountain`) | Spiritual; versene tilskrevet John W. Work jr. (d. 1925), 1907 | Tradisjonell | PsalmStar |
+| Onward, Christian Soldiers (`songs/onward-christian-soldiers`) | Sabine Baring-Gould (d. 1924), 1865, vers 1–3 | Arthur Sullivan (d. 1900), 1871 | PsalmStar |
+| Kumbaya (`songs/kumbaya`) | Spiritual, skrevet ned 1926 | Tradisjonell | PsalmStar |
+| I Am Jesus' Little Lamb (`songs/i-am-jesus-little-lamb`) | Henrietta L. von Hayn (d. 1782), eng. William F. Stevenson (d. 1886), 1871, etter Common Service Book 1917 nr. 556 (maskinlest tekst, ikke kontrollert mot skannen), vers 1–3 | Brüder Choral-Buch 1784 | Harriet R. Krauth (d. 1925), 1893 |
 
-**Tatt ut 2. januar 2027, til kilden er funnet:** «I Am Jesus' Little Lamb» ligger i `songs-venter/i-am-jesus-little-lamb` og er ikke med i spillet. Den engelske oversettelsen er oppgitt som «sammensatt» og fri av Open Hymnal, uten oversetter og dødsår, og det holder ikke etter regelen over. Tysk tekst: Henrietta L. von Hayn (d. 1782). Melodi: Brüder Choral-Buch 1784. Sats: Harriet R. Krauth (d. 1925). Sangen flyttes tilbake til `songs/` når oversetteren og dødsåret er bekreftet. Notebeskrivelsen ligger i `noter/sanger-venter/`, og flyttes tilbake til `noter/sanger/` samtidig.
+**Venter på eiers avgjørelse (2. januar 2027):** «Jesus Loves the Little Children» (C. Herbert Woolston, d. 1927 / George F. Root, d. 1895, 1864) er fri og ferdig laget, men ligger i `songs-venter/` og `noter/sanger-venter/` og er ikke med i spillet. Originalens refreng har linja «Red and yellow, black and white». Flytt begge tilbake til `songs/` og `noter/sanger/` hvis den skal med.
+
+«I Am Jesus' Little Lamb» ble tatt ut 2. januar 2027 fordi teksten fra The Lutheran Hymnal 1941 bare er oppgitt som «composite», og kom inn igjen samme dag med William F. Stevensons oversettelse fra 1871.
 
 W.T. Brookes vers i «O Come, All Ye Faithful» og de anonyme versene i «Amazing Grace» er ikke med.
 

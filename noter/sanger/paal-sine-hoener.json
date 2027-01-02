@@ -1,0 +1,57 @@
+{
+  "tittel": "Pål sine høner",
+  "artist": "Tradisjonell",
+  "noter": "avskrevet/paal-sine-hoener.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 112,
+  "vers": [
+    [
+      "Pål si-+ne hø-ner på hau-gen ut slep-pte,",
+      "hø-na så lett o-ver hau-gen sprang.",
+      "Pål kun-ne vel på hø-nom for-nem-ma:",
+      "re-ven +var u-te +med rum-pa så lang.",
+      "«Klukk, klukk, *klukk!» sa hø-na på hau-gom.",
+      "«Klukk, klukk, *klukk!» sa hø-na på hau-gom.",
+      "Pål han sprang og ren-gde med au-gom:",
+      "«No tor eg ik-kje ko-+ma heim åt ho mor!»"
+    ],
+    [
+      "Pål han gjekk seg litt len-ger på hau-gen,",
+      "fekk han sjå +re-ven låg på hø-na +og gnog.",
+      "Pål han tok seg ein stein u-ti ne-ven,",
+      "dug-leg han då til re-ven slo.",
+      "Re-ven *flaug, så rum-pa hans ris-te!",
+      "Re-ven *flaug, så rum-pa hans ris-te!",
+      "Pål han gret for hø-na han mis-te:",
+      "«No tor eg ik-kje ko-+ma heim åt ho mor!»"
+    ],
+    [
+      "Ik-kje +kan ho ver-pa, og ik-+kje kan +ho ga-la,",
+      "ik-kje kan +ho kry-pa, og ik-+kje kan +ho gå!",
+      "Eg får gå meg til kver-na og ma-la",
+      "og få +att det mjø-+let eg mis-te +i går.",
+      "«*Pytt!» sa'n Pål, «eg er ik-kje ban-gen,»",
+      "«*Pytt!» sa'n Pål, «eg er ik-kje ban-gen,",
+      "kjef-ten +og mo-tet +har hjelpt no så man-gen,",
+      "eg tør nok vel ko-ma heim åt ho mor!»"
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Folkevise, trykt på 1800-tallet (ukjent opphav)",
+      "melody": "Norsk folketone. Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent",
+      "folketone"
+    ]
+  }
+}

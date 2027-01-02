@@ -1,0 +1,80 @@
+{
+  "tittel": "Å, jeg vet en seter",
+  "artist": "Margrethe Munthe / Tradisjonell",
+  "noter": "avskrevet/aa-jeg-vet-en-seter.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 112,
+  "vers": [
+    [
+      "Å, jeg vet en se-ter",
+      "med så man-ge gje-ter!",
+      "No-en har en bjel-le",
+      "når de går i fjel-let.",
+      "Gje-te-ne de sprin-ger,",
+      "bjel-le-ne de klin-ger:",
+      "klin-ge-ling-e-lin-ge-lin-ge",
+      "lang, lang, *lang!",
+      "Horn i top-pen,",
+      "rag-get på krop-pen,",
+      "blak-ke og svar-te og",
+      "hvi-te og grå.",
+      "Lang i kja-ken,",
+      "skjegg un-der ha-ken,",
+      "lis-tig og lys-tig og",
+      "lett på tå."
+    ],
+    [
+      "Al-le sprin-ger lø-se,",
+      "skyn-der seg av fjø-se!",
+      "Gei-te-buk-ken fo-re,",
+      "opp-i-gjen-nom går-'e:",
+      "Kil-lin-ge-ne le-ker,",
+      "al-le sam-men bre-ker:",
+      "«Mæ-æ-æ-æ-æ-æ-æ-æ",
+      "æ-æ-*æ!»",
+      "Vil-ter vin-den",
+      "tu-ter om tin-den,",
+      "snee-n den skin-ner å",
+      "høy-es-te topp,",
+      "men i hel-let",
+      "ned-o-ver fjel-let",
+      "vok-ser de vak-res-te",
+      "blom-ster opp."
+    ],
+    [
+      "Hei da, hvor de skje-ner",
+      "o-ver stokk og ste-ner,",
+      "o-ver mos og gre-ner,",
+      "gjen-nom lyng og e-ner.",
+      "Bek-ken op-pi hei-en",
+      "syn-ger he-le vei-en:",
+      "«Klon-ke-lon-ke-lon-ke-lo-ne",
+      "lonk-lonk-*lonk!»",
+      "Tun-ge, tret-te,",
+      "go-de og met-te",
+      "kom-mer de hjem når det",
+      "lir i-mot kveld.",
+      "He-le flok-ken",
+      "stan-ser ved tråk-ken,",
+      "so-la har gjemt seg bak",
+      "høy-e fjell."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Margrethe Munthe (d. 1931)",
+      "melody": "Anonym («Du og jeg og vi to»). Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "barn",
+      "kjent"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+X: 1
+T: Kumbaya
+% Melodien er skrevet av etter Musica Viva sin ABC-avskrift (Frank Nordberg, trillian.mit.edu).
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Tradisjonell spiritual
+C: Melodi: Tradisjonell
+C: Fri: opphavspersonene er døde for mer enn 70 år siden, eller ukjente.
+M: 3/4
+L: 1/8
+K: C
+[V: S1V1] C E | "C"G3/2 G/ G2 "F"A A | "C"G4 C E | "C"G3/2 G/ G2 "F"F E | "G7"D4 "C"C E |
+[V: S1V1] "C"G3/2 G/ G2 "F"A A | "C"G4 !sintro!"F"F2 | "C"(E C) "G7"D D "C"C2- | C4 |]
