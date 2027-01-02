@@ -31,6 +31,8 @@ type Attachment =
 
 /** Tilkoblinger som har vært stille så lenge regnes som døde (klienter sender "ping" hvert fjerde sekund, og tiden noteres hvert femte). */
 const DEAD_AFTER_MS = 75_000;
+/** Så ofte ser rommet etter døde tilkoblinger så lenge noen er koblet til. */
+const SWEEP_EVERY_MS = 30_000;
 
 /** Er rommet fullt, ryddes de som har vært stille så lenge. Dette er
  *  tilkoblinger fra før et nettbrudd. De skal ikke stenge ute de samme mobilene når de kommer tilbake. */
@@ -131,6 +133,7 @@ export class Room extends DurableObject<Env> {
 
     this.ctx.storage.kv.delete("hostGoneAt");
     await this.ctx.storage.deleteAlarm();
+    await this.schedule();
 
     const conns = this.playerSockets().map(([, conn]) => conn);
     this.sendToHost(server, { type: "ready", code, conns });
@@ -162,6 +165,7 @@ export class Room extends DurableObject<Env> {
     this.ctx.acceptWebSocket(server, [`p:${conn}`]);
     server.send(JSON.stringify({ type: "hostStatus", connected: this.hostSocket() !== null } satisfies ServerMessage));
     this.notifyHost({ type: "playerConnected", conn });
+    await this.schedule();
     return new Response(null, { status: 101, webSocket: client });
   }
 
@@ -261,7 +265,7 @@ export class Room extends DurableObject<Env> {
     }
   }
 
-  // ---------- Frist for borte vert ----------
+  // ---------- Alarmen: frist for borte vert og jevnlig opprydding ----------
 
   private graceMs(): number {
     const o = this.env.HOST_GRACE_MS_OVERRIDE;
@@ -271,7 +275,25 @@ export class Room extends DurableObject<Env> {
   private async markHostGone(): Promise<void> {
     const kv = this.ctx.storage.kv;
     if (kv.get<number>("hostGoneAt") === undefined) kv.put("hostGoneAt", Date.now());
-    await this.ctx.storage.setAlarm(kv.get<number>("hostGoneAt")! + this.graceMs());
+    await this.schedule();
+  }
+
+  /**
+   * Objektet har bare én alarm, så den settes til det som kommer først: fristen for en borte vert,
+   * eller neste opprydding. Uten tilkoblinger ryddes det ikke, så et tomt rom får sove. Et stengt rom
+   * har alarmen til closeRoom, og den røres ikke.
+   */
+  private async schedule(): Promise<void> {
+    const kv = this.ctx.storage.kv;
+    if (kv.get("closed") === true) return;
+    const due: number[] = [];
+    const goneAt = kv.get<number>("hostGoneAt");
+    if (goneAt !== undefined) due.push(goneAt + this.graceMs());
+    if (this.ctx.getWebSockets().some((ws) => ws.readyState === WebSocket.OPEN)) due.push(Date.now() + SWEEP_EVERY_MS);
+    if (!due.length) return;
+    const next = Math.min(...due);
+    const set = await this.ctx.storage.getAlarm();
+    if (set === null || next < set) await this.ctx.storage.setAlarm(next);
   }
 
   async alarm(): Promise<void> {
@@ -282,13 +304,10 @@ export class Room extends DurableObject<Env> {
       return;
     }
     const goneAt = kv.get<number>("hostGoneAt");
-    if (goneAt === undefined || this.hostSocket() !== null) return;
-    const due = goneAt + this.graceMs();
-    if (Date.now() < due) {
-      await this.ctx.storage.setAlarm(due);
-      return;
-    }
-    await this.closeRoom();
+    // Først fristen: et rom som skal stenges, skal si roomClosed til alle, ikke rydde dem bort først.
+    if (goneAt !== undefined && this.hostSocket() === null && Date.now() >= goneAt + this.graceMs()) return this.closeRoom();
+    await this.sweepDead();
+    await this.schedule();
   }
 
   private async closeRoom(): Promise<void> {
