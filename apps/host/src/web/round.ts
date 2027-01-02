@@ -101,6 +101,12 @@ export async function startWebRound(
   try {
     const [buffer] = await Promise.all([song.sound ? buildSound(ctx, song.sound, opts.signal) : loadAudio(ctx, song.audioUrl, opts.signal), loadScoring()]);
 
+    // Motoren lages før mikrofonene og før skjermen bytter, så en feil fra Rust vises på klarskjermen.
+    const config = roundConfigJson(req);
+    const createEngine = () => new WasmSession(song.txt, song.metaJson, config);
+    let ready: WasmSession | null = createEngine();
+    cleanups.push(() => ready?.free());
+
     // Mikrofoner først: klokka trenger inngangsforsinkelsen de oppgir.
     const mics = new Map<string, Mic>();
     for (const id of micDevices(req)) {
@@ -141,9 +147,12 @@ export async function startWebRound(
         : [],
     );
 
-    const config = roundConfigJson(req);
     const inner = createWebFeed({
-      createEngine: () => new WasmSession(song.txt, song.metaJson, config),
+      createEngine: () => {
+        const engine = ready ?? createEngine();
+        ready = null;
+        return engine;
+      },
       onLatency: opts.onLatency,
       displayDelayMs: opts.displayDelayMs,
       frames: {

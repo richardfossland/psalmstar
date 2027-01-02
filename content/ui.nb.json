@@ -38,7 +38,7 @@
     "mikrofonNektet": "Nettleseren fikk ikke bruke mikrofonen. Gi tillatelse (ikonet i adressefeltet) og prøv igjen.",
     "ingenMikrofon": "Fant ingen mikrofon på denne maskinen.",
     "mikrofonOpptatt": "Mikrofonen er i bruk av et annet program.",
-    "startFeilet": "Runden kunne ikke starte: {feil}",
+    "startFeilet": "Det gikk ikke å starte. Prøv igjen, eller last siden på nytt.",
     "lydFeilet": "Fikk ikke hentet lyden. Sjekk nettet på denne maskinen og prøv igjen.",
     "lydStopper": "Det kommer ingen lyd fra maskinen. Sjekk høyttaleren og prøv igjen."
   },

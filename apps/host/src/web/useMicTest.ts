@@ -81,6 +81,7 @@ export function useMicTest(onFallback: () => void) {
       if (gone) return;
       end();
       setState("off");
+      console.error(e);
       setError(startErrorText(e));
     }
   }, []);
