@@ -1,0 +1,15 @@
+X: 1
+T: Mellom bakkar og berg
+% Skrevet av for hånd av PsalmStar etter «Barnas tone-ABC: for skole og heim» (1946), s. 68, der
+% sangen heter «Nordmannen» og står under «L. M. Lindeman». Boka har bare melodien. Lest i nb.no-viseren.
+% https://www.nb.no/items/URN:NBN:no-nb_digibok_2010070506005
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Ivar Aasen (d. 1896)
+C: Melodi: L.M. Lindeman (d. 1887)
+C: Fri: opphavspersonene er døde for mer enn 70 år siden.
+M: 4/4
+L: 1/8
+% d-moll; leseren vil ha durnavnet med samme faste fortegn.
+K: F
+[V: S1V1] "Dm"A3/2 F/2 | "Dm"D2 D E "Dm"F2 F G | "F"A4 F2 "F"A B | "F"c2 A F "C7"G2 E C | "F"F4 z2 "F"A3/2 B/2 |
+[V: S1V1] "Gm"G2 G A "Dm"F2 F G | "A"E4 !sintro!"A"A2 A "A7"^c | "Dm"d2 "Gm"A B "Dm"AG F "A7"E | "Dm"D4 z2 |]

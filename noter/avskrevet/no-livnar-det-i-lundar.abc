@@ -1,0 +1,14 @@
+X: 1
+T: No livnar det i lundar
+% Skrevet av for hånd av PsalmStar etter «Nynorsk salmebok … skuleutgåva med tonar» (1929), nr. 303,
+% s. 301, der melodien står under «L. M. Lindeman». Lest i nb.no-viseren, og flyttet fra G-dur til F-dur.
+% https://www.nb.no/items/URN:NBN:no-nb_digibok_2017080207019
+% Besifringen er vår, og `stemmer.mjs` legger alt, tenor og bass.
+C: Tekst: Elias Blix (d. 1902)
+C: Melodi: L.M. Lindeman (d. 1887)
+C: Fri: opphavspersonene er døde for mer enn 70 år siden.
+M: 4/4
+L: 1/4
+K: F
+[V: S1V1] "F"F | "F"F "C"G "F"A "Dm"F | "F"c2 c "Bb"d | "F"c3/2 A/ "Dm"F "F"A | "C"G2 z "F"c |
+[V: S1V1] "Bb"B "F"A "C"G "Dm"F | !sintro!"Dm"F2 "C"E "Gm"D | "F/C"C3/2 A/ "C7"B G | "F"F2 z |]

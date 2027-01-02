@@ -1,0 +1,49 @@
+{
+  "tittel": "Mellom bakkar og berg",
+  "artist": "Ivar Aasen / L.M. Lindeman",
+  "noter": "avskrevet/mellom-bakkar-og-berg.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 92,
+  "vers": [
+    [
+      "Mel-lom bak-kar og berg ut-med ha-vet",
+      "he-ve nord-man-nen fen-ge sin heim,",
+      "der han sjølv he-ve tuf-te-ne gra-ve",
+      "og sett sjølv si-ne *hus opp-å deim."
+    ],
+    [
+      "Han såg ut på dei stei-nu-te stren-der;",
+      "det var in-gen som der had-de bygt.",
+      "«Lat oss ryd-ja og byg-gja oss gren-der,",
+      "og så ei-ga me *rud-nin-gen trygt.»"
+    ],
+    [
+      "Fram-på vin-te-ren stun-dom han tenk-te:",
+      "«Gjev eg var i eit var-ma-re land!»",
+      "Men når vår-sol i bak-ka-ne blenk-te,",
+      "fekk han hug til si *heim-le-ge strand."
+    ],
+    [
+      "Og når li-e-ne grøn-kar som ha-gar,",
+      "når det la-ver av blo-mar på strå,",
+      "og når net-ter er ljo-se som da-gar,",
+      "kan han in-gen stad *ve-na-re sjå."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Ivar Aasen (d. 1896)",
+      "melody": "L.M. Lindeman (d. 1887). Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "kjent"
+    ]
+  }
+}

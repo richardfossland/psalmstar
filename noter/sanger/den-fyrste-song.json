@@ -1,0 +1,49 @@
+{
+  "tittel": "Den fyrste song",
+  "artist": "Per Sivle / Lars Søraas d.e.",
+  "noter": "avskrevet/den-fyrste-song.abc",
+  "melodi": "S1V1",
+  "bass": "S2V2",
+  "tempo": 80,
+  "vers": [
+    [
+      "Den fyr-ste song eg høy-ra fekk,",
+      "var mor sin *song ved vog-ga;",
+      "dei mju-ke ord til hjar-ta gjekk,",
+      "dei kun-ne grå-ten stog-ga."
+    ],
+    [
+      "Dei sul-la meg så un-der-leg,",
+      "så stilt og *mjukt te so-va,",
+      "dei syn-te meg ein fa-ger veg,",
+      "opp frå vår ves-le sto-va."
+    ],
+    [
+      "Den ve-gen ser eg en-no tidt,",
+      "når eg får *au-ga kvi-la,",
+      "der står ein en-gel, smi-ler blidt,",
+      "som ber-re ei kan smi-la."
+    ],
+    [
+      "Og når eg sli-ten trøyt-nar av,",
+      "i strid mot *alt som vei-lar,",
+      "eg høy-rer stilt frå mor si grav",
+      "den song som all-ting hei-lar."
+    ]
+  ],
+  "meta": {
+    "category": "salme",
+    "theme": "kirkeglass",
+    "difficulty": 2,
+    "rights": {
+      "text": "Per Sivle (d. 1904)",
+      "melody": "Lars Søraas d.e. (d. 1925). Sats: PsalmStar",
+      "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+      "license": "free"
+    },
+    "tags": [
+      "norsk",
+      "kjent"
+    ]
+  }
+}

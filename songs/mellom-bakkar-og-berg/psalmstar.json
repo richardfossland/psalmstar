@@ -1,0 +1,16 @@
+{
+  "id": "mellom-bakkar-og-berg",
+  "category": "salme",
+  "theme": "kirkeglass",
+  "difficulty": 2,
+  "rights": {
+    "text": "Ivar Aasen (d. 1896)",
+    "melody": "L.M. Lindeman (d. 1887). Sats: PsalmStar",
+    "recording": "Laget av PsalmStar fra notene, med eget syntetisk orgel",
+    "license": "free"
+  },
+  "tags": [
+    "norsk",
+    "kjent"
+  ]
+}
