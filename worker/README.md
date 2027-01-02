@@ -25,7 +25,7 @@
 - Join mens verten er borte når ikke fram. Mobilen får `HostStatus { connected: false }`, og når den blir `true` skal mobilen sende `Join` (på nytt).
 - **Origin:** `POST /api/rooms`, `/host` og `/play` avviser (403) `Origin` som ikke er samme opprinnelse som forespørselen eller localhost/127.0.0.1. Uten Origin (curl, tester) slipper de gjennom.
 - **Ratebegrensning per IP** (Workers Rate Limiting, `ratelimits` i `wrangler.jsonc`): 10 nye rom i minuttet (429) og 300 mobil-tilkoblinger i minuttet (mobilen får `Rejected tooMuchTraffic`). Valgfri: uten binding er den av. Grensene deles av alle bak samme IP (en skole).
-- **Keepalive:** klienten sender den rene teksten `ping` (ikke JSON) hvert 25. sekund og får `pong` av Workers auto-svar, uten å vekke objektet. En tilkobling uten noe som helst på 75 s regnes som død og ryddes bort når noen kobler til (mobilen meldes borte til verten, en død vert regnes som borte). Døde tilkoblinger teller ikke mot `MAX_PLAYERS_PER_ROOM`.
+- **Keepalive:** klienten sender den rene teksten `ping` (ikke JSON) hvert fjerde sekund og får `pong` av Workers auto-svar, uten å vekke objektet. En tilkobling uten noe som helst på 75 s regnes som død og ryddes bort når noen kobler til (mobilen meldes borte til verten, en død vert regnes som borte). Døde tilkoblinger teller ikke mot `MAX_PLAYERS_PER_ROOM`.
 - **Vertskode 4000:** erstattet av en nyere vertstilkobling. Vertsklienten skal ikke koble til på nytt automatisk ved 4000.
 - **Mobilappen under `/m/`:** navigasjon til ukjent adresse gir `/m/`-appen (ikke vertsappen), manglende filer gir 404.
 - **CSP** i `_headers` (se `scripts/assemble.mjs`): bare egen opprinnelse. `'unsafe-eval'` trengs foreløpig av PixiJS.

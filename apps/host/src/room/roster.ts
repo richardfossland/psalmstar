@@ -62,9 +62,10 @@ function graphemes(s: string): string[] {
   return Array.from(new Intl.Segmenter("nb").segment(s), (x) => x.segment);
 }
 
-/** Skjøten i sammensatte emoji og merkene i flagg beholdes. Andre styretegn og mellomrom blir til ett mellomrom. */
-const JUNK =
-  /(?<=\p{Extended_Pictographic}[\uFE0F\u{1F3FB}-\u{1F3FF}]*)\u200D(?=\p{Extended_Pictographic})|(?<=\u{1F3F4}[\u{E0020}-\u{E007F}]*)[\u{E0020}-\u{E007F}]|([\p{C}\p{Z}\s\u115F\u1160\u2800\u3164\uFFA0]+)/gu;
+/** Styretegn, mellomrom og tegn som ser tomme ut. Uten «lookbehind», som Safari før 16.4 ikke kan lese. */
+const JUNK = /[\p{C}\p{Z}\s\u115F\u1160\u2800\u3164\uFFA0]+/gu;
+/** Emoji holdes hele: skjøten og flaggmerkene inni dem er også styretegn. */
+const EMOJI = /\p{Extended_Pictographic}/u;
 const INVISIBLE = /^[\p{Default_Ignorable_Code_Point}\p{M}\p{C}\p{Z}\s]*$/u;
 
 const cut = (s: string, n: number): string => graphemes(s).slice(0, n).join("").trim();
@@ -72,10 +73,10 @@ const cut = (s: string, n: number): string => graphemes(s).slice(0, n).join("").
 /** Navn fra en mobil: uten styretegn, uten doble mellomrom, synlig, og kort nok til skjermen. */
 export function cleanName(raw: unknown): string {
   if (typeof raw !== "string") return "";
-  const s = raw
-    .slice(0, 500)
-    .normalize("NFC")
-    .replace(JUNK, (m: string, junk?: string) => (junk ? " " : m))
+  const s = graphemes(raw.slice(0, 500).normalize("NFC"))
+    .map((g) => (EMOJI.test(g) ? g : g.replace(JUNK, " ")))
+    .join("")
+    .replace(/ {2,}/g, " ")
     .replace(/(\p{M}{2})\p{M}+/gu, "$1")
     .trim();
   const name = cut(graphemes(s).filter((g) => [...g].length <= MAX_CLUSTER).join(""), MAX_NAME);
