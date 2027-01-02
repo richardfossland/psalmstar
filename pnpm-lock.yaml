@@ -105,11 +105,11 @@ importers:
   packages/glass:
     dependencies:
       '@fontsource/alegreya-sans':
-        specifier: ^5.0.0
-        version: 5.3.1
+        specifier: ^6.0.3
+        version: 6.0.3
       '@fontsource/grenze-gotisch':
-        specifier: ^5.0.0
-        version: 5.3.1
+        specifier: ^6.0.3
+        version: 6.0.3
 
   packages/noter: {}
 
@@ -467,11 +467,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/alegreya-sans@5.3.1':
-    resolution: {integrity: sha512-EH/iPckWBdlqaMAmm3nnr8JSa/7uFQ+3SzEpSM9ATPz7tHI06Ik4NPkYS/U3c7SpS3GAU3LBR6i4qADLPnChKg==}
+  '@fontsource/alegreya-sans@6.0.3':
+    resolution: {integrity: sha512-27+vknL0SJuEgyiUMBIg3nm8+v/Ou/s86fK+pAUITNNVjcim1bZ6PrCexjWSyXBAOWjH09JagebjwPcLpa310Q==}
 
-  '@fontsource/grenze-gotisch@5.3.1':
-    resolution: {integrity: sha512-Safdi6uymCVD1GUrPfFAnIh92+m71gqu+Et5GjlVqlTKL41E93b5/p3/UDAsY4zuzU+Ts2o+8vO7uHcNk1T+Pg==}
+  '@fontsource/grenze-gotisch@6.0.3':
+    resolution: {integrity: sha512-/Rid1nH3T1lPaWyJKIa0aBrtM19X6jB0mi+GRxaH2/J1U4FvdRiQgH7YIU6Ody3/Zw+sRVK4+6u+KaayyuHsZg==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -1792,9 +1792,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource/alegreya-sans@5.3.1': {}
+  '@fontsource/alegreya-sans@6.0.3': {}
 
-  '@fontsource/grenze-gotisch@5.3.1': {}
+  '@fontsource/grenze-gotisch@6.0.3': {}
 
   '@img/colour@1.1.0': {}
 
