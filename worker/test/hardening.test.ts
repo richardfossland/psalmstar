@@ -318,3 +318,26 @@ describe("alarmen rydder selv", () => {
     expect((await alarmAt(r.code))!).toBeGreaterThanOrEqual(before + 10 * 60_000);
   });
 });
+
+describe("fullt rom etter et nettbrudd", () => {
+  it("rydder dem som har vært stille i 13 sekunder, også de som har blitt med", async () => {
+    const r = await createRoom();
+    const host = await openHost(r);
+    const gone: Sock[] = [];
+    for (let i = 0; i < MAX_PLAYERS_PER_ROOM; i++) gone.push(await openPlayer(r.code));
+    await host.until(() => host.msgs.length === 1 + MAX_PLAYERS_PER_ROOM, "alle inne");
+    await runInDurableObject(env.ROOM.get(env.ROOM.idFromName(r.code)), (room, state) => {
+      // Den vanlige fristen (75 s), ikke testenes korte.
+      const o = room as unknown as { env: Env };
+      o.env = { ...o.env, DEAD_AFTER_MS_OVERRIDE: undefined };
+      for (const ws of state.getWebSockets()) {
+        const att = ws.deserializeAttachment();
+        if (att.role === "player") ws.serializeAttachment({ ...att, joined: true, at: Date.now() - 13_000 });
+      }
+    });
+    const fresh = await openPlayer(r.code);
+    await fresh.until(() => fresh.msgs.length > 0, "svar");
+    expect(fresh.has((m) => m.type === "rejected")).toBe(false);
+    await gone[0]!.until(() => gone[0]!.closed !== null, "død mobil lukket");
+  });
+});

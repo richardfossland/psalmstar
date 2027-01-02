@@ -34,9 +34,10 @@ const DEAD_AFTER_MS = 75_000;
 /** Så ofte ser rommet etter døde tilkoblinger så lenge noen er koblet til. */
 const SWEEP_EVERY_MS = 30_000;
 
-/** Er rommet fullt, ryddes de som har vært stille så lenge. Dette er
- *  tilkoblinger fra før et nettbrudd. De skal ikke stenge ute de samme mobilene når de kommer tilbake. */
-const DEAD_WHEN_FULL_MS = 20_000;
+/** Er rommet fullt, ryddes de som har vært stille så lenge (klientene pinger hvert fjerde sekund og
+ *  regner selv 9 s uten svar som dødt). Dette er tilkoblinger fra før et nettbrudd. De skal ikke stenge
+ *  ute de samme mobilene når de kommer tilbake. */
+const DEAD_WHEN_FULL_MS = 12_000;
 
 const TYPES_FROM_PLAYER = new Set(["join", "ping", "frames", "wish", "answer", "vote"]);
 
