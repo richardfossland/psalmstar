@@ -385,3 +385,21 @@ describe("grenser", () => {
     expect(await host.quiet()).toBe(0);
   });
 });
+
+describe("vertens grense", () => {
+  /** En beskjed til alle, fylt opp til `size` tegn. */
+  const big = (size: number) => JSON.stringify({ type: "toAll", msg: { type: "state", screen: { screen: "lobby" } }, pad: "x".repeat(size) });
+
+  it("verten får sende mer enn en mobil", async () => {
+    const { host, phone } = await roomWithPlayer();
+    host.send(big(4 * MAX_MESSAGE_BYTES));
+    expect(await phone.next()).toEqual({ type: "state", screen: { screen: "lobby" } });
+    expect(host.closed).toBeNull();
+  });
+
+  it("men ikke over 256 KiB", async () => {
+    const { host } = await roomWithPlayer();
+    host.send(big(256 * 1024));
+    expect((await host.waitClosed()).code).toBe(1009);
+  });
+});

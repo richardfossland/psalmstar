@@ -16,6 +16,8 @@ import { isValidRoomCode, randomConnId, tokensEqual } from "./codes";
 
 /** Mobiler som over tid sender oftere enn dette (meldinger per sekund) blir avvist med tooMuchTraffic. */
 const DEFAULT_RATE_PER_SEC = 60;
+/** Verten får sende større meldinger enn mobilene (`MAX_MESSAGE_BYTES`): den snakker for hele spillet. */
+const MAX_HOST_MESSAGE_BYTES = 256 * 1024;
 /** Så mange kan komme på en gang, f.eks. når nettet har hopet dem opp. */
 const DEFAULT_BURST = 200;
 /** Er rommet fullt, må en tilkobling som ikke har sendt `Join` etter så lenge (ms), vike for en ny. */
@@ -178,7 +180,7 @@ export class Room extends DurableObject<Env> {
     this.touch(ws, att);
 
     const size = typeof data === "string" ? new TextEncoder().encode(data).byteLength : data.byteLength;
-    if (size > MAX_MESSAGE_BYTES) return this.tooMuchTraffic(ws, att);
+    if (size > (att.role === "host" ? MAX_HOST_MESSAGE_BYTES : MAX_MESSAGE_BYTES)) return this.tooMuchTraffic(ws, att);
     if (typeof data !== "string") return; // vi snakker bare JSON-tekst
 
     if (att.role === "host") return this.fromHost(data);
