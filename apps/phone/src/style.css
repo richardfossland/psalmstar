@@ -50,6 +50,8 @@ button { font: 800 22px var(--font-text); cursor: pointer; touch-action: manipul
 
 .status { margin-top: 18px; padding: 10px 16px; border-radius: 8px; background: var(--panel); border: 2px solid var(--glass-gold); font-weight: 700; }
 
+.status .steps { margin: 8px 0; text-align: left; gap: 8px; font-size: 17px; font-weight: 500; }
+
 .singing { position: fixed; inset: 0; overflow: hidden; background: var(--lead); user-select: none; -webkit-user-select: none; }
 .singing .pane { position: absolute; inset: 0; }
 .singing .dark { position: absolute; inset: 0; background: rgba(15, 13, 24, 0.8); transform-origin: top; }
