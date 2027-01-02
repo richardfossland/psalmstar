@@ -13,7 +13,7 @@
     "@psalmstar/glass": "workspace:*",
     "@psalmstar/protocol": "workspace:*",
     "@psalmstar/room": "workspace:*",
-    "preact": "^10.27.0"
+    "preact": "^11.3.0"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.0",
