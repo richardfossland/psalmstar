@@ -172,3 +172,98 @@ describe("ClockSync", () => {
     expect(sync.offsetMs).toBeNull();
   });
 });
+
+describe("LiveSocket etter oppvåkning", () => {
+  let sockets: FakeSocket[];
+  const live = () => {
+    const s = new LiveSocket<unknown, unknown>({
+      connect: () => {
+        const f = new FakeSocket();
+        sockets.push(f);
+        return f;
+      },
+      onMessage: () => {},
+      now: () => Date.now(),
+    });
+    s.start();
+    return s;
+  };
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+    sockets = [];
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("en død forbindelse som ser åpen ut, byttes etter to sekunder", () => {
+    const s = live();
+    sockets[0]!.accept();
+    vi.advanceTimersByTime(1500);
+    s.nudge();
+    s.nudge();
+    expect(sockets[0]!.sent).toEqual(["ping"]);
+    vi.advanceTimersByTime(2000);
+    expect(sockets).toHaveLength(2);
+    s.stop();
+  });
+
+  it("svarer den, blir den stående, også når neste vanlige ping er underveis når fristen går ut", () => {
+    const s = live();
+    sockets[0]!.accept();
+    vi.advanceTimersByTime(3000);
+    s.nudge();
+    sockets[0]!.say("pong");
+    vi.advanceTimersByTime(2500); // den vanlige pingen går etter 4 s, fristen etter 5 s
+    expect(sockets[0]!.sent).toEqual(["ping", "ping"]);
+    expect(sockets).toHaveLength(1);
+    s.stop();
+  });
+
+  it("flere hendelser på rad starter ikke flere forsøk", () => {
+    const s = live();
+    vi.advanceTimersByTime(300);
+    s.nudge();
+    s.nudge();
+    expect(sockets).toHaveLength(1);
+    vi.advanceTimersByTime(900);
+    s.nudge();
+    expect(sockets).toHaveLength(2);
+    s.stop();
+  });
+
+  it("stop avlyser den korte fristen", () => {
+    const s = live();
+    sockets[0]!.accept();
+    s.nudge();
+    s.stop();
+    vi.advanceTimersByTime(5000);
+    expect(sockets).toHaveLength(1);
+  });
+});
+
+describe("ClockSync.tick", () => {
+  it("pinger tett til ti svar er samlet, så hvert 25. sekund", () => {
+    vi.useFakeTimers();
+    let pings = 0;
+    const clock: ClockSync = new ClockSync(
+      (m) => {
+        pings++;
+        if (m.type === "ping") setTimeout(() => clock.pong(m.id, Date.now()), 10);
+        return true;
+      },
+      () => Date.now(),
+    );
+    const timer = setInterval(() => clock.tick(), 5000);
+    vi.advanceTimersByTime(51_000);
+    expect(pings).toBe(10);
+    vi.advanceTimersByTime(54_000);
+    expect(pings).toBe(12);
+    clock.reset();
+    vi.advanceTimersByTime(15_000);
+    expect(pings).toBe(15);
+    clearInterval(timer);
+    vi.useRealTimers();
+  });
+});

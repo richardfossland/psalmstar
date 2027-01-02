@@ -8,7 +8,7 @@ body {
 h1, p { margin: 0; }
 
 .page {
-  min-height: 100dvh; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column;
+  min-height: 100vh; min-height: 100dvh; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column;
   padding: calc(env(safe-area-inset-top) + 32px) 24px calc(env(safe-area-inset-bottom) + 24px);
 }
 .center { align-items: center; text-align: center; }
@@ -44,17 +44,19 @@ button { font: 800 22px var(--font-text); cursor: pointer; touch-action: manipul
 
 .steps { margin: 12px 0 0; padding-left: 1.3em; display: grid; gap: 14px; font-size: 22px; }
 
-.live-window { position: relative; width: min(56vw, 250px, 31dvh); aspect-ratio: 250 / 450; margin-bottom: 28px; flex: none; }
-.live-window.small { width: min(44vw, 172px, 22dvh); aspect-ratio: 172 / 300; margin-bottom: 20px; }
+.live-window { position: relative; width: min(56vw, 250px, 31vh); width: min(56vw, 250px, 31dvh); aspect-ratio: 250 / 450; margin-bottom: 28px; flex: none; }
+.live-window.small { width: min(44vw, 172px, 22vh); width: min(44vw, 172px, 22dvh); aspect-ratio: 172 / 300; margin-bottom: 20px; }
 .live-window > div { position: absolute; inset: 0; }
 
 .status { margin-top: 18px; padding: 10px 16px; border-radius: 8px; background: var(--panel); border: 2px solid var(--glass-gold); font-weight: 700; }
+
+.status .steps { margin: 8px 0; text-align: left; gap: 8px; font-size: 17px; font-weight: 500; }
 
 .singing { position: fixed; inset: 0; overflow: hidden; background: var(--lead); user-select: none; -webkit-user-select: none; }
 .singing .pane { position: absolute; inset: 0; }
 .singing .dark { position: absolute; inset: 0; background: rgba(15, 13, 24, 0.8); transform-origin: top; }
 .singing .medal {
-  position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); width: min(76vw, 300px, 44dvh); aspect-ratio: 1;
+  position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); width: min(76vw, 300px, 44vh); width: min(76vw, 300px, 44dvh); aspect-ratio: 1;
   border-radius: 50%; border: 8px solid var(--lead); background: var(--bg);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
 }
@@ -110,7 +112,7 @@ button { font: 800 22px var(--font-text); cursor: pointer; touch-action: manipul
 /* Lave skjermer: mindre vindu på venteplassen, så «Ønsk en salme» synes uten å rulle. */
 @media (max-height: 750px) {
   .waiting { padding-top: calc(env(safe-area-inset-top) + 16px); }
-  .waiting .live-window { width: clamp(70px, calc((100dvh - 470px) * 0.55), min(56vw, 250px)); margin-bottom: 14px; }
+  .waiting .live-window { width: clamp(70px, calc((100vh - 470px) * 0.55), min(56vw, 250px)); width: clamp(70px, calc((100dvh - 470px) * 0.55), min(56vw, 250px)); margin-bottom: 14px; }
 }
 /* Små mobiler: «Slå på mikrofonen» skal synes. */
 @media (max-height: 600px) {
@@ -127,8 +129,8 @@ button { font: 800 22px var(--font-text); cursor: pointer; touch-action: manipul
 }
 /* Mobilen på tvers */
 @media (max-height: 450px) {
-  .singing .medal { top: 34%; width: min(40vw, 54dvh); gap: 4px; border-width: 6px; }
-  .singing .medal svg { width: 20dvh; height: auto; }
+  .singing .medal { top: 34%; width: min(40vw, 54vh); width: min(40vw, 54dvh); gap: 4px; border-width: 6px; }
+  .singing .medal svg { width: 20vh; width: 20dvh; height: auto; }
   .singing h1 { font-size: 26px; }
   .singing .foot { padding: 6px 16px calc(env(safe-area-inset-bottom) + 8px); font-size: 18px; line-height: 1.2; }
   .singing .challenge { margin-bottom: 2px; font-size: 16px; }

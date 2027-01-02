@@ -2,6 +2,8 @@
 import type { ClientMessage } from "@psalmstar/protocol";
 
 const KEEP = 10;
+/** Så lenge mellom pingene når målingene er samlet. */
+const CALM_MS = 25_000;
 
 /**
  * Sender `Ping` og regner avviket av `Pong`. Bare den raskeste halvparten av de siste rundturene
@@ -11,17 +13,24 @@ export class ClockSync {
   private nextId = 1;
   private readonly sent = new Map<number, number>();
   private samples: { rtt: number; offset: number }[] = [];
+  private pingedAt = -Infinity;
 
   constructor(
     private readonly send: (msg: ClientMessage) => boolean,
     private readonly now: () => number = () => performance.now(),
   ) {}
 
+  /** Kalles jevnlig: pinger hver gang til nok svar er samlet, deretter bare av og til. */
+  tick(): void {
+    if (this.samples.length < KEEP || this.now() - this.pingedAt >= CALM_MS) this.ping();
+  }
+
   ping(): void {
     const id = this.nextId++;
     const t = this.now();
     if (!this.send({ type: "ping", id, clientSent: t })) return;
     this.sent.set(id, t);
+    this.pingedAt = t;
     if (this.sent.size > 30) this.sent.delete(this.sent.keys().next().value!);
   }
 
