@@ -8,7 +8,7 @@
 | qrcode-generator 2.x, bundlet inn i storskjermen (QR-koden i lobbyen) | `apps/host/src/screens/lobby/Lobby.tsx` | https://github.com/kazuhikoarase/qrcode-generator | MIT, © 2009 Kazuhiko Arase, lisenstekst i `apps/host/src/screens/lobby/qrcode-generator.LICENSE` |
 | Alegreya Sans (500, 700, 800), bundlet inn via `@fontsource/alegreya-sans` | `packages/glass/src/fonts.css` | https://github.com/huertatipografica/Alegreya-Sans | SIL OFL 1.1, © The Alegreya Sans Project Authors |
 | Grenze Gotisch (600, 700), bundlet inn via `@fontsource/grenze-gotisch` | `packages/glass/src/fonts.css` | https://github.com/Omnibus-Type/Grenze-Gotisch | SIL OFL 1.1, © The Grenze Gotisch Project Authors |
-| Tolv salmer i ABC-format fra Open Hymnal Project, utgave 2026.11 | `noter/open-hymnal/` | http://openhymnal.org | Merket public domain i hver fil, se `docs/RETTIGHETER.md` |
+| 35 salmer i ABC-format fra Open Hymnal Project, utgave 2026.11 | `noter/open-hymnal/` | http://openhymnal.org | Merket public domain i hver fil, se `docs/RETTIGHETER.md` |
 
 Legg til en rad for hver fil eller modul som kopieres eller tilpasses fra andre prosjekter. GPL-kode skal ikke inn.
 
