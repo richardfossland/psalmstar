@@ -430,10 +430,9 @@ Tekst og noter er hentet fra Open Hymnal, og krediteringene er derfra. Alle navn
 | He's Got the Whole World in His Hands (`songs/hes-got-the-whole-world`) | Spiritual, trykt 1927 | Tradisjonell | PsalmStar |
 | Go, Tell It on the Mountain (`songs/go-tell-it-on-the-mountain`) | Spiritual; versene tilskrevet John W. Work jr. (d. 1925), 1907 | Tradisjonell | PsalmStar |
 | Onward, Christian Soldiers (`songs/onward-christian-soldiers`) | Sabine Baring-Gould (d. 1924), 1865, vers 1–3 | Arthur Sullivan (d. 1900), 1871 | PsalmStar |
+| Jesus Loves the Little Children (`songs/jesus-loves-the-little-children`) | C. Herbert Woolston (d. 1927), originalteksten uendret etter eiers valg 2. januar 2027 | George F. Root (d. 1895), 1864 | PsalmStar |
 | Kumbaya (`songs/kumbaya`) | Spiritual, skrevet ned 1926 | Tradisjonell | PsalmStar |
 | I Am Jesus' Little Lamb (`songs/i-am-jesus-little-lamb`) | Henrietta L. von Hayn (d. 1782), eng. William F. Stevenson (d. 1886), 1871, etter Common Service Book 1917 nr. 556 (maskinlest tekst, ikke kontrollert mot skannen), vers 1–3 | Brüder Choral-Buch 1784 | Harriet R. Krauth (d. 1925), 1893 |
-
-**Venter på eiers avgjørelse (2. januar 2027):** «Jesus Loves the Little Children» (C. Herbert Woolston, d. 1927 / George F. Root, d. 1895, 1864) er fri og ferdig laget, men ligger i `songs-venter/` og `noter/sanger-venter/` og er ikke med i spillet. Originalens refreng har linja «Red and yellow, black and white». Flytt begge tilbake til `songs/` og `noter/sanger/` hvis den skal med.
 
 «I Am Jesus' Little Lamb» ble tatt ut 2. januar 2027 fordi teksten fra The Lutheran Hymnal 1941 bare er oppgitt som «composite», og kom inn igjen samme dag med William F. Stevensons oversettelse fra 1871.
 
